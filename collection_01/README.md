@@ -1,39 +1,41 @@
-# MapBiomas Carbono — Coleção 1 (beta)
+# MapBiomas Carbon — Collection 1 (beta)
 
-Mapas anuais (2013–2025) de carbono na biomassa acima do solo (t C/ha, 30 m) para o Brasil, na grade da Coleção 11 do MapBiomas, e a integração dos temas num único mapa.
+Annual maps (2013–2025) of carbon in aboveground biomass (t C/ha, 30 m) for Brazil, on the grid of MapBiomas Collection 11, and the integration of all themes into a single map.
 
-## Estrutura
+## Structure
 
-Três partes: `mapping/` traz os métodos de mapeamento de cada tema e a integração; `tools/` traz ferramentas que usam os mapas, como o explorador de biomassa; `docs/` traz a documentação.
+Four parts: `mapping/` holds the mapping methods for each theme and the integration; `tools/` holds tools that use the maps, such as the biomass explorer; `docs/` holds the documentation; `data/` holds aggregated tables.
 
-| Pasta | Conteúdo |
+| Folder | Contents |
 |---|---|
-| `docs/` | ATBD da integração e da agricultura, plano de assets, plano da v5 das herbáceas |
-| `docs/herbaceas_validacao/` | pré-registros, relatórios e revisão do método de validação das herbáceas |
-| `docs/pantanal_bap/` | síntese metodológica da equipe Pantanal (BAP) |
-| `mapping/floresta/atlantic_forest/` | Mata Atlântica e Pampa, estrato florestal (trabalho em conjunto com o GT Mata Atlântica): amostras do IFN com covariáveis no ano de coleta, escolha do método, mapas de biomassa a 30 m e 100 m, remendo da costa e padronização em t C/ha por ano (`step_01` a `step_04`) |
-| `mapping/floresta/caatinga/` | cópia float32 do florestal do GT Caatinga |
-| `mapping/floresta/pantanal_bap/` | BAP, estrato florestal (equipe Pantanal), incluindo a entrega dos dois estratos |
-| `mapping/herbaceas/recalibred_jong/v5/` | campos nativos v5: Jong (Bagé) e Jong (Carbon Data), por estação de cada bioma, com HLS |
-| `mapping/herbaceas/recalibred_jong/base_pontos_e_validacao/` | base de pontos de campo, recalibração, validação cruzada por grupos e Pontius |
-| `mapping/herbaceas/recalibred_jong/extracao_pontos_gee/` | extração de séries no GEE nos pontos de campo |
-| `mapping/herbaceas/recalibred_jong/versoes_anteriores_v3_v4/` | exports e estatísticas das versões v3 e v4 (histórico) |
-| `mapping/herbaceas/recalibred_jong/jong_bage_landsat_superado/` | primeira versão do Jong (Bagé) com Landsat (superada pela v5) |
-| `mapping/herbaceas/original_jong/` | modelo Jong (Bagé) original da Eliana Fonseca (UFRGS), cópia sem alteração; origem em `ORIGEM.md` |
-| `mapping/herbaceas/pantanal_bap/` | BAP, estrato herbáceo (equipe Pantanal) |
-| `mapping/agricultura/` | agricultura v2: só biomassa aérea, fator C 0,47 (cana, silvicultura, temporárias, perenes); `v2/`, `v1_copia_float32/` e `figuras/`, ver o README da pasta |
-| `mapping/pastagem_mosaico_ugpp/` | pastagem (15) e mosaico de usos (21) a partir do uGPP do Global Pasture Watch (C ≈ 0,001732 × uGPP) |
-| `mapping/integration/` | versão-base, `_ft01` (gapfill temporal no mesmo grupo de classe), `_ft02` (filtro espacial, em avaliação), export encadeado, tabelas preliminares (`integ_12`–`15`), versões para a plataforma (`integ_16`) e as figuras dos slides e do ATBD (`integ_04`–`06`, `09b`, `09c`, `10`, `11`), todos na mesma pasta porque importam uns aos outros |
-| `tools/explorador_biomassa/` | ferramenta: explorador de biomassa (estatísticas e páginas); `site/` é o rascunho das páginas |
-| `data/` | tabelas agregadas para uso fora do site: integração v1 (bruta, `_ft01`, `_ft02`, por UF e município), dados de entrada, 4CN e métricas de validação; dicionário de colunas e códigos de fonte no `data/README.md` |
+| `docs/` | ATBD of the integration and of agriculture, asset plan, plan for version 5 of the herbaceous map |
+| `docs/herbaceous_validation/` | pre-registrations, reports and review of the validation method for herbaceous vegetation |
+| `docs/pantanal_bap/` | methodological summary by the Pantanal team (BAP) |
+| `mapping/forest/atlantic_forest/` | Atlantic Forest and Pampa, forest stratum (joint work with the Atlantic Forest working group, GT): National Forest Inventory (IFN) samples with covariates in the year of collection, choice of method, biomass maps at 30 m and 100 m, coastal patch and standardization in t C/ha per year (`step_01` to `step_04`) |
+| `mapping/forest/caatinga/` | float32 copy of the forest map by the Caatinga GT |
+| `mapping/forest/pantanal_bap/` | BAP, forest stratum (Pantanal team), including the delivery of both strata |
+| `mapping/herbaceous/recalibrated_jong/v5/` | native grasslands v5: Jong (Bagé) and Jong (Carbon Data), by season in each biome, with HLS |
+| `mapping/herbaceous/recalibrated_jong/field_points_and_validation/` | field point database, recalibration, grouped cross-validation and Pontius metrics |
+| `mapping/herbaceous/recalibrated_jong/gee_point_extraction/` | extraction of time series in GEE at the field points |
+| `mapping/herbaceous/recalibrated_jong/previous_versions_v3_v4/` | exports and statistics of versions v3 and v4 (history) |
+| `mapping/herbaceous/recalibrated_jong/jong_bage_landsat_superseded/` | first version of Jong (Bagé) with Landsat (superseded by v5) |
+| `mapping/herbaceous/original_jong/` | original Jong (Bagé) model by Eliana Fonseca (UFRGS), unchanged copy; origin in `ORIGIN.md` |
+| `mapping/herbaceous/pantanal_bap/` | BAP, herbaceous stratum (Pantanal team) |
+| `mapping/agriculture/` | agriculture v2: aboveground biomass only, carbon factor 0.47 (sugarcane, silviculture, temporary and perennial crops); `v2/`, `v1_float32_copy/` and `figures/`, see the folder README |
+| `mapping/pasture_mosaic_ugpp/` | pasture (15) and mosaic of uses (21) from the uGPP of Global Pasture Watch (C ≈ 0.001732 × uGPP) |
+| `mapping/integration/` | base version, `_ft01` (temporal gap filling within the same class group), `_ft02` (spatial filter), chained export, preliminary tables (`integ_12`–`15`), platform versions (`integ_16`) and the figures for slides and the ATBD (`integ_04`–`06`, `09b`, `09c`, `10`, `11`), all in the same folder because they import each other |
+| `tools/biomass_explorer/` | tool: biomass explorer (statistics and pages); `site/` holds the pages, served by GitHub Pages |
+| `data/` | aggregated tables for use outside the site: integration v1 (raw, `_ft01`, `_ft02`, by state and municipality), input data, 4th National Communication (4CN) and validation metrics; column dictionary and source codes in `data/README.md` |
 
-## Convenções
+## Conventions
 
-- Projeto GEE `mapbiomas-brazil`. Tasks nomeadas `WS_IPAM_{projeto}_{arquivo}`.
-- Exports só em float32 ou inteiro escalado, nunca float64.
-- Exports em massa pelo mbsa (MapBiomas Super Accounts), sempre em lote nomeado.
-- Mapas com o limite dos biomas do IBGE (2026).
+- GEE project `mapbiomas-brazil`. Tasks named `WS_IPAM_{project}_{file}`.
+- Exports only in float32 or scaled integer, never float64.
+- Bulk exports through mbsa (MapBiomas Super Accounts), always in a named batch, priority 100.
+- Maps with the IBGE biome boundaries (2026).
 
-## Dados não incluídos
+## Data not included
 
-Os scripts leem dados que não vão para o repositório: os pontos de campo em `01_dados/restrito/` (coordenadas e medições com restrição de uso) e as planilhas municipais da Embrapa em `mapping/agricultura/v2/entradas/`. As saídas (`03_saidas/`) e os logs também ficam de fora.
+The scripts read data that is not in the repository: the field points in `01_dados/restrito/` (coordinates and measurements with restricted use) and the Embrapa municipal spreadsheets in `mapping/agriculture/v2/entradas/`. Outputs (`03_saidas/`) and logs are also left out.
+
+Script, function and variable names, and most code comments, are in Portuguese.
