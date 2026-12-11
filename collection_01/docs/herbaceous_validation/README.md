@@ -55,5 +55,5 @@ These folder names refer to the original working folder. In this repository the 
 - Itirapina 2014 (CER-023 to 030): bio from 6 to 21.8 t/ha, well above live + dead (CER-025: bio 21.8, live 7.0, dead 6.8). The bio column may include another component.
 - Itirapina 2016 (CER-031 to 036): live > bio.
 - Exact duplicate values: CER-056 = CER-059 (Serra das Araras) and CER-048 = CER-053.
-- Many points use the site coordinate, such as Tombador (−13.58333, −47.75). Barbosa14 has the note "latlon_trocadas".
+- Many points use a single site-level coordinate (e.g., Tombador) instead of the plot location. Barbosa14 has the note "latlon_trocadas".
 - Serra das Araras comes converted from g/m² ("serap_g_m2").
