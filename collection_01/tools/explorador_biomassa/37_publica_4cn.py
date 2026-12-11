@@ -41,11 +41,11 @@ import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt, numpy
 fig, axs = plt.subplots(1, 2, figsize=(11, 3.8))
 y = np.arange(len(BIOMAS)); h = .38
 for k, v in enumerate(V):
-    mt = [por_b.loc[(v, b), 'agb_tC'] / 1e6 for b in BIOMAS]
+    mt = [por_b.loc[(v, b), 'agb_tC'] / 1e9 for b in BIOMAS]
     tha = [por_b.loc[(v, b), 'agb_tC'] / por_b.loc[(v, b), 'area_ha'] for b in BIOMAS]
     axs[0].barh(y + (k - .5) * h, mt, h, color=COR[v], label=f'4CN {v}')
     axs[1].barh(y + (k - .5) * h, tha, h, color=COR[v], label=f'4CN {v}')
-for ax, t in zip(axs, ['Estoque de carbono acima do solo (Mt C)', 'Média por hectare (t C/ha)']):
+for ax, t in zip(axs, ['Estoque de carbono acima do solo (Gt C)', 'Média por hectare (t C/ha)']):
     ax.set_yticks(y); ax.set_yticklabels(BIOMAS); ax.invert_yaxis(); ax.grid(axis='x', alpha=.3); ax.set_title(t, loc='left', fontsize=10.5)
 axs[1].set_yticklabels([]); axs[0].legend(frameon=False, fontsize=8, loc='lower right')
 fig.suptitle('4ª Comunicação Nacional, banda AGB, por bioma (limite IBGE 2026)', x=.01, ha='left', fontsize=11)
@@ -56,12 +56,12 @@ B.drop(columns=['unidade']).to_csv(os.path.join(PR, 'estatisticas_4cn.csv'), ind
 
 # ---- tabelas
 t1 = ['<table class="tb"><thead><tr><th>Bioma</th><th>Área<br><small>Mha</small></th>'
-      + ''.join(f'<th>AGB {v}<br><small>Mt C · t C/ha</small></th>' for v in V) + '<th>Retificada − original<br><small>t C/ha</small></th></tr></thead><tbody>']
+      + ''.join(f'<th>AGB {v}<br><small>Gt C · t C/ha</small></th>' for v in V) + '<th>Retificada − original<br><small>t C/ha</small></th></tr></thead><tbody>']
 for b in BIOMAS + ['Brasil']:
     r = {v: (br.loc[v] if b == 'Brasil' else por_b.loc[(v, b)]) for v in V}
     m = {v: r[v].agb_tC / r[v].area_ha for v in V}
     t1.append(f'<tr{" class=tot" if b == "Brasil" else ""}><td>{b}</td><td>{n(r["original"].area_ha / 1e6)}</td>'
-              + ''.join(f'<td>{n(r[v].agb_tC / 1e6)} · {n(m[v], 2)}</td>' for v in V) + f'<td>{m["retificada"] - m["original"]:+.2f}'.replace('.', ',') + '</td></tr>')
+              + ''.join(f'<td>{n(r[v].agb_tC / 1e9, 3)} · {n(m[v], 2)}</td>' for v in V) + f'<td>{m["retificada"] - m["original"]:+.2f}'.replace('.', ',') + '</td></tr>')
 t1.append('</tbody></table>')
 
 t2 = ['<table class="tb"><thead><tr><th>Bioma</th>' + ''.join(f'<th>{nm}<br><small>orig. · retif.</small></th>' for _, nm in BANDAS) + '</tr></thead><tbody>']

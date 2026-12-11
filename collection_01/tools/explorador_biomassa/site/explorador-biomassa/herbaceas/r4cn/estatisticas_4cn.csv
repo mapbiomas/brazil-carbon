@@ -1,0 +1,465 @@
+﻿produto,etapa,variante,ano,bioma,classe_c11,grupo,fonte_cod,preenchido,area_ha,agb_tC,bgb_tC,cdw_tC,litter_tC,total_tC
+4cn,classe_c11_2010,original,2010,Amazônia,0,outra,0,0,455,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Amazônia,0,outra,50,0,2062,155728,58799,14572,8920,239046
+4cn,classe_c11_2010,original,2010,Amazônia,3,floresta,0,0,114180,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Amazônia,3,floresta,50,0,299325142,32352570915,8310680810,2895842546,1546770578,45139231551
+4cn,classe_c11_2010,original,2010,Amazônia,4,floresta,0,0,2568,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Amazônia,4,floresta,50,0,3235585,146643004,140981690,10149691,12083576,319312165
+4cn,classe_c11_2010,original,2010,Amazônia,5,floresta,0,0,35582,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Amazônia,5,floresta,50,0,700326,14302156,5083063,1536535,119922,21041677
+4cn,classe_c11_2010,original,2010,Amazônia,6,floresta,0,0,6360,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Amazônia,6,floresta,50,0,38333591,2608319187,864944645,229124571,141380801,3844386084
+4cn,classe_c11_2010,original,2010,Amazônia,9,agricultura,50,0,225660,18537205,11342601,1599909,895800,32402745
+4cn,classe_c11_2010,original,2010,Amazônia,11,herbácea,0,0,11598,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Amazônia,11,herbácea,50,0,9343664,189653954,165562068,14862359,15642238,385884894
+4cn,classe_c11_2010,original,2010,Amazônia,12,herbácea,0,0,12799,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Amazônia,12,herbácea,50,0,5423852,106496575,142323581,6704163,7137705,265944349
+4cn,classe_c11_2010,original,2010,Amazônia,15,pastagem,0,0,182,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Amazônia,15,pastagem,50,0,45404489,4674545709,1087965549,409187046,238644822,6412237866
+4cn,classe_c11_2010,original,2010,Amazônia,20,agricultura,50,0,73301,4718316,632608,383674,268554,6003144
+4cn,classe_c11_2010,original,2010,Amazônia,21,pastagem,0,0,908,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Amazônia,21,pastagem,50,0,2463913,201084854,54734423,17140152,10842237,283921764
+4cn,classe_c11_2010,original,2010,Amazônia,23,sem vegetação,0,0,2399,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Amazônia,23,sem vegetação,50,0,7348,88912,30142,9267,1095,129416
+4cn,classe_c11_2010,original,2010,Amazônia,24,sem vegetação,0,0,175,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Amazônia,24,sem vegetação,50,0,394154,40027929,11001354,3524761,1918965,56475633
+4cn,classe_c11_2010,original,2010,Amazônia,25,sem vegetação,0,0,5,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Amazônia,25,sem vegetação,50,0,315662,31137417,7584205,2728154,1575238,43028134
+4cn,classe_c11_2010,original,2010,Amazônia,29,herbácea,0,0,136,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Amazônia,29,herbácea,50,0,586680,19205134,19010472,1257234,1318594,42433849
+4cn,classe_c11_2010,original,2010,Amazônia,30,sem vegetação,50,0,192312,19600507,5856927,1707111,1003261,28188863
+4cn,classe_c11_2010,original,2010,Amazônia,31,sem vegetação,50,0,1125,102521,16836,8509,5542,133408
+4cn,classe_c11_2010,original,2010,Amazônia,32,sem vegetação,0,0,1561,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Amazônia,32,sem vegetação,50,0,34228,294941,98367,30959,3549,427816
+4cn,classe_c11_2010,original,2010,Amazônia,33,sem vegetação,0,0,124726,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Amazônia,33,sem vegetação,50,0,11659144,433396219,158401902,39656474,21533839,653077947
+4cn,classe_c11_2010,original,2010,Amazônia,35,agricultura,0,0,1,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Amazônia,35,agricultura,50,0,97598,11918409,3703091,1120576,478864,17220941
+4cn,classe_c11_2010,original,2010,Amazônia,39,agricultura,50,0,2038973,122717981,19292567,9962667,8309624,160261603
+4cn,classe_c11_2010,original,2010,Amazônia,41,agricultura,0,0,69,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Amazônia,41,agricultura,50,0,1371748,92651721,18899799,7705128,5660376,124924023
+4cn,classe_c11_2010,original,2010,Amazônia,50,herbácea,50,0,2,104,51,9,9,171
+4cn,classe_c11_2010,original,2010,Amazônia,62,agricultura,50,0,66,4086,965,275,330,5654
+4cn,classe_c11_2010,original,2010,Caatinga,3,floresta,0,0,35,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Caatinga,3,floresta,50,0,3326952,127321024,48644566,18274990,14494455,208668510
+4cn,classe_c11_2010,original,2010,Caatinga,4,floresta,0,0,30,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Caatinga,4,floresta,50,0,53935300,973724376,467801078,132334968,127511186,1697606190
+4cn,classe_c11_2010,original,2010,Caatinga,5,floresta,0,0,64,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Caatinga,5,floresta,50,0,28614,3060706,920271,277560,9406,4267821
+4cn,classe_c11_2010,original,2010,Caatinga,9,agricultura,50,0,10269,344216,173456,43632,42538,603577
+4cn,classe_c11_2010,original,2010,Caatinga,11,herbácea,50,0,1,10,4,1,0,15
+4cn,classe_c11_2010,original,2010,Caatinga,12,herbácea,0,0,0,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Caatinga,12,herbácea,50,0,278385,2135410,3351204,141878,265865,5892210
+4cn,classe_c11_2010,original,2010,Caatinga,15,pastagem,0,0,12,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Caatinga,15,pastagem,50,0,22806175,452179061,200219697,58630318,57134087,765693287
+4cn,classe_c11_2010,original,2010,Caatinga,20,agricultura,50,0,47213,624908,354161,59508,64048,1099293
+4cn,classe_c11_2010,original,2010,Caatinga,21,pastagem,0,0,61,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Caatinga,21,pastagem,50,0,2211986,28658013,15932552,3839356,3557040,51882708
+4cn,classe_c11_2010,original,2010,Caatinga,23,sem vegetação,0,0,1989,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Caatinga,23,sem vegetação,50,0,159881,7321272,1894471,1172557,137953,10525759
+4cn,classe_c11_2010,original,2010,Caatinga,24,sem vegetação,0,0,291,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Caatinga,24,sem vegetação,50,0,399588,8984689,3633088,1211991,818827,14607264
+4cn,classe_c11_2010,original,2010,Caatinga,25,sem vegetação,0,0,5,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Caatinga,25,sem vegetação,50,0,139341,1871262,1100582,231019,195920,3396591
+4cn,classe_c11_2010,original,2010,Caatinga,29,herbácea,50,0,116213,1849576,1273823,236427,266106,3621949
+4cn,classe_c11_2010,original,2010,Caatinga,30,sem vegetação,50,0,5707,82169,45620,10893,11813,150453
+4cn,classe_c11_2010,original,2010,Caatinga,31,sem vegetação,0,0,1669,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Caatinga,31,sem vegetação,50,0,40308,4467769,1335194,412942,16665,6232562
+4cn,classe_c11_2010,original,2010,Caatinga,32,sem vegetação,0,0,9,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Caatinga,32,sem vegetação,50,0,12342,1435135,428843,129801,4239,1998017
+4cn,classe_c11_2010,original,2010,Caatinga,33,sem vegetação,0,0,3719,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Caatinga,33,sem vegetação,50,0,1092832,19656166,8568069,2325545,1682434,32216036
+4cn,classe_c11_2010,original,2010,Caatinga,39,agricultura,50,0,2101,78939,26883,10969,9609,126399
+4cn,classe_c11_2010,original,2010,Caatinga,41,agricultura,0,0,6,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Caatinga,41,agricultura,50,0,733225,10434750,5458355,1307800,1334938,18523173
+4cn,classe_c11_2010,original,2010,Caatinga,46,agricultura,50,0,6051,173088,100058,22066,22445,317623
+4cn,classe_c11_2010,original,2010,Caatinga,48,agricultura,0,0,3,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Caatinga,48,agricultura,50,0,407092,10637416,3699987,1894330,699704,16928245
+4cn,classe_c11_2010,original,2010,Caatinga,49,floresta,50,0,0,11,3,1,1,15
+4cn,classe_c11_2010,original,2010,Caatinga,50,herbácea,0,0,18,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Caatinga,50,herbácea,50,0,13704,626690,159646,118541,9305,914166
+4cn,classe_c11_2010,original,2010,Caatinga,62,agricultura,50,0,1,37,13,5,4,59
+4cn,classe_c11_2010,original,2010,Caatinga,77,herbácea,50,0,482747,2605785,3376562,202589,292470,6480038
+4cn,classe_c11_2010,original,2010,Cerrado,0,outra,0,0,1,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Cerrado,0,outra,50,0,628,31639,18042,2043,2474,54068
+4cn,classe_c11_2010,original,2010,Cerrado,3,floresta,0,0,11792,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Cerrado,3,floresta,50,0,40135654,1185952334,807621758,131217345,168029585,2271348399
+4cn,classe_c11_2010,original,2010,Cerrado,4,floresta,0,0,2838,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Cerrado,4,floresta,50,0,58582402,891779908,1280412554,102129491,178408196,2410612884
+4cn,classe_c11_2010,original,2010,Cerrado,5,floresta,0,0,4224,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Cerrado,5,floresta,50,0,62076,1778664,683809,181281,13876,2656339
+4cn,classe_c11_2010,original,2010,Cerrado,6,floresta,50,0,322,12318,12166,836,888,26166
+4cn,classe_c11_2010,original,2010,Cerrado,7,herbácea,50,0,1,26,13,3,5,51
+4cn,classe_c11_2010,original,2010,Cerrado,9,agricultura,50,0,2110692,37495545,43918397,4127448,7056596,91286027
+4cn,classe_c11_2010,original,2010,Cerrado,11,herbácea,0,0,11048,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Cerrado,11,herbácea,50,0,6820924,105961271,128053996,8134121,16063802,256520976
+4cn,classe_c11_2010,original,2010,Cerrado,12,herbácea,0,0,23,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Cerrado,12,herbácea,50,0,7029860,68679469,131420425,4442763,13350487,216170226
+4cn,classe_c11_2010,original,2010,Cerrado,15,pastagem,0,0,1607,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Cerrado,15,pastagem,50,0,56717812,1260371058,1192193076,135576997,211169819,2761756967
+4cn,classe_c11_2010,original,2010,Cerrado,20,agricultura,50,0,3471005,128181164,60075994,11754556,15822759,214874378
+4cn,classe_c11_2010,original,2010,Cerrado,21,pastagem,0,0,333,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Cerrado,21,pastagem,50,0,3623784,96508317,69567627,9792893,13958571,188022358
+4cn,classe_c11_2010,original,2010,Cerrado,23,sem vegetação,0,0,869,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Cerrado,23,sem vegetação,50,0,113618,180789,107053,19868,6327,310906
+4cn,classe_c11_2010,original,2010,Cerrado,24,sem vegetação,0,0,98,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Cerrado,24,sem vegetação,50,0,783544,17172809,15038853,1691685,2675503,36350628
+4cn,classe_c11_2010,original,2010,Cerrado,25,sem vegetação,0,0,14,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Cerrado,25,sem vegetação,50,0,132938,2159441,2719438,225277,384113,5406647
+4cn,classe_c11_2010,original,2010,Cerrado,29,herbácea,50,0,1056015,10273076,17292280,765202,1671411,29792507
+4cn,classe_c11_2010,original,2010,Cerrado,30,sem vegetação,50,0,35356,670807,627385,76549,118698,1567831
+4cn,classe_c11_2010,original,2010,Cerrado,31,sem vegetação,50,0,1328,33916,28597,3587,4557,69749
+4cn,classe_c11_2010,original,2010,Cerrado,32,sem vegetação,0,0,532,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Cerrado,32,sem vegetação,50,0,8023,188263,73503,20109,1218,282864
+4cn,classe_c11_2010,original,2010,Cerrado,33,sem vegetação,0,0,26709,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Cerrado,33,sem vegetação,50,0,1664118,47750490,32687605,4624549,5375123,89403604
+4cn,classe_c11_2010,original,2010,Cerrado,39,agricultura,0,0,53,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Cerrado,39,agricultura,50,0,12285658,195352601,245197014,18137748,33770999,487322470
+4cn,classe_c11_2010,original,2010,Cerrado,40,agricultura,50,0,37408,311608,638828,15959,58098,1018091
+4cn,classe_c11_2010,original,2010,Cerrado,41,agricultura,0,0,19,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Cerrado,41,agricultura,50,0,4832853,84579107,95168966,8559588,14879777,200829611
+4cn,classe_c11_2010,original,2010,Cerrado,46,agricultura,50,0,268459,5140895,5558396,561438,874740,11965895
+4cn,classe_c11_2010,original,2010,Cerrado,47,agricultura,50,0,228658,7541390,4305383,732156,1099671,13596969
+4cn,classe_c11_2010,original,2010,Cerrado,48,agricultura,50,0,19514,577142,397165,55902,82409,1102273
+4cn,classe_c11_2010,original,2010,Cerrado,50,herbácea,0,0,1,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Cerrado,50,herbácea,50,0,233568,3730758,6709846,500500,808311,11253382
+4cn,classe_c11_2010,original,2010,Cerrado,62,agricultura,50,0,125914,1389920,2076033,100605,268123,3812298
+4cn,classe_c11_2010,original,2010,Mata Atlântica,0,outra,0,0,2566,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Mata Atlântica,0,outra,50,0,13,1050,256,57,47,1411
+4cn,classe_c11_2010,original,2010,Mata Atlântica,3,floresta,0,0,66171,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Mata Atlântica,3,floresta,50,0,27357754,2586190329,620770767,85409418,117996654,3410085506
+4cn,classe_c11_2010,original,2010,Mata Atlântica,4,floresta,50,0,3094714,183935895,48332321,10340307,10482031,253050196
+4cn,classe_c11_2010,original,2010,Mata Atlântica,5,floresta,0,0,3342,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Mata Atlântica,5,floresta,50,0,194109,12913926,3064898,587590,601346,17165733
+4cn,classe_c11_2010,original,2010,Mata Atlântica,9,agricultura,0,0,45,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Mata Atlântica,9,agricultura,50,0,3654869,321052394,78906728,10437758,15177692,425542317
+4cn,classe_c11_2010,original,2010,Mata Atlântica,11,herbácea,0,0,195,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Mata Atlântica,11,herbácea,50,0,1296385,98852864,23926058,3895177,4774812,131438831
+4cn,classe_c11_2010,original,2010,Mata Atlântica,12,herbácea,0,0,161,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Mata Atlântica,12,herbácea,50,0,3332248,107020379,36292813,5972550,9474910,158744863
+4cn,classe_c11_2010,original,2010,Mata Atlântica,15,pastagem,0,0,4157,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Mata Atlântica,15,pastagem,50,0,38194118,3277314801,796861729,122481758,148142313,4344404022
+4cn,classe_c11_2010,original,2010,Mata Atlântica,20,agricultura,0,0,0,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Mata Atlântica,20,agricultura,50,0,5130965,401817019,99413143,17138283,20939466,539260387
+4cn,classe_c11_2010,original,2010,Mata Atlântica,21,pastagem,0,0,8254,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Mata Atlântica,21,pastagem,50,0,8362392,736379032,179801036,28185770,35682851,979923765
+4cn,classe_c11_2010,original,2010,Mata Atlântica,23,sem vegetação,0,0,1116,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Mata Atlântica,23,sem vegetação,50,0,66268,4308793,1022930,160363,181910,5673485
+4cn,classe_c11_2010,original,2010,Mata Atlântica,24,sem vegetação,0,0,6147,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Mata Atlântica,24,sem vegetação,50,0,1836608,153027560,38288571,6037352,7880171,205197091
+4cn,classe_c11_2010,original,2010,Mata Atlântica,25,sem vegetação,0,0,229,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Mata Atlântica,25,sem vegetação,50,0,50902,3882283,987119,152385,200307,5221593
+4cn,classe_c11_2010,original,2010,Mata Atlântica,29,herbácea,0,0,4,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Mata Atlântica,29,herbácea,50,0,79644,6831125,1611462,235185,293638,8970882
+4cn,classe_c11_2010,original,2010,Mata Atlântica,30,sem vegetação,50,0,54455,2733782,859279,112560,156428,3861928
+4cn,classe_c11_2010,original,2010,Mata Atlântica,31,sem vegetação,0,0,68,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Mata Atlântica,31,sem vegetação,50,0,9544,721594,169997,29746,33755,955022
+4cn,classe_c11_2010,original,2010,Mata Atlântica,32,sem vegetação,0,0,634,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Mata Atlântica,32,sem vegetação,50,0,13267,878370,209332,40130,40699,1168397
+4cn,classe_c11_2010,original,2010,Mata Atlântica,33,sem vegetação,0,0,186042,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Mata Atlântica,33,sem vegetação,50,0,2053827,156780981,37696392,6437769,7786182,208683214
+4cn,classe_c11_2010,original,2010,Mata Atlântica,39,agricultura,0,0,78,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Mata Atlântica,39,agricultura,50,0,7783945,640865381,156257047,24087882,33033905,854151251
+4cn,classe_c11_2010,original,2010,Mata Atlântica,40,agricultura,50,0,174827,20394440,4822031,705395,649435,26568199
+4cn,classe_c11_2010,original,2010,Mata Atlântica,41,agricultura,0,0,95,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Mata Atlântica,41,agricultura,50,0,4016090,343266475,83532103,13348201,17200627,457290854
+4cn,classe_c11_2010,original,2010,Mata Atlântica,46,agricultura,50,0,692276,53007979,13021630,2046009,2605297,70670229
+4cn,classe_c11_2010,original,2010,Mata Atlântica,47,agricultura,50,0,120331,7871159,2088511,487601,608357,11053048
+4cn,classe_c11_2010,original,2010,Mata Atlântica,48,agricultura,50,0,44688,3503258,840577,155005,186301,4684540
+4cn,classe_c11_2010,original,2010,Mata Atlântica,49,floresta,0,0,5817,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Mata Atlântica,49,floresta,50,0,513247,47158436,11092304,1803582,1972397,62019318
+4cn,classe_c11_2010,original,2010,Mata Atlântica,50,herbácea,0,0,446,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Mata Atlântica,50,herbácea,50,0,283449,20215212,4951031,757227,869682,26788552
+4cn,classe_c11_2010,original,2010,Mata Atlântica,84,herbácea,50,0,31,32,310,0,49,390
+4cn,classe_c11_2010,original,2010,Pampa,0,outra,0,0,2,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Pampa,0,outra,50,0,8,353,111,38,27,528
+4cn,classe_c11_2010,original,2010,Pampa,3,floresta,0,0,612,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Pampa,3,floresta,50,0,2277126,88271252,24190914,9555006,7486422,129477262
+4cn,classe_c11_2010,original,2010,Pampa,9,agricultura,50,0,562953,14217859,4755190,1614146,1699186,22274921
+4cn,classe_c11_2010,original,2010,Pampa,11,herbácea,0,0,44,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Pampa,11,herbácea,50,0,364384,5124483,3774882,520853,812535,10230139
+4cn,classe_c11_2010,original,2010,Pampa,12,herbácea,0,0,187,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Pampa,12,herbácea,50,0,7248672,116656704,43366521,12650895,24738550,197355119
+4cn,classe_c11_2010,original,2010,Pampa,15,pastagem,50,0,182,9274,2379,736,625,13010
+4cn,classe_c11_2010,original,2010,Pampa,21,pastagem,0,0,11,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Pampa,21,pastagem,50,0,1155803,29022909,10358083,3224589,3526971,46122786
+4cn,classe_c11_2010,original,2010,Pampa,23,sem vegetação,0,0,169,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Pampa,23,sem vegetação,50,0,145334,198034,551494,14958,156315,920327
+4cn,classe_c11_2010,original,2010,Pampa,24,sem vegetação,0,0,5,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Pampa,24,sem vegetação,50,0,124869,3227403,1206199,332590,303968,5069509
+4cn,classe_c11_2010,original,2010,Pampa,25,sem vegetação,0,0,6,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Pampa,25,sem vegetação,50,0,45416,704890,294670,75567,146044,1220881
+4cn,classe_c11_2010,original,2010,Pampa,29,herbácea,50,0,23786,587419,198042,62800,89309,937556
+4cn,classe_c11_2010,original,2010,Pampa,30,sem vegetação,50,0,3143,58994,17987,7826,9041,93695
+4cn,classe_c11_2010,original,2010,Pampa,31,sem vegetação,50,0,149,4241,1476,388,443,6548
+4cn,classe_c11_2010,original,2010,Pampa,33,sem vegetação,0,0,3524,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Pampa,33,sem vegetação,50,0,1828111,19300133,17817614,2153648,3505800,42763320
+4cn,classe_c11_2010,original,2010,Pampa,39,agricultura,50,0,2815034,32356610,14544667,2779021,8499304,58171403
+4cn,classe_c11_2010,original,2010,Pampa,40,agricultura,50,0,604205,13700274,6166356,1520018,1689525,23073418
+4cn,classe_c11_2010,original,2010,Pampa,41,agricultura,0,0,16,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Pampa,41,agricultura,50,0,2036324,43131451,17293489,4758547,6297773,71471309
+4cn,classe_c11_2010,original,2010,Pampa,48,agricultura,50,0,312,11237,2937,1237,993,16401
+4cn,classe_c11_2010,original,2010,Pampa,49,floresta,50,0,18569,354254,201073,36228,32191,623634
+4cn,classe_c11_2010,original,2010,Pampa,50,herbácea,50,0,127136,220361,1123611,6478,188546,1537929
+4cn,classe_c11_2010,original,2010,Pampa,84,herbácea,50,0,8637,8448,82408,0,12925,103700
+4cn,classe_c11_2010,original,2010,Pantanal,0,outra,0,0,2,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Pantanal,0,outra,50,0,413,22096,8421,2298,2084,35442
+4cn,classe_c11_2010,original,2010,Pantanal,3,floresta,0,0,288,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Pantanal,3,floresta,50,0,2238319,100765170,36406394,10597156,11298041,162871489
+4cn,classe_c11_2010,original,2010,Pantanal,4,floresta,0,0,257,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Pantanal,4,floresta,50,0,3382335,92205763,50679285,9409204,11407579,172500809
+4cn,classe_c11_2010,original,2010,Pantanal,7,herbácea,0,0,29,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Pantanal,7,herbácea,50,0,194296,5477705,3190869,534726,525713,10058242
+4cn,classe_c11_2010,original,2010,Pantanal,9,agricultura,50,0,55,3689,1054,389,329,5466
+4cn,classe_c11_2010,original,2010,Pantanal,11,herbácea,0,0,178,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Pantanal,11,herbácea,50,0,2040435,37769630,31829667,3388474,4539317,81975300
+4cn,classe_c11_2010,original,2010,Pantanal,12,herbácea,0,0,490,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Pantanal,12,herbácea,50,0,4357279,91292525,69606432,8345739,10648825,186357486
+4cn,classe_c11_2010,original,2010,Pantanal,15,pastagem,0,0,144,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Pantanal,15,pastagem,50,0,1534555,35447529,24192778,3617028,5667068,72772899
+4cn,classe_c11_2010,original,2010,Pantanal,21,pastagem,0,0,27,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Pantanal,21,pastagem,50,0,44785,1139405,677439,120156,185714,2298097
+4cn,classe_c11_2010,original,2010,Pantanal,24,sem vegetação,0,0,6,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Pantanal,24,sem vegetação,50,0,5778,387721,119602,43510,19669,601602
+4cn,classe_c11_2010,original,2010,Pantanal,25,sem vegetação,0,0,0,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Pantanal,25,sem vegetação,50,0,519,20743,8345,2300,2631,35914
+4cn,classe_c11_2010,original,2010,Pantanal,29,herbácea,50,0,3208,43643,39287,5886,10467,138000
+4cn,classe_c11_2010,original,2010,Pantanal,30,sem vegetação,50,0,672,54290,12911,5963,8569,81851
+4cn,classe_c11_2010,original,2010,Pantanal,33,sem vegetação,0,0,1103,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Pantanal,33,sem vegetação,50,0,1278211,38457251,22497421,3729801,2787532,69097194
+4cn,classe_c11_2010,original,2010,Pantanal,39,agricultura,50,0,645,20579,11034,2096,3517,37898
+4cn,classe_c11_2010,original,2010,Pantanal,40,agricultura,50,0,6699,472323,136643,52291,76407,737560
+4cn,classe_c11_2010,original,2010,Pantanal,41,agricultura,0,0,3,0,0,0,0,0
+4cn,classe_c11_2010,original,2010,Pantanal,41,agricultura,50,0,5363,155992,91271,17149,24130,307408
+4cn,classe_c11_2010,retificada,2010,Amazônia,0,outra,0,0,455,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Amazônia,0,outra,50,0,2062,150443,58261,13960,8741,232259
+4cn,classe_c11_2010,retificada,2010,Amazônia,3,floresta,0,0,114180,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Amazônia,3,floresta,50,0,299325142,32449688373,8049200722,2915245029,1545905876,44966470469
+4cn,classe_c11_2010,retificada,2010,Amazônia,4,floresta,0,0,2568,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Amazônia,4,floresta,50,0,3235585,174869107,95381464,14656158,12490597,298198940
+4cn,classe_c11_2010,retificada,2010,Amazônia,5,floresta,0,0,35582,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Amazônia,5,floresta,50,0,700326,13724221,5004433,1496768,46331,20275693
+4cn,classe_c11_2010,retificada,2010,Amazônia,6,floresta,0,0,6360,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Amazônia,6,floresta,50,0,38333591,2605684287,864409067,228938775,141177860,3840635479
+4cn,classe_c11_2010,retificada,2010,Amazônia,9,agricultura,50,0,225660,18592467,11263123,1606942,896190,32382218
+4cn,classe_c11_2010,retificada,2010,Amazônia,11,herbácea,0,0,11598,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Amazônia,11,herbácea,50,0,9343664,141102004,160300532,12873715,7505793,321236738
+4cn,classe_c11_2010,retificada,2010,Amazônia,12,herbácea,0,0,12799,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Amazônia,12,herbácea,50,0,5423852,79302116,150172246,3668766,5540930,242328663
+4cn,classe_c11_2010,retificada,2010,Amazônia,15,pastagem,0,0,182,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Amazônia,15,pastagem,50,0,45404489,4662275140,1056933884,409477663,238046253,6368019240
+4cn,classe_c11_2010,retificada,2010,Amazônia,20,agricultura,50,0,73301,4417686,692473,357720,257566,5728973
+4cn,classe_c11_2010,retificada,2010,Amazônia,21,pastagem,0,0,908,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Amazônia,21,pastagem,50,0,2463913,200325965,51095866,17257186,10807921,279520053
+4cn,classe_c11_2010,retificada,2010,Amazônia,23,sem vegetação,0,0,2399,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Amazônia,23,sem vegetação,50,0,7348,90866,37666,9300,1720,139553
+4cn,classe_c11_2010,retificada,2010,Amazônia,24,sem vegetação,0,0,175,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Amazônia,24,sem vegetação,50,0,394154,38579939,11080873,3386750,1858307,54917444
+4cn,classe_c11_2010,retificada,2010,Amazônia,25,sem vegetação,0,0,5,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Amazônia,25,sem vegetação,50,0,315662,30599025,7513686,2681193,1546559,42348167
+4cn,classe_c11_2010,retificada,2010,Amazônia,29,herbácea,0,0,136,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Amazônia,29,herbácea,50,0,586680,19211705,18926827,1262267,1316239,42313075
+4cn,classe_c11_2010,retificada,2010,Amazônia,30,sem vegetação,50,0,192312,17237286,5778133,1492690,885926,25424793
+4cn,classe_c11_2010,retificada,2010,Amazônia,31,sem vegetação,50,0,1125,76471,23870,6114,4155,110706
+4cn,classe_c11_2010,retificada,2010,Amazônia,32,sem vegetação,0,0,1561,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Amazônia,32,sem vegetação,50,0,34228,294122,109689,30831,4609,439037
+4cn,classe_c11_2010,retificada,2010,Amazônia,33,sem vegetação,0,0,124726,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Amazônia,33,sem vegetação,50,0,11659144,425341659,159404903,39040955,20798207,644677102
+4cn,classe_c11_2010,retificada,2010,Amazônia,35,agricultura,0,0,1,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Amazônia,35,agricultura,50,0,97598,11831324,3684451,1112324,475272,17103531
+4cn,classe_c11_2010,retificada,2010,Amazônia,39,agricultura,50,0,2038973,121260911,19071751,9839804,8188205,158387146
+4cn,classe_c11_2010,retificada,2010,Amazônia,41,agricultura,0,0,69,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Amazônia,41,agricultura,50,0,1371748,92272336,18382556,7688692,5629923,123993125
+4cn,classe_c11_2010,retificada,2010,Amazônia,50,herbácea,50,0,2,80,48,8,8,141
+4cn,classe_c11_2010,retificada,2010,Amazônia,62,agricultura,50,0,66,4019,970,267,321,5577
+4cn,classe_c11_2010,retificada,2010,Caatinga,3,floresta,0,0,35,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Caatinga,3,floresta,50,0,3326952,189056295,59804771,24235438,18069088,291114508
+4cn,classe_c11_2010,retificada,2010,Caatinga,4,floresta,0,0,30,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Caatinga,4,floresta,50,0,53935300,819593047,455383429,110086411,112818937,1492276837
+4cn,classe_c11_2010,retificada,2010,Caatinga,5,floresta,0,0,64,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Caatinga,5,floresta,50,0,28614,3117502,950639,258404,8576,4335219
+4cn,classe_c11_2010,retificada,2010,Caatinga,9,agricultura,50,0,10269,405615,176889,42210,40873,664848
+4cn,classe_c11_2010,retificada,2010,Caatinga,11,herbácea,50,0,1,10,4,1,0,15
+4cn,classe_c11_2010,retificada,2010,Caatinga,12,herbácea,0,0,0,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Caatinga,12,herbácea,50,0,278385,2242484,3380749,163080,293851,6071377
+4cn,classe_c11_2010,retificada,2010,Caatinga,15,pastagem,0,0,12,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Caatinga,15,pastagem,50,0,22806175,427060196,199207486,54529078,54235411,732206573
+4cn,classe_c11_2010,retificada,2010,Caatinga,20,agricultura,50,0,47213,644362,377701,57965,64152,1140231
+4cn,classe_c11_2010,retificada,2010,Caatinga,21,pastagem,0,0,61,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Caatinga,21,pastagem,50,0,2211986,26780916,15753478,3439147,3570391,49434659
+4cn,classe_c11_2010,retificada,2010,Caatinga,23,sem vegetação,0,0,1989,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Caatinga,23,sem vegetação,50,0,159881,7381222,1920716,1195255,144897,10641026
+4cn,classe_c11_2010,retificada,2010,Caatinga,24,sem vegetação,0,0,291,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Caatinga,24,sem vegetação,50,0,399588,8941578,3653404,1197799,838712,14589184
+4cn,classe_c11_2010,retificada,2010,Caatinga,25,sem vegetação,0,0,5,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Caatinga,25,sem vegetação,50,0,139341,1870630,1106764,232161,200613,3407512
+4cn,classe_c11_2010,retificada,2010,Caatinga,29,herbácea,50,0,116213,1921744,1283868,250239,280286,3728461
+4cn,classe_c11_2010,retificada,2010,Caatinga,30,sem vegetação,50,0,5707,80078,45528,10132,11190,146812
+4cn,classe_c11_2010,retificada,2010,Caatinga,31,sem vegetação,0,0,1669,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Caatinga,31,sem vegetação,50,0,40308,4348686,1307646,398624,18211,6073107
+4cn,classe_c11_2010,retificada,2010,Caatinga,32,sem vegetação,0,0,9,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Caatinga,32,sem vegetação,50,0,12342,1419076,424955,127907,4470,1976397
+4cn,classe_c11_2010,retificada,2010,Caatinga,33,sem vegetação,0,0,3719,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Caatinga,33,sem vegetação,50,0,1092832,19537630,8577293,2303414,1689304,32089629
+4cn,classe_c11_2010,retificada,2010,Caatinga,39,agricultura,50,0,2101,67719,27264,9215,8519,112529
+4cn,classe_c11_2010,retificada,2010,Caatinga,41,agricultura,0,0,6,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Caatinga,41,agricultura,50,0,733225,10468142,5542948,1304016,1335054,18634005
+4cn,classe_c11_2010,retificada,2010,Caatinga,46,agricultura,50,0,6051,179128,99495,19286,20194,317727
+4cn,classe_c11_2010,retificada,2010,Caatinga,48,agricultura,0,0,3,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Caatinga,48,agricultura,50,0,407092,9363303,3580120,1549054,783026,15269832
+4cn,classe_c11_2010,retificada,2010,Caatinga,49,floresta,50,0,0,11,3,1,1,15
+4cn,classe_c11_2010,retificada,2010,Caatinga,50,herbácea,0,0,18,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Caatinga,50,herbácea,50,0,13704,913144,216617,171338,14343,1315141
+4cn,classe_c11_2010,retificada,2010,Caatinga,62,agricultura,50,0,1,37,13,5,4,59
+4cn,classe_c11_2010,retificada,2010,Caatinga,77,herbácea,50,0,482747,2570914,3374140,199989,292806,6440474
+4cn,classe_c11_2010,retificada,2010,Cerrado,0,outra,0,0,1,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Cerrado,0,outra,50,0,628,36577,15017,2563,2698,56786
+4cn,classe_c11_2010,retificada,2010,Cerrado,3,floresta,0,0,11792,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Cerrado,3,floresta,50,0,40135654,2064730018,638981729,200041957,201366102,3099486644
+4cn,classe_c11_2010,retificada,2010,Cerrado,4,floresta,0,0,2838,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Cerrado,4,floresta,50,0,58582402,833214403,1276143202,94895545,174251859,2336079154
+4cn,classe_c11_2010,retificada,2010,Cerrado,5,floresta,0,0,4224,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Cerrado,5,floresta,50,0,62076,1627345,599803,172890,4465,2404678
+4cn,classe_c11_2010,retificada,2010,Cerrado,6,floresta,50,0,322,16363,8387,1325,1048,27099
+4cn,classe_c11_2010,retificada,2010,Cerrado,7,herbácea,50,0,1,30,13,3,5,54
+4cn,classe_c11_2010,retificada,2010,Cerrado,9,agricultura,50,0,2110692,69777568,42561156,5348604,8174278,124913393
+4cn,classe_c11_2010,retificada,2010,Cerrado,11,herbácea,0,0,11048,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Cerrado,11,herbácea,50,0,6820924,87879480,121446533,3901040,13624781,226656074
+4cn,classe_c11_2010,retificada,2010,Cerrado,12,herbácea,0,0,23,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Cerrado,12,herbácea,50,0,7029860,65834373,130422772,3929448,12964241,211592488
+4cn,classe_c11_2010,retificada,2010,Cerrado,15,pastagem,0,0,1607,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Cerrado,15,pastagem,50,0,56717812,1463761054,1150846933,150496561,222750654,2954591516
+4cn,classe_c11_2010,retificada,2010,Cerrado,20,agricultura,50,0,3471005,132777294,59857790,11845075,15897006,219478100
+4cn,classe_c11_2010,retificada,2010,Cerrado,21,pastagem,0,0,333,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Cerrado,21,pastagem,50,0,3623784,106386084,67449036,9971975,14072920,196369781
+4cn,classe_c11_2010,retificada,2010,Cerrado,23,sem vegetação,0,0,869,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Cerrado,23,sem vegetação,50,0,113618,254784,143640,27033,9008,431565
+4cn,classe_c11_2010,retificada,2010,Cerrado,24,sem vegetação,0,0,98,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Cerrado,24,sem vegetação,50,0,783544,17611277,14918773,1698299,2675438,36683771
+4cn,classe_c11_2010,retificada,2010,Cerrado,25,sem vegetação,0,0,14,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Cerrado,25,sem vegetação,50,0,132938,2300031,2699860,229315,385779,5536520
+4cn,classe_c11_2010,retificada,2010,Cerrado,29,herbácea,50,0,1056015,10126612,17315500,753001,1663504,29654626
+4cn,classe_c11_2010,retificada,2010,Cerrado,30,sem vegetação,50,0,35356,764569,618764,80427,120311,1650973
+4cn,classe_c11_2010,retificada,2010,Cerrado,31,sem vegetação,50,0,1328,38115,27177,3788,4580,72888
+4cn,classe_c11_2010,retificada,2010,Cerrado,32,sem vegetação,0,0,532,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Cerrado,32,sem vegetação,50,0,8023,183620,74441,19535,1450,278823
+4cn,classe_c11_2010,retificada,2010,Cerrado,33,sem vegetação,0,0,26709,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Cerrado,33,sem vegetação,50,0,1664118,53280952,30623339,4958405,5508391,93558059
+4cn,classe_c11_2010,retificada,2010,Cerrado,39,agricultura,0,0,53,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Cerrado,39,agricultura,50,0,12285658,212847783,242237294,19306164,34406676,503957343
+4cn,classe_c11_2010,retificada,2010,Cerrado,40,agricultura,50,0,37408,292084,643654,9405,58982,999793
+4cn,classe_c11_2010,retificada,2010,Cerrado,41,agricultura,0,0,19,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Cerrado,41,agricultura,50,0,4832853,93683062,93799135,9072194,15164188,209509295
+4cn,classe_c11_2010,retificada,2010,Cerrado,46,agricultura,50,0,268459,6314160,5478888,591557,897433,13126354
+4cn,classe_c11_2010,retificada,2010,Cerrado,47,agricultura,50,0,228658,9103378,4323600,758086,1125199,15243728
+4cn,classe_c11_2010,retificada,2010,Cerrado,48,agricultura,50,0,19514,685676,391420,56496,83035,1207555
+4cn,classe_c11_2010,retificada,2010,Cerrado,50,herbácea,0,0,1,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Cerrado,50,herbácea,50,0,233568,5494191,2144077,602142,28119,8269196
+4cn,classe_c11_2010,retificada,2010,Cerrado,62,agricultura,50,0,125914,1316116,2110742,90397,256683,3751339
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,0,outra,0,0,2566,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,0,outra,50,0,13,1050,256,57,47,1411
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,3,floresta,0,0,66171,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,3,floresta,50,0,27357754,2659966495,632008220,88347193,120452628,3500434995
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,4,floresta,50,0,3094714,107547553,49782689,7360044,9061024,172992004
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,5,floresta,0,0,3342,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,5,floresta,50,0,194109,12736253,3043418,605125,582310,16964982
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,9,agricultura,0,0,45,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,9,agricultura,50,0,3654869,325021751,79535724,10612032,15326626,430457176
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,11,herbácea,0,0,195,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,11,herbácea,50,0,1296385,88455403,23482465,3631035,4401647,119803692
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,12,herbácea,0,0,161,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,12,herbácea,50,0,3332248,84939719,33246154,5039797,8881987,132009212
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,15,pastagem,0,0,4157,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,15,pastagem,50,0,38194118,3200287846,789457087,119796392,146357602,4255105844
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,20,agricultura,0,0,0,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,20,agricultura,50,0,5130965,401158639,99262689,17119586,20909526,538403695
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,21,pastagem,0,0,8254,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,21,pastagem,50,0,8362392,731544578,179023808,28047607,35577959,974038354
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,23,sem vegetação,0,0,1116,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,23,sem vegetação,50,0,66268,4318628,1024548,161169,182320,5686172
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,24,sem vegetação,0,0,6147,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,24,sem vegetação,50,0,1836608,152184297,38185375,6004803,7848536,204184285
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,25,sem vegetação,0,0,229,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,25,sem vegetação,50,0,50902,3837029,986446,150710,199319,5172595
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,29,herbácea,0,0,4,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,29,herbácea,50,0,79644,2410747,1093924,96753,163488,3727952
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,30,sem vegetação,50,0,54455,2779078,866858,114813,158197,3918412
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,31,sem vegetação,0,0,68,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,31,sem vegetação,50,0,9544,725375,171468,30202,33477,960443
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,32,sem vegetação,0,0,634,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,32,sem vegetação,50,0,13267,884562,210930,40196,40756,1176315
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,33,sem vegetação,0,0,186042,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,33,sem vegetação,50,0,2053827,155253657,38308954,6365461,7646040,207481518
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,39,agricultura,0,0,78,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,39,agricultura,50,0,7783945,641422302,156330361,24061272,33044314,854764945
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,40,agricultura,50,0,174827,20012264,4738290,700649,645352,26092536
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,41,agricultura,0,0,95,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,41,agricultura,50,0,4016090,342791028,83432071,13305149,17190960,456661804
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,46,agricultura,50,0,692276,52888301,12999509,2044437,2604035,70524476
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,47,agricultura,50,0,120331,7932050,2090316,488481,609100,11117589
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,48,agricultura,50,0,44688,3462385,832694,154331,185678,4634337
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,49,floresta,0,0,5817,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,49,floresta,50,0,513247,40966139,9656118,1550807,1696179,53862032
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,50,herbácea,0,0,446,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,50,herbácea,50,0,283449,21224779,5128417,808266,899485,28058815
+4cn,classe_c11_2010,retificada,2010,Mata Atlântica,84,herbácea,50,0,31,462,356,19,59,894
+4cn,classe_c11_2010,retificada,2010,Pampa,0,outra,0,0,2,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Pampa,0,outra,50,0,8,353,111,38,27,528
+4cn,classe_c11_2010,retificada,2010,Pampa,3,floresta,0,0,612,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Pampa,3,floresta,50,0,2277126,121338033,30550426,9747237,7991651,169601324
+4cn,classe_c11_2010,retificada,2010,Pampa,9,agricultura,50,0,562953,17476769,5389701,1647648,1763546,26267964
+4cn,classe_c11_2010,retificada,2010,Pampa,11,herbácea,0,0,44,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Pampa,11,herbácea,50,0,364384,2140520,3528327,165839,723238,6560441
+4cn,classe_c11_2010,retificada,2010,Pampa,12,herbácea,0,0,187,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Pampa,12,herbácea,50,0,7248672,102824334,40057957,10816609,24896498,178538995
+4cn,classe_c11_2010,retificada,2010,Pampa,15,pastagem,50,0,182,6882,1887,546,602,9914
+4cn,classe_c11_2010,retificada,2010,Pampa,21,pastagem,0,0,11,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Pampa,21,pastagem,50,0,1155803,22817690,8984132,2535176,3559132,37886634
+4cn,classe_c11_2010,retificada,2010,Pampa,23,sem vegetação,0,0,169,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Pampa,23,sem vegetação,50,0,145334,211510,577200,15244,159841,963399
+4cn,classe_c11_2010,retificada,2010,Pampa,24,sem vegetação,0,0,5,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Pampa,24,sem vegetação,50,0,124869,2796583,1099631,284500,314405,4494449
+4cn,classe_c11_2010,retificada,2010,Pampa,25,sem vegetação,0,0,6,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Pampa,25,sem vegetação,50,0,45416,663793,282847,70194,147382,1163954
+4cn,classe_c11_2010,retificada,2010,Pampa,29,herbácea,50,0,23786,586467,197819,62642,89297,936209
+4cn,classe_c11_2010,retificada,2010,Pampa,30,sem vegetação,50,0,3143,71380,20651,8540,9102,109520
+4cn,classe_c11_2010,retificada,2010,Pampa,31,sem vegetação,50,0,149,3731,1377,340,448,5898
+4cn,classe_c11_2010,retificada,2010,Pampa,33,sem vegetação,0,0,3524,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Pampa,33,sem vegetação,50,0,1828111,19246224,17813934,2140773,3505400,42692615
+4cn,classe_c11_2010,retificada,2010,Pampa,39,agricultura,50,0,2815034,32840568,14547024,2738772,8534208,58651939
+4cn,classe_c11_2010,retificada,2010,Pampa,40,agricultura,50,0,604205,12531344,5856641,1396703,1696558,21478542
+4cn,classe_c11_2010,retificada,2010,Pampa,41,agricultura,0,0,16,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Pampa,41,agricultura,50,0,2036324,38335590,16031349,4228977,6336051,64921985
+4cn,classe_c11_2010,retificada,2010,Pampa,48,agricultura,50,0,312,7166,2107,802,1008,11079
+4cn,classe_c11_2010,retificada,2010,Pampa,49,floresta,50,0,18569,42843,182820,1302,30823,257943
+4cn,classe_c11_2010,retificada,2010,Pampa,50,herbácea,50,0,127136,225090,1191427,3107,194662,1614932
+4cn,classe_c11_2010,retificada,2010,Pampa,84,herbácea,50,0,8637,9431,84886,27,13420,107707
+4cn,classe_c11_2010,retificada,2010,Pantanal,0,outra,0,0,2,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Pantanal,0,outra,50,0,413,18685,8116,1828,1933,30979
+4cn,classe_c11_2010,retificada,2010,Pantanal,3,floresta,0,0,288,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Pantanal,3,floresta,50,0,2238319,161446679,38111639,16313390,17100095,233369404
+4cn,classe_c11_2010,retificada,2010,Pantanal,4,floresta,0,0,257,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Pantanal,4,floresta,50,0,3382335,77700023,52887947,7143991,10827153,155195801
+4cn,classe_c11_2010,retificada,2010,Pantanal,7,herbácea,0,0,29,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Pantanal,7,herbácea,50,0,194296,4205329,3344752,331176,484075,8528863
+4cn,classe_c11_2010,retificada,2010,Pantanal,9,agricultura,50,0,55,3075,991,306,294,4676
+4cn,classe_c11_2010,retificada,2010,Pantanal,11,herbácea,0,0,178,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Pantanal,11,herbácea,50,0,2040435,31120274,33955625,2102781,4003489,73471241
+4cn,classe_c11_2010,retificada,2010,Pantanal,12,herbácea,0,0,490,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Pantanal,12,herbácea,50,0,4357279,69127617,73136531,4716165,8900043,159289477
+4cn,classe_c11_2010,retificada,2010,Pantanal,15,pastagem,0,0,144,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Pantanal,15,pastagem,50,0,1534555,46083379,24866207,4494830,6528069,84752764
+4cn,classe_c11_2010,retificada,2010,Pantanal,21,pastagem,0,0,27,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Pantanal,21,pastagem,50,0,44785,1198829,714712,116873,181809,2334541
+4cn,classe_c11_2010,retificada,2010,Pantanal,24,sem vegetação,0,0,6,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Pantanal,24,sem vegetação,50,0,5778,385204,119364,43053,19278,597152
+4cn,classe_c11_2010,retificada,2010,Pantanal,25,sem vegetação,0,0,0,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Pantanal,25,sem vegetação,50,0,519,17763,8187,1885,2142,31804
+4cn,classe_c11_2010,retificada,2010,Pantanal,29,herbácea,50,0,3208,39978,39106,5427,9863,132992
+4cn,classe_c11_2010,retificada,2010,Pantanal,30,sem vegetação,50,0,672,19871,11805,1937,3137,37090
+4cn,classe_c11_2010,retificada,2010,Pantanal,33,sem vegetação,0,0,1103,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Pantanal,33,sem vegetação,50,0,1278211,35719483,22730925,3315077,2686416,65823349
+4cn,classe_c11_2010,retificada,2010,Pantanal,39,agricultura,50,0,645,23951,11134,2353,3602,41500
+4cn,classe_c11_2010,retificada,2010,Pantanal,40,agricultura,50,0,6699,313381,134880,34849,52870,535218
+4cn,classe_c11_2010,retificada,2010,Pantanal,41,agricultura,0,0,3,0,0,0,0,0
+4cn,classe_c11_2010,retificada,2010,Pantanal,41,agricultura,50,0,5363,192248,90525,20312,27535,348356
