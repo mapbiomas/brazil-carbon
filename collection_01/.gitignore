@@ -1,0 +1,10 @@
+01_dados/
+**/restrito/
+**/entradas/
+03_saidas/
+logs/
+*.log
+__pycache__/
+*.pyc
+.env
+/mapping/figuras/

@@ -1,0 +1,313 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Integração do carbono acima do solo · etapas</title>
+<style>
+/* Explorador v2 (29/11/2026): abas, gráficos no estilo do PPT do MapBiomas Solo, níveis da legenda Col. 11, bioma/estado,
+   mapas pré-gerados por recorte e ano. Tokens também em .tema-claro/.tema-escuro (o PNG sai sempre no tema claro). */
+:root, .tema-claro {
+  color-scheme: light;
+  --page: #f3ede2; --surface: #fbf8f2; --paper-2: #ece4d6;
+  --ink: #2a2119; --ink-2: #5b4a3b; --muted: #7d6b58;
+  --grid: #e6dccb; --axis: #cbbca4; --ring: rgba(70,50,30,0.12);
+  --accent: #1a7f37; --accent-weak: #d9eedd; --brand: #23b14d; --brand-2: #8fd3a0; --on-accent: #fbf8f2; --map-grey: #8a8a8a;
+  --destaque: #b5562f;
+  /* paleta categórica validada (dataviz/validate_palette.js) nos dois temas; variantes da mesma família = traço/hachura */
+  --s-cerrado: #b5562f; --s-esa: #1f72a8; --s-agricultura: #8a6d00; --s-pastagem_gpp: #7a4fa0; --s-campos_gpp: #2f8a5a;
+  --warn-bg: #f5e8cc; --warn-line: #c39d33;
+  --shadow: 0 1px 2px rgba(70,50,30,0.05), 0 8px 24px rgba(70,50,30,0.07);
+  --display: "Fraunces", Georgia, serif;
+  --body: "Source Sans 3", system-ui, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --logo: "Josefin Sans", system-ui, sans-serif;
+  --ppt: "Montserrat", "Source Sans 3", system-ui, sans-serif;
+}
+:root[data-theme="dark"], .tema-escuro {
+  color-scheme: dark;
+  --page: #16120e; --surface: #201b16; --paper-2: #2a231c;
+  --ink: #f2ece2; --ink-2: #cdbfac; --muted: #9c8c78;
+  --grid: #2f2821; --axis: #463b30; --ring: rgba(255,240,220,0.10);
+  --accent: #5fcf7c; --accent-weak: #1f3a26; --brand: #3fc463; --brand-2: #2f7a45; --on-accent: #16120e; --map-grey: #b5ada3;
+  --destaque: #e08a5a;
+  --s-cerrado: #d06e40; --s-esa: #4a9ad4; --s-agricultura: #a98b1c; --s-pastagem_gpp: #a27fd0; --s-campos_gpp: #3f9c6c;
+  --warn-bg: #3d3122; --warn-line: #e2c56a;
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.25);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+.wrap { max-width: 1400px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+a { color: var(--accent); }
+code { font: 0.84em var(--mono); background: var(--paper-2); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.topbar { background: var(--surface); border-bottom: 1px solid var(--ring); }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; padding-block: 12px; flex-wrap: wrap; }
+.mosaico { width: 52px; height: 40px; flex: none; display: block; }
+.oficial { background: var(--paper-2); color: var(--ink-2); font-size: 0.78rem; text-align: center; padding: 5px 12px; }
+.brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.wm { font-family: var(--logo); line-height: 1; flex: none; }
+.wm .l1 { display: block; font-size: 1.55rem; letter-spacing: 0.04em; font-weight: 300; color: var(--map-grey); }
+.wm .l1 b { font-weight: 600; color: var(--brand); }
+.wm .l2 { display: block; font-size: 0.95rem; letter-spacing: 0.08em; color: var(--brand); margin-top: 3px; font-weight: 300; }
+.brand-txt { border-left: 1px solid var(--grid); padding-left: 14px; min-width: 0; }
+.brand-txt h1 { margin: 0; font-size: 1.15rem; }
+.brand-txt h1 span { color: var(--accent); }
+.brand-txt p { margin: 0; font-size: 0.82rem; color: var(--ink-2); }
+@media (max-width: 640px) { .brand-txt { border: 0; padding: 0; } }
+.top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink-2); border-radius: 999px; padding: 6px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap; text-decoration: none; }
+.btn:hover { color: var(--ink); border-color: var(--muted); }
+.btn[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.tag { font: 600 0.7rem var(--mono); letter-spacing: 0.04em; padding: 5px 10px; border-radius: 999px; background: var(--accent-weak); color: var(--ink-2); white-space: nowrap; }
+
+.layout { display: grid; grid-template-columns: 268px minmax(0, 1fr); gap: 24px; align-items: start; padding-top: 16px; }
+.painel { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; background: var(--surface); border: 1px solid var(--ring); border-radius: 14px; box-shadow: var(--shadow); padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+@media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } .painel { position: static; max-height: none; } }
+.pgrupo { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+/* "mais filtros": sempre aberto na tela larga; no celular fica recolhido com um resumo da seleção (revisão de espaço, 30/11) */
+.mais > summary { display: none; }
+.mais-corpo { display: flex; flex-direction: column; gap: 16px; }
+@media (max-width: 900px) {
+  .mais > summary { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; cursor: pointer; font-weight: 700; font-size: 0.86rem; color: var(--ink); padding: 6px 0; list-style: none; }
+  .mais > summary::-webkit-details-marker { display: none; }
+  .mais > summary::before { content: "▸"; color: var(--muted); }
+  .mais[open] > summary::before { content: "▾"; }
+  .mais > summary span { font-weight: 400; color: var(--muted); font-size: 0.8rem; }
+  .mais[open] > summary { margin-bottom: 8px; }
+}
+.flabel { font: 600 0.66rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink-2); border-radius: 999px; padding: 4px 10px; font-size: 0.8rem; font-weight: 600; cursor: pointer; line-height: 1.3; }
+.chip:hover:not(:disabled) { border-color: var(--muted); color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chip:disabled { opacity: 0.4; cursor: not-allowed; }
+select { appearance: none; width: 100%; min-width: 0; padding: 7px 30px 7px 11px; border: 1px solid var(--axis); border-radius: 9px; color: var(--ink); font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%239c8c78' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 11px center; }
+.year-row { display: flex; align-items: center; gap: 10px; }
+.year-row output { font: 600 1.3rem/1 var(--display); min-width: 3.2ch; font-variant-numeric: tabular-nums; }
+input[type="range"] { flex: 1; min-width: 0; accent-color: var(--accent); cursor: pointer; }
+.range-scale { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); }
+.pnota { font-size: 0.76rem; color: var(--muted); margin: 0; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px; border-radius: 10px; background: var(--paper-2); }
+.seg button { border: 0; background: transparent; padding: 5px 10px; border-radius: 7px; font-size: 0.78rem; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+
+.abas { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--axis); margin-bottom: 16px; }
+@media (max-width: 640px) { .abas { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; } .abas button { white-space: nowrap; padding: 8px 11px; } }
+.abas button { border: 0; background: transparent; padding: 9px 14px; font-size: 0.92rem; font-weight: 600; color: var(--ink-2); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.abas button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.aba[hidden] { display: none; }
+
+.legend { display: flex; gap: 4px 16px; flex-wrap: wrap; margin: 0 0 8px; font-size: 0.82rem; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; flex: none; }
+.sw.hach { background-image: repeating-linear-gradient(135deg, var(--muted) 0 1.5px, transparent 1.5px 5px) !important; background-color: var(--paper-2) !important; border: 1px solid var(--ink-2); }
+.sw.traco { height: 3px; width: 16px; border-radius: 0; background: repeating-linear-gradient(90deg, var(--c) 0 4px, transparent 4px 7px) !important; }
+.glifo { width: 13px; height: 13px; flex: none; }
+
+.kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); margin-bottom: 16px; }
+.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 16px; min-width: 0; box-shadow: var(--shadow); }
+.bloco { margin-bottom: 16px; }
+/* cartões no estilo do PPT do Solo: rótulo pequeno, número grande, variação colorida */
+.kpi { border: 1px solid var(--ring); border-radius: 12px; }
+.kpi .label { font: 500 0.82rem var(--ppt); color: var(--ink-2); letter-spacing: 0.01em; }
+.kpi .value { font: 700 2rem/1.1 var(--ppt); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.kpi .value small { font: 700 1.05rem var(--ppt); margin-left: 6px; }
+.kpi .delta { font: 500 0.9rem var(--ppt); color: var(--destaque); margin-top: 4px; }
+.kpi .tnote { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+.grid2 { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-bottom: 16px; align-items: start; }
+.grid2 > div > .card, .col > div > .card { margin-bottom: 0; }
+.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.col > div:empty { display: none; }
+.col .note { margin: 0; }
+.col > .kpis { margin: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.col > .kpis .kpi { padding: 12px; }
+.col > .kpis .value { font-size: 1.7rem; }
+.col > .kpis .delta { font-size: 0.8rem; }
+@media (max-width: 520px) { .col > .kpis { grid-template-columns: minmax(0, 1fr); } }
+/* tela estreita: uma coluna na ordem de leitura (números, mapa, série, nota, códigos) */
+@media (max-width: 1180px) { .grid2.mapa > .col { display: contents; } #kpis { order: 1; } #card-mapa { order: 2; } #card-serie { order: 3; } #nota-foco { order: 4; } #card-codigos { order: 5; } }
+table.compacto th, table.compacto td { padding: 5px 6px; }
+.grupos-f { display: flex; flex-wrap: wrap; gap: 0 24px; align-items: flex-start; }
+.gf { flex: var(--n, 1) 1 calc(var(--n, 1) * 196px); min-width: min(100%, 196px); }
+.gf .cards-f { grid-template-columns: repeat(auto-fill, minmax(min(186px, 100%), 1fr)); gap: 8px; }
+.grid2.mapa { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+@media (max-width: 1180px) { .grid2, .grid2.mapa { grid-template-columns: minmax(0, 1fr); } }
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 10px; }
+.card-head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.acoes { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.card h3 { margin: 0; font: 700 1.05rem/1.3 var(--ppt); letter-spacing: 0; }
+.card .sub { margin: 3px 0 0; font-size: 0.82rem; color: var(--muted); max-width: 80ch; }
+.chart { position: relative; height: 340px; }
+.cv { position: relative; }
+.cv canvas { display: block; width: 100%; }
+.tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--page); padding: 7px 10px; border-radius: 7px; font-size: 0.8rem; z-index: 40; max-width: 320px; display: none; }
+.multiplos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+.mini { border: 1px solid var(--ring); border-top: 3px solid var(--c); border-radius: 10px; padding: 10px 12px 8px; min-width: 0; }
+.mini-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.mini h4 { margin: 0; font-size: 0.95rem; }
+.mini .sub { font-size: 0.76rem; }
+.mini .chart { height: 200px; margin-top: 4px; }
+.dl { display: inline-flex; gap: 4px; flex: none; }
+.dl button { border: 1px solid var(--axis); background: var(--surface); color: var(--ink-2); border-radius: 6px; padding: 2px 8px; font: 600 0.68rem var(--mono); letter-spacing: 0.04em; cursor: pointer; }
+.dl button:hover { color: var(--ink); border-color: var(--muted); }
+.note { margin: 0 0 16px; background: var(--warn-bg); border-left: 4px solid var(--warn-line); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 0.86rem; }
+.scroll { overflow: auto; max-height: 520px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.84rem; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { position: sticky; top: 0; background: var(--surface); color: var(--ink-2); font: 600 0.66rem var(--mono); letter-spacing: 0.05em; text-transform: uppercase; }
+td { font-variant-numeric: tabular-nums; }
+td .sw { margin-right: 6px; vertical-align: -1px; }
+tr.tot td { font-weight: 700; border-top: 1.5px solid var(--ink); }
+/* mapa */
+.mapa-box { position: relative; background: var(--paper-2); border-radius: 10px; min-height: 260px; display: flex; align-items: center; justify-content: center; padding: 8px; }
+.mapa-box img { max-width: 100%; max-height: min(460px, 52vh); display: block; }
+.mapa-ano { position: absolute; top: 8px; left: 12px; font: 500 1.6rem var(--ppt); color: var(--ink); }
+.mapa-vazio { color: var(--muted); font-size: 0.86rem; text-align: center; padding: 30px; }
+.barra-leg { display: grid; grid-template-columns: repeat(13, 1fr); margin-top: 8px; }
+.barra-leg i { height: 12px; display: block; }
+.barra-leg span { font: 500 0.66rem var(--mono); color: var(--ink-2); text-align: left; }
+.mapas-lado { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 760px) { .mapas-lado { grid-template-columns: 1fr; } }
+.mapas-lado h4 { margin: 0 0 6px; font: 700 0.9rem var(--ppt); }
+.method dl { display: grid; grid-template-columns: minmax(140px, 220px) minmax(0, 1fr); gap: 8px 16px; margin: 0; font-size: 0.9rem; }
+.method dt { font-weight: 700; } .method dd { margin: 0; color: var(--ink-2); }
+@media (max-width: 640px) { .method dl { grid-template-columns: minmax(0, 1fr); } }
+.faixa-t { font: 700 0.74rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 24px 0 8px; display: flex; gap: 10px; align-items: center; }
+.faixa-t:first-child { margin-top: 0; }
+.faixa-t::after { content: ""; flex: 1; height: 1px; background: var(--axis); }
+.faixa-t b { color: var(--ink); font-weight: 700; letter-spacing: 0.04em; }
+.cards-f { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); margin-bottom: 8px; }
+.cf { background: var(--surface); border: 1px solid var(--ring); border-left: 4px solid var(--c); border-radius: 10px; padding: 9px 12px; cursor: pointer; text-align: left; font: inherit; color: inherit; box-shadow: var(--shadow); }
+.cf:hover { border-color: var(--muted); }
+.cf[aria-pressed="true"] { outline: 2px solid var(--accent); }
+.cf .n { font-weight: 700; font-size: 0.84rem; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.cf .v { font: 700 1.2rem var(--ppt); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.cf .v small { font-size: 0.75rem; margin-left: 3px; }
+.cf .s { font-size: 0.74rem; color: var(--muted); }
+.chip-grupo { width: 100%; font: 600 0.6rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.selo { font: 600 0.6rem var(--mono); padding: 1px 5px; border-radius: 5px; background: var(--paper-2); color: var(--ink-2); letter-spacing: 0.02em; }
+.chip[aria-pressed="true"] .selo { background: rgba(255,255,255,0.25); color: inherit; }
+tr.grp td { font-weight: 700; background: var(--paper-2); }
+.eyebrow { font: 700 0.74rem/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
+.eyebrow #titulo-recorte { color: var(--accent); }
+.pg-tit { font: 700 1.35rem/1.3 var(--ppt); margin: 0 0 16px; letter-spacing: 0; max-width: 70ch; }
+/* aviso de versão: faixa fina; o texto completo abre no clique */
+.aviso-c { margin: 0 0 16px; font-size: 0.8rem; color: var(--ink-2); }
+.aviso-c > summary { cursor: pointer; list-style: none; display: inline-flex; gap: 8px; align-items: baseline; border-left: 4px solid var(--warn-line); background: var(--warn-bg); padding: 4px 10px; border-radius: 0 8px 8px 0; }
+.aviso-c > summary::-webkit-details-marker { display: none; }
+.aviso-c > summary i { font-style: normal; color: var(--muted); text-decoration: underline; }
+.aviso-c[open] > summary { margin-bottom: 8px; }
+.aviso-c .note { margin: 0; }
+.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--page); padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; z-index: 50; }
+footer { padding-block: 20px 40px; font-size: 0.8rem; color: var(--muted); }
+
+.prosa { max-width: 78ch; }
+.prosa p, .prosa li { color: var(--ink-2); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+@media (max-width: 520px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface); border-radius: 12px; box-shadow: var(--shadow); padding: 16px 18px; min-width: 0; }
+.card h3 { margin: 0 0 2px; font-size: 1.05rem; } .card .sub { margin: 0 0 10px; color: var(--muted); font-size: 0.85rem; }
+.cv { position: relative; height: 340px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-block: 14px; }
+.kpi { background: var(--surface); border-radius: 12px; box-shadow: var(--shadow); padding: 12px 14px; }
+.kpi .lab { font-size: 0.8rem; color: var(--muted); } .kpi .val { font: 600 1.6rem/1.15 var(--display); font-variant-numeric: tabular-nums; }
+.kpi .det { font-size: 0.8rem; color: var(--ink-2); }
+.pill { display: inline-block; font-size: 0.75rem; padding: 1px 8px; border-radius: 99px; background: var(--paper-2); color: var(--ink-2); }
+.pill.ok { background: var(--accent-weak); color: var(--accent); }
+table.t { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+table.t th, table.t td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+section { margin-block: 22px; }
+.mapa { border-left: 3px solid var(--grid); padding-left: 12px; margin-block: 10px; }
+.mapa.prop { border-left-color: var(--accent); }
+.mapa h4 { margin: 0 0 4px; font-size: 1rem; }
+.mapa p { margin: 0; color: var(--ink-2); font-size: 0.9rem; }
+/* revisão de espaço (30/11): em tela larga o texto corrido ocupa duas colunas e tabela + figura ficam lado a lado */
+section { margin-block: 16px; }
+@media (min-width: 1200px) {
+  section.prosa:not(.card) { max-width: none; column-count: 2; column-gap: 40px; }
+  section.prosa:not(.card) > h2 { column-span: all; }
+  section.prosa:not(.card) > p, section.prosa:not(.card) li { break-inside: avoid-column; }
+  section.prosa:not(.card) > ul, section.prosa:not(.card) > ol { margin-top: 0; }
+  section.card:has(> img[src$="series_brasil.png"]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 22px; align-items: start; }
+  section.card:has(> img[src$="series_brasil.png"]) > h3, section.card:has(> img[src$="series_brasil.png"]) > .sub { grid-column: 1 / -1; }
+  section.card:has(> img[src$="series_brasil.png"]) > img { margin-top: 0 !important; }
+}
+.subnav{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--axis);margin:18px 0 4px}.subnav a{padding:8px 14px;font-weight:600;font-size:.92rem;color:var(--ink-2);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}.subnav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+</style>
+<style>.tb{border-collapse:collapse;font-size:.9em;margin:.4em 0 1.2em}.tb th,.tb td{border-bottom:1px solid var(--grid);padding:.25em .55em;text-align:right}.tb th:first-child,.tb td:first-child{text-align:left}.tb tr.tot td{font-weight:600}.aguarda{background:var(--warn-bg);border-left:3px solid var(--warn-line);padding:.5em .8em}.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1em}.figs img{width:100%}.ctl{display:flex;gap:1em;flex-wrap:wrap;margin:.6em 0}.ctl label{font-size:.9em}.leg{display:flex;flex-wrap:wrap;gap:.35em;font-size:.78em;margin:.3em 0}.leg i{display:inline-block;width:14px;height:10px;margin-right:3px}</style>
+</head><body><main class="prosa" style="max-width:1100px;margin:auto;padding:1em">
+<p><a href="../herbaceas/">← explorador de biomassa (herbáceas)</a></p>
+<h1>Integração do carbono acima do solo: etapas</h1>
+<p>Cada classe da Coleção 11 recebe o carbono (t C/ha) de uma fonte: florestas do GT de cada bioma, campos nativos das herbáceas (Jong (CD) no Cerrado, na Amazônia e na Caatinga; na Mata Atlântica e no Pampa, Jong (Bagé) <em>ou</em> Jong (CD), decisão em aberto), BAP pela equipe do Pantanal, pastagem e mosaico pelo LAPIG uGPP, agricultura pela Embrapa e zero nas áreas sem vegetação. As etapas são aplicadas em sequência: <strong>base</strong> (beta_v1_0, sem filtro) → <strong>_ft01</strong> (gapfill temporal: o pixel sem valor herda o ano anterior com valor, ou o seguinte) → <strong>_ft02</strong> (filtro espacial, em proposta). Biomas: limite IBGE 2026. Gerado em 11/12/2026 00:43.</p>
+<p>Etapas com estatística: <span class="aguarda">nenhuma ainda (aguardando os integrados)</span></p>
+<div class="ctl"><label>Etapa <select id="etapa"></select></label><label>Variante MA/Pampa <select id="variante"></select></label><label>Ano <select id="ano"></select></label></div>
+<h2>Área e carbono por bioma × grupo</h2><div id="t-bioma-grupo"><p class="aguarda">Aguardando os integrados.</p></div>
+<h2>Quanto cada filtro preencheu</h2><p>Fração da área de cada grupo por situação do pixel: valor da base, herdado pelo _ft01 (do passado ou do futuro), preenchido pelo _ft02, ou ainda sem valor.</p><div id="t-preench"></div>
+<h2>Fonte de cada tema</h2><div id="t-fonte"></div>
+<h2>Mata Atlântica e Pampa: Jong (Bagé) × Jong (CD)</h2><p>Campos nativos (classes 7, 11, 12, 29, 50, 77, 84). As duas variantes são mostradas lado a lado; a escolha ainda está em aberto.</p><div id="t-ma-pampa"></div>
+<h2>Figuras</h2><div class="figs">
+<p class="aguarda">Figuras saem quando os integrados existirem.</p>
+</div>
+<h2>Método</h2><p><small>Estatística por redução em 30 m de cada asset × ano, agrupada por bioma IBGE 2026 × classe da Col. 11 × código da banda fonte_YYYY (código + 100 × preenchimento). Área e carbono somados em hectares e toneladas, arredondados para inteiro. Dados: <a href="dados_integracao.js">dados_integracao.js</a>.</small></p>
+</main><script src="dados_integracao.js"></script>
+
+<script>
+const T = window.INTEG || [];
+const BIOMAS = ["Amazônia", "Caatinga", "Cerrado", "Mata Atlântica", "Pampa", "Pantanal"], GRUPOS = ["floresta", "herbácea", "pastagem", "agricultura", "sem vegetação"], FONTES = {"0": "sem valor", "1": "GT Amazônia", "2": "GT Cerrado", "3": "GT Caatinga", "4": "GT Mata Atlântica", "5": "GT Pampa", "10": "BAP (equipe Pantanal)", "20": "Jong (CD)", "21": "Jong (Bagé)", "30": "LAPIG uGPP", "40": "Embrapa", "50": "4CN", "90": "zero"}, PREENCH = {"0": "valor da base", "2": "_ft01: herdado do passado", "3": "_ft01: herdado do futuro", "4": "_ft02: vizinhança da mesma classe", "5": "_ft02: mediana do estrato"}, NOME_ETAPA = {"base": "base (beta_v1_0)", "ft01": "_ft01 · gapfill temporal", "ft02": "_ft02 · filtro espacial"};
+const f1 = x => x == null || isNaN(x) ? '—' : x.toLocaleString('pt-BR', {maximumFractionDigits: 1, minimumFractionDigits: 1});
+const pc = x => x == null || isNaN(x) ? '—' : (100 * x).toLocaleString('pt-BR', {maximumFractionDigits: 1}) + '%';
+const sel = id => document.getElementById(id).value;
+function opcoes(id, vals, rot) { const s = document.getElementById(id); s.innerHTML = vals.map(v => `<option value="${v}">${rot ? rot(v) : v}</option>`).join(''); }
+function soma(rows, campo) { return rows.reduce((a, r) => a + (+r[campo] || 0), 0); }
+function render() {
+  const e = sel('etapa'), v = sel('variante'), y = +sel('ano');
+  const R = T.filter(r => r.etapa === e && r.variante === v && +r.ano === y);
+  // 1. bioma × grupo: Mt C e Mha
+  let h = '<table class="tb"><thead><tr><th>Bioma</th>' + GRUPOS.map(g => `<th>${g}<br><small>Mt C · Mha</small></th>`).join('') + '<th>Total Mt C</th></tr></thead><tbody>';
+  for (const b of BIOMAS.concat(['Brasil'])) {
+    const Rb = b === 'Brasil' ? R : R.filter(r => r.bioma === b);
+    h += `<tr${b === 'Brasil' ? ' class="tot"' : ''}><td>${b}</td>` + GRUPOS.map(g => { const z = Rb.filter(r => r.grupo === g);
+      return `<td>${f1(soma(z, 'carbono_tC') / 1e6)} · ${f1(soma(z, 'area_ha') / 1e6)}</td>`; }).join('') + `<td>${f1(soma(Rb, 'carbono_tC') / 1e6)}</td></tr>`;
+  }
+  document.getElementById('t-bioma-grupo').innerHTML = R.length ? h + '</tbody></table>' : '<p class="aguarda">Sem estatística para esta combinação ainda.</p>';
+  // 2. % da área por situação de preenchimento
+  const sits = [0, 2, 3, 4, 5];
+  h = '<table class="tb"><thead><tr><th>Bioma · grupo</th>' + sits.map(s => `<th>${PREENCH[s]}</th>`).join('') + '<th>sem valor</th></tr></thead><tbody>';
+  for (const b of BIOMAS) for (const g of GRUPOS.slice(0, 4)) {
+    const z = R.filter(r => r.bioma === b && r.grupo === g), tot = soma(z, 'area_ha'); if (!tot) continue;
+    h += `<tr><td>${b} · ${g}</td>` + sits.map(s => `<td>${pc(soma(z.filter(r => +r.preenchido === s && +r.fonte_cod > 0), 'area_ha') / tot)}</td>`).join('')
+      + `<td>${pc(soma(z.filter(r => +r.fonte_cod === 0), 'area_ha') / tot)}</td></tr>`;
+  }
+  document.getElementById('t-preench').innerHTML = R.length ? h + '</tbody></table>' : '';
+  // 3. fonte de cada tema
+  h = '<table class="tb"><thead><tr><th>Bioma · grupo</th><th>Fontes (fração da área)</th></tr></thead><tbody>';
+  for (const b of BIOMAS) for (const g of GRUPOS) {
+    const z = R.filter(r => r.bioma === b && r.grupo === g), tot = soma(z, 'area_ha'); if (!tot) continue;
+    const por = {}; z.forEach(r => { por[r.fonte_cod] = (por[r.fonte_cod] || 0) + (+r.area_ha); });
+    h += `<tr><td>${b} · ${g}</td><td style="text-align:left">` + Object.entries(por).sort((a, b) => b[1] - a[1])
+      .map(([c, a]) => `${FONTES[c] || c} ${pc(a / tot)}`).join(' · ') + '</td></tr>';
+  }
+  document.getElementById('t-fonte').innerHTML = R.length ? h + '</tbody></table>' : '';
+  // 4. MA e Pampa: Jong Bagé × Jong CD (campos nativos), todas as etapas
+  h = '<table class="tb"><thead><tr><th>Ano</th>';
+  const cols = []; for (const b of ['Mata Atlântica', 'Pampa']) for (const vv of ['jong_bage', 'jong_cd']) { cols.push([b, vv]); h += `<th>${b}<br>${vv === 'jong_bage' ? 'Jong (Bagé)' : 'Jong (CD)'}<br><small>Mt C · t C/ha</small></th>`; }
+  h += '</tr></thead><tbody>';
+  const anos = [...new Set(T.map(r => +r.ano))].sort();
+  let tem = false;
+  for (const a of anos) { h += `<tr><td>${a}</td>` + cols.map(([b, vv]) => { const z = T.filter(r => r.etapa === e && r.variante === vv && +r.ano === a && r.bioma === b && r.grupo === 'herbácea' && +r.fonte_cod > 0);
+      if (z.length) tem = true; const c = soma(z, 'carbono_tC'), ar = soma(z, 'area_ha'); return `<td>${z.length ? f1(c / 1e6) + ' · ' + f1(c / ar) : '—'}</td>`; }).join('') + '</tr>'; }
+  document.getElementById('t-ma-pampa').innerHTML = tem ? h + '</tbody></table>' : '<p class="aguarda">Aguardando as duas variantes desta etapa.</p>';
+}
+const etapas = [...new Set(T.map(r => r.etapa))].sort(), vars = [...new Set(T.map(r => r.variante))].sort(), anos = [...new Set(T.map(r => +r.ano))].sort();
+if (T.length) {
+  opcoes('etapa', etapas, e => NOME_ETAPA[e] || e); opcoes('variante', vars, v => v === 'jong_bage' ? 'Jong (Bagé)' : 'Jong (CD)'); opcoes('ano', anos);
+  document.getElementById('ano').value = anos.includes(2024) ? 2024 : anos[anos.length - 1];
+  ['etapa', 'variante', 'ano'].forEach(id => document.getElementById(id).onchange = render); render();
+}
+</script>
+
+</body></html>

@@ -1,0 +1,158 @@
+"""03: estatísticas e figuras das herbáceas v3 (3 versões), a partir da coleção de cartas BRASIL_v3/tres_testes.
+
+Para cada ano 2013–2025 e bioma: área de campo (ha), carbono total (Mt C) e média (t C/ha) de cada versão.
+Área de campo do ano = classes 7, 11, 12, 50, 77, 84 da Col. 11 naquele ano. A classe 29 (afloramento) é zerada:
+entra com carbono 0 e fica fora da área de campo (é reportada à parte).
+Média t C/ha = carbono dos pixels com valor ÷ área desses pixels. Total = média × área de campo do bioma
+(preenche pixels de campo sem cena HLS válida no ano com a média do bioma; a fração com valor vai na tabela).
+
+Uso:
+  py 03_estatisticas_v3.py --rapido          teste com getInfo a 2 km (só para conferir o código)
+  py 03_estatisticas_v3.py --enviar          13 tasks (1 por ano) de tabela via mbsa, a 30 m
+  py 03_estatisticas_v3.py --baixar          lê as tabelas prontas -> 03_saidas/22_estatisticas_v3.csv
+  py 03_estatisticas_v3.py --figuras         gráficos de linha (Brasil e biomas) e mapas -> 03_saidas/22_figuras/
+"""
+import argparse, os, sys, json, urllib.request
+import ee
+import pandas as pd
+
+D = os.path.dirname(os.path.abspath(__file__))
+S = os.path.normpath(os.path.join(D, '..', '..', '03_saidas'))
+FIG = os.environ.get('HERB_FIG', os.path.join(S, '22_figuras'))   # variáveis só para teste em pasta temporária
+CSV = os.environ.get('HERB_CSV', os.path.join(S, '22_estatisticas_v3.csv'))
+PASTA = 'projects/mapbiomas-brazil/assets/CARBON/MAPPING/HERBACEAS/BRASIL_v3'
+TAB = f'{PASTA}/estatisticas'
+ANOS = list(range(2013, 2026))
+CAMPO = [7, 11, 12, 50, 77, 84]
+VERS = {'eliana': 'Eliana original', 'eq3b': 'Eliana recalibrada por bioma (3b)', 'ndvi': 'NDVI + bioma'}
+BIOMAS_N = {1: 'Amazônia', 2: 'Caatinga', 3: 'Cerrado', 4: 'Mata Atlântica', 5: 'Pampa', 6: 'Pantanal'}
+
+ap = argparse.ArgumentParser()
+for f in ['rapido', 'enviar', 'baixar', 'figuras']:
+    ap.add_argument('--' + f, action='store_true')
+a = ap.parse_args()
+ee.Initialize(project='mapbiomas-brazil')
+
+COL11 = ee.Image('projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_coverage_v3')
+BIO = ee.FeatureCollection('projects/ee-ipam/assets/IBGE/limite_biomas_IBGE_2026')  # limite IBGE 2026 (fonte IBGE 2025), campo Bioma
+BIO_IMG = ee.Image(0)
+for k, n in BIOMAS_N.items():
+    BIO_IMG = BIO_IMG.where(ee.Image(0).paint(BIO.filter(ee.Filter.eq('Bioma', n)), 1).eq(1), k)
+BIO_IMG = BIO_IMG.rename('bioma').toInt()
+REGIAO = BIO.geometry().bounds()
+
+
+def mosaico():
+    return ee.ImageCollection(f'{PASTA}/tres_testes').mosaic()
+
+
+def img_ano(y):
+    c = COL11.select(f'classification_{y}')
+    campo = c.remap(CAMPO, [1] * len(CAMPO), 0)
+    ha = ee.Image.pixelArea().divide(1e4)
+    m = mosaico()
+    bandas = [ha.updateMask(campo).rename('ha_campo'), ha.updateMask(c.eq(29)).rename('ha_c29')]
+    for v in VERS:
+        x = m.select(f'{v}_b{y}').updateMask(campo)
+        bandas += [x.multiply(ha).rename(f'tc_{v}'), ha.updateMask(x.mask().gt(0)).rename(f'ha_{v}')]
+    return ee.Image.cat(bandas).addBands(BIO_IMG)
+
+
+def reduz(y, escala):
+    im = img_ano(y)
+    nb = im.bandNames().size().subtract(1)
+    r = im.reduceRegion(ee.Reducer.sum().repeat(nb).group(nb, 'bioma'), REGIAO, escala, maxPixels=1e13, tileScale=16)
+    # Export.table.toAsset recusa geometria nula ("Unable to export features with null geometry", falha de 09/12):
+    # ponto fixo como geometria e listas como JSON (testado em 09/12 12:52)
+    # somas arredondadas para inteiro (ha e t C): nenhum float64 na tabela
+    g = ee.List(r.get('groups')).map(lambda d: ee.Dictionary(d).set(
+        'sum', ee.List(ee.Dictionary(d).get('sum')).map(lambda v: ee.Number(v).round().toInt64())))
+    return ee.Feature(ee.Geometry.Point([-52, -15]), {'ano': y, 'grupos': ee.String.encodeJSON(g),
+                                                      'bandas': ee.String.encodeJSON(im.bandNames().remove('bioma'))})
+
+
+def para_df(feats):
+    linhas = []
+    for f in feats:
+        p = f['properties']; nomes = p['bandas'] if isinstance(p['bandas'], list) else json.loads(p['bandas'])
+        g = p['grupos'] if isinstance(p['grupos'], list) else json.loads(p['grupos'])
+        for grp in g:
+            d = dict(zip(nomes, grp['sum'])); d['bioma'] = BIOMAS_N.get(int(grp['bioma']), 'fora'); d['ano'] = int(p['ano'])
+            linhas.append(d)
+    T = pd.DataFrame(linhas)
+    T = T[T.bioma != 'fora']
+    out = []
+    for _, r in T.iterrows():
+        for v, nome in VERS.items():
+            media = r[f'tc_{v}'] / r[f'ha_{v}'] if r[f'ha_{v}'] > 0 else float('nan')
+            out.append(dict(ano=int(r.ano), bioma=r.bioma, versao=nome, area_campo_Mha=r.ha_campo / 1e6,
+                            frac_com_valor=r[f'ha_{v}'] / r.ha_campo if r.ha_campo else float('nan'),
+                            media_tC_ha=media, total_MtC=media * r.ha_campo / 1e6, area_c29_Mha=r.ha_c29 / 1e6))
+    O = pd.DataFrame(out)
+    # Brasil = soma dos biomas (total e área); média = total ÷ área de campo
+    br = O.groupby(['ano', 'versao']).agg(area_campo_Mha=('area_campo_Mha', 'sum'), total_MtC=('total_MtC', 'sum'),
+                                         area_c29_Mha=('area_c29_Mha', 'sum')).reset_index()
+    br['bioma'] = 'Brasil'; br['media_tC_ha'] = br.total_MtC / br.area_campo_Mha; br['frac_com_valor'] = float('nan')
+    return pd.concat([O, br[O.columns]], ignore_index=True)
+
+
+if a.rapido:
+    fs = ee.FeatureCollection([reduz(y, 2000) for y in [2013, 2019, 2025]]).getInfo()['features']
+    R = para_df(fs); print(R[R.bioma == 'Brasil'].round(3).to_string(index=False))
+    if 'HERB_CSV' in os.environ:
+        R.to_csv(CSV, index=False, encoding='utf-8')
+    sys.exit(0)
+
+if a.enviar:
+    # 09/12: fila do mbsa cheia -> regra do usuário: tabelas de estatística pela conta dele (earthengine-api direto).
+    # Pula ano com asset pronto ou com task READY/RUNNING de mesmo nome na conta (não duplica).
+    ativas = {t['description'] for t in ee.data.getTaskList() if t['state'] in ('READY', 'RUNNING')}
+    for y in ANOS:
+        aid = f'{TAB}_{y}'; nome = f'WS_IPAM_herbaceas_v3_estatisticas_{y}'
+        try:
+            ee.data.getAsset(aid); print('já existe', aid); continue
+        except ee.EEException:
+            pass
+        if nome in ativas:
+            print('já rodando na conta', nome); continue
+        t = ee.batch.Export.table.toAsset(collection=ee.FeatureCollection([reduz(y, 30)]), description=nome, assetId=aid)
+        t.start(); print('enviada (conta do usuário)', y, t.id, flush=True)
+    sys.exit(0)
+
+if a.baixar:
+    fs = []
+    for y in ANOS:
+        fs += ee.FeatureCollection(f'{TAB}_{y}').getInfo()['features']
+    R = para_df(fs); R.to_csv(CSV, index=False, encoding='utf-8'); print(R.round(3).to_string(index=False)); sys.exit(0)
+
+if a.figuras:
+    import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+    os.makedirs(FIG, exist_ok=True)
+    R = pd.read_csv(CSV, encoding='utf-8')
+    cores = {'Eliana original': '#c0562f', 'Eliana recalibrada por bioma (3b)': '#1b7a3a', 'NDVI + bioma': '#5568b8'}
+    ordem = ['Amazônia', 'Caatinga', 'Cerrado', 'Mata Atlântica', 'Pampa', 'Pantanal']
+    for met, rot, nome in [('total_MtC', 'Mt C', 'linhas_total_MtC'), ('media_tC_ha', 't C/ha', 'linhas_media_tCha')]:
+        fig = plt.figure(figsize=(13, 5.2))
+        gs = fig.add_gridspec(2, 5, width_ratios=[2.2, 1, 1, 1, 0.01], wspace=0.35, hspace=0.45)
+        ax = fig.add_subplot(gs[:, 0])
+        for v, c in cores.items():
+            q = R[(R.bioma == 'Brasil') & (R.versao == v)].sort_values('ano'); ax.plot(q.ano, q[met], '-o', ms=3, color=c, label=v)
+        ax.set_title(f'Brasil ({rot})', loc='left', fontsize=12, fontweight='bold'); ax.grid(alpha=.3); ax.set_ylim(bottom=0)
+        ax.legend(fontsize=8.5, frameon=False, loc='upper center', bbox_to_anchor=(0.5, -0.07), ncol=1)
+        ax.set_xticks([2013, 2016, 2019, 2022, 2025])
+        for i, b in enumerate(ordem):
+            axb = fig.add_subplot(gs[i // 3, 1 + i % 3])
+            for v, c in cores.items():
+                q = R[(R.bioma == b) & (R.versao == v)].sort_values('ano'); axb.plot(q.ano, q[met], '-', color=c, lw=1.6)
+            axb.set_title(b, loc='left', fontsize=9.5); axb.grid(alpha=.3); axb.set_ylim(bottom=0); axb.tick_params(labelsize=7)
+            axb.set_xticks([2013, 2019, 2025])
+        fig.suptitle(f'Herbáceas v3: {"carbono total" if met == "total_MtC" else "carbono médio por hectare"} por versão, 2013–2025',
+                     x=0.01, ha='left', fontsize=13)
+        fig.savefig(os.path.join(FIG, nome + '.png'), dpi=200, bbox_inches='tight'); plt.close(fig)
+    # mapas (miniaturas) de 2024 para o painel
+    m = mosaico()
+    for v in VERS:
+        url = m.select(f'{v}_b2024').getThumbURL({'region': REGIAO, 'dimensions': 1400, 'min': 0, 'max': 6, 'format': 'png',
+                                                  'palette': ['f7f4e8', 'd9e7a8', '9cc96b', '4f9a45', '1d5e33', '0b3320']})
+        urllib.request.urlretrieve(url, os.path.join(FIG, f'mapa_{v}_2024.png'))
+    print('figuras em', FIG)
