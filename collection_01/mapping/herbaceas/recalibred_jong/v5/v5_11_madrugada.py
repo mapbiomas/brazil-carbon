@@ -72,6 +72,158 @@ def lote_counts(nome):
         return {'erro': str(e)[:100]}
 
 
+MA_PAMPA = ['Mata Atlântica', 'Pampa']
+AID_MA_PAMPA = f'{C.PASTA}/jong_bage_ma_pampa'
+
+
+RM_QUEUED_MIN = 45     # QUEUED por mais que isso -> cópia _rm
+RM_RUNNING_MIN = 270   # RUNNING por mais que isso -> cópia _rm (v4 nacionais: 1h35-3h00 na mbsa; 1,5 x 3h)
+RM_VIA = 'conta'       # via da cópia _rm; o v5_15 troca para 'mbsa' (pedido do usuário 11/12: nacional do Bagé pela mbsa)
+
+
+def _min_desde(iso):
+    return (C.pd.Timestamp.now(tz='UTC') - C.utc(iso)).total_seconds() / 60
+
+
+def _st_mbsa(tid):
+    s = sa.task(tid).status()
+    return s.get('state'), s.get('startedAt'), s.get('errorMessage')
+
+
+def _st_conta(tid):
+    s = C.status_conta(tid)   # já no formato mbsa (EST_GEE)
+    return s.get('state'), s.get('startedAt'), s.get('errorMessage')
+
+
+def _cancela(via, tid):
+    try:
+        ee.data.cancelTask(tid) if via == 'conta' else sa.task(tid).cancel()
+    except Exception as e:
+        log('cancel falhou', tid, e)
+
+
+def exporta_com_rm(E, k, aid, desc, monta):
+    """Export único (nacional/mosaico) com o protocolo de redundância das cartas:
+    original pela mbsa (lote nacional); QUEUED > 45 min ou RUNNING > 270 min -> cópia {aid}_rm pela conta Wallace
+    (se a conta recusar, pela mbsa no mesmo lote). A primeira que terminar vale: a outra é cancelada (nunca antes);
+    se as duas exportarem, apaga a _rm (par autorizado); se só a _rm exportou, renomeia para o nome padrão."""
+    st = E.get(k, '')
+    if st == '':
+        if C.existe(aid):
+            E[k] = 'ok'; return
+        r = monta()
+        if isinstance(r, str):
+            E[k] = r; log(k, 'FALHOU', r); return
+        img, reg = r
+        tk = ee.batch.Export.image.toAsset(image=img, description=desc, assetId=aid, region=reg, crs='EPSG:4326',
+                                           crsTransform=C.crs_t(), maxPixels=1e13,
+                                           pyramidingPolicy={f'b{y}': 'mean' for y in ANOS})
+        h = sa.submit(tk, batch=C.lote_mbsa(sa, 'WS_IPAM_herbaceas_v5_nacional'), priority=C.PRIO_NACIONAL)
+        E[k] = 'rodando'; E[f'{k}_task'] = h.id; E[f'{k}_enviado'] = C.pd.Timestamp.now(tz='UTC').isoformat()
+        log(k, 'enviado', h.id, '->', aid)
+        return
+    if st != 'rodando':
+        return
+    o_st, o_ini, o_err = _st_mbsa(E[f'{k}_task'])
+    rm_tid, rm_via = E.get(f'{k}_rm_task'), E.get(f'{k}_rm_via')
+    r_st = r_err = None
+    if rm_tid:
+        r_st, _, r_err = (_st_conta if rm_via == 'conta' else _st_mbsa)(rm_tid)
+    e_o, e_rm = C.existe(aid), C.existe(aid + '_rm')
+    abertos = ('QUEUED', 'READY', 'DISPATCHED', 'RUNNING', 'PENDING')
+    if e_o or e_rm:
+        # a primeira que terminou vale: só agora cancela a outra
+        if e_o and rm_tid and r_st in abertos:
+            _cancela(rm_via, rm_tid); log(k, 'original exportou; cancelada a _rm', rm_tid)
+        if e_rm and not e_o and o_st in abertos:
+            _cancela('mbsa', E[f'{k}_task']); log(k, '_rm exportou; cancelada a original', E[f'{k}_task'])
+            return  # renomeia no próximo ciclo, com a original já encerrada
+        if e_o and e_rm:
+            try:
+                ee.data.deleteAsset(aid + '_rm'); log(k, 'duplicata apagada (redundância):', aid + '_rm')
+            except Exception as e:
+                log(k, 'falhou apagar duplicata', e); return
+        elif e_rm and not e_o:
+            try:
+                ee.data.renameAsset(aid + '_rm', aid); log(k, 'renomeada _rm -> nome padrão', aid)
+            except Exception as e:
+                log(k, 'falhou renomear _rm', e); return
+        E[k] = 'ok'; log(k, 'ok', aid)
+        return
+    o_fim = o_st in ('FAILED', 'CANCELLED')
+    r_fim = (not rm_tid) or r_st in ('FAILED', 'CANCELLED', 'CANCEL_REQUESTED', 'COMPLETED', 'SUCCEEDED')
+    if o_fim and rm_tid and r_fim:
+        E[k] = f'falhou: original {o_err} | _rm {r_err}'; log(k, 'FALHOU', E[k]); return
+    # gatilho da redundância
+    if not rm_tid:
+        quando = None
+        if o_st in ('QUEUED', 'DISPATCHED', 'READY', 'PENDING') and _min_desde(E[f'{k}_enviado']) > RM_QUEUED_MIN:
+            quando = f'QUEUED há {round(_min_desde(E[f"{k}_enviado"]))} min'
+        elif o_st == 'RUNNING' and o_ini and _min_desde(o_ini) > RM_RUNNING_MIN:
+            quando = f'RUNNING há {round(_min_desde(o_ini))} min'
+        elif o_fim:
+            quando = f'original {o_st}: {o_err}'
+        if quando:
+            r = monta()
+            if isinstance(r, str):
+                log(k, 'não deu para montar a _rm:', r); return
+            img, reg = r
+            tk = ee.batch.Export.image.toAsset(image=img, description=desc + '_rm', assetId=aid + '_rm', region=reg,
+                                               crs='EPSG:4326', crsTransform=C.crs_t(), maxPixels=1e13,
+                                               pyramidingPolicy={f'b{y}': 'mean' for y in ANOS})
+            try:
+                if RM_VIA != 'conta':
+                    raise RuntimeError('redundância configurada só pela mbsa')
+                tk.start(); E[f'{k}_rm_task'] = tk.id; E[f'{k}_rm_via'] = 'conta'
+            except Exception as e:
+                log(k, 'conta recusou a _rm, vai pela mbsa:', e)
+                h = sa.submit(tk, batch=C.lote_mbsa(sa, 'WS_IPAM_herbaceas_v5_nacional'), priority=C.PRIO_RM)
+                E[f'{k}_rm_task'] = h.id; E[f'{k}_rm_via'] = 'mbsa'
+            log(k, 'redundância:', quando, '-> _rm', E[f'{k}_rm_via'], E[f'{k}_rm_task'])
+            return
+    log(k, 'original', o_st, '| _rm', r_st or '-')
+
+
+def monta_cd(E, F='jong_cd', refeitas=None):
+    if refeitas is None:
+        refeitas = E.get(f'refazer_lista_{F}', [])
+    base = ee.ImageCollection(f'{C.PASTA}/{F}')
+    if refeitas:
+        base = base.filter(ee.Filter.inList('carta', refeitas).Not()).merge(
+            ee.ImageCollection(f'{C.PASTA}/{F}_f').filter(ee.Filter.inList('carta', refeitas)))
+    n = base.aggregate_count_distinct('carta').getInfo()
+    if n != 549:
+        return f'falhou: mosaico com {n} cartas'
+    img = base.mosaic().toFloat().set({
+        'fluxo': F, 'versao': 'v5', 'unidade': 't C/ha', 'n_cartas': n, 'n_refeitas_filtro_cena': len(refeitas),
+        'filtro_cena': f'descarta cena com > {C.ANOM_FRAC:.0%} dos pixels da carta com E0 bruto > {C.ANOM_KG} kg MS/ha '
+                       f'(cartas afetadas refeitas em {F}_f; demais sem cena anômala detectada)',
+        'criado': C.agora()})
+    return img, C.BIOMAS.geometry().bounds()
+
+
+def monta_ma_pampa(E):
+    F = 'jong_bage'
+    t = C.tabela_cartas_biomas()
+    cartas = [c for c in t.index if any(b in MA_PAMPA for b in t.loc[c, 'biomas'].split('|'))]
+    refeitas = [c for c in E.get(f'refazer_lista_{F}', []) if c in set(cartas)]
+    base = ee.ImageCollection(f'{C.PASTA}/{F}').filter(ee.Filter.inList('carta', cartas))
+    if refeitas:
+        base = base.filter(ee.Filter.inList('carta', refeitas).Not()).merge(
+            ee.ImageCollection(f'{C.PASTA}/{F}_f').filter(ee.Filter.inList('carta', refeitas)))
+    n = base.aggregate_count_distinct('carta').getInfo()
+    if n != len(cartas):
+        return f'falhou: mosaico com {n} de {len(cartas)} cartas'
+    reg = C.regiao_bioma(MA_PAMPA[0]).Or(C.regiao_bioma(MA_PAMPA[1]))
+    img = base.mosaic().updateMask(reg).toFloat().set({
+        'fluxo': F, 'versao': 'v5', 'unidade': 't C/ha', 'n_cartas': n, 'n_refeitas_filtro_cena': len(refeitas),
+        'bioma_recorte': 'Mata Atlântica|Pampa (limite IBGE 2026)',
+        'filtro_cena': f'descarta cena com > {C.ANOM_FRAC:.0%} dos pixels da carta com E0 bruto > {C.ANOM_KG} kg MS/ha '
+                       f'(cartas afetadas refeitas em {F}_f; demais sem cena anômala detectada)',
+        'criado': C.agora()})
+    return img, C.BIOMAS.filter(ee.Filter.inList('Bioma', MA_PAMPA)).geometry().bounds()
+
+
 def passo(E):
     # 1 levantamento
     if E.get('levantamento') not in ('ok', 'falhou'):
@@ -125,46 +277,26 @@ def passo(E):
             n, tot, falhas = prontas(F + '_f', lista)
             if n == tot:
                 E[f'refazer_{F}'] = 'ok'; log('refazer', F, 'ok', n)
-            elif falhas or not vivo(E[f'refazer_pid_{F}']):
+            elif falhas or (E.get(f'refazer_pid_{F}') and not vivo(E[f'refazer_pid_{F}'])):
                 E[f'refazer_{F}'] = f'falhou ({n}/{tot}; falhas {falhas[:10]})'; log('refazer', F, 'FALHOU', n, tot, falhas[:10])
             else:
                 log('refazer', F, n, '/', tot)
             continue
         if not (r == 'ok' or r.startswith('pulado')):
             continue   # refazer falhou: nacional desse fluxo para
-        # 4 nacional
-        aid = f'{C.PASTA}/{F}_brasil'
-        nac = E.get(f'nacional_{F}', '')
-        if nac == '':
-            if C.existe(aid):
-                E[f'nacional_{F}'] = 'ok'; continue
-            refeitas = E.get(f'refazer_lista_{F}', [])
-            base = ee.ImageCollection(f'{C.PASTA}/{F}')
-            if refeitas:
-                base = base.filter(ee.Filter.inList('carta', refeitas).Not()).merge(ee.ImageCollection(f'{C.PASTA}/{F}_f'))
-            n = base.aggregate_count_distinct('carta').getInfo()
-            if n != 549:
-                E[f'nacional_{F}'] = f'falhou: mosaico com {n} cartas'; log('nacional', F, 'FALHOU contagem', n); continue
-            img = base.mosaic().toFloat().set({'fluxo': F, 'versao': 'v5', 'unidade': 't C/ha', 'n_cartas': n,
-                                               'n_refeitas_filtro_cena': len(refeitas), 'refazer': r,
-                                               'criado': C.agora()})
-            t = ee.batch.Export.image.toAsset(image=img, description=f'WS_IPAM_herbaceas_v5_{F}_brasil', assetId=aid,
-                                              region=C.BIOMAS.geometry().bounds(), crs='EPSG:4326', crsTransform=C.crs_t(),
-                                              maxPixels=1e13, pyramidingPolicy={f'b{y}': 'mean' for y in ANOS})
-            h = sa.submit(t, batch=C.lote_mbsa(sa, 'WS_IPAM_herbaceas_v5_nacional'))
-            E[f'nacional_{F}'] = 'rodando'; E[f'nacional_task_{F}'] = h.id
-            log('nacional', F, 'enviado', h.id, '| refeitas', len(refeitas))
-        elif nac == 'rodando':
-            st = sa.task(E[f'nacional_task_{F}']).status()
-            if st['state'] == 'SUCCEEDED' and C.existe(aid):
-                E[f'nacional_{F}'] = 'ok'; log('nacional', F, 'ok', aid)
-            elif st['state'] in ('FAILED', 'CANCELLED'):
-                E[f'nacional_{F}'] = f'falhou: {st.get("errorMessage")}'; log('nacional', F, 'FALHOU', st.get('errorMessage'))
-            else:
-                log('nacional', F, st['state'])
+        # 4 nacional. Decisão do usuário 11/12 ~00h30: o Bagé sai só como mosaico MA/Pampa (jong_bage_ma_pampa);
+        # o nacional completo do Bagé e as 368 cartas pausadas ficam para depois da integração e das estatísticas.
+        if F == 'jong_bage':
+            exporta_com_rm(E, 'ma_pampa_jong_bage', AID_MA_PAMPA, 'WS_IPAM_herbaceas_v5_jong_bage_ma_pampa',
+                           lambda: monta_ma_pampa(E))
+        else:
+            exporta_com_rm(E, f'nacional_{F}', f'{C.PASTA}/{F}_brasil', f'WS_IPAM_herbaceas_v5_{F}_brasil',
+                           lambda: monta_cd(E))
 
-    # 5 comparação
-    if all(E.get(f'nacional_{F}') == 'ok' for F in FLUXOS):
+    # 5 comparação: adiada (precisa do nacional do Bagé, que ficou para depois da integração)
+    if E.get('nacional_jong_cd') == 'ok' and E.get('ma_pampa_jong_bage') == 'ok':
+        E['comparacao'] = 'adiada: nacional do Bagé fica para depois da integração e das estatísticas'
+    elif False:
         cmp_ = E.get('comparacao', '')
         if cmp_ == '':
             rc = roda(['v5_04_comparar_v4_v5.py', '--enviar'], '33_v5_madrugada_saidas.log')
@@ -191,12 +323,14 @@ def passo(E):
 
 def resumo(E):
     L = ['# Herbáceas v5: madrugada de 10→11/12/2026', '', f'Gerado em {C.agora()}.', '', '| Etapa | Situação |', '|---|---|']
-    for k in ['levantamento'] + [f'{e}_{F}' for F in FLUXOS for e in ('cartas', 'refazer', 'nacional')] + ['comparacao']:
+    for k in ['levantamento'] + [f'{e}_{F}' for F in FLUXOS for e in ('cartas', 'refazer', 'nacional')] + \
+             ['ma_pampa_jong_bage', 'comparacao']:
         L.append(f'| {k} | {E.get(k, "não chegou")} |')
     L += ['', 'Endereços:']
     for F in FLUXOS:
         L += [f'- cartas: `{C.PASTA}/{F}`; refeitas: `{C.PASTA}/{F}_f` ({len(E.get(f"refazer_lista_{F}", []))})',
-              f'- nacional: `{C.PASTA}/{F}_brasil`']
+              f'- nacional: `{C.PASTA}/{F}_brasil`' + (' (adiado: depois da integração)' if F == 'jong_bage' else '')]
+    L += [f'- Bagé MA/Pampa: `{AID_MA_PAMPA}`; cartas Bagé pausadas: `03_saidas/33_v5_refazer_jong_bage_pausadas.txt`']
     L += ['- tabelas: `03_saidas/33_v5/` (comparacao_v4_v5_por_bioma.csv, estatisticas_v4_v5.csv, p99_bioma_ano.csv, '
           'validacao_cv_logo_por_bioma.csv, validacao_mapas_por_bioma.csv, figuras *.png)',
           '- cenas anômalas: `03_saidas/33_v5_cenas_anom.csv`; log do vigia: `03_saidas/33_v5_madrugada.log`']
@@ -205,7 +339,7 @@ def resumo(E):
 
 def terminou(E):
     c = E.get('comparacao', '')
-    return c == 'ok' or c.startswith('falhou') or c.startswith('parcial') or c.startswith('parada')
+    return c == 'ok' or c.startswith(('falhou', 'parcial', 'parada', 'adiada'))
 
 
 if __name__ == '__main__':

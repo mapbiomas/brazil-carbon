@@ -1,4 +1,4 @@
-﻿"""Dois slides NOVOS sobre os campos nativos (pedido do usuário, 10/12/2026). Não altera os slides de herbáceas existentes.
+"""Dois slides NOVOS sobre os campos nativos (pedido do usuário, 10/12/2026). Não altera os slides de herbáceas existentes.
 
 1. slide_herb_pontos.png: mapa das medições de campo (base canônica v4, só as que entram), com os grupos de 150 km,
    os ecossistemas campestres (GrassSyn) e o limite dos biomas IBGE 2026; ao lado, em 4 passos, como a equação da
@@ -53,8 +53,13 @@ def titulo(fig, t, s):
 def slide_pontos():
     u = pd.read_csv(os.path.join(H, '01_dados', 'restrito', '28_base_canonica_unidades.csv'))
     u = u[u.entra]
-    sit = u.groupby(['g150', 'sitio_id']).agg(lat=('lat', 'first'), lon=('lon', 'first'), bioma=('bioma', 'first'),
-                                              n=('y', 'size')).reset_index()
+    # medições = linhas da base de pontos (sítio × data de coleta); unidades = sítio × ano × mês (só para o grupo)
+    med = pd.read_csv(os.path.join(H, '01_dados', 'restrito', '28_base_canonica_pontos.csv'))
+    med = med[med.entra == True]
+    sit = u.groupby(['g150', 'sitio_id']).agg(lat=('lat', 'first'), lon=('lon', 'first'),
+                                              bioma=('bioma', 'first')).reset_index()
+    sit['n'] = sit.sitio_id.map(med.groupby('sitio_id').size()).fillna(0).astype(int)
+    assert sit.n.sum() == len(med), (sit.n.sum(), len(med))
     pts = gpd.GeoDataFrame(sit, geometry=gpd.points_from_xy(sit.lon, sit.lat), crs='EPSG:4326').to_crs(CRS)
     manchas = pts.assign(geometry=pts.buffer(150_000)).dissolve('g150').reset_index()
     bio = biomas()
@@ -62,8 +67,8 @@ def slide_pontos():
 
     fig = plt.figure(figsize=(20, 11.25), facecolor='white')
     titulo(fig, 'Medições de campo e o ajuste da equação dos campos nativos',
-           f'{len(u)} medições de biomassa em {u.sitio_id.nunique()} lugares, reunidas em '
-           f'{u.g150.nunique()} grupos independentes, para testar e ajustar a equação.')
+           f'{len(med)} medições de biomassa de {med.fonte.nunique()} trabalhos, em {med.sitio_id.nunique()} sítios, '
+           f'para testar e ajustar a equação.')
     ax = fig.add_axes([0.0, 0.12, 0.58, 0.76])
     bio.plot(ax=ax, color='#f8f9fa', edgecolor='none')
     gs.plot(ax=ax, color='#8fae7a', edgecolor='none', alpha=0.5, zorder=1)
@@ -73,7 +78,7 @@ def slide_pontos():
     for b in BIOMAS:
         p = pts[pts.bioma == b]
         if len(p):
-            p.plot(ax=ax, color=COR_B[b], markersize=(30 + 14 * p.n).values, edgecolor='white', linewidth=0.9,
+            p.plot(ax=ax, color=COR_B[b], markersize=(25 + 60 * np.sqrt(p.n)).values, edgecolor='white', linewidth=0.9,
                    zorder=5)
     desl = {'Pampa': (-650_000, -120_000), 'Pantanal': (-200_000, -150_000), 'Amazônia': (0, 250_000)}
     for _, r in bio.iterrows():
@@ -83,9 +88,9 @@ def slide_pontos():
                 zorder=6, path_effects=[pe.withStroke(linewidth=3, foreground='white')])
     ax.set_axis_off()
     h = [Line2D([], [], marker='o', ls='', color='#495057', markeredgecolor='white', markersize=9,
-                label='lugar com medição (tamanho = nº de medições)'),
+                label='sítio com medição (tamanho = nº de medições)'),
          Patch(facecolor='#adb5bd', alpha=0.4, edgecolor='#868e96', ls='--',
-               label='grupo: lugares a menos de 150 km uns dos outros'),
+               label='grupo: sítios a menos de 150 km uns dos outros'),
          Patch(facecolor='#8fae7a', alpha=0.5, label='ecossistemas campestres (GrassSyn)'),
          Line2D([], [], color='#495057', lw=0.9, label='limite dos biomas (IBGE 2026)')]
     fig.legend(handles=h, loc='lower left', bbox_to_anchor=(0.03, 0.015), ncol=2, frameon=False, fontsize=11.5,
@@ -102,7 +107,7 @@ def slide_pontos():
     for b in BIOMAS:
         p = pts[pts.bioma == b]
         if len(p):
-            p.plot(ax=am, color=COR_B[b], markersize=(30 + 14 * p.n).values, edgecolor='white', linewidth=0.9,
+            p.plot(ax=am, color=COR_B[b], markersize=(25 + 60 * np.sqrt(p.n)).values, edgecolor='white', linewidth=0.9,
                    zorder=5)
     for _, r in bio.iterrows():
         p = r.geometry.representative_point()
@@ -140,7 +145,7 @@ def slide_pontos():
             ax2.annotate('', xy=(0.075, y - 0.13), xytext=(0.075, y - 0.08),
                          arrowprops=dict(arrowstyle='-|>', color='#adb5bd', lw=2))
     ax2.text(0.0, 0.0, 'O teste de cada versão separa os grupos: a equação é sempre avaliada\n'
-             'em lugares que ela não viu no ajuste.', fontsize=11, color='#868e96', va='bottom', linespacing=1.3)
+             'em sítios que ela não viu no ajuste.', fontsize=11, color='#868e96', va='bottom', linespacing=1.3)
     fig.text(0.985, 0.018, 'MapBiomas Carbono · campos nativos', fontsize=8.5, color='#adb5bd', ha='right')
     arq = os.path.join(FIG, 'slide_herb_pontos.png')
     fig.savefig(arq, dpi=150, facecolor='white')

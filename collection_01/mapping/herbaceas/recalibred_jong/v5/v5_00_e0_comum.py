@@ -218,6 +218,9 @@ def status_conta(tid):
         out['finishedAt'] = pd.Timestamp(int(st['update_timestamp_ms']), unit='ms', tz='UTC').isoformat()
     return out
 MAX_TENT = 3
+# prioridade na mbsa (teto da política 100; maior passa na frente). Ordem do usuário (11/12 ~00h40):
+# cartas _f CD / Bagé MA-Pampa = 100 (padrão) > integração (padrão 100, enviada depois) > _rm 80 > nacionais 60 > resto Bagé 20
+PRIO_RM, PRIO_NACIONAL, PRIO_RESTO = 80, 60, 20
 
 
 def agora():
@@ -286,7 +289,13 @@ class Agendador:
 
     def grava_log(self, L):
         L[CAMPOS].to_csv(self.log + '.tmp', index=False, encoding='utf-8', quoting=csv.QUOTE_MINIMAL)
-        os.replace(self.log + '.tmp', self.log)
+        # OneDrive às vezes trava o arquivo por segundos: tenta de novo antes de desistir
+        for i in range(12):
+            try:
+                os.replace(self.log + '.tmp', self.log); return
+            except PermissionError:
+                if i == 11: raise
+                time.sleep(5)
 
     def alerta(self, linha):
         novo = not os.path.exists(self.alertas)
@@ -373,7 +382,7 @@ class Agendador:
                 if existe(aid):
                     continue
                 try:
-                    h = sa.submit(self.task_de(c, '_rm'), batch=self.lote)
+                    h = sa.submit(self.task_de(c, '_rm'), batch=self.lote, priority=PRIO_RM)
                     L.loc[len(L)] = dict(carta=c, teste=self.fluxo, task_id=h.id, estado='QUEUED', tentativa='rm', asset=aid,
                                          enviado_em=agora(), atualizado_em=agora(), erro=f'redundante: original {r.task_id} lenta',
                                          iniciado_em='', duracao_s='', via='mbsa', lote=self.lote.id)
@@ -407,7 +416,7 @@ class Agendador:
                                      enviado_em='', atualizado_em=agora(), erro='asset já existia', iniciado_em='', duracao_s='')
                 continue
             try:
-                h = sa.submit(self.task_de(c), batch=self.lote)
+                h = sa.submit(self.task_de(c), batch=self.lote, priority=getattr(self.a, 'prioridade', None))
                 L.loc[len(L)] = dict(carta=c, teste=self.fluxo, task_id=h.id, estado='QUEUED', tentativa=str(tent), asset=aid,
                                      enviado_em=agora(), atualizado_em=agora(), erro='', iniciado_em='', duracao_s='',
                                      via='mbsa', lote=self.lote.id)
@@ -503,6 +512,26 @@ class Agendador:
                 if alvo - int(aberta.sum()) > 0:
                     self.envia_conta(L, lista, alvo - int(aberta.sum()))
                     lista = self.pendentes(L, cartas)
+            if a.conta_puxa and a.conta and libera and not lista:
+                # tudo já foi para a mbsa: puxa do FIM da fila da mbsa (QUEUED, nunca _rm/RUNNING) para a conta própria
+                aberta = (L.via == 'conta') & ~L.estado.isin(FINAIS | {'CANCEL_REQUESTED'})
+                alvo = min(a.conta, int((aberta & (L.estado == 'RUNNING')).sum()) + 1) if a.conta_mais1 else a.conta
+                vaga = alvo - int(aberta.sum())
+                if vaga > 0:
+                    fila = L[(L.via != 'conta') & (L.estado == 'QUEUED') & (L.tentativa != 'rm') & (L.task_id != '')]
+                    for i, r in fila.sort_values('enviado_em', ascending=False).head(vaga).iterrows():
+                        try:
+                            st = sa.task(r.task_id).status()['state']
+                            if st != 'QUEUED':
+                                L.at[i, 'estado'] = st; continue
+                            sa.task(r.task_id).cancel()
+                            L.at[i, 'estado'] = 'CANCELADA_LOTE'; L.at[i, 'erro'] = 'puxada do fim da fila mbsa para a conta'
+                        except Exception as e:
+                            print('puxar para a conta falhou', r.task_id, e, flush=True)
+                    lista = self.pendentes(L, cartas)
+                    if lista:
+                        self.envia_conta(L, lista, vaga)
+                        lista = self.pendentes(L, cartas)
             if lista and n:
                 self.envia(sa, L, lista, n)
             self.resumo(L)
@@ -538,6 +567,8 @@ def argumentos(doc):
     ap.add_argument('--sem-nacional', action='store_true', help='não dispara o nacional no fim (quem dispara é o vigia)')
     ap.add_argument('--conta-mais1', action='store_true', help='na conta: só as RUNNING + 1 na espera (teto --conta)')
     ap.add_argument('--conta-apos', default='', help='id de task da conta que precisa estar RUNNING antes de enviar pela conta')
+    ap.add_argument('--conta-puxa', action='store_true', help='sem pendentes: cancela QUEUED do fim da fila mbsa e manda pela conta')
+    ap.add_argument('--prioridade', type=int, default=None, help='prioridade mbsa das cartas (0-100; padrão do servidor 100)')
     ap.add_argument('--intervalo', type=int, default=600)
     ap.add_argument('--lenta-fator', type=float, default=4.0)
     ap.add_argument('--lenta-piso', type=int, default=45)

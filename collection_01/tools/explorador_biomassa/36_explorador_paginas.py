@@ -166,7 +166,7 @@ def mapas(pasta_i, pasta_h):
     for a in integ:
         n = a.split('/')[-1]
         stem = re.sub(r'_ft\d\d$', '', n)
-        if n.endswith('_ft00') or not (stem in BASES_INTEG or re.search(r'jong_?(bage|cd)', n.lower())):
+        if n.endswith(('_ft00', '_rm')) or not (stem in BASES_INTEG or re.search(r'jong_?(bage|cd)', n.lower())):
             continue
         salva(ee.Image(a).select(f'agb_{ANO_MAPA}'), os.path.join(pasta_i, f'mapa_{n}_{ANO_MAPA}.png')); feitos.append(n)
         # pixels preenchidos pelo filtro (fonte >= 200)

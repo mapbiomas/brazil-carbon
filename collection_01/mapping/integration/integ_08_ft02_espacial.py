@@ -1,4 +1,4 @@
-"""_ft02: filtro espacial sobre o _ft01 (PROPOSTA, pedido do usuário em 10/12/2026; não aprovado para export).
+"""_ft02: filtro espacial sobre o _ft01 (proposta de 10/12/2026; entrou na cadeia de export com OK do usuário em 11/12).
 
 Só mexe nos pixels que continuam sem valor depois do gapfill temporal, numa classe que deveria ter carbono
 (floresta, herbácea, pastagem e mosaico, agricultura). Nunca sobrescreve valor existente.
@@ -42,6 +42,14 @@ def preencher_ano(ft01, y, classes=CLASSES):
             falta = falta.And(ok.Not())
     agb = cv.updateMask(v.mask().gt(0).Or(nivel.gt(0).And(nivel.lt(9)))).toFloat().rename(f'agb_{y}')
     return agb, cf.rename(f'fonte_{y}'), nivel.rename(f'nivel_{y}')
+
+
+def preencher(ft01):
+    """_ft02 de todos os anos: agb_2013..2025 (float32) + fonte_2013..2025 (inteiro), a partir do _ft01 salvo.
+    Incluído na cadeia de export por OK do usuário (11/12 ~00h50, via orquestradora): vizinhos da mesma classe,
+    3×3 → 33×33, fonte = 400 + fonte do vizinho, sem mediana de estrato."""
+    pares = [preencher_ano(ft01, y) for y in I1.ANOS]
+    return ee.Image.cat([p[0] for p in pares] + [p[1].toInt16() for p in pares])
 
 
 JANELAS = {

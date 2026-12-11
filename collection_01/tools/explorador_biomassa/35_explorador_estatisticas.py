@@ -99,7 +99,7 @@ def integrados():
     out = []
     for a in lista:
         n = a['name'].split('/')[-1]
-        if a['type'] != 'IMAGE':
+        if a['type'] != 'IMAGE' or n.endswith('_rm') or '_alt_jongcd' in n or n.endswith(('_kg', '_kg_classe', '_t_int')):   # alt cancelada pelo usuário (11/12 ~11h35)     # _rm = cópia da redundância da integração (vira o nome padrão)
             continue
         m = re.search(r'_ft(\d\d)$', n)
         if m and m.group(1) == '00':
@@ -284,6 +284,9 @@ def pendentes(L, its):
         u = ultimo(L, i['item'])
         if u and u['estado'] not in FINAIS:
             continue                                     # task aberta: não reenviar
+        rm = ultimo(L, i['item'] + '_rm')
+        if rm and rm['estado'] != 'FAILED' and rm['estado'] != 'CANCELLED':
+            continue                                     # a cópia _rm está aberta ou já exportou: redundancia() resolve
         tent = sum(1 for l in L if l['item'] == i['item'])
         if tent >= 3:
             continue
@@ -323,7 +326,7 @@ def enviar(L, its, via, sa, produtos):
         except Exception:
             vagas = len(mb)
         for i, t in mb[:vagas]:
-            h = sa.submit(task_de(i), batch=lote)
+            h = sa.submit(task_de(i), batch=lote, priority=98)   # integração base 100 > _ft01 99 > estatísticas 98 (usuário, 11/12)
             L.append(dict(item=i['item'], task_id=h.id, via='mbsa', lote=lote.id, estado='QUEUED', tentativa=t,
                           asset=i['destino'], enviado_em=agora(), iniciado_em='', atualizado_em=agora(), duracao_s='', erro=''))
             vlog('enviada mbsa', i['item'], h.id)
@@ -335,11 +338,105 @@ def enviar(L, its, via, sa, produtos):
     return L
 
 
+# ------------------------------------------------------------------ redundância (_rm)
+# Pedido do usuário (11/12, via orquestradora), mesmo protocolo dos exports da integração: task em QUEUED > 45 min ou
+# RUNNING > RM_RUNNING_H → cópia {destino}_rm pela outra via. A primeira que exportar vale; a outra só é cancelada
+# depois disso. Duas exportadas: apaga a que terminou depois (só o par exato item × item_rm, autorização de 10/12);
+# se ficou a _rm, renomeia para o nome padrão.
+RM_QUEUED_MIN = 45
+RM_AUTOMATICA = False
+_avisadas = set()
+RM_RUNNING_H = 3        # as tabelas da 4CN levaram até ~1 h
+
+
+def _cancelar(l, sa):
+    if l['via'] == 'mbsa':
+        sa.task(l['task_id']).cancel()
+    else:
+        ee.data.cancelTask(l['task_id'])
+    vlog('cancelada (a outra versão já exportou)', l['item'], l['task_id'])
+
+
+def redundancia(L, its, sa):
+    por_item = {i['item']: i for i in its}
+    agora_ = dt.datetime.now()
+    # Regra do usuário (11/12 ~11h35): _rm só para RUNNING muito além das irmãs (trata_lentas): fila nunca dispara cópia.
+    # irmãs = mesmo produto e etapa (prefixo do item sem o ano); com menos de 5 irmãs prontas não há referência: não dispara
+    def irmas(item):
+        return item.rsplit('_', 1)[0]
+
+    def lim_h(item):
+        d = sorted(float(l['duracao_s']) / 3600 for l in L if l.get('estado') == 'SUCCEEDED' and l.get('duracao_s')
+                   and not l['item'].endswith('_rm') and irmas(l['item']) == irmas(item))
+        return max(1.0, 3 * d[len(d) // 2]) if len(d) >= 5 else None
+    for item, i in por_item.items():
+        o, r = ultimo(L, item), ultimo(L, item + '_rm')
+        if o is None or (r is None and o['estado'] in FINAIS):
+            continue
+        padrao, copia = i['destino'], i['destino'] + '_rm'
+        try:
+            if r is None:                                 # original aberta: precisa de cópia?
+                env = dt.datetime.fromisoformat(o['enviado_em']) if o['enviado_em'] else None
+                ini = dt.datetime.fromisoformat(o['iniciado_em']) if o['iniciado_em'] else None
+                motivo = None
+                lh = lim_h(item) if o['estado'] == 'RUNNING' else None
+                if lh and ini and agora_ - ini > dt.timedelta(hours=lh):
+                    motivo = f'RUNNING há mais de {lh:.1f} h (3 × mediana das irmãs)'
+                if not motivo:
+                    continue
+                if not RM_AUTOMATICA:                         # usuário, 11/12 ~11h45: só avisa, não envia
+                    if item not in _avisadas:
+                        _avisadas.add(item); vlog('LENTA (candidata a _rm, não enviada sem OK):', item, motivo)
+                    continue
+                via = 'mbsa'                                  # redundância sempre pela mbsa
+                if sa is None:
+                    continue
+                tk = ee.batch.Export.table.toAsset(collection=ee.FeatureCollection([feature(i)]),
+                                                   description=f"WS_IPAM_CARBONO_estatisticas_{item}_rm", assetId=copia)
+                if via == 'mbsa':
+                    from mbsa.errors import NotFound
+                    try:
+                        lote = sa.get_batch(name=LOTE)
+                    except NotFound:
+                        lote = sa.batch(LOTE, tags=['ipam', 'CARBONO', 'estatisticas_integracao'])
+                    tid, lid = sa.submit(tk, batch=lote, priority=98).id, lote.id
+                else:
+                    tk.start(); tid, lid = tk.id, ''
+                L.append(dict(item=item + '_rm', task_id=tid, via=via, lote=lid, estado='QUEUED', tentativa=1, asset=copia,
+                              enviado_em=agora(), iniciado_em='', atualizado_em=agora(), duracao_s='', erro=f'redundância: {motivo}'))
+                vlog('enviada _rm', item, via, tid, '—', motivo)
+                continue
+            ok = [x for x in (o, r) if x['estado'] == 'SUCCEEDED']
+            abertas = [x for x in (o, r) if x['estado'] not in FINAIS]
+            if not ok:
+                continue
+            if abertas:
+                for x in abertas:
+                    _cancelar(x, sa)
+                continue                                  # mexe nos assets quando a cancelada fechar
+            if r.get('erro', '').startswith('resolvida'):
+                continue
+            vale = min(ok, key=lambda x: x['atualizado_em'])
+            acoes = []
+            if len(ok) == 2:
+                apagar = copia if vale is o else padrao
+                if existe(apagar):
+                    ee.data.deleteAsset(apagar); acoes.append(f'apagada {apagar}')
+            if vale is r and existe(copia) and not existe(padrao):
+                ee.data.renameAsset(copia, padrao); acoes.append(f'renomeada {copia} → {padrao}')
+            r['erro'] = 'resolvida: ' + ('; '.join(acoes) or 'nada a mexer')
+            vlog('redundância resolvida', item, r['erro'])
+        except Exception as e:                            # noqa: BLE001
+            vlog('erro na redundância', item, type(e).__name__, e)
+    return L
+
+
 # ------------------------------------------------------------------ baixar
 
 def baixar():
     try:
-        tabs = [a['name'] for a in ee.data.listAssets({'parent': DEST}).get('assets', []) if a['type'] == 'TABLE']
+        tabs = [a['name'] for a in ee.data.listAssets({'parent': DEST}).get('assets', [])
+                if a['type'] == 'TABLE' and not a['name'].endswith('_rm')]     # _rm: cópia da redundância, não soma
     except ee.EEException:
         tabs = []
     linhas, l4 = [], []
@@ -381,8 +478,9 @@ def baixar():
     return len(tabs)
 
 
-def paginas():
-    subprocess.run([sys.executable, '-X', 'utf8', '-W', 'ignore', os.path.join(D, '36_explorador_paginas.py')])
+def paginas(mapas=False):
+    # --mapas: miniaturas (getThumbURL, sem task) de cada integrado; só quando aparece asset novo em integrado/
+    subprocess.run([sys.executable, '-X', 'utf8', '-W', 'ignore', os.path.join(D, '36_explorador_paginas.py')] + (['--mapas'] if mapas else []))
 
 
 # ------------------------------------------------------------------ main
@@ -428,16 +526,22 @@ if a.vigiar:
     if a.disparar and a.via in ('mbsa', 'misto'):
         import mbsa; sa = mbsa.Client()
     feitas = -1
+    vistos = None                       # integrados já com miniatura (pedido do usuário 11/12 ~00h50)
     while True:
         try:
             its = itens(a); L = atualizar(ler_log(), sa)
             if a.disparar:
+                L = redundancia(L, its, sa)
                 L = enviar(L, its, a.via, sa, set(a.produtos.split(',')))
             gravar_log(L)
             prontas = sum(1 for i in its + itens_4cn() if existe(i['destino']))
             vlog('itens', len(its), '| tabelas prontas', prontas, '| abertas', sum(1 for l in L if l['estado'] not in FINAIS),
                  '| disparo', 'ligado' if a.disparar else 'DESLIGADO (sem OK)')
-            if prontas != feitas:
+            novos = {g['asset'] for g in integrados()}
+            if vistos is None or novos - vistos:
+                vlog('miniaturas do explorador para', sorted(x.split('/')[-1] for x in novos - (vistos or set())))
+                baixar(); paginas(mapas=True); feitas = prontas; vistos = novos
+            elif prontas != feitas:
                 baixar(); paginas(); feitas = prontas
         except Exception as e:
             vlog('erro na volta', type(e).__name__, e)

@@ -34,16 +34,23 @@ FLORESTA = {
     'Mata Atlântica': (R + 'COLLECTION_00/MATAATLANTICA_FOREST/GENERAL/IFN030m_MA_v3_carbono', 'agb_carbon_{y}'),  # TODO
     'Pampa': (R + 'COLLECTION_00/PAMPA_FOREST/GENERAL/IFN030m_PAMPA_v3_carbono', 'agb_carbon_{y}'),               # TODO
 }
-HERB_CD = (R + 'HERBACEAS/BRASIL_v5/jong_cd_brasil', 'b{y}')       # Jong (Carbon Data) v5, nacional
-HERB_BAGE = (R + 'HERBACEAS/BRASIL_v5/jong_bage_brasil', 'b{y}')   # Jong (Bagé) v5, nacional
+# Herbáceas v5. Decisão do usuário (11/12 ~00h40): consumir as CARTAS direto, sem esperar os nacionais.
+# 'cartas:{F}' = mosaico de HERBACEAS/BRASIL_v5/{F} (originais) + {F}_f (refeitas com filtro de cena, têm precedência);
+# uma imagem por carta (distinct 'carta': original × _rm da redundância da v5 vira uma só).
+PASTA_V5 = R + 'HERBACEAS/BRASIL_v5/'
+HERB_CD = ('cartas:jong_cd', 'b{y}')         # Jong (Carbon Data) v5
+HERB_BAGE = ('cartas:jong_bage', 'b{y}')     # Jong (Bagé) v5 (só entra em MA e Pampa)
+HERB_CD_NAC = (PASTA_V5 + 'jong_cd_brasil', 'b{y}')       # nacionais: não usados nesta rodada
+HERB_BAGE_NAC = (PASTA_V5 + 'jong_bage_brasil', 'b{y}')
+HERB_FONTE = 'cartas v5 (mosaico direto)'
 HERB_V4 = (R + 'HERBACEAS/BRASIL_v4/eq_3b_brasil', 'b{y}')   # só para teste
 BAP_FL = (R + 'COLLECTION_00/BAP_ENTREGA/BAP_carbono_florestal_v1', 'agb_carbon_{y}')
 BAP_HB = (R + 'COLLECTION_00/BAP_ENTREGA/BAP_carbono_herbaceo_v1', 'agb_carbon_{y}')
 PAST = (E + 'pastagem_mosaico_brasil_lapigugpp_v1', 'b{y}')
-AGRI = (E + 'agricultura_brasil_embrapa_v1', 'b{y}')
-# v2 (só biomassa aérea, fator C 0,47) em export; trocar AGRI por esta quando a sessão da agricultura conferir
-# o asset e confirmar o nome das bandas
+# v2 (só biomassa aérea, fator C 0,47), conferida em 2026-12-11 (conferido=true, bandas b2013–b2025)
 AGRI_V2 = (E + 'agricultura_brasil_embrapa_v2', 'b{y}')
+AGRI_V1 = (E + 'agricultura_brasil_embrapa_v1', 'b{y}')  # mantida só para comparação
+AGRI = AGRI_V2
 
 C_FLOR, C_HERB, C_PAST = [3, 4, 5, 6, 49], [7, 11, 12, 29, 50, 77, 84], [15, 21]
 C_AGRI = [9, 20, 35, 39, 40, 41, 46, 47, 48, 62]
@@ -55,11 +62,32 @@ COL11 = ee.Image('projects/mapbiomas-public/assets/brazil/lulc/collection11/mapb
 
 
 def existe(p):
+    if p.startswith('cartas:'):
+        p = PASTA_V5 + p.split(':', 1)[1]          # a pasta das cartas originais
     try:
         ee.data.getAsset(p)
         return True
     except ee.EEException:
         return False
+
+
+def colecao_cartas(F):
+    """ImageCollection com uma imagem por carta: a refeita ({F}_f) onde houver, senão a original."""
+    orig = ee.ImageCollection(ee.ImageCollection(PASTA_V5 + F).distinct('carta'))
+    ref = ee.ImageCollection(ee.ImageCollection(PASTA_V5 + F + '_f').distinct('carta'))
+    return ee.ImageCollection(orig.filter(ee.Filter.inList('carta', ref.aggregate_array('carta')).Not()).merge(ref))
+
+
+_MOSAICO = {}
+
+
+def imagem_fonte(p):
+    if p.startswith('cartas:'):
+        F = p.split(':', 1)[1]
+        if F not in _MOSAICO:
+            _MOSAICO[F] = colecao_cartas(F).mosaic()
+        return _MOSAICO[F]
+    return ee.Image(p)
 
 
 def entradas(herb_teste=False):
@@ -71,7 +99,7 @@ def entradas(herb_teste=False):
 
 
 def banda(fonte, y):
-    return ee.Image(fonte[0]).select(fonte[1].format(y=y)).toFloat()
+    return imagem_fonte(fonte[0]).select(fonte[1].format(y=y)).toFloat()
 
 
 HERB_MA_PAMPA = ('jong_bage', 'jong_cd')   # regra atual × alternativa pendente de decisão do usuário (10/12)

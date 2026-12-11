@@ -1,4 +1,4 @@
-﻿"""Export encadeado da integração v1: versão-base → conferência → _ft01 (pedido do usuário, 10/12/2026).
+"""Export encadeado da integração v1: versão-base → conferência → _ft01 (pedido do usuário, 10/12/2026).
 
 Para cada variante das herbáceas da Mata Atlântica e do Pampa (herb_ma_pampa = jong_bage | jong_cd):
   1. exporta a versão-base (integ_01.montar) para integrado/<nome>;
@@ -50,7 +50,8 @@ def agora():
 
 # ---------------------------------------------------------------- log
 
-CAMPOS = ['item', 'task_id', 'via', 'lote', 'estado', 'asset', 'enviado_em', 'atualizado_em', 'erro']
+CAMPOS = ['item', 'task_id', 'via', 'lote', 'estado', 'asset', 'enviado_em', 'iniciado_em', 'atualizado_em',
+          'terminado_em', 'erro']
 
 
 def ler_log():
@@ -89,6 +90,7 @@ def props(variante, etapa, origem=None):
          'data': datetime.date.today().isoformat(), 'sha1_integ_03': sha1(),
          'script': 'mapbiomas-carbono/collection_00/integracao_v1/codigo/integ_03_exportar_encadeado.py',
          'regra': 'ATBD_INTEGRACAO.md seção 3; alternativa herb_ma_pampa na seção 5',
+         'herb_fonte': getattr(I1, 'HERB_FONTE', ''),
          'entradas': json.dumps({n: p for n, p in I1.entradas()}, ensure_ascii=False)}
     if origem:
         p['origem'] = origem
@@ -98,14 +100,23 @@ def props(variante, etapa, origem=None):
 def imagem(variante, etapa, base_asset=None):
     if etapa == 'base':
         img = I1.montar(False, variante)
-    else:
+    elif etapa == 'ft01':
         img = I2.preencher(ee.Image(base_asset))
+    else:                                    # ft02: filtro espacial sobre o _ft01 salvo
+        import integ_08_ft02_espacial as I8
+        img = I8.preencher(ee.Image(base_asset))
     agb = img.select('agb_.*').toFloat()
     fon = img.select('fonte_.*').toInt16()
     return ee.Image.cat(agb, fon).set(props(variante, etapa, base_asset))
 
 
-def enviar(img, nome, via):
+# prioridade na mbsa (0–9999, maior passa na frente; teto da política = 100). Decisão do usuário 11/12 ~00h40:
+# integração base > _ft01 > estatísticas (98) > nacionais das herbáceas e resto do Bagé (sessão da v5, abaixo de 98).
+PRIORIDADE = {'base': 100, 'ft01': 100, 'ft02': 100}   # usuário 11/12 ~12h25: 99 ficava atrás da fila global
+RM_AUTOMATICA = False   # usuário, 11/12 ~11h45: nenhuma _rm automática; o vigia só avisa a lenta
+
+
+def enviar(img, nome, via, etapa='base'):
     desc = f'WS_IPAM_CARBONO_{nome}'
     piramide = {'.default': 'mean'}
     piramide.update({f'fonte_{y}': 'mode' for y in I1.ANOS})
@@ -120,7 +131,7 @@ def enviar(img, nome, via):
             lote = sa.get_batch(name=LOTE)
         except NotFound:
             lote = sa.batch(LOTE, tags=['ipam', 'carbono', 'integracao_v1'])
-        h = sa.submit(task, batch=lote)
+        h = sa.submit(task, batch=lote, priority=PRIORIDADE.get(etapa, 100))
         return h.id, lote.id
     task.start()
     return task.id, ''
@@ -265,18 +276,142 @@ def pode_enviar(via):
         print(agora(), f'conta com {len(espera)} task(s) WS_IPAM_ na espera; envio no próximo ciclo', flush=True)
     return not espera
 
+# ---------------------------------------------------------------- redundância (_rm)
+# Pedido do usuário (11/12, via orquestradora): task em QUEUED > 45 min ou RUNNING bem acima do esperado → cópia _rm
+# pela outra via (mbsa ↔ conta), lote WS_IPAM_CARBONO_integracao_v1. A primeira que terminar vale; a outra é cancelada
+# só depois disso. Se as duas exportarem, apaga a que terminou depois (só o par exato nome × nome_rm, autorização
+# permanente de 10/12) e, se ficou a _rm, renomeia para o nome padrão. _ft01 e estatísticas leem o nome padrão.
+RM_QUEUED_MIN = 45
+RM_RUNNING_H = 6        # sem referência de duração de um nacional integrado; ~2× o que se espera (2–4 h)
+
+
+def _ts(s):
+    return datetime.datetime.fromisoformat(s) if s else None
+
+
+def atualizar_estado(r, rotulo):
+    if r['estado'] in FINAIS:
+        return
+    st = estado(r['task_id'], r['via'])
+    est, err = st if isinstance(st, tuple) else (st, '')
+    if est != r['estado']:
+        print(agora(), rotulo, r['estado'], '→', est, err, flush=True)
+        if est == 'RUNNING' and not r.get('iniciado_em'):
+            r['iniciado_em'] = agora()
+        r['estado'], r['erro'], r['atualizado_em'] = est, err, agora()
+        if est in FINAIS:
+            r['terminado_em'] = agora()
+
+
+def cancelar(r):
+    """Só ids registrados por este script (descrição WS_IPAM_CARBONO_...)."""
+    if r['via'] == 'mbsa':
+        import mbsa
+        mbsa.Client().task(r['task_id']).cancel()
+    else:
+        ee.data.cancelTask(r['task_id'])
+    print(agora(), 'cancelada (a outra versão já exportou):', r['item'], r['task_id'], flush=True)
+
+
+def precisa_rm(r):
+    # Regra do usuário (11/12 ~11h35): _rm só quando a task está RUNNING muito além do normal (máquina ruim do Google),
+    # como o trata_lentas da v5. Fila (QUEUED) NUNCA dispara cópia: só gasta fila e CPU.
+    t = datetime.datetime.now()
+    ini = _ts(r.get('iniciado_em'))
+    if r['estado'] == 'RUNNING' and ini and t - ini > datetime.timedelta(hours=RM_RUNNING_H):
+        return f'RUNNING há mais de {RM_RUNNING_H} h'
+    return None
+
+
+def acompanhar(variante, etapa, item, base, linhas):
+    """Original + eventual _rm. Devolve 'SUCCEEDED' (asset no nome padrão), 'andando' ou 'falhou'."""
+    r, rr = registro(linhas, item), registro(linhas, item + '_rm')
+    padrao, copia = DEST + item, DEST + item + '_rm'
+    if registro(linhas, item + '#redundancia'):
+        return 'SUCCEEDED' if existe(padrao) else 'falhou'
+    if r['estado'] == 'SUCCEEDED' and rr is None:
+        return 'SUCCEEDED'
+    atualizar_estado(r, item)
+    if rr is not None:
+        atualizar_estado(rr, item + '_rm')
+    gravar_log(linhas)
+    ok = [x for x in (r, rr) if x is not None and x['estado'] == 'SUCCEEDED']
+    abertas = [x for x in (r, rr) if x is not None and x['estado'] not in FINAIS]
+    if ok:
+        vale = min(ok, key=lambda x: x.get('terminado_em') or x['atualizado_em'])
+        for x in abertas:                         # só agora a outra pode ser cancelada
+            try:
+                cancelar(x)
+            except Exception as e:                # noqa: BLE001
+                print(agora(), 'erro ao cancelar', x['item'], e, flush=True)
+        if abertas:
+            return 'andando'                      # espera a cancelada fechar antes de mexer nos assets
+        if rr is None:
+            return 'SUCCEEDED'
+        acoes = []
+        if len(ok) == 2:                          # as duas exportaram: apaga a que terminou depois (par exato)
+            apagar = copia if vale is r else padrao
+            assert {apagar, vale['asset']} == {padrao, copia}
+            if existe(apagar):
+                ee.data.deleteAsset(apagar)
+                acoes.append(f'apagada a duplicata que terminou depois: {apagar}')
+        if vale is rr and existe(copia) and not existe(padrao):
+            ee.data.renameAsset(copia, padrao)
+            acoes.append(f'renomeada {copia} → {padrao}')
+        if not existe(padrao):
+            print(agora(), 'ATENÇÃO: nome padrão ausente depois da redundância', padrao, flush=True)
+            return 'andando'
+        r['estado'] = 'SUCCEEDED'
+        linhas.append(dict(item=item + '#redundancia', estado='OK', asset=padrao, atualizado_em=agora(),
+                           erro=f"valeu {vale['item']} ({vale['via']}); " + '; '.join(acoes)))
+        gravar_log(linhas)
+        print(agora(), 'redundância resolvida:', item, '; '.join(acoes) or 'nada a apagar', flush=True)
+        return 'SUCCEEDED'
+    if abertas:
+        if rr is None:
+            motivo = precisa_rm(r)
+            if motivo and not RM_AUTOMATICA:
+                print(agora(), 'LENTA (candidata a _rm, não enviada sem OK):', item, '—', motivo, flush=True)
+            elif motivo:
+                via_rm = 'mbsa'                   # redundância sempre pela mbsa (skill mbsa-exports; trata_lentas)
+                try:
+                    img = imagem(variante, etapa, DEST + base if base else None)   # base = asset de origem
+                    tid, lote = enviar(img, item + '_rm', via_rm, etapa)
+                    linhas.append(dict(item=item + '_rm', task_id=tid, via=via_rm, lote=lote, estado='QUEUED',
+                                       asset=copia, enviado_em=agora(), atualizado_em=agora(), erro=f'redundância: {motivo}'))
+                    gravar_log(linhas)
+                    print(agora(), 'ENVIADA _rm', item, tid, via_rm, '—', motivo, flush=True)
+                except Exception as e:            # noqa: BLE001  ex.: pool da mbsa sem escrita no destino
+                    print(agora(), 'não consegui enviar a _rm de', item, ':', e, flush=True)
+        return 'andando'
+    return 'falhou'                               # todas terminaram sem sucesso
+
+
 def cadeia(variante, nome, via, linhas):
     """Avança a cadeia de uma variante um passo. Devolve 'fim', 'falhou' ou 'andando'."""
-    base, ft = nome, nome + '_ft01'
-    for etapa, item in (('base', base), ('ft01', ft)):
+    # base → _ft01 (lê a base salva) → _ft02 (lê o _ft01 salvo; OK do usuário 11/12 ~00h50). Cada etapa só sai depois
+    # que a anterior exportou e passou na conferência. As estatísticas do explorador correm em paralelo (35_...py).
+    ft1, ft2 = nome + '_ft01', nome + '_ft02'
+    etapas = (('base', nome, None), ('ft01', ft1, nome), ('ft02', ft2, ft1))
+    for etapa, item, origem in etapas:
         r = registro(linhas, item)
         if r is None:
-            if etapa == 'ft01':
-                ok, erros, rel = conferir_com_retentativa(DEST + base)
-                imprimir_conferencia(DEST + base, ok, erros, rel)
-                if not ok:
-                    linhas.append(dict(item=item, estado='NAO_DISPARADO', asset=DEST + ft, atualizado_em=agora(),
-                                       erro='conferência da base falhou: ' + '; '.join(erros)))
+            if origem:
+                c = registro(linhas, origem + '#conferido')
+                if c is None:
+                    ok, erros, rel = conferir_com_retentativa(DEST + origem)
+                    imprimir_conferencia(DEST + origem, ok, erros, rel)
+                    # cobertura baixa antes de um filtro é o que o filtro existe para corrigir: só avisa.
+                    # Bandas, tipo, negativo e valor absurdo continuam barrando.
+                    trava = [e for e in erros if not e.startswith('cobertura')]
+                    c = dict(item=origem + '#conferido', estado='FALHOU' if trava else 'OK', asset=DEST + origem,
+                             atualizado_em=agora(), erro='; '.join(trava) + ('' if trava else
+                                                                              ('aviso: ' + '; '.join(erros) if erros else '')))
+                    linhas.append(c)
+                    gravar_log(linhas)
+                if c['estado'] != 'OK':
+                    linhas.append(dict(item=item, estado='NAO_DISPARADO', asset=DEST + item, atualizado_em=agora(),
+                                       erro=f'conferência de {origem} falhou: ' + (c.get('erro') or '')))
                     gravar_log(linhas)
                     return 'falhou'
             if existe(DEST + item):
@@ -284,33 +419,32 @@ def cadeia(variante, nome, via, linhas):
                                    erro='asset já existia; não reenviado'))
                 gravar_log(linhas)
                 continue
-            if not pode_enviar(via):
+            v = via
+            if via == 'auto':    # conta Wallace e mbsa em paralelo: a conta se estiver livre, senão a mbsa
+                conta_ocupada = any(l.get('via') == 'conta' and l['estado'] not in FINAIS | {'NAO_DISPARADO', 'OK', 'FALHOU'}
+                                    for l in linhas)
+                v = 'mbsa' if conta_ocupada or not pode_enviar('conta') else 'conta'
+            elif not pode_enviar(via):
                 return 'andando'
-            img = imagem(variante, etapa, DEST + base if etapa == 'ft01' else None)
-            tid, lote = enviar(img, item, via)
-            print(agora(), 'ENVIADO', item, tid, via)
-            linhas.append(dict(item=item, task_id=tid, via=via, lote=lote, estado='QUEUED', asset=DEST + item,
+            img = imagem(variante, etapa, DEST + origem if origem else None)
+            tid, lote = enviar(img, item, v, etapa)
+            print(agora(), 'ENVIADO', item, tid, v)
+            linhas.append(dict(item=item, task_id=tid, via=v, lote=lote, estado='QUEUED', asset=DEST + item,
                                enviado_em=agora(), atualizado_em=agora(), erro=''))
             gravar_log(linhas)
             return 'andando'
         if r['estado'] == 'NAO_DISPARADO':
             return 'falhou'
-        if r['estado'] not in FINAIS:
-            st = estado(r['task_id'], r['via'])
-            est, err = st if isinstance(st, tuple) else (st, '')
-            if est != r['estado']:
-                print(agora(), item, r['estado'], '→', est, err)
-                r['estado'], r['erro'], r['atualizado_em'] = est, err, agora()
-                gravar_log(linhas)
-            if est not in FINAIS:
-                return 'andando'
-        if r['estado'] != 'SUCCEEDED':
+        res = acompanhar(variante, etapa, item, origem, linhas)
+        if res == 'andando':
+            return 'andando'
+        if res != 'SUCCEEDED':
             print(agora(), 'PAROU', item, r['estado'], r['erro'])
             return 'falhou'
-    if not registro(linhas, ft + '#conferido'):
-        ok, erros, rel = conferir_com_retentativa(DEST + ft)
-        imprimir_conferencia(DEST + ft, ok, erros, rel)
-        linhas.append(dict(item=ft + '#conferido', estado='OK' if ok else 'FALHOU', asset=DEST + ft,
+    if not registro(linhas, ft2 + '#conferido'):
+        ok, erros, rel = conferir_com_retentativa(DEST + ft2)
+        imprimir_conferencia(DEST + ft2, ok, erros, rel)
+        linhas.append(dict(item=ft2 + '#conferido', estado='OK' if ok else 'FALHOU', asset=DEST + ft2,
                            atualizado_em=agora(), erro='; '.join(erros)))
         gravar_log(linhas)
     return 'fim'
