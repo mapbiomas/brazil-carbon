@@ -1,277 +1,277 @@
-﻿# ATBD: integração do carbono acima do solo (MapBiomas Carbono, Coleção 0, v1)
+﻿# ATBD: integration of aboveground carbon (MapBiomas Carbon, Collection 0, v1)
 
-Rascunho de 10/12/2026. Este documento cobre só a **integração**. Os métodos de cada insumo ficam nos ATBDs
-dos GTs e das equipes; o das herbáceas está em `../herbacias_recalibracao/herbaceas_eliana_recal/`.
+Draft of 10/12/2026. This document covers only the **integration**. The methods of each input are in the ATBDs
+of the working groups (GTs) and teams; the herbaceous one is in `herbaceous_validation/` and `PLANO_V5_HERBACEAS.md`.
 
 ---
 
-## 1. Produto
+## 1. Product
 
-| Item | Valor |
+| Item | Value |
 |---|---|
-| Variável | carbono na biomassa viva acima do solo (AGC) |
-| Unidade | t C/ha (= Mg C/ha) |
-| Período | 2013 a 2025, uma banda por ano |
-| Grade | a da Coleção 11 do MapBiomas (EPSG:4326, cerca de 30 m) |
-| Tipo | float32 (`agb_YYYY`) + código da fonte em uint8 (`fonte_YYYY`) |
-| Versões | `carbono_agb_integrado_beta_v1_0` (sem filtro) e `_ft01`, `_ft02`, … (cada filtro sobre o anterior) |
+| Variable | carbon in live aboveground biomass (AGC) |
+| Unit | t C/ha (= Mg C/ha) |
+| Period | 2013 to 2025, one band per year |
+| Grid | MapBiomas Collection 11 grid (EPSG:4326, about 30 m) |
+| Type | float32 (`agb_YYYY`) + source code in uint8 (`fonte_YYYY`) |
+| Versions | `carbono_agb_integrado_beta_v1_0` (no filter) and `_ft01`, `_ft02`, … (each filter on top of the previous one) |
 
-A ideia central: **não há um modelo único de carbono.** Em cada pixel e ano, a classe de cobertura da Col. 11 e o
-bioma IBGE escolhem a entrega da equipe que mapeou aquele tema. O mapa integrado é um mosaico de fontes
-especializadas, com a origem de cada pixel registrada na banda `fonte_YYYY`.
+The central idea: **there is no single carbon model.** In each pixel and year, the Col. 11 cover class and the
+IBGE biome select the delivery of the team that mapped that theme. The integrated map is a mosaic of specialized
+sources, with the origin of each pixel recorded in the `fonte_YYYY` band.
 
-## 2. Insumos
+## 2. Inputs
 
-Todos ficam congelados em `public_final_assets/entregas/` e `auxiliares/` antes da rodada final. Todos estão em
-float32 e t C/ha. Os caminhos abaixo são relativos a `projects/mapbiomas-brazil/assets/CARBON/MAPPING/`.
+All are frozen in `public_final_assets/entregas/` and `auxiliares/` before the final run. All are in
+float32 and t C/ha. The paths below are relative to `projects/mapbiomas-brazil/assets/CARBON/MAPPING/`.
 
-| Tema | Fonte | Asset de origem | Transformação na integração |
+| Theme | Source | Origin asset | Transformation in the integration |
 |---|---|---|---|
-| Floresta, Amazônia | GT Amazônia (EBA, RF sd_arvores v1, interpolação temporal) | `public_final_assets/entregas_pre_integracao/amazonia_carbono_eba_sdarv_v1_interp` | nenhuma (já AGB × 0,47) |
-| Floresta, Cerrado | GT Cerrado (IFN, RF sd_arvores v1) | `public_final_assets/entregas_pre_integracao/cerrado_carbono_ifn_sdarv_v1` | nenhuma (já AGB × 0,47) |
-| Floresta, Caatinga | GT Caatinga (IFN, px30, ajustado) | `COLLECTION_00/CAATINGA_FOREST/SAMPLES/AGB_ifn_px30_ajustado` | AGB (Mg/ha × 100, int32) ÷ 100 × 0,47; mosaico das 49 bacias por ano |
-| Floresta, Mata Atlântica | GT Mata Atlântica (IFN v3, v3 com a costa preenchida) | `COLLECTION_00/MATAATLANTICA_FOREST/GENERAL/IFN030m_MA_v3_carbono` | nenhuma (já × 0,47) |
-| Floresta, Pampa | GT Pampa (IFN v3, v3 com a costa preenchida) | `COLLECTION_00/PAMPA_FOREST/GENERAL/IFN030m_PAMPA_v3_carbono` | nenhuma (já × 0,47) |
-| Herbáceas, Amazônia, Cerrado e Caatinga | Jong (Carbon Data), degrau 2 da escada | `HERBACEAS/BRASIL_v5/jong_cd` (a produzir) | nenhuma (0,47) |
-| Herbáceas, Mata Atlântica e Pampa | Jong (Bagé), degrau 1 da escada | `HERBACEAS/BRASIL_v5/jong_bage` (a produzir) | nenhuma (0,47) |
-| BAP (Pantanal e planalto), nativas | equipe do Pantanal | `COLLECTION_00/BAP_ENTREGA/BAP_carbono_florestal_v1` + `BAP_carbono_herbaceo_v1` | soma dos dois no pixel |
-| Pastagem (15) e mosaico de usos (21) | LAPIG, recalculado do uGPP do GPW | `public_final_assets/entregas/pastagem_mosaico_brasil_lapigugpp_v1` | já em t C/ha (ver 4.2) |
-| Agricultura | Embrapa | `public_final_assets/entregas/agricultura_brasil_embrapa_v1` | double → float32, sem mudar valores |
-| Limite dos biomas | IBGE 2026 | `public_final_assets/auxiliares/biomas_ibge_2026` | — |
-| Limite da BAP | Bacia do Alto Paraguai (FEATURE_ID 3 = Pantanal + Planalto) | `public_final_assets/auxiliares/bap_pantanal_planalto` | — |
-| Cobertura | MapBiomas Col. 11 v3 | `projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_coverage_v3` | a classe 13 já vem como 77 |
+| Forest, Amazon | Amazon GT (EBA, RF sd_arvores v1, temporal interpolation) | `public_final_assets/entregas_pre_integracao/amazonia_carbono_eba_sdarv_v1_interp` | none (already AGB × 0.47) |
+| Forest, Cerrado | Cerrado GT (IFN, RF sd_arvores v1) | `public_final_assets/entregas_pre_integracao/cerrado_carbono_ifn_sdarv_v1` | none (already AGB × 0.47) |
+| Forest, Caatinga | Caatinga GT (IFN, px30, adjusted) | `COLLECTION_00/CAATINGA_FOREST/SAMPLES/AGB_ifn_px30_ajustado` | AGB (Mg/ha × 100, int32) ÷ 100 × 0.47; mosaic of the 49 basins per year |
+| Forest, Atlantic Forest | Atlantic Forest GT (IFN v3, v3 with the coast filled) | `COLLECTION_00/MATAATLANTICA_FOREST/GENERAL/IFN030m_MA_v3_carbono` | none (already × 0.47) |
+| Forest, Pampa | Pampa GT (IFN v3, v3 with the coast filled) | `COLLECTION_00/PAMPA_FOREST/GENERAL/IFN030m_PAMPA_v3_carbono` | none (already × 0.47) |
+| Herbaceous, Amazon, Cerrado and Caatinga | Jong (Carbon Data), step 2 of the ladder | `HERBACEAS/BRASIL_v5/jong_cd` (to be produced) | none (0.47) |
+| Herbaceous, Atlantic Forest and Pampa | Jong (Bagé), step 1 of the ladder | `HERBACEAS/BRASIL_v5/jong_bage` (to be produced) | none (0.47) |
+| BAP (Pantanal and plateau), native classes | Pantanal team | `COLLECTION_00/BAP_ENTREGA/BAP_carbono_florestal_v1` + `BAP_carbono_herbaceo_v1` | sum of both at the pixel |
+| Pasture (15) and mosaic of uses (21) | LAPIG, recomputed from GPW uGPP | `public_final_assets/entregas/pastagem_mosaico_brasil_lapigugpp_v1` | already in t C/ha (see 4.2) |
+| Agriculture | Embrapa | `public_final_assets/entregas/agricultura_brasil_embrapa_v1` | double → float32, values unchanged |
+| Biome boundaries | IBGE 2026 | `public_final_assets/auxiliares/biomas_ibge_2026` | — |
+| BAP boundary | Upper Paraguay Basin (FEATURE_ID 3 = Pantanal + Plateau) | `public_final_assets/auxiliares/bap_pantanal_planalto` | — |
+| Land cover | MapBiomas Col. 11 v3 | `projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_coverage_v3` | class 13 already comes as 77 |
 
-## 3. Regra de integração
+## 3. Integration rule
 
-### 3.1 Classe → fonte
+### 3.1 Class → source
 
-| Grupo | Classes da Col. 11 | Fonte |
+| Group | Col. 11 classes | Source |
 |---|---|---|
-| Floresta | 3 floresta, 4 savana, 5 mangue, 6 floresta alagável, 49 restinga arbórea | GT do bioma |
-| Herbácea nativa | 7 savana alagada, 11 campo alagado, 12 campestre, 29 afloramento, 50 restinga herbácea, 77 herbáceo-arbustiva, 84 marisma | Jong (CD) em Amazônia, Cerrado e Caatinga; Jong (Bagé) em Mata Atlântica e Pampa |
-| Pastagem e mosaico | 15, 21 | LAPIG / uGPP |
-| Agricultura | 9, 20, 35, 39, 40, 41, 46, 47, 48, 62 | Embrapa |
-| Sem vegetação | 23, 24, 25, 30, 31, 32, 33, 75 | 0 |
+| Forest | 3 forest, 4 savanna, 5 mangrove, 6 floodable forest, 49 wooded sandbank vegetation (restinga) | biome GT |
+| Native herbaceous | 7 flooded savanna, 11 wetland, 12 grassland, 29 rocky outcrop, 50 herbaceous sandbank vegetation, 77 herbaceous-shrubby, 84 salt marsh | Jong (CD) in the Amazon, Cerrado and Caatinga; Jong (Bagé) in the Atlantic Forest and Pampa |
+| Pasture and mosaic | 15, 21 | LAPIG / uGPP |
+| Agriculture | 9, 20, 35, 39, 40, 41, 46, 47, 48, 62 | Embrapa |
+| No vegetation | 23, 24, 25, 30, 31, 32, 33, 75 | 0 |
 
-- A **savana (4)** e o **mangue (5)** contam como floresta.
-- O **afloramento (29)** recebe o valor herbáceo. Ele deixou de ser zerado em 10/12/2026.
+- **Savanna (4)** and **mangrove (5)** count as forest.
+- **Rocky outcrop (29)** receives the herbaceous value. It stopped being zeroed on 10/12/2026.
 
-**Figura síntese:** `figuras/slide_integracao_2020.png` (`codigo/integ_06_slide_sintese.py`): o carbono acima do solo do Brasil
-(grosseiro, 0,04°) com o limite dos biomas do IBGE, a vista explodida de uma área no sul de MT (um grupo de cobertura
-por camada) e os cinco grupos com as classes do MapBiomas de cada um.
+**Summary figure:** `figuras/slide_integracao_2020.png` (`../mapping/integration/integ_06_slide_sintese.py`): aboveground carbon of Brazil
+(coarse, 0.04°) with the IBGE biome boundaries, the exploded view of an area in southern Mato Grosso (one cover group
+per layer) and the five groups with the MapBiomas classes of each.
 
-**Figura (vista explodida, estática):** `figuras/camadas_<janela>_2020.png`, gerada por `codigo/integ_05_camadas_explodidas.py`.
-A animação (`.gif`) é só para apresentação; não entra no ATBD.
-O mapa integrado se abre em camadas, uma por fonte: cada camada só tem valor onde a regra escolhe aquela fonte, e a
-soma das camadas é o integrado. Janelas: borda da BAP no Cerrado (MT), Campos Gerais (PR) e Novo Progresso (PA).
-A versão em painéis lado a lado é `figuras/algebra_*.png` (`integ_04`). Até a v5, as herbáceas aparecem com o Jong (CD) v4.
+**Figure (exploded view, static):** `figuras/camadas_<window>_2020.png`, produced by `../mapping/integration/integ_05_camadas_explodidas.py`.
+The animation (`.gif`) is for presentations only; it is not part of the ATBD.
+The integrated map opens into layers, one per source: each layer only has a value where the rule chooses that source, and the
+sum of the layers is the integrated map. Windows: edge of the BAP in the Cerrado (MT), Campos Gerais (PR) and Novo Progresso (PA).
+The side-by-side panel version is `figuras/algebra_*.png` (`integ_04`). Until v5, the herbaceous layer appears with Jong (CD) v4.
 
-### 3.2 Bacia do Alto Paraguai
+### 3.2 Upper Paraguay Basin
 
-Dentro do limite da BAP, **e só nas classes nativas** (floresta e herbácea), vale a entrega da equipe do Pantanal,
-em qualquer bioma: Pantanal com 150 mil km², Cerrado com 178 mil km² e Amazônia com 35 mil km². O valor do pixel é a soma
-do florestal com o herbáceo da BAP. As classes antrópicas dentro da BAP seguem a regra nacional.
+Inside the BAP boundary, **and only for native classes** (forest and herbaceous), the Pantanal team's delivery applies,
+in any biome: Pantanal with 150 thousand km², Cerrado with 178 thousand km² and Amazon with 35 thousand km². The pixel value is the sum
+of the BAP forest and herbaceous layers. Anthropic classes inside the BAP follow the national rule.
 
-Onde a BAP não tem valor numa classe nativa, o pixel fica sem dado na versão-base. **Não há fallback para o GT do
-bioma.** Em 2020, numa grade de pontos só dentro da BAP, 99% dos pixels nativos do planalto e 100% dos do Pantanal
-têm valor.
+Where the BAP has no value for a native class, the pixel has no data in the base version. **There is no fallback to the biome
+GT.** In 2020, on a point grid only inside the BAP, 99% of the native pixels on the plateau and 100% of those in the Pantanal
+have a value.
 
-### 3.3 Ordem e precedência
+### 3.3 Order and precedence
 
-Cada pixel cai em exatamente um grupo, pela classe, e numa fonte, pelo bioma e pela BAP. Não há cadeia de fontes
-reserva: onde a fonte escolhida não tem valor, o pixel fica sem dado e o código `fonte_YYYY` = 0. É uma decisão de
-desenho, para que cada pixel tenha uma única origem rastreável.
+Each pixel falls into exactly one group, by class, and one source, by biome and BAP. There is no chain of backup
+sources: where the chosen source has no value, the pixel has no data and the `fonte_YYYY` code = 0. It is a design
+decision, so that each pixel has a single traceable origin.
 
-## 4. Conversões e padronização
+## 4. Conversions and standardization
 
-### 4.1 Fator de carbono
+### 4.1 Carbon factor
 
-**C = 0,47 × biomassa seca**, para todas as fontes, inclusive as herbáceas. A Eliana usa 0,5 no script original; a integração
-padroniza em 0,47.
+**C = 0.47 × dry biomass**, for all sources, including herbaceous. Eliana uses 0.5 in the original script; the integration
+standardizes on 0.47.
 
-### 4.2 Pastagem e mosaico a partir do uGPP
+### 4.2 Pasture and mosaic from uGPP
 
-O asset do LAPIG (`LAND-COVER/COLLECTION-11/PASTURE/classification-carbon-stock`, v4) cobre 100% da classe 15, mas
-tem **0% de cobertura na classe 21 em todos os biomas** (conferido em 30 m, cerca de 35 mil pontos × ano, 2013–2025): ele está mascarado exatamente na classe 15 da Col. 11. A fórmula do LAPIG foi reconstruída e aplicada ao uGPP do Global Pasture Watch
-(`projects/global-pasture-watch/assets/ggpp-30m/v1-1/ugpp_m`, banda `gc_m2`, gC/m²/ano, 2000–2025):
+The LAPIG asset (`LAND-COVER/COLLECTION-11/PASTURE/classification-carbon-stock`, v4) covers 100% of class 15, but
+has **0% coverage of class 21 in every biome** (checked at 30 m, about 35 thousand points × year, 2013–2025): it is masked exactly to Col. 11 class 15. The LAPIG formula was rebuilt and applied to the Global Pasture Watch uGPP
+(`projects/global-pasture-watch/assets/ggpp-30m/v1-1/ugpp_m`, band `gc_m2`, gC/m²/year, 2000–2025):
 
 ```
-ANPP_C (t C/ha)       = 0,00495 × uGPP
-C aéreo (t C/ha)      = 0,35 × ANPP_C  =  0,0017325 × uGPP
+ANPP_C (t C/ha)            = 0.00495 × uGPP
+aboveground C (t C/ha)     = 0.35 × ANPP_C  =  0.0017325 × uGPP
 ```
 
-- A constante 0,00495 é a razão observada entre a banda `anpp_c` do LAPIG e o uGPP. O asset declara os parâmetros de
-  origem (LUE 0,5, fração C 0,43, partição para raízes 0,45, conversão de MS 2,3), mas a composição exata deles não foi
-  reconstituída. O fator 0,35 é o `tau_ab` (estoque aéreo / ANPP).
-- O uGPP é lido pelo vizinho mais próximo; com bilinear, a concordância com o LAPIG cai para 39% dos pixels.
-- Máscara por ano: classe 15 ou 21 da Col. 11 naquele ano, dentro dos biomas IBGE 2026. Sem escala (o LAPIG grava uint16 × 0,01).
-- Script: `../02_codigo/ugpp_02_export_pastagem_mosaico.py` (sha1 `a498904b…`).
-- **Conferência pós-export** (`../03_saidas/ugpp_03_conferencia_LEIAME.md`), cerca de 35 mil pontos × ano:
-  - classe 15: razão export/LAPIG entre 0,998 e 1,002 por bioma e entre 0,997 e 1,006 por ano;
-  - classe 21, média em t C/ha: Amazônia 3,17; Caatinga 1,43; Cerrado 2,17; Mata Atlântica 2,47; Pampa 2,04; Pantanal 2,22;
-  - 8 pontos sem valor (0,02%), por lacunas do próprio uGPP.
-- **Conferência** em 2.970 pixels da classe 15, em 2013, 2020 e 2025 e em 5 biomas: o k mediano fica entre 0,0017296 e 0,0017318,
-  e o erro do total fica abaixo de 0,9%.
-- Na grade nativa do LAPIG, 100% dos pixels batem dentro do arredondamento de 0,01, com erro médio de 0,11%.
-- A grade do LAPIG está deslocada 0,8 px em relação à da Col. 11. Por isso, por pixel, o export difere cerca de 3% do LAPIG, e os
-  totais diferem menos de 1%.
+- The constant 0.00495 is the observed ratio between LAPIG's `anpp_c` band and uGPP. The asset declares the source
+  parameters (LUE 0.5, C fraction 0.43, root partition 0.45, DM conversion 2.3), but their exact composition was not
+  reconstructed. The factor 0.35 is `tau_ab` (aboveground stock / ANPP).
+- uGPP is read by nearest neighbour; with bilinear, agreement with LAPIG drops to 39% of the pixels.
+- Mask per year: class 15 or 21 of Col. 11 in that year, inside the IBGE 2026 biomes. No scaling (LAPIG stores uint16 × 0.01).
+- Script: `../mapping/pasture_mosaic_ugpp/ugpp_02_export_pastagem_mosaico.py` (sha1 `a498904b…`).
+- **Post-export check** (`03_saidas/ugpp_03_conferencia_LEIAME.md`), about 35 thousand points × year:
+  - class 15: export/LAPIG ratio between 0.998 and 1.002 by biome and between 0.997 and 1.006 by year;
+  - class 21, mean in t C/ha: Amazon 3.17; Caatinga 1.43; Cerrado 2.17; Atlantic Forest 2.47; Pampa 2.04; Pantanal 2.22;
+  - 8 points without a value (0.02%), due to gaps in uGPP itself.
+- **Check** on 2,970 class 15 pixels, in 2013, 2020 and 2025 and in 5 biomes: the median k is between 0.0017296 and 0.0017318,
+  and the error in the total is below 0.9%.
+- On LAPIG's native grid, 100% of the pixels match within the 0.01 rounding, with a mean error of 0.11%.
+- LAPIG's grid is shifted 0.8 px relative to Col. 11. Because of that, per pixel the export differs by about 3% from LAPIG, and the
+  totals differ by less than 1%.
 
-### 4.3 Formato
+### 4.3 Format
 
-- Toda entrada e saída é float32 ou inteiro escalado, **nunca double**. A agricultura veio em double e foi convertida.
-- Bandas renomeadas para `b2013`–`b2025`.
-- Propriedades obrigatórias em cada entrega: `origem`, `responsavel`, `data_copia`, `script`, `sha1`, `transformacao`,
+- Every input and output is float32 or scaled integer, **never double**. Agriculture came in double and was converted.
+- Bands renamed to `b2013`–`b2025`.
+- Mandatory properties in each delivery: `origem`, `responsavel`, `data_copia`, `script`, `sha1`, `transformacao`,
   `unidade`.
 
-## 5. Versões e filtros
+## 5. Versions and filters
 
-| Versão | O que faz |
+| Version | What it does |
 |---|---|
-| `beta_v1_0` (nome-base) | aplica a regra da seção 3, sem preencher nada |
-| `beta_v1_0_ft01` | **gapfill temporal:** o pixel sem valor num ano herda o valor do ano anterior mais próximo com valor; se não houver, o do próximo ano com valor. A banda `fonte_YYYY` marca o preenchimento (código + 200 = herdou do passado, + 300 = herdou do futuro) |
-| `_ft02`, … | filtros seguintes, cada um sobre o anterior (o `_ft02` espacial é proposta) |
+| `beta_v1_0` (base name) | applies the rule in section 3, without filling anything |
+| `beta_v1_0_ft01` | **temporal gap filling:** a pixel without a value in a year inherits the value of the nearest previous year with a value; if there is none, that of the next year with a value. The `fonte_YYYY` band flags the fill (code + 200 = inherited from the past, + 300 = inherited from the future) |
+| `_ft02`, … | following filters, each on top of the previous one (the spatial `_ft02` is a proposal) |
 
-- **O gapfill só herda dentro do mesmo grupo de classe** (floresta, herbácea, pastagem e mosaico, agricultura, sem vegetação), decisão do usuário em 10/12/2026. O pixel procura o ano mais próximo **em que estava no mesmo grupo e tinha valor**: primeiro no passado, depois no futuro. Assim, o carbono de floresta não passa para a pastagem no ano do desmatamento. Se o pixel nunca teve valor naquele grupo, fica sem dado.
-- **O `_ft01` não resolve buraco espacial:** um pixel que a fonte nunca cobriu, em nenhum ano, continua sem dado.
+- **Gap filling only inherits within the same class group** (forest, herbaceous, pasture and mosaic, agriculture, no vegetation), a user decision on 10/12/2026. The pixel looks for the nearest year **in which it was in the same group and had a value**: first in the past, then in the future. This way, forest carbon is not passed to pasture in the year of deforestation. If the pixel never had a value in that group, it stays without data.
+- **`_ft01` does not fix spatial gaps:** a pixel that the source never covered, in any year, remains without data.
 
-**Alternativa nas herbáceas da Mata Atlântica e do Pampa (PENDENTE DE DECISÃO, pedido do usuário em 10/12/2026).**
-Saem duas versões-base, idênticas em tudo menos nas herbáceas (classes 7, 11, 12, 29, 50, 77, 84) desses dois biomas,
-fora da BAP:
+**Alternative for the Atlantic Forest and Pampa herbaceous layer (DECISION PENDING, user request on 10/12/2026).**
+Two base versions are produced, identical in everything except the herbaceous layer (classes 7, 11, 12, 29, 50, 77, 84) of those two biomes,
+outside the BAP:
 
-| Propriedade `herb_ma_pampa` | Herbáceas da Mata Atlântica e do Pampa | Código em `fonte_YYYY` |
+| Property `herb_ma_pampa` | Atlantic Forest and Pampa herbaceous | Code in `fonte_YYYY` |
 |---|---|---|
-| `jong_bage` | Jong (Bagé) v5, que é a regra da seção 3 | 21 |
-| `jong_cd` | Jong (CD) v5, o mesmo modelo da Amazônia, do Cerrado e da Caatinga | 20 |
+| `jong_bage` | Jong (Bagé) v5, which is the rule in section 3 | 21 |
+| `jong_cd` | Jong (CD) v5, the same model as in the Amazon, Cerrado and Caatinga | 20 |
 
-Cada uma tem o seu `_ft01`. Nomes (decididos pelo usuário em 10/12/2026): `carbono_agb_integrado_beta_v1_0` para a
-regra atual (Jong Bagé) e `carbono_agb_integrado_beta_v1_0_alt_jongcd` para a alternativa, cada um com `_ft01`.
-O export é encadeado (`integ_03_exportar_encadeado.py`): base → conferência do asset salvo (26 bandas, tipos, sem
-negativo nem valor > 1000 t C/ha, cobertura por bioma × grupo em amostra de 30 m ≥ 90%) → `_ft01` lido do asset salvo;
-se a conferência falha, o `_ft01` não sai. Para apoiar a decisão,
-a conferência compara as duas lado a lado: Σ t C por bioma × ano, na Mata Atlântica e no Pampa, com a diferença em %.
-A validação da v4 (só contexto, a v5 ainda não foi validada) deu MAD menor para o Jong (CD) em todos os biomas:
+Each one has its own `_ft01`. Names (decided by the user on 10/12/2026): `carbono_agb_integrado_beta_v1_0` for the
+current rule (Jong Bagé) and `carbono_agb_integrado_beta_v1_0_alt_jongcd` for the alternative, each with `_ft01`.
+The export is chained (`integ_03_exportar_encadeado.py`): base → check of the saved asset (26 bands, types, no
+negatives or values > 1000 t C/ha, coverage by biome × group on a 30 m sample ≥ 90%) → `_ft01` read from the saved asset;
+if the check fails, `_ft01` is not produced. To support the decision,
+the check compares the two side by side: Σ t C by biome × year, in the Atlantic Forest and Pampa, with the difference in %.
+The v4 validation (context only, v5 has not been validated yet) gave a lower MAD for Jong (CD) in every biome:
 
-| Bioma | MAD do Jong (CD) | MAD do Jong (Bagé) | Observação |
+| Biome | Jong (CD) MAD | Jong (Bagé) MAD | Note |
 |---|---|---|---|
-| Pampa | 0,27 | 0,39 | |
-| Mata Atlântica | 4,31 | 5,25 | só 14 pontos, de um único grupo |
+| Pampa | 0.27 | 0.39 | |
+| Atlantic Forest | 4.31 | 5.25 | only 14 points, from a single group |
 
-No código, a escolha é o argumento `herb_ma_pampa` de `montar()`/`montar_ano()` (`integ_01`), e o `_ft01` copia a
-propriedade.
+In the code, the choice is the `herb_ma_pampa` argument of `montar()`/`montar_ano()` (`integ_01`), and `_ft01` copies the
+property.
 
-### 5.1 Códigos de `fonte_YYYY`
+### 5.1 `fonte_YYYY` codes
 
-| Código | Fonte |
+| Code | Source |
 |---|---|
-| 0 | sem dado |
-| 1, 2, 3, 4, 5 | floresta: GT Amazônia, Cerrado, Caatinga, Mata Atlântica, Pampa |
-| 10 | BAP (equipe do Pantanal) |
-| 20 | herbácea Jong (Carbon Data) |
-| 21 | herbácea Jong (Bagé) |
-| 30 | pastagem e mosaico LAPIG / uGPP |
-| 40 | agricultura Embrapa |
-| 90 | sem vegetação, valor 0 de propósito |
-| +200 / +300 | preenchido pelo `_ft01` a partir do passado / do futuro |
-| +400 | preenchido pelo `_ft02` com os vizinhos da mesma classe (PROPOSTA); o resto é o código da fonte dominante dos vizinhos |
+| 0 | no data |
+| 1, 2, 3, 4, 5 | forest: Amazon, Cerrado, Caatinga, Atlantic Forest, Pampa GT |
+| 10 | BAP (Pantanal team) |
+| 20 | herbaceous Jong (Carbon Data) |
+| 21 | herbaceous Jong (Bagé) |
+| 30 | pasture and mosaic LAPIG / uGPP |
+| 40 | agriculture Embrapa |
+| 90 | no vegetation, value 0 on purpose |
+| +200 / +300 | filled by `_ft01` from the past / from the future |
+| +400 | filled by `_ft02` with neighbours of the same class (PROPOSAL); the remainder is the code of the neighbours' dominant source |
 
-### 5.2 Filtros pós-integração
+### 5.2 Post-integration filters
 
-**Ordem:** versão-base → `_ft01` (no tempo) → `_ft02` (no espaço, **PROPOSTA**: não aprovada nem encadeada no
-export). Cada filtro lê o anterior. Nenhum filtro altera um valor existente: os dois só preenchem pixels sem valor numa
-classe que deveria ter carbono (floresta, herbácea, pastagem e mosaico, agricultura). As classes "sem vegetação" já
-saem com 0 da base.
+**Order:** base version → `_ft01` (in time) → `_ft02` (in space, **PROPOSAL**: neither approved nor chained in the
+export). Each filter reads the previous one. No filter changes an existing value: both only fill pixels without a value in a
+class that should have carbon (forest, herbaceous, pasture and mosaic, agriculture). "No vegetation" classes already
+come out of the base with 0.
 
-Figuras: `figuras/slide_filtros.png` (esquema dos dois filtros) e `figuras/exemplo_ft02_2020.png` (exemplo real nos
-mangues de Paranaguá e do Jaguaribe).
+Figures: `figuras/slide_filtros.png` (diagram of the two filters) and `figuras/exemplo_ft02_2020.png` (real example in
+the mangroves of Paranaguá and Jaguaribe).
 
-**`_ft01`, no tempo** (`integ_02_ft01_gapfill.py`). O pixel sem valor num ano procura o ano mais próximo em que estava
-**no mesmo grupo de classe** e tinha valor: primeiro no passado, depois no futuro. Uma floresta que virou pastagem não
-herda o carbono da floresta: procura valor de pastagem nos anos seguintes. Marca: fonte + 200 (passado) ou + 300
-(futuro).
+**`_ft01`, in time** (`integ_02_ft01_gapfill.py`). A pixel without a value in a year looks for the nearest year in which it was
+**in the same class group** and had a value: first in the past, then in the future. A forest that became pasture does not
+inherit the forest carbon: it looks for a pasture value in the following years. Flag: source + 200 (past) or + 300
+(future).
 
-**`_ft02`, no espaço** (`integ_08_ft02_espacial.py`, PROPOSTA de 10/12/2026). O pixel que continua sem valor recebe a
-**mediana dos vizinhos da mesma classe da Col. 11 naquele ano**, em janelas crescentes 3×3 → 5×5 → 9×9 → 17×17 →
-33×33 pixels (≈ 1 km). Vale a primeira janela que tiver vizinho da mesma classe com valor. Marca: 400 + a fonte
-dominante dos vizinhos. O que sobra fica sem dado.
-- **Último recurso não recomendado:** a mediana da classe no bioma × ano preencheria tudo, mas, no teste, o que sobra
-  depois da vizinhança é sobretudo **falta no próprio insumo** (abaixo), e preencher isso com uma mediana regional
-  esconderia o problema. Proposta: parar na vizinhança de 1 km e corrigir o insumo.
+**`_ft02`, in space** (`integ_08_ft02_espacial.py`, PROPOSAL of 10/12/2026). A pixel that is still without a value receives the
+**median of the neighbours of the same Col. 11 class in that year**, in growing windows 3×3 → 5×5 → 9×9 → 17×17 →
+33×33 pixels (≈ 1 km). The first window with a neighbour of the same class with a value is used. Flag: 400 + the
+neighbours' dominant source. Whatever remains stays without data.
+- **Last resort, not recommended:** the class median in the biome × year would fill everything, but in the test what remains
+  after the neighbourhood is mostly **missing in the input itself** (below), and filling it with a regional median
+  would hide the problem. Proposal: stop at the 1 km neighbourhood and fix the input.
 
-**Banda de qualidade:** a própria `fonte_YYYY` diz a origem de cada pixel: < 100 = valor original; 2xx e 3xx = `_ft01`;
-4xx = `_ft02`; 0 = continua sem dado.
+**Quality band:** `fonte_YYYY` itself states the origin of each pixel: < 100 = original value; 2xx and 3xx = `_ft01`;
+4xx = `_ft02`; 0 = still without data.
 
-**Teste em memória (2020, herbáceas v4 como substituto)**, em % dos pixels das classes que deveriam ter carbono, em
-janelas de cerca de 0,1° × 0,1°:
+**In-memory test (2020, herbaceous v4 as a substitute)**, in % of the pixels of the classes that should have carbon, in
+windows of about 0.1° × 0.1°:
 
-| Janela | Sem dado na base | Preenchido pelo `_ft01` | Preenchido pelo `_ft02` | Continua sem dado |
+| Window | No data in the base | Filled by `_ft01` | Filled by `_ft02` | Still no data |
 |---|---|---|---|---|
-| Amazônia / Novo Progresso | 0,02% | 0,02% | 0,004% | 0 |
-| Cerrado / borda da BAP (MT) | 0,08% | 0,02% | 0,06% | 0 |
-| Caatinga / sertão da BA | 0,001% | 0 | 0,001% | 0 |
-| Caatinga / mangue do Jaguaribe (CE) | 29,7% | 0 | 6,7% | **23,0%** |
-| Mata Atlântica / Campos Gerais | 0 | 0 | 0 | 0 |
-| Mata Atlântica / mangue de Paranaguá (PR) | 6,0% | 0 | 5,9% | 0,14% |
-| Pampa / Campanha | 0,53% | 0,41% | 0,12% | 0 |
-| Pantanal / Nhecolândia | 0,18% | 0,08% | 0,10% | 0 |
+| Amazon / Novo Progresso | 0.02% | 0.02% | 0.004% | 0 |
+| Cerrado / BAP edge (MT) | 0.08% | 0.02% | 0.06% | 0 |
+| Caatinga / sertão of Bahia | 0.001% | 0 | 0.001% | 0 |
+| Caatinga / Jaguaribe mangrove (CE) | 29.7% | 0 | 6.7% | **23.0%** |
+| Atlantic Forest / Campos Gerais | 0 | 0 | 0 | 0 |
+| Atlantic Forest / Paranaguá mangrove (PR) | 6.0% | 0 | 5.9% | 0.14% |
+| Pampa / Campanha | 0.53% | 0.41% | 0.12% | 0 |
+| Pantanal / Nhecolândia | 0.18% | 0.08% | 0.10% | 0 |
 
-- Fora dos mangues, a base já cobre mais de 99,4% e os dois filtros fecham o resto.
-- No mangue de Paranaguá, o `_ft02` resolve quase tudo: são bordas finas de mangue (5) e de restinga arbórea (49),
-  quase sempre na janela 3×3.
-- No Jaguaribe sobram 23%, quase todos de floresta (classe 3). Não é borda: o florestal do GT Caatinga
-  (`entregas/florestal_caatinga_gt_v1`) não tem valor num bloco com corte reto em −4,45° de latitude. A floresta
-  entre −37,8° e −37,6° de longitude, ao norte de −4,45°, tem 0% de valor, contra 93–100% em volta (medido em 30 m).
-  Parece faltar uma carta no mosaico do GT. A correção é no insumo, não no filtro.
+- Outside the mangroves, the base already covers more than 99.4% and the two filters close the rest.
+- In the Paranaguá mangrove, `_ft02` solves almost everything: they are thin edges of mangrove (5) and wooded restinga (49),
+  almost always within the 3×3 window.
+- In Jaguaribe 23% remains, almost all forest (class 3). It is not an edge: the Caatinga GT forest layer
+  (`entregas/florestal_caatinga_gt_v1`) has no value in a block with a straight cut at −4.45° latitude. The forest
+  between −37.8° and −37.6° longitude, north of −4.45°, has 0% values, against 93–100% around it (measured at 30 m).
+  A map sheet seems to be missing from the GT mosaic. The fix is in the input, not in the filter.
 
-**Limitações:**
-1. A mediana da vizinhança suaviza o valor (perde a variação dentro da mancha).
-2. Janelas de até 1 km podem buscar vizinhos de outra mancha da mesma classe.
-3. O teste usa as herbáceas v4 e só oito janelas; a fração preenchida no Brasil inteiro sairá da estatística por
-   etapa (painel do explorador, coluna `preenchido`).
+**Limitations:**
+1. The neighbourhood median smooths the value (loses variation within the patch).
+2. Windows of up to 1 km may pick neighbours from another patch of the same class.
+3. The test uses herbaceous v4 and only eight windows; the fraction filled across Brazil will come from the statistics per
+   stage (explorer panel, `preenchido` column).
 
-## 6. Controle de qualidade
+## 6. Quality control
 
-1. **Cópia de cada insumo:** a Σ de carbono por bioma tem que bater entre origem e cópia em até 0,1%.
-2. **Cobertura de cada fonte nas suas classes**, medida **em 30 m** e **só dentro do recorte** (bioma ou BAP).
-   - Duas armadilhas encontradas em 10/12/2026:
-     - em escala grosseira, a pirâmide de média do GEE "vaza" valor para classes vizinhas e inventa cobertura. A classe 21 aparecia com até 97% de LAPIG, e a real é 0%;
-     - uma janela retangular que pega área fora do recorte conta pixels fora da entrega como buraco. O planalto da BAP aparecia com 3% de savana coberta, e o real é 99%.
-3. **Estatística da versão final** por bioma × classe × ano: Σ de carbono, Σ de área e média, para a `v1_0` e a `_ft01`,
-   mais a fração de pixels preenchidos pelo gapfill.
-4. Comparação com a `alfa_v0_2_pre` (seção 8) por bioma, para explicar as mudanças de nível.
+1. **Copy of each input:** the carbon Σ by biome must match between origin and copy within 0.1%.
+2. **Coverage of each source in its classes**, measured **at 30 m** and **only inside the subset** (biome or BAP).
+   - Two pitfalls found on 10/12/2026:
+     - at a coarse scale, the GEE mean pyramid "leaks" values into neighbouring classes and invents coverage. Class 21 showed up to 97% LAPIG coverage, while the real figure is 0%;
+     - a rectangular window that includes area outside the subset counts pixels outside the delivery as gaps. The BAP plateau showed 3% of savanna covered, while the real figure is 99%.
+3. **Statistics of the final version** by biome × class × year: Σ carbon, Σ area and mean, for `v1_0` and `_ft01`,
+   plus the fraction of pixels filled by gap filling.
+4. Comparison with `alfa_v0_2_pre` (section 8) by biome, to explain level changes.
 
-## 7. Limitações conhecidas
+## 7. Known limitations
 
-- **Buracos espaciais** que o gapfill temporal não preenche. Medidos em janelas que ainda não foram recortadas pelo bioma, então são
-  provisórios:
-  - mangue (5): Caatinga 37–46%, Mata Atlântica 61–86%;
-  - floresta (3): Caatinga 77–84% em algumas janelas.
-  - Ficam para depois da integração, a medir dentro do limite de cada bioma.
-- **Pixels fora do limite IBGE**, por exemplo mangue na linha da costa, não recebem fonte florestal. A regra para eles está a definir.
-- **Herbáceas:**
-  - nenhum modelo com satélite supera, com significância, a mediana do bioma;
-  - o Jong (Bagé) tem nível validado só no Pampa e não discrimina pixel a pixel (validação da Eliana no Ibirapuitã);
-  - a Mata Atlântica tem um único grupo de pontos de campo.
-  - Ver a escada no ATBD das herbáceas.
-- **BAP:** a separação lenhoso/herbáceo é por limiar de AGB (30 Mg/ha), não pela classe da Col. 11.
-- **Pastagem e mosaico:**
-  - a fórmula do LAPIG é um fator fixo sobre o uGPP, sem calibração local de campo nesta integração;
-  - o modelo foi parametrizado para pastagem; na classe 21 é aplicado por extensão;
-  - o LAPIG declara como válidos Amazônia, Cerrado, Mata Atlântica e Pantanal; na Caatinga e no Pampa é extrapolação;
-  - o valor vem da produtividade (ANPP × `tau_ab`), não de medida de biomassa em pé.
-- **Fator 0,47** fixo para todas as fisionomias.
+- **Spatial gaps** that temporal gap filling does not fill. Measured in windows not yet clipped by biome, so they are
+  provisional:
+  - mangrove (5): Caatinga 37–46%, Atlantic Forest 61–86%;
+  - forest (3): Caatinga 77–84% in some windows.
+  - Left for after the integration, to be measured within each biome's boundary.
+- **Pixels outside the IBGE boundary**, for example mangrove on the coastline, do not receive a forest source. The rule for them is to be defined.
+- **Herbaceous:**
+  - no satellite model beats the biome median with significance;
+  - Jong (Bagé) has a validated level only in the Pampa and does not discriminate pixel by pixel (Eliana's validation in the Ibirapuitã);
+  - the Atlantic Forest has a single group of field points.
+  - See the ladder in the herbaceous ATBD.
+- **BAP:** the woody/herbaceous split is by an AGB threshold (30 Mg/ha), not by the Col. 11 class.
+- **Pasture and mosaic:**
+  - the LAPIG formula is a fixed factor on uGPP, without local field calibration in this integration;
+  - the model was parameterized for pasture; in class 21 it is applied by extension;
+  - LAPIG declares the Amazon, Cerrado, Atlantic Forest and Pantanal as valid; in the Caatinga and Pampa it is extrapolation;
+  - the value comes from productivity (ANPP × `tau_ab`), not from a measurement of standing biomass.
+- **Factor 0.47** fixed for all vegetation types.
 
-## 8. Diferenças em relação à `alfa_v0_2_pre` (02/12/2026)
+## 8. Differences from `alfa_v0_2_pre` (02/12/2026)
 
 | Item | alfa v0_2_pre | beta v1_0 |
 |---|---|---|
-| Fontes reserva | cadeia (ESA CCI, IFN+EBA, GPP) onde faltava a entrega | nenhuma: pixel sem fonte fica sem dado |
-| Florestas | ESA/IFN+EBA na Amazônia, Mata Atlântica e Pampa (entregas pendentes); Cerrado com LT | entrega de cada GT, **sem LandTrendr** |
-| Herbáceas | GPP (campo_gpp) e Pampa QUENTE | Jong (CD) / Jong (Bagé) v5 |
-| Classe 21 | GPP provisório (código 107) | LAPIG / uGPP |
-| Pastagem | LAPIG v3 (coleção da Col. 11) | LAPIG / uGPP na grade da Col. 11 |
-| Classe 29 | zerada (código 98) | valor herbáceo |
-| BAP | prioridade Pantanal em todas as classes | só nas classes nativas, sem fallback |
+| Backup sources | chain (ESA CCI, IFN+EBA, GPP) where the delivery was missing | none: a pixel without a source has no data |
+| Forests | ESA/IFN+EBA in the Amazon, Atlantic Forest and Pampa (deliveries pending); Cerrado with LT | each GT's delivery, **without LandTrendr** |
+| Herbaceous | GPP (campo_gpp) and Pampa QUENTE | Jong (CD) / Jong (Bagé) v5 |
+| Class 21 | provisional GPP (code 107) | LAPIG / uGPP |
+| Pasture | LAPIG v3 (Col. 11 collection) | LAPIG / uGPP on the Col. 11 grid |
+| Class 29 | zeroed (code 98) | herbaceous value |
+| BAP | Pantanal priority in all classes | only in native classes, without fallback |
 
-## 9. Código
+## 9. Code
 
-`integracao_v1/codigo/`. O índice dos scripts dos insumos está no `LEIA-ME.md` desta pasta.
+`../mapping/integration/`. The index of the input scripts is in the `README.md` of that folder.

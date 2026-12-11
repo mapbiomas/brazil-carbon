@@ -1,11 +1,11 @@
-# MapBiomas Carbono — Brasil
+# MapBiomas Carbon — Brazil
 
-Código dos mapas anuais de carbono na biomassa acima do solo do Brasil (t C/ha, 30 m, 2013–2025), produzidos pelo MapBiomas na grade das coleções de cobertura e uso da terra.
+Code for the annual maps of carbon in aboveground biomass for Brazil (t C/ha, 30 m, 2013–2025), produced by MapBiomas on the grid of the land cover and land use collections.
 
-## Coleções
+## Collections
 
-| Coleção | Situação | Pasta |
+| Collection | Status | Folder |
 |---|---|---|
-| Coleção 1 (beta) | em desenvolvimento | [`collection_01/`](collection_01/) |
+| Collection 1 (beta) | in development | [`collection_01/`](collection_01/) |
 
-O código de outros grupos é mantido como foi entregue, com a origem (repositório e commit) e os autores indicados no README de cada pasta.
+Code from other groups is kept as delivered, with its origin (repository and commit) and authors given in the README of each folder.
