@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 226 212.008" width="226" height="212.008" role="img" aria-label="MapBiomas Carbono">
+<title>MapBiomas Carbono</title>
+<style>.mb-wm{font-family:'Josefin Sans','Montserrat',system-ui,sans-serif}</style>
+<path d="M73 11.414L73 48.586L54.414 30Z" fill="var(--mb-claro, #6fcf8c)"/>
+<path d="M73 11.414L91.586 30L73 48.586Z" fill="var(--mb-escuro, #23b14d)"/>
+<path d="M94.414 30L113 11.414L131.586 30Z" fill="var(--mb-claro, #6fcf8c)"/>
+<path d="M94.414 30L131.586 30L113 48.586Z" fill="var(--mb-escuro, #23b14d)"/>
+<path d="M153 11.414L153 48.586L134.414 30Z" fill="var(--mb-claro, #6fcf8c)"/>
+<path d="M153 11.414L171.586 30L153 48.586Z" fill="var(--mb-escuro, #23b14d)"/>
+<path d="M34.414 50L53 31.414L71.586 50Z" fill="var(--mb-claro, #6fcf8c)"/>
+<path d="M34.414 50L71.586 50L53 68.586Z" fill="var(--mb-escuro, #23b14d)"/>
+<path d="M93 31.414L93 68.586L74.414 50Z" fill="var(--mb-claro, #6fcf8c)"/>
+<path d="M93 31.414L111.586 50L93 68.586Z" fill="var(--mb-escuro, #23b14d)"/>
+<path d="M114.414 50L133 31.414L151.586 50Z" fill="var(--mb-claro, #6fcf8c)"/>
+<path d="M114.414 50L151.586 50L133 68.586Z" fill="var(--mb-escuro, #23b14d)"/>
+<path d="M173 31.414L173 68.586L154.414 50Z" fill="var(--mb-claro, #6fcf8c)"/>
+<path d="M173 31.414L191.586 50L173 68.586Z" fill="var(--mb-escuro, #23b14d)"/>
+<path d="M54.414 70L73 51.414L91.586 70Z" fill="var(--mb-claro, #6fcf8c)"/>
+<path d="M54.414 70L91.586 70L73 88.586Z" fill="var(--mb-escuro, #23b14d)"/>
+<path d="M113 51.414L113 88.586L94.414 70Z" fill="var(--mb-claro, #6fcf8c)"/>
+<path d="M113 51.414L131.586 70L113 88.586Z" fill="var(--mb-escuro, #23b14d)"/>
+<path d="M134.414 70L153 51.414L171.586 70Z" fill="var(--mb-claro, #6fcf8c)"/>
+<path d="M134.414 70L171.586 70L153 88.586Z" fill="var(--mb-escuro, #23b14d)"/>
+<path d="M53 71.414L53 108.586L34.414 90Z" fill="var(--mb-claro, #6fcf8c)"/>
+<path d="M53 71.414L71.586 90L53 108.586Z" fill="var(--mb-escuro, #23b14d)"/>
+<path d="M74.414 90L93 71.414L111.586 90Z" fill="var(--mb-claro, #6fcf8c)"/>
+<path d="M74.414 90L111.586 90L93 108.586Z" fill="var(--mb-escuro, #23b14d)"/>
+<path d="M133 71.414L133 108.586L114.414 90Z" fill="var(--mb-claro, #6fcf8c)"/>
+<path d="M133 71.414L151.586 90L133 108.586Z" fill="var(--mb-escuro, #23b14d)"/>
+<path d="M154.414 90L173 71.414L191.586 90Z" fill="var(--mb-claro, #6fcf8c)"/>
+<path d="M154.414 90L191.586 90L173 108.586Z" fill="var(--mb-escuro, #23b14d)"/>
+<path d="M73 91.414L73 128.586L54.414 110Z" fill="var(--mb-claro, #6fcf8c)"/>
+<path d="M73 91.414L91.586 110L73 128.586Z" fill="var(--mb-escuro, #23b14d)"/>
+<path d="M94.414 110L113 91.414L131.586 110Z" fill="var(--mb-claro, #6fcf8c)"/>
+<path d="M94.414 110L131.586 110L113 128.586Z" fill="var(--mb-escuro, #23b14d)"/>
+<path d="M153 91.414L153 128.586L134.414 110Z" fill="var(--mb-claro, #6fcf8c)"/>
+<path d="M153 91.414L171.586 110L153 128.586Z" fill="var(--mb-escuro, #23b14d)"/>
+<text x="113" y="170.4" font-size="33.867" text-anchor="middle" textLength="206" lengthAdjust="spacingAndGlyphs" class="mb-wm"><tspan font-weight="300" fill="var(--mb-map, #797d7f)">MAP</tspan><tspan font-weight="600" fill="var(--mb-texto, #23b14d)">BIOMAS</tspan></text>
+<text x="113" y="200.118" font-size="20.997" text-anchor="middle" letter-spacing="0.945" font-weight="300" fill="var(--mb-tag, #23b14d)" class="mb-wm">[CARBONO]</text>
+</svg>

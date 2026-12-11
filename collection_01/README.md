@@ -24,7 +24,7 @@ Four parts: `mapping/` holds the mapping methods for each theme and the integrat
 | `mapping/agriculture/` | agriculture v2: aboveground biomass only, carbon factor 0.47 (sugarcane, silviculture, temporary and perennial crops); `v2/`, `v1_float32_copy/` and `figures/`, see the folder README |
 | `mapping/pasture_mosaic_ugpp/` | pasture (15) and mosaic of uses (21) from the uGPP of Global Pasture Watch (C ≈ 0.001732 × uGPP) |
 | `mapping/integration/` | base version, `_ft01` (temporal gap filling within the same class group), `_ft02` (spatial filter), chained export, preliminary tables (`integ_12`–`15`), platform versions (`integ_16`) and the figures for slides and the ATBD (`integ_04`–`06`, `09b`, `09c`, `10`, `11`), all in the same folder because they import each other |
-| `tools/biomass_explorer/` | tool: biomass explorer (statistics and pages); `site/` holds the pages, served by GitHub Pages |
+| `tools/biomass_explorer/` | tool: biomass explorer (statistics and pages); `site/` holds the pages, served by GitHub Pages at <https://mapbiomas.github.io/brazil-carbon/> (Portuguese, with Spanish and English) |
 | `data/` | aggregated tables for use outside the site: integration v1 (raw, `_ft01`, `_ft02`, by state and municipality), input data, 4th National Communication (4CN) and validation metrics; column dictionary and source codes in `data/README.md` |
 
 ## Conventions
