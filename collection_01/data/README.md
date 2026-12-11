@@ -54,7 +54,7 @@ GT method states otherwise (Bagé herbaceous: 0.5).
 | 0 | No value |
 
 In the filtered versions, `fonte` may carry 100 × the fill type: 2 carried from the previous year, 3 from the next year
-(`_ft01`); 4 neighbourhood of the same class, 5 stratum median (`_ft02`).
+(`_ft01`); 4 neighbourhood of the same class (`_ft02`, code 400 + source).
 
 ## Origin (Google Earth Engine, project mapbiomas-brazil)
 
