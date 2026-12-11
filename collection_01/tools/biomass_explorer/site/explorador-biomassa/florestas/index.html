@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Florestas: IFN × mapas · Explorador do carbono na biomassa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@500;600&family=Josefin+Sans:wght@300;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Explorador v2 (29/11/2026): abas, gráficos no estilo do PPT do MapBiomas Solo, níveis da legenda Col. 11, bioma/estado,
+   mapas pré-gerados por recorte e ano. Tokens também em .tema-claro/.tema-escuro (o PNG sai sempre no tema claro). */
+:root, .tema-claro {
+  color-scheme: light;
+  --page: #f3ede2; --surface: #fbf8f2; --paper-2: #ece4d6;
+  --ink: #2a2119; --ink-2: #5b4a3b; --muted: #7d6b58;
+  --grid: #e6dccb; --axis: #cbbca4; --ring: rgba(70,50,30,0.12);
+  --accent: #1a7f37; --accent-weak: #d9eedd; --brand: #23b14d; --brand-2: #8fd3a0; --on-accent: #fbf8f2; --map-grey: #8a8a8a;
+  --destaque: #b5562f;
+  /* paleta categórica validada (dataviz/validate_palette.js) nos dois temas; variantes da mesma família = traço/hachura */
+  --s-cerrado: #b5562f; --s-esa: #1f72a8; --s-agricultura: #8a6d00; --s-pastagem_gpp: #7a4fa0; --s-campos_gpp: #2f8a5a;
+  --warn-bg: #f5e8cc; --warn-line: #c39d33;
+  --shadow: 0 1px 2px rgba(70,50,30,0.05), 0 8px 24px rgba(70,50,30,0.07);
+  --display: "Fraunces", Georgia, serif;
+  --body: "Source Sans 3", system-ui, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --logo: "Josefin Sans", system-ui, sans-serif;
+  --ppt: "Montserrat", "Source Sans 3", system-ui, sans-serif;
+}
+:root[data-theme="dark"], .tema-escuro {
+  color-scheme: dark;
+  --page: #16120e; --surface: #201b16; --paper-2: #2a231c;
+  --ink: #f2ece2; --ink-2: #cdbfac; --muted: #9c8c78;
+  --grid: #2f2821; --axis: #463b30; --ring: rgba(255,240,220,0.10);
+  --accent: #5fcf7c; --accent-weak: #1f3a26; --brand: #3fc463; --brand-2: #2f7a45; --on-accent: #16120e; --map-grey: #b5ada3;
+  --destaque: #e08a5a;
+  --s-cerrado: #d06e40; --s-esa: #4a9ad4; --s-agricultura: #a98b1c; --s-pastagem_gpp: #a27fd0; --s-campos_gpp: #3f9c6c;
+  --warn-bg: #3d3122; --warn-line: #e2c56a;
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.25);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+.wrap { max-width: 1400px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+a { color: var(--accent); }
+code { font: 0.84em var(--mono); background: var(--paper-2); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.topbar { background: var(--surface); border-bottom: 1px solid var(--ring); }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; padding-block: 12px; flex-wrap: wrap; }
+.mosaico { width: 52px; height: 40px; flex: none; display: block; }
+.oficial { background: var(--paper-2); color: var(--ink-2); font-size: 0.78rem; text-align: center; padding: 5px 12px; }
+.brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.wm { font-family: var(--logo); line-height: 1; flex: none; }
+.wm .l1 { display: block; font-size: 1.55rem; letter-spacing: 0.04em; font-weight: 300; color: var(--map-grey); }
+.wm .l1 b { font-weight: 600; color: var(--brand); }
+.wm .l2 { display: block; font-size: 0.95rem; letter-spacing: 0.08em; color: var(--brand); margin-top: 3px; font-weight: 300; }
+.brand-txt { border-left: 1px solid var(--grid); padding-left: 14px; min-width: 0; }
+.brand-txt h1 { margin: 0; font-size: 1.15rem; }
+.brand-txt h1 span { color: var(--accent); }
+.brand-txt p { margin: 0; font-size: 0.82rem; color: var(--ink-2); }
+@media (max-width: 640px) { .brand-txt { border: 0; padding: 0; } }
+.top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink-2); border-radius: 999px; padding: 6px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap; text-decoration: none; }
+.btn:hover { color: var(--ink); border-color: var(--muted); }
+.btn[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.tag { font: 600 0.7rem var(--mono); letter-spacing: 0.04em; padding: 5px 10px; border-radius: 999px; background: var(--accent-weak); color: var(--ink-2); white-space: nowrap; }
+
+.layout { display: grid; grid-template-columns: 268px minmax(0, 1fr); gap: 24px; align-items: start; padding-top: 16px; }
+.painel { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; background: var(--surface); border: 1px solid var(--ring); border-radius: 14px; box-shadow: var(--shadow); padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+@media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } .painel { position: static; max-height: none; } }
+.pgrupo { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+/* "mais filtros": sempre aberto na tela larga; no celular fica recolhido com um resumo da seleção (revisão de espaço, 30/11) */
+.mais > summary { display: none; }
+.mais-corpo { display: flex; flex-direction: column; gap: 16px; }
+@media (max-width: 900px) {
+  .mais > summary { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; cursor: pointer; font-weight: 700; font-size: 0.86rem; color: var(--ink); padding: 6px 0; list-style: none; }
+  .mais > summary::-webkit-details-marker { display: none; }
+  .mais > summary::before { content: "▸"; color: var(--muted); }
+  .mais[open] > summary::before { content: "▾"; }
+  .mais > summary span { font-weight: 400; color: var(--muted); font-size: 0.8rem; }
+  .mais[open] > summary { margin-bottom: 8px; }
+}
+.flabel { font: 600 0.66rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink-2); border-radius: 999px; padding: 4px 10px; font-size: 0.8rem; font-weight: 600; cursor: pointer; line-height: 1.3; }
+.chip:hover:not(:disabled) { border-color: var(--muted); color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chip:disabled { opacity: 0.4; cursor: not-allowed; }
+select { appearance: none; width: 100%; min-width: 0; padding: 7px 30px 7px 11px; border: 1px solid var(--axis); border-radius: 9px; color: var(--ink); font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%239c8c78' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 11px center; }
+.year-row { display: flex; align-items: center; gap: 10px; }
+.year-row output { font: 600 1.3rem/1 var(--display); min-width: 3.2ch; font-variant-numeric: tabular-nums; }
+input[type="range"] { flex: 1; min-width: 0; accent-color: var(--accent); cursor: pointer; }
+.range-scale { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); }
+.pnota { font-size: 0.76rem; color: var(--muted); margin: 0; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px; border-radius: 10px; background: var(--paper-2); }
+.seg button { border: 0; background: transparent; padding: 5px 10px; border-radius: 7px; font-size: 0.78rem; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+
+.abas { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--axis); margin-bottom: 16px; }
+@media (max-width: 640px) { .abas { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; } .abas button { white-space: nowrap; padding: 8px 11px; } }
+.abas button { border: 0; background: transparent; padding: 9px 14px; font-size: 0.92rem; font-weight: 600; color: var(--ink-2); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.abas button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.aba[hidden] { display: none; }
+
+.legend { display: flex; gap: 4px 16px; flex-wrap: wrap; margin: 0 0 8px; font-size: 0.82rem; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; flex: none; }
+.sw.hach { background-image: repeating-linear-gradient(135deg, var(--muted) 0 1.5px, transparent 1.5px 5px) !important; background-color: var(--paper-2) !important; border: 1px solid var(--ink-2); }
+.sw.traco { height: 3px; width: 16px; border-radius: 0; background: repeating-linear-gradient(90deg, var(--c) 0 4px, transparent 4px 7px) !important; }
+.glifo { width: 13px; height: 13px; flex: none; }
+
+.kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); margin-bottom: 16px; }
+.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 16px; min-width: 0; box-shadow: var(--shadow); }
+.bloco { margin-bottom: 16px; }
+/* cartões no estilo do PPT do Solo: rótulo pequeno, número grande, variação colorida */
+.kpi { border: 1px solid var(--ring); border-radius: 12px; }
+.kpi .label { font: 500 0.82rem var(--ppt); color: var(--ink-2); letter-spacing: 0.01em; }
+.kpi .value { font: 700 2rem/1.1 var(--ppt); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.kpi .value small { font: 700 1.05rem var(--ppt); margin-left: 6px; }
+.kpi .delta { font: 500 0.9rem var(--ppt); color: var(--destaque); margin-top: 4px; }
+.kpi .tnote { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+.grid2 { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-bottom: 16px; align-items: start; }
+.grid2 > div > .card, .col > div > .card { margin-bottom: 0; }
+.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.col > div:empty { display: none; }
+.col .note { margin: 0; }
+.col > .kpis { margin: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.col > .kpis .kpi { padding: 12px; }
+.col > .kpis .value { font-size: 1.7rem; }
+.col > .kpis .delta { font-size: 0.8rem; }
+@media (max-width: 520px) { .col > .kpis { grid-template-columns: minmax(0, 1fr); } }
+/* tela estreita: uma coluna na ordem de leitura (números, mapa, série, nota, códigos) */
+@media (max-width: 1180px) { .grid2.mapa > .col { display: contents; } #kpis { order: 1; } #card-mapa { order: 2; } #card-serie { order: 3; } #nota-foco { order: 4; } #card-codigos { order: 5; } }
+table.compacto th, table.compacto td { padding: 5px 6px; }
+.grupos-f { display: flex; flex-wrap: wrap; gap: 0 24px; align-items: flex-start; }
+.gf { flex: var(--n, 1) 1 calc(var(--n, 1) * 196px); min-width: min(100%, 196px); }
+.gf .cards-f { grid-template-columns: repeat(auto-fill, minmax(min(186px, 100%), 1fr)); gap: 8px; }
+.grid2.mapa { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+@media (max-width: 1180px) { .grid2, .grid2.mapa { grid-template-columns: minmax(0, 1fr); } }
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 10px; }
+.card-head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.acoes { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.card h3 { margin: 0; font: 700 1.05rem/1.3 var(--ppt); letter-spacing: 0; }
+.card .sub { margin: 3px 0 0; font-size: 0.82rem; color: var(--muted); max-width: 80ch; }
+.chart { position: relative; height: 340px; }
+.cv { position: relative; }
+.cv canvas { display: block; width: 100%; }
+.tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--page); padding: 7px 10px; border-radius: 7px; font-size: 0.8rem; z-index: 40; max-width: 320px; display: none; }
+.multiplos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+.mini { border: 1px solid var(--ring); border-top: 3px solid var(--c); border-radius: 10px; padding: 10px 12px 8px; min-width: 0; }
+.mini-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.mini h4 { margin: 0; font-size: 0.95rem; }
+.mini .sub { font-size: 0.76rem; }
+.mini .chart { height: 200px; margin-top: 4px; }
+.dl { display: inline-flex; gap: 4px; flex: none; }
+.dl button { border: 1px solid var(--axis); background: var(--surface); color: var(--ink-2); border-radius: 6px; padding: 2px 8px; font: 600 0.68rem var(--mono); letter-spacing: 0.04em; cursor: pointer; }
+.dl button:hover { color: var(--ink); border-color: var(--muted); }
+.note { margin: 0 0 16px; background: var(--warn-bg); border-left: 4px solid var(--warn-line); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 0.86rem; }
+.scroll { overflow: auto; max-height: 520px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.84rem; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { position: sticky; top: 0; background: var(--surface); color: var(--ink-2); font: 600 0.66rem var(--mono); letter-spacing: 0.05em; text-transform: uppercase; }
+td { font-variant-numeric: tabular-nums; }
+td .sw { margin-right: 6px; vertical-align: -1px; }
+tr.tot td { font-weight: 700; border-top: 1.5px solid var(--ink); }
+/* mapa */
+.mapa-box { position: relative; background: var(--paper-2); border-radius: 10px; min-height: 260px; display: flex; align-items: center; justify-content: center; padding: 8px; }
+.mapa-box img { max-width: 100%; max-height: min(460px, 52vh); display: block; }
+.mapa-ano { position: absolute; top: 8px; left: 12px; font: 500 1.6rem var(--ppt); color: var(--ink); }
+.mapa-vazio { color: var(--muted); font-size: 0.86rem; text-align: center; padding: 30px; }
+.barra-leg { display: grid; grid-template-columns: repeat(13, 1fr); margin-top: 8px; }
+.barra-leg i { height: 12px; display: block; }
+.barra-leg span { font: 500 0.66rem var(--mono); color: var(--ink-2); text-align: left; }
+.mapas-lado { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 760px) { .mapas-lado { grid-template-columns: 1fr; } }
+.mapas-lado h4 { margin: 0 0 6px; font: 700 0.9rem var(--ppt); }
+.method dl { display: grid; grid-template-columns: minmax(140px, 220px) minmax(0, 1fr); gap: 8px 16px; margin: 0; font-size: 0.9rem; }
+.method dt { font-weight: 700; } .method dd { margin: 0; color: var(--ink-2); }
+@media (max-width: 640px) { .method dl { grid-template-columns: minmax(0, 1fr); } }
+.faixa-t { font: 700 0.74rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 24px 0 8px; display: flex; gap: 10px; align-items: center; }
+.faixa-t:first-child { margin-top: 0; }
+.faixa-t::after { content: ""; flex: 1; height: 1px; background: var(--axis); }
+.faixa-t b { color: var(--ink); font-weight: 700; letter-spacing: 0.04em; }
+.cards-f { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); margin-bottom: 8px; }
+.cf { background: var(--surface); border: 1px solid var(--ring); border-left: 4px solid var(--c); border-radius: 10px; padding: 9px 12px; cursor: pointer; text-align: left; font: inherit; color: inherit; box-shadow: var(--shadow); }
+.cf:hover { border-color: var(--muted); }
+.cf[aria-pressed="true"] { outline: 2px solid var(--accent); }
+.cf .n { font-weight: 700; font-size: 0.84rem; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.cf .v { font: 700 1.2rem var(--ppt); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.cf .v small { font-size: 0.75rem; margin-left: 3px; }
+.cf .s { font-size: 0.74rem; color: var(--muted); }
+.chip-grupo { width: 100%; font: 600 0.6rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.selo { font: 600 0.6rem var(--mono); padding: 1px 5px; border-radius: 5px; background: var(--paper-2); color: var(--ink-2); letter-spacing: 0.02em; }
+.chip[aria-pressed="true"] .selo { background: rgba(255,255,255,0.25); color: inherit; }
+tr.grp td { font-weight: 700; background: var(--paper-2); }
+.eyebrow { font: 700 0.74rem/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
+.eyebrow #titulo-recorte { color: var(--accent); }
+.pg-tit { font: 700 1.35rem/1.3 var(--ppt); margin: 0 0 16px; letter-spacing: 0; max-width: 70ch; }
+/* aviso de versão: faixa fina; o texto completo abre no clique */
+.aviso-c { margin: 0 0 16px; font-size: 0.8rem; color: var(--ink-2); }
+.aviso-c > summary { cursor: pointer; list-style: none; display: inline-flex; gap: 8px; align-items: baseline; border-left: 4px solid var(--warn-line); background: var(--warn-bg); padding: 4px 10px; border-radius: 0 8px 8px 0; }
+.aviso-c > summary::-webkit-details-marker { display: none; }
+.aviso-c > summary i { font-style: normal; color: var(--muted); text-decoration: underline; }
+.aviso-c[open] > summary { margin-bottom: 8px; }
+.aviso-c .note { margin: 0; }
+.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--page); padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; z-index: 50; }
+footer { padding-block: 20px 40px; font-size: 0.8rem; color: var(--muted); }
+
+.prosa { max-width: 78ch; }
+.prosa p, .prosa li { color: var(--ink-2); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+@media (max-width: 520px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface); border-radius: 12px; box-shadow: var(--shadow); padding: 16px 18px; min-width: 0; }
+.card h3 { margin: 0 0 2px; font-size: 1.05rem; } .card .sub { margin: 0 0 10px; color: var(--muted); font-size: 0.85rem; }
+.cv { position: relative; height: 340px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-block: 14px; }
+.kpi { background: var(--surface); border-radius: 12px; box-shadow: var(--shadow); padding: 12px 14px; }
+.kpi .lab { font-size: 0.8rem; color: var(--muted); } .kpi .val { font: 600 1.6rem/1.15 var(--display); font-variant-numeric: tabular-nums; }
+.kpi .det { font-size: 0.8rem; color: var(--ink-2); }
+.pill { display: inline-block; font-size: 0.75rem; padding: 1px 8px; border-radius: 99px; background: var(--paper-2); color: var(--ink-2); }
+.pill.ok { background: var(--accent-weak); color: var(--accent); }
+table.t { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+table.t th, table.t td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+table.t td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+section { margin-block: 22px; }
+.mapa { border-left: 3px solid var(--grid); padding-left: 12px; margin-block: 10px; }
+.mapa.prop { border-left-color: var(--accent); }
+.mapa h4 { margin: 0 0 4px; font-size: 1rem; }
+.mapa p { margin: 0; color: var(--ink-2); font-size: 0.9rem; }
+/* revisão de espaço (30/11): em tela larga o texto corrido ocupa duas colunas e tabela + figura ficam lado a lado */
+section { margin-block: 16px; }
+@media (min-width: 1200px) {
+  section.prosa:not(.card) { max-width: none; column-count: 2; column-gap: 40px; }
+  section.prosa:not(.card) > h2 { column-span: all; }
+  section.prosa:not(.card) > p, section.prosa:not(.card) li { break-inside: avoid-column; }
+  section.prosa:not(.card) > ul, section.prosa:not(.card) > ol { margin-top: 0; }
+  section.card:has(> img[src$="series_brasil.png"]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 22px; align-items: start; }
+  section.card:has(> img[src$="series_brasil.png"]) > h3, section.card:has(> img[src$="series_brasil.png"]) > .sub { grid-column: 1 / -1; }
+  section.card:has(> img[src$="series_brasil.png"]) > img { margin-top: 0 !important; }
+}
+</style>
+</head>
+<body>
+<div id="mb-topo"></div>
+<script src="../topo.js" data-pagina="florestas"></script>
+<main class="wrap">
+<section class="prosa">
+  <h2>Florestas e savanas: os mapas contra o Inventário Florestal Nacional</h2>
+  <p>Comparamos o carbono acima do solo de cada produto com o medido nas parcelas do <b>Inventário Florestal Nacional (IFN, SFB)</b>:
+  7.529 conglomerados (UAs) de 4 subparcelas de 20 × 50 m, medidos entre 2011 e 2024. Cada produto é lido no ano da medição
+  (ou no mais próximo que ele tem), na resolução nativa, e só onde a Coleção 11 mostra floresta ou savana naquele ano. Mesmo formato
+  da <a href="../herbaceas/">validação das herbáceas</a>: <b>quanto erra</b> (fator típico; 2× = erra pela metade ou pelo dobro) e
+  <b>para que lado</b> (viés relativo). As coordenadas do IFN são restritas: aqui só aparecem agregados por bioma e células de 55 a 110 km.</p>
+  <ul>
+    <li><b>As medalhas saem do GEDI</b>, a referência que nenhuma entrega usou no treino. Contra ele, as entregas dos GTs ficam entre os
+    primeiros em quase todo bioma: Amazônia 1,84× (+33%; r 0,50), empatada com Ometto; Cerrado
+    1,95× (−2%; r 0,44), empatada com a LT e o integrado; Pantanal, BAP 1,72× (+29%; r 0,28). A diferença entre os
+    mapas é pequena perto do ruído do GEDI, e nenhum ganha com folga da média do bioma no erro; os mapas ganham no padrão (r).</li>
+    <li><b>As duas referências discordam no nível.</b> Comparada às parcelas, a média do GEDI fica bem acima na Caatinga
+    (3,96× (+206%)) e no Cerrado (3,05× (+96%)). Os vieses dos mapas mudam de sinal conforme a referência: o GT Caatinga fica
+    2,15× (+35%) contra o IFN e 2,06× (−27%; r 0,45) contra o GEDI.</li>
+    <li><b>Caatinga: a entrega do GT corta o erro pela metade.</b> Nas UAs de teste, que não entraram no treino, ela erra
+    2,15× (+35%), contra 4,05× (+175%) da ESA, que preenchia a Caatinga no integrado v0_1.
+    O integrado v0_2_pre herda o ganho: 2,17× (+36%).</li>
+    <li><b>Amazônia: a entrega do GT (EBA v1) é a que menos erra</b>: 1,92× (+17%), contra 2,10× (+4%) de
+    Ometto 2023 e 2,38× (+46%) da ESA, que hoje preenche a Amazônia no integrado. Pelo modelo salvo, ela foi treinada com o
+    LiDAR do EBA, não com o IFN: comparação externa.</li>
+    <li><b>Cerrado: ainda sem medida independente da entrega do GT.</b> A versão final (v1) erra 2,07× (+15%) e a LT v1_2
+    2,08× (+11%), mas as duas foram treinadas com o IFN, e não sabemos quais parcelas ficaram de fora. Entre os mapas que não
+    usaram o IFN, o melhor é a ESA, com 2,84× (+67%).</li>
+    <li><b>Mata Atlântica e Pampa: o integrado ainda é a ESA</b>, que fica acima do campo na Mata Atlântica (2,98× (+70%)).</li>
+    <li><b>A média do bioma é a régua mínima</b>, como a mediana nas herbáceas: média do carbono das outras UAs do mesmo bioma e
+    fisionomia, sem as do mesmo bloco de ~150 km. Ela erra 2,50× (+28%) no Cerrado, menos que qualquer mapa que não usou
+    o IFN, e empata com o integrado na Mata Atlântica (2,93× (+39%)). Os mapas só ganham dela com folga na
+    Amazônia (2,74× (+32%) contra 2,10× (+4%) de Ometto) e na Caatinga, com a entrega do GT.</li>
+    <li><b>Ninguém fica muito abaixo de 2× por UA.</b> Parte disso vem do descasamento entre parcela e pixel (uma UA tem 4 × 0,1 ha; o
+    pixel tem de 0,09 ha a 100 ha) e da variação dentro do conglomerado.</li>
+  </ul>
+</section>
+<section class="card"><h3>Validação independente: contra o GEDI (aqui saem as medalhas)</h3><p class="sub">Quase todas as entregas
+de floresta usam o IFN no treino; a da Amazônia usa o LiDAR do EBA. Por isso as medalhas saem da biomassa do <b>GEDI L4A</b> (pixels de
+100 m, 2020–2022, vegetação nativa estável), que nenhuma entrega usou como alvo: até 1.500 pixels sorteados por bioma e ano, com
+pelo menos 60% de floresta ou savana na Col. 11. Cada mapa é lido no mesmo quadrado de 100 m e ano. A média do bioma vira <b>régua</b>
+(linha tracejada): mapas só ganham dela no padrão, o r de Spearman. Medalha só entre mapas; quem fica a até 2% do 1º empata.
+O GEDI tem erro próprio (alometria por tipo de vegetação e poucos footprints por pixel), então a diferença entre mapas é pequena perto do
+ruído, e o nível dele discorda do IFN em alguns biomas (na Caatinga, o GEDI fica acima do campo).
+Ressalva: os modelos do Cerrado e da Amazônia usam altura de dossel como preditor, e a ESA calibra com lidar orbital; se vierem do GEDI,
+há informação em comum.</p>
+<img src="figuras/validacao_gedi_por_bioma_slide.png" alt="Erro de cada produto contra o GEDI L4A, por bioma, com medalhas" style="width:100%;margin-top:8px">
+<details><summary>Só floresta e só savana</summary>
+<img src="figuras/validacao_gedi_floresta_slide.png" alt="Erro contra o GEDI só em floresta" style="width:100%;margin-top:8px">
+<img src="figuras/validacao_gedi_savana_slide.png" alt="Erro contra o GEDI só em savana" style="width:100%;margin-top:8px">
+</details></section>
+<section class="card"><h3>Contra o IFN: quanto erra cada produto, por bioma (floresta + savana)</h3><p class="sub">Unidade = UA (média das subparcelas
+com pelo menos 60% de floresta ou savana na Col. 11 do ano da medição). Fator típico = exp do RMSE de ln(produto + 1) − ln(campo + 1), em
+Mg C/ha; ao lado, o viés. Linha tracejada = média do bioma (régua). <b>Sem medalha</b>: quase todos os produtos usam o IFN, e a comparação mostra o nível contra o campo. Hachurado com * = dentro da
+amostra (treinado ou ajustado com essas parcelas: otimista). Na Caatinga, só as UAs de teste da entrega do GT. O Pantanal tem 5 UAs no IFN:
+serve só de indicação.</p>
+<img src="figuras/validacao_ifn_por_bioma_slide.png" alt="Fator típico de erro e viés de cada produto contra o IFN, por bioma" style="width:100%;margin-top:8px">
+<div style="overflow-x:auto"><table class="t"><tr><th>produto</th><th>Amazônia<br><small>1495 UAs</small></th><th>Caatinga<br><small>399 UAs de teste</small></th><th>Cerrado<br><small>1351 UAs</small></th><th>Mata Atlântica<br><small>722 UAs</small></th><th>Pampa<br><small>103 UAs</small></th><th>Pantanal<br><small>4 UAs</small></th></tr><tr><td>Média do IFN (sem o bloco)</td><td>2,74×<br><small>+32%</small></td><td>2,39×<br><small>+43%</small></td><td class="best">2,50×<br><small>+28%</small></td><td class="best">2,93×<br><small>+39%</small></td><td>3,52×<br><small>+70%</small></td><td style="color:var(--muted)">1,25×<br><small>+1% · 3 UAs</small></td></tr><tr><td>Média do GEDI</td><td>2,72×<br><small>+29%</small></td><td>3,96×<br><small>+206%</small></td><td>3,05×<br><small>+96%</small></td><td>3,13×<br><small>+65%</small></td><td class="best">3,10×<br><small>−4%</small></td><td class="best">1,61×<br><small>−37%</small></td></tr><tr><td>GT Amazônia (EBA v1)</td><td class="best">1,92×<br><small>+17%</small></td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>GT Cerrado v1 (final)</td><td>–</td><td>–</td><td style="color:var(--muted)">2,07×*<br><small>+15%</small></td><td>–</td><td>–</td><td>–</td></tr><tr><td>GT Cerrado LT v1_2</td><td>–</td><td>–</td><td style="color:var(--muted)">2,08×*<br><small>+11%</small></td><td>–</td><td>–</td><td>–</td></tr><tr><td>GT Caatinga (aj_lt)</td><td>–</td><td class="best">2,15×<br><small>+35%</small></td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>BAP florestal v1</td><td>–</td><td>–</td><td style="color:var(--muted)">2,02×<br><small>+39% · 201 UAs</small></td><td>–</td><td>–</td><td>1,67×<br><small>−27%</small></td></tr><tr><td>Integrado v0_2_pre</td><td>2,35×<br><small>+45%</small></td><td>2,17×<br><small>+36%</small></td><td style="color:var(--muted)">2,08×*<br><small>+14%</small></td><td>2,94×<br><small>+62%</small></td><td>3,40×<br><small>−6%</small></td><td>2,31×<br><small>−44%</small></td></tr><tr><td>ESA CCI v6</td><td>2,38×<br><small>+46%</small></td><td>4,05×<br><small>+175%</small></td><td>2,84×<br><small>+67%</small></td><td>2,98×<br><small>+70%</small></td><td>3,38×<br><small>−2%</small></td><td style="color:var(--muted)">1,37×<br><small>−8% · 3 UAs</small></td></tr><tr><td>Zimbres 2021</td><td>–</td><td>–</td><td>2,99×<br><small>+101%</small></td><td>–</td><td>–</td><td>–</td></tr><tr><td>Ometto 2023</td><td>2,10×<br><small>+4%</small></td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>Avitabile 2016</td><td>2,44×<br><small>+40%</small></td><td style="color:var(--muted)">3,46×<br><small>+70% · 316 UAs</small></td><td>3,84×<br><small>−7%</small></td><td>3,59×<br><small>+1%</small></td><td>5,37×<br><small>−48%</small></td><td>3,64×<br><small>−58%</small></td></tr><tr><td>QCN</td><td>2,60×<br><small>+33%</small></td><td>4,97×<br><small>+265%</small></td><td>3,07×<br><small>+33%</small></td><td>4,60×<br><small>+132%</small></td><td>11,47×<br><small>−63%</small></td><td>2,18×<br><small>−29%</small></td></tr></table></div></section>
+<section class="card"><h3>Só floresta</h3><p class="sub">UAs em que a maioria das subparcelas é formação florestal (classes 3, 5, 6 e 49).</p>
+<img src="figuras/validacao_ifn_floresta_slide.png" alt="Erro contra o IFN só nas UAs de floresta" style="width:100%;margin-top:8px">
+<div style="overflow-x:auto"><table class="t"><tr><th>produto</th><th>Amazônia<br><small>1485 UAs</small></th><th>Caatinga<br><small>32 UAs de teste</small></th><th>Cerrado<br><small>764 UAs</small></th><th>Mata Atlântica<br><small>707 UAs</small></th><th>Pampa<br><small>103 UAs</small></th><th>Pantanal<br><small>1 UAs</small></th></tr><tr><td>Média do IFN (sem o bloco)</td><td>2,73×<br><small>+31%</small></td><td>2,25×<br><small>+48%</small></td><td class="best">2,56×<br><small>+30%</small></td><td class="best">2,87×<br><small>+37%</small></td><td>3,52×<br><small>+70%</small></td><td>–</td></tr><tr><td>Média do GEDI</td><td>2,70×<br><small>+28%</small></td><td>2,66×<br><small>+96%</small></td><td>2,85×<br><small>+70%</small></td><td>3,02×<br><small>+60%</small></td><td class="best">3,10×<br><small>−4%</small></td><td>1,75×<br><small>−43%</small></td></tr><tr><td>GT Amazônia (EBA v1)</td><td class="best">1,92×<br><small>+16%</small></td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>GT Cerrado v1 (final)</td><td>–</td><td>–</td><td style="color:var(--muted)">2,07×*<br><small>+11%</small></td><td>–</td><td>–</td><td>–</td></tr><tr><td>GT Cerrado LT v1_2</td><td>–</td><td>–</td><td style="color:var(--muted)">2,08×*<br><small>+7%</small></td><td>–</td><td>–</td><td>–</td></tr><tr><td>GT Caatinga (aj_lt)</td><td>–</td><td class="best">2,15×<br><small>+59%</small></td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>BAP florestal v1</td><td>–</td><td>–</td><td style="color:var(--muted)">1,93×<br><small>+30% · 131 UAs</small></td><td>–</td><td>–</td><td>1,04×<br><small>−4%</small></td></tr><tr><td>Integrado v0_2_pre</td><td>2,32×<br><small>+44%</small></td><td>2,21×<br><small>+61%</small></td><td style="color:var(--muted)">2,09×*<br><small>+10%</small></td><td>2,90×<br><small>+60%</small></td><td>3,40×<br><small>−6%</small></td><td>1,26×<br><small>−20%</small></td></tr><tr><td>ESA CCI v6</td><td>2,36×<br><small>+45%</small></td><td>3,81×<br><small>+229%</small></td><td>2,88×<br><small>+72%</small></td><td>2,92×<br><small>+68%</small></td><td>3,38×<br><small>−2%</small></td><td class="best">1,04×<br><small>−3%</small></td></tr><tr><td>Zimbres 2021</td><td>–</td><td>–</td><td>2,80×<br><small>+77%</small></td><td>–</td><td>–</td><td>–</td></tr><tr><td>Ometto 2023</td><td>2,09×<br><small>+3%</small></td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>Avitabile 2016</td><td>2,44×<br><small>+40%</small></td><td>4,43×<br><small>+199%</small></td><td>4,35×<br><small>−20%</small></td><td>3,56×<br><small>+0%</small></td><td>5,37×<br><small>−48%</small></td><td>1,77×<br><small>+77%</small></td></tr><tr><td>QCN</td><td>2,58×<br><small>+33%</small></td><td>4,10×<br><small>+189%</small></td><td>3,11×<br><small>+6%</small></td><td>4,48×<br><small>+126%</small></td><td>11,47×<br><small>−63%</small></td><td>1,25×<br><small>+25%</small></td></tr></table></div></section>
+<section class="card"><h3>Só savana</h3><p class="sub">UAs em que a maioria das subparcelas é formação savânica (classe 4). Fora do Cerrado e da Caatinga,
+há poucas UAs de savana (indicativo).</p>
+<img src="figuras/validacao_ifn_savana_slide.png" alt="Erro contra o IFN só nas UAs de savana" style="width:100%;margin-top:8px">
+<div style="overflow-x:auto"><table class="t"><tr><th>produto</th><th>Amazônia<br><small>12 UAs</small></th><th>Caatinga<br><small>366 UAs de teste</small></th><th>Cerrado<br><small>762 UAs</small></th><th>Mata Atlântica<br><small>15 UAs</small></th><th>Pantanal<br><small>3 UAs</small></th></tr><tr><td>Média do IFN (sem o bloco)</td><td>5,65×<br><small>+135%</small></td><td>2,41×<br><small>+43%</small></td><td class="best">2,38×<br><small>+26%</small></td><td>6,19×<br><small>+197%</small></td><td class="best">1,25×<br><small>+1%</small></td></tr><tr><td>Média do GEDI</td><td>5,91×<br><small>+194%</small></td><td>4,09×<br><small>+219%</small></td><td>3,30×<br><small>+135%</small></td><td>9,32×<br><small>+561%</small></td><td>1,57×<br><small>−35%</small></td></tr><tr><td>GT Amazônia (EBA v1)</td><td>3,67×<br><small>+70%</small></td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>GT Cerrado v1 (final)</td><td>–</td><td>–</td><td style="color:var(--muted)">2,08×*<br><small>+19%</small></td><td>–</td><td>–</td></tr><tr><td>GT Cerrado LT v1_2</td><td>–</td><td>–</td><td style="color:var(--muted)">2,12×*<br><small>+17% · 820 UAs</small></td><td>–</td><td>–</td></tr><tr><td>GT Caatinga (aj_lt)</td><td>–</td><td class="best">2,15×<br><small>+34%</small></td><td>–</td><td style="color:var(--muted)">3,35×<br><small>+123% · 6 UAs</small></td><td>–</td></tr><tr><td>BAP florestal v1</td><td>–</td><td>–</td><td style="color:var(--muted)">2,20×<br><small>+57% · 70 UAs</small></td><td>–</td><td>1,80×<br><small>−33%</small></td></tr><tr><td>Integrado v0_2_pre</td><td>6,12×<br><small>+221%</small></td><td>2,17×<br><small>+34%</small></td><td style="color:var(--muted)">2,09×*<br><small>+18%</small></td><td class="best">4,90×<br><small>+192%</small></td><td>2,61×<br><small>−50%</small></td></tr><tr><td>ESA CCI v6</td><td style="color:var(--muted)">5,71×<br><small>+296% · 11 UAs</small></td><td>4,08×<br><small>+172%</small></td><td>2,78×<br><small>+54%</small></td><td>5,82×<br><small>+196%</small></td><td style="color:var(--muted)">1,47×<br><small>−10% · 2 UAs</small></td></tr><tr><td>Zimbres 2021</td><td>–</td><td>–</td><td>3,19×<br><small>+129%</small></td><td>–</td><td>–</td></tr><tr><td>Ometto 2023</td><td class="best">3,25×<br><small>+77%</small></td><td>–</td><td>–</td><td>–</td><td>–</td></tr><tr><td>Avitabile 2016</td><td>3,28×<br><small>+66%</small></td><td style="color:var(--muted)">3,34×<br><small>+59% · 282 UAs</small></td><td>3,13×<br><small>+11%</small></td><td>5,54×<br><small>+83%</small></td><td>4,29×<br><small>−74%</small></td></tr><tr><td>QCN</td><td>7,02×<br><small>+195%</small></td><td>5,05×<br><small>+273%</small></td><td>3,03×<br><small>+78%</small></td><td>11,76×<br><small>+697%</small></td><td>2,43×<br><small>−41%</small></td></tr></table></div></section>
+<section class="grid2">
+<section class="card"><h3>Onde estão as parcelas, por cobertura</h3><p class="sub">Fisionomia que domina entre as UAs de cada célula de
+~55 km, na Col. 11 do ano da medição. As UAs em outra cobertura (pastagem, agricultura, campo) ficam fora da validação.</p>
+<img src="figuras/mapa_ifn_cobertura.png" alt="Mapa da cobertura das UAs do IFN agregada em células de 55 km" style="width:100%;margin-top:8px"></section>
+<section class="card"><h3>Quanto carbono o campo mediu</h3><p class="sub">Mediana do carbono acima do solo medido nas UAs de floresta e
+savana, por célula de ~110 km (só células com pelo menos 3 UAs).</p>
+<img src="figuras/mapa_ifn_carbono.png" alt="Mapa do carbono medido no IFN agregado em células de 110 km" style="width:100%;margin-top:8px"></section>
+</section>
+<section class="card"><h3>O que achamos: onde o mapa fica acima ou abaixo do campo</h3><p class="sub">Produto ÷ campo em cada célula de
+~110 km (média do log; mínimo de 3 UAs). Vermelho = mapa acima do campo. A ESA superestima de forma ampla, sobretudo na Caatinga e no
+Nordeste; no integrado v0_2_pre, a entrega da Caatinga e a do Cerrado tiram boa parte disso; no meio, as entregas dos GTs de cada bioma (Amazônia EBA v1, Caatinga, Cerrado v1 e BAP no Pantanal), que tiram também o excesso da Amazônia. No v0_2_pre o excesso que sobra fica na transição
+Amazônia–Cerrado do Maranhão e do Pará, onde o integrado ainda usa a ESA. No Cerrado o integrado usa a entrega do GT, treinada com essas parcelas.</p>
+<img src="figuras/mapa_ifn_vies.png" alt="Mapa do viés do integrado v0_2_pre e da ESA contra o IFN" style="width:100%;margin-top:8px"></section>
+<section class="card method"><h3>Como foi feito e ressalvas</h3>
+<ul>
+<li><b>Campo:</b> parcelas do IFN (polígonos das subparcelas, carbono = 0,47 × biomassa acima do solo), com o ano de medição de cada UA. Dado restrito do
+SFB, usado só em agregado.</li>
+<li><b>Leitura do produto:</b> média ponderada dentro do polígono, em pixels de 10 m, para cada mapa na resolução nativa (30 m nossos;
+~100 m ESA; ~250 m Ometto; ~1 km Avitabile). Biomassa vira carbono com 0,47. Ano mais próximo da medição: o integrado v0_2_pre ainda não tem
+2016 nem 2018–2022, e as referências estáticas ficam no ano delas.</li>
+<li><b>Independência:</b> as entregas do Cerrado e da Caatinga foram treinadas com o IFN. Na Caatinga, as 572 UAs de teste ficaram fora
+do treino do modelo, mas entraram num ajuste linear de dois parâmetros depois. No Cerrado, a lista de parcelas de treino não está disponível,
+e todas contam como usadas. Os integrados herdam as entregas.</li>
+<li><b>Blocos de 150 km:</b> o intervalo do fator (tabela aberta) vem de reamostragem por blocos espaciais de ~150 km, como na
+validação das herbáceas.</li>
+<li><b>+1 Mg C/ha no log</b>, para aguentar a Caatinga rala e as parcelas com zero. A ordem entre os produtos não muda com o log puro.</li>
+<li>Código: <code>analises/florestas_ifn/</code> (extração no Earth Engine, métricas, figuras e esta página).</li>
+</ul></section>
+</main>
+</body>
+</html>

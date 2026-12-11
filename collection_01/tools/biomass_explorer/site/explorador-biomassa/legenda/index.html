@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Código de legenda do carbono · Explorador do carbono na biomassa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@500;600&family=Josefin+Sans:wght@300;400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Página do código de legenda (30/11/2026). Gerada por scripts/montar_legenda_pagina.py a partir deste modelo.
+   Tokens iguais aos das outras páginas do explorador (revisão de espaço de 30/11). Tudo roda no navegador. */
+:root {
+  color-scheme: light;
+  --page: #f3ede2; --surface: #fbf8f2; --paper-2: #ece4d6;
+  --ink: #2a2119; --ink-2: #5b4a3b; --muted: #7d6b58;
+  --grid: #e6dccb; --axis: #cbbca4; --ring: rgba(70,50,30,0.12);
+  --accent: #1a7f37; --accent-weak: #d9eedd; --on-accent: #fbf8f2;
+  --ok: #1a7f37; --warn: #9a6a00; --warn-bg: #f5e8cc; --bad: #b3261e; --bad-bg: #f8dcd8;
+  --shadow: 0 1px 2px rgba(70,50,30,0.05), 0 8px 24px rgba(70,50,30,0.07);
+  --display: "Fraunces", Georgia, serif;
+  --body: "Source Sans 3", system-ui, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #16120e; --surface: #201b16; --paper-2: #2a231c;
+  --ink: #f2ece2; --ink-2: #cdbfac; --muted: #a8977f;
+  --grid: #2f2821; --axis: #463b30; --ring: rgba(255,240,220,0.10);
+  --accent: #5fcf7c; --accent-weak: #1f3a26; --on-accent: #16120e;
+  --ok: #5fcf7c; --warn: #e2c56a; --warn-bg: #3d3122; --bad: #ff8a7a; --bad-bg: #42201b;
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.25);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+.wrap { max-width: 1400px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-left, 0px)) 40px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+a { color: var(--accent); }
+code, .mono { font-family: var(--mono); font-size: 0.84em; }
+button, input, select, textarea { font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.cabeca { padding: 24px 0 8px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; }
+.cabeca .sobre { font: 600 0.7rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
+.cabeca h1 { margin: 0; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.15; max-width: 30ch; }
+.cabeca p { margin: 6px 0 0; color: var(--ink-2); max-width: 70ch; }
+.links { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink-2); border-radius: 999px; padding: 7px 14px; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn:hover { color: var(--ink); border-color: var(--muted); }
+.btn.prim { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.prim:hover { filter: brightness(1.06); color: var(--on-accent); }
+
+.indice { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--axis); }
+.indice a { font-size: 0.85rem; font-weight: 600; color: var(--ink-2); text-decoration: none; padding: 4px 10px; border-radius: 8px; background: var(--paper-2); }
+.indice a:hover { color: var(--ink); }
+@media (max-width: 640px) { .indice { flex-wrap: nowrap; overflow-x: auto; } }
+
+section { scroll-margin-top: 12px; margin-bottom: 40px; }
+section > h2 { font-size: 1.35rem; margin: 0 0 4px; }
+section > .lead { margin: 0 0 16px; color: var(--ink-2); max-width: 80ch; }
+.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); min-width: 0; }
+.card h3 { margin: 0 0 4px; font: 700 1rem/1.3 var(--body); }
+.card .sub { margin: 0 0 10px; font-size: 0.82rem; color: var(--muted); }
+.grid2 { display: grid; gap: 16px; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 1000px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* barra de cores */
+.barra { display: flex; height: 26px; border-radius: 6px; overflow: hidden; border: 1px solid var(--ring); }
+.barra span { flex: 1; }
+.barra-rot { display: flex; font: 500 0.64rem var(--mono); color: var(--muted); margin-top: 3px; }
+.barra-rot span { flex: 1; text-align: left; white-space: nowrap; overflow: hidden; }
+.sw { width: 18px; height: 18px; border-radius: 4px; display: inline-block; border: 1px solid var(--ring); vertical-align: middle; flex: none; }
+.sw.nd { background: #fff repeating-linear-gradient(45deg, transparent 0 4px, #4d4d4a 4px 5px); border-color: #4d4d4a; }
+
+/* tabela */
+.tabela { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); vertical-align: middle; }
+th { font: 600 0.68rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.hex { font-family: var(--mono); font-size: 0.8rem; white-space: nowrap; }
+.idioma { display: inline-flex; gap: 3px; padding: 3px; border-radius: 10px; background: var(--paper-2); }
+.idioma button { border: 0; background: transparent; padding: 4px 10px; border-radius: 7px; font-size: 0.78rem; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+.idioma button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.cab-card { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 10px; }
+.nota { font-size: 0.82rem; color: var(--muted); margin: 10px 0 0; }
+
+/* marca */
+.logos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.logo-tile { border-radius: 12px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 170px; border: 1px solid var(--ring); }
+.logo-tile svg { max-width: 100%; height: auto; max-height: 110px; }
+.logo-tile.claro { background: #fbf8f2; color: #5b4a3b; }
+.logo-tile.escuro { background: #201b16; color: #cdbfac; }
+.logo-tile small { font: 500 0.72rem var(--mono); }
+.logo-tile a { font-size: 0.78rem; color: inherit; }
+.cores-id { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.cor-id { display: flex; gap: 10px; align-items: center; font-size: 0.82rem; }
+.cor-id .sw { width: 34px; height: 34px; border-radius: 8px; }
+.cor-id b { display: block; font-weight: 600; }
+.cor-id span { font: 500 0.74rem var(--mono); color: var(--muted); }
+.usos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); margin-top: 12px; }
+.usos ul { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; }
+.usos li { padding-left: 24px; position: relative; }
+.usos .sim li::before { content: "✓"; position: absolute; left: 2px; color: var(--ok); font-weight: 700; }
+.usos .nao li::before { content: "✕"; position: absolute; left: 2px; color: var(--bad); font-weight: 700; }
+
+/* alternativas */
+.alts { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+.alt canvas { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--ring); margin-top: 10px; image-rendering: pixelated; }
+.alt .tag { font: 600 0.66rem var(--mono); letter-spacing: 0.04em; padding: 3px 8px; border-radius: 999px; background: var(--accent-weak); color: var(--ink-2); }
+.metricas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.metricas div { background: var(--paper-2); border-radius: 8px; padding: 6px 8px; }
+.metricas b { display: block; font: 700 1.05rem/1.1 var(--body); font-variant-numeric: tabular-nums; }
+.metricas span { font-size: 0.68rem; color: var(--muted); }
+.metricas .fraco b { color: var(--bad); }
+.metricas .medio b { color: var(--warn); }
+.alt .acoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+/* editor */
+.ed { display: grid; gap: 16px; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); align-items: start; }
+@media (max-width: 1000px) { .ed { grid-template-columns: minmax(0, 1fr); } }
+.linhas { display: flex; flex-direction: column; gap: 4px; }
+.linha { display: grid; grid-template-columns: 44px 92px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 4px 6px; border-radius: 8px; }
+.linha:hover { background: var(--paper-2); }
+.linha input[type="color"] { width: 44px; height: 32px; padding: 0; border: 1px solid var(--axis); border-radius: 8px; background: none; cursor: pointer; }
+.linha input[type="color"]::-webkit-color-swatch-wrapper { padding: 2px; }
+.linha input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 5px; }
+.linha input[type="text"] { width: 92px; padding: 5px 7px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); color: var(--ink); font: 500 0.8rem var(--mono); }
+.linha input[type="text"][aria-invalid="true"] { border-color: var(--bad); }
+.linha .rot { font-size: 0.86rem; min-width: 0; }
+.linha .rot small { color: var(--muted); font-family: var(--mono); font-size: 0.7rem; margin-left: 4px; }
+.flag { font: 600 0.68rem var(--mono); padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+.flag.ok { background: var(--accent-weak); color: var(--ok); }
+.flag.medio { background: var(--warn-bg); color: var(--warn); }
+.flag.fraco { background: var(--bad-bg); color: var(--bad); }
+.partir { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; font-size: 0.82rem; color: var(--muted); }
+.avisos { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.86rem; }
+.avisos li { padding: 8px 10px; border-radius: 8px; background: var(--paper-2); }
+.avisos li.medio { background: var(--warn-bg); }
+.avisos li.fraco { background: var(--bad-bg); }
+.avisos li.ok { background: var(--accent-weak); }
+.cvd { display: grid; gap: 6px; margin-top: 12px; }
+.cvd > div { display: grid; grid-template-columns: 108px minmax(0, 1fr); align-items: center; gap: 8px; font-size: 0.78rem; color: var(--ink-2); }
+.cvd .barra { height: 18px; }
+.campo { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+.campo label { font: 600 0.68rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.campo input, .campo textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--axis); border-radius: 9px; background: var(--surface); color: var(--ink); font-size: 0.9rem; }
+.campo textarea { min-height: 70px; resize: vertical; }
+.enviar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+.enviar select { padding: 6px 10px; border: 1px solid var(--axis); border-radius: 9px; background: var(--surface); color: var(--ink); font-size: 0.82rem; font-weight: 600; }
+.status { font-size: 0.82rem; color: var(--ok); min-height: 1.2em; margin: 6px 0 0; }
+.sugestao-recebida { background: var(--accent-weak); border: 1px solid var(--accent); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; font-size: 0.9rem; }
+.sugestao-recebida b { font-weight: 700; }
+#ed-mapa { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--ring); image-rendering: pixelated; margin-top: 10px; }
+.logo-alt { background: #fbf8f2; border: 1px solid var(--ring); border-radius: 10px; padding: 12px; display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+.logo-alt svg { width: 92px; height: auto; flex: none; }
+.logo-alt .lg-txt { font-size: 0.76rem; color: #5b4a3b; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.logo-alt .lg-txt span { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); }
+.logo-alt .lg-txt a { color: #1a7f37; }
+@media (max-width: 560px) { #tab-oficial th:nth-child(5), #tab-oficial td:nth-child(5) { display: none; } }
+td.num.mono { white-space: nowrap; }
+.privacidade { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<div id="mb-topo"></div>
+<script src="../topo.js" data-pagina="legenda"></script>
+
+<main class="wrap">
+  <div class="cabeca">
+    <div>
+      <p class="sobre">Código de legenda · versão <span id="versao"></span></p>
+      <h1>Uma escala de cor para o carbono, do pasto à floresta</h1>
+      <p>Classes, códigos, faixas e cores do mapa de carbono na biomassa viva acima do solo (t C/ha), a marca do MapBiomas Carbono e um editor para você testar e sugerir outra paleta.</p>
+    </div>
+    <div class="links" id="links"></div>
+  </div>
+  <nav class="indice" aria-label="Seções da página">
+    <a href="#oficial">Legenda oficial</a><a href="#marca">Marca</a><a href="#alternativas">Paletas alternativas</a><a href="#editor">Sugerir cores</a>
+  </nav>
+
+  <div id="recebida" class="sugestao-recebida" hidden></div>
+
+  <section id="oficial">
+    <h2>Legenda oficial</h2>
+    <p class="lead">Escala quase logarítmica (série 1-2-5) com 13 classes, 5 delas entre 0 e 2 t C/ha, para que pasto, campo e floresta tenham detalhe no mesmo mapa. Mais carbono é sempre o tom mais escuro.</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="cab-card">
+          <div><h3>Classes, códigos e cores</h3><p class="sub">Cada classe vai de “maior que o mínimo” até “menor ou igual ao máximo”.</p></div>
+          <div class="idioma" role="group" aria-label="Idioma dos nomes" id="idioma"></div>
+        </div>
+        <div class="tabela"><table id="tab-oficial"></table></div>
+        <p class="nota">Para os dados que guardam biomassa (t/ha) e não carbono, como ESA CCI e IFN, as mesmas cores valem com as quebras divididas por 0,47 (legenda LC-1-AGB, anexo 10 do documento).</p>
+      </div>
+      <div class="col" style="display:flex;flex-direction:column;gap:16px">
+        <div class="card">
+          <h3>A escala inteira</h3>
+          <p class="sub">Da esquerda para a direita: 0 t C/ha, depois as 12 faixas até mais de 150 t C/ha.</p>
+          <div class="barra" id="barra-oficial"></div>
+          <div class="barra-rot" id="barra-oficial-rot"></div>
+        </div>
+        <div class="card">
+          <h3>Num mapa de exemplo</h3>
+          <p class="sub">Paisagem sintética: mata ciliar ao longo do rio, savana, campo, pasto e uma lavoura. Não é dado real.</p>
+          <canvas id="mapa-oficial" width="480" height="300" aria-label="Mapa sintético colorido com a legenda oficial"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="marca">
+    <h2>Marca</h2>
+    <p class="lead">A logo do MapBiomas Carbono é o mosaico de losangos do MapBiomas na cor do tema, com o nome em Josefin Sans. A paleta da legenda faz parte da marca: o mesmo carbono tem a mesma cor em todo lugar.</p>
+    <div class="logos" id="logos"></div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card">
+        <h3>Cores da identidade</h3>
+        <p class="sub">Variáveis <code>--mb-*</code> do cabeçalho das páginas e as cores de fundo e texto.</p>
+        <div class="cores-id" id="cores-id"></div>
+      </div>
+      <div class="card">
+        <h3>A paleta da legenda como marca</h3>
+        <p class="sub">Use a escala completa, na ordem, com os rótulos das classes.</p>
+        <div class="barra" id="barra-marca"></div>
+        <div class="usos">
+          <ul class="sim">
+            <li>Mais carbono é sempre o tom mais escuro, nos dois temas.</li>
+            <li>A cor vem com o rótulo da classe: o mapa nunca aparece sem legenda.</li>
+            <li>“0 t C/ha” em cinza; “Sem dado” em branco com contorno ou hachura.</li>
+            <li>Biomassa (t/ha) usa as mesmas cores, com as quebras ÷ 0,47.</li>
+          </ul>
+          <ul class="nao">
+            <li>Não use estas cores para outra variável: incerteza e fonte têm rampas próprias.</li>
+            <li>Não pule classes nem misture tons entre elas.</li>
+            <li>Não inverta a rampa no tema escuro.</li>
+            <li>Não recolora nem deforme a logo: use só as versões clara e escura.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="alternativas">
+    <h2>Paletas alternativas</h2>
+    <p class="lead">Três propostas com as mesmas 13 classes, ao lado da oficial. Os números medem quanto duas classes vizinhas se distinguem (ΔE2000, quanto maior melhor) em visão normal e para os três tipos de daltonismo; abaixo de 8 em visão normal ou de 5 para daltônicos (em laranja), duas classes começam a se confundir; abaixo de 5 e de 3,5 (em vermelho), quase não se separam.</p>
+    <div class="alts" id="alts"></div>
+  </section>
+
+  <section id="editor">
+    <h2>Sugira outra paleta</h2>
+    <p class="lead">Escolha uma cor por classe e veja o resultado na hora. A página avisa quando duas classes vizinhas ficam parecidas. Depois copie o link ou baixe o arquivo e mande para a equipe por WhatsApp ou e-mail.</p>
+    <div class="ed">
+      <div class="card">
+        <div class="partir" id="partir">Começar de:</div>
+        <div class="linhas" id="linhas"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+        <div class="card">
+          <h3>Prévia</h3>
+          <div class="barra" id="ed-barra"></div>
+          <canvas id="ed-mapa" width="480" height="300" aria-label="Mapa sintético com a paleta do editor"></canvas>
+          <div class="cvd" id="ed-cvd"></div>
+          <div id="ed-logo"></div>
+        </div>
+        <div class="card">
+          <h3>Checagem automática</h3>
+          <div class="metricas" id="ed-metricas"></div>
+          <ul class="avisos" id="ed-avisos"></ul>
+        </div>
+        <div class="card">
+          <h3>Mandar a sugestão</h3>
+          <div class="campo"><label for="ed-nome">Seu nome</label><input id="ed-nome" maxlength="80" autocomplete="off" placeholder="Como quer ser citado"></div>
+          <div class="campo"><label for="ed-com">Comentário</label><textarea id="ed-com" maxlength="600" placeholder="O que muda e por quê"></textarea></div>
+          <div class="enviar">
+            <button class="btn prim" id="bt-link" type="button">Copiar link</button>
+            <a class="btn" id="bt-whats" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn" id="bt-mail">E-mail</a>
+          </div>
+          <div class="enviar">
+            <button class="btn" id="bt-csv" type="button">Baixar CSV</button>
+            <button class="btn" id="bt-json" type="button">Baixar JSON</button>
+            <select id="ed-idioma" aria-label="Idioma dos rótulos do arquivo"><option value="pt-BR">Rótulos em português</option><option value="en-US">em inglês</option><option value="es-ES">em espanhol</option></select>
+          </div>
+          <p class="status" id="ed-status" role="status"></p>
+          <p class="privacidade">Nada é enviado a um servidor: a paleta, o nome e o comentário ficam no próprio link (depois do #) e no arquivo que você baixa. O CSV segue o formato do Meu MapBiomas (value, label, color, parent); o nome e o comentário vão no JSON e no nome do arquivo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const D = {"logo_vars":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 226 212.008\" width=\"226\" height=\"212.008\" role=\"img\" focusable=\"false\" aria-label=\"MapBiomas Carbono\">\n<title>MapBiomas Carbono<\/title>\n<style>.mb-wm{font-family:'Josefin Sans','Montserrat',system-ui,sans-serif}<\/style>\n<path d=\"M73 11.414L73 48.586L54.414 30Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M73 11.414L91.586 30L73 48.586Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M94.414 30L113 11.414L131.586 30Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M94.414 30L131.586 30L113 48.586Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M153 11.414L153 48.586L134.414 30Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M153 11.414L171.586 30L153 48.586Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M34.414 50L53 31.414L71.586 50Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M34.414 50L71.586 50L53 68.586Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M93 31.414L93 68.586L74.414 50Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M93 31.414L111.586 50L93 68.586Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M114.414 50L133 31.414L151.586 50Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M114.414 50L151.586 50L133 68.586Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M173 31.414L173 68.586L154.414 50Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M173 31.414L191.586 50L173 68.586Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M54.414 70L73 51.414L91.586 70Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M54.414 70L91.586 70L73 88.586Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M113 51.414L113 88.586L94.414 70Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M113 51.414L131.586 70L113 88.586Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M134.414 70L153 51.414L171.586 70Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M134.414 70L171.586 70L153 88.586Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M53 71.414L53 108.586L34.414 90Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M53 71.414L71.586 90L53 108.586Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M74.414 90L93 71.414L111.586 90Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M74.414 90L111.586 90L93 108.586Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M133 71.414L133 108.586L114.414 90Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M133 71.414L151.586 90L133 108.586Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M154.414 90L173 71.414L191.586 90Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M154.414 90L191.586 90L173 108.586Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M73 91.414L73 128.586L54.414 110Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M73 91.414L91.586 110L73 128.586Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M94.414 110L113 91.414L131.586 110Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M94.414 110L131.586 110L113 128.586Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M153 91.414L153 128.586L134.414 110Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M153 91.414L171.586 110L153 128.586Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<text x=\"113\" y=\"170.4\" font-size=\"33.867\" text-anchor=\"middle\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\" class=\"mb-wm\"><tspan font-weight=\"300\" fill=\"var(--mb-map, #797d7f)\">MAP<\/tspan><tspan font-weight=\"600\" fill=\"var(--mb-texto, #23b14d)\">BIOMAS<\/tspan><\/text>\n<text x=\"113\" y=\"200.118\" font-size=\"20.997\" text-anchor=\"middle\" letter-spacing=\"0.945\" font-weight=\"300\" fill=\"var(--mb-tag, #23b14d)\" class=\"mb-wm\">[CARBONO]<\/text>\n<\/svg>\n","versao":"v2.3","legenda":{"key":"carbon_aboveground_live_biomass_mapbiomas_carbon_stock","name":{"pt-BR":"Carbono na biomassa viva acima do solo","en-US":"Carbon in aboveground live biomass","es-ES":"Carbono en la biomasa viva sobre el suelo"},"type":"continuous","unit":{"pt-BR":"t C/ha","en-US":"t C/ha","es-ES":"t C/ha"},"aggregationReducer":null,"version":1,"theme":"claro","items":[{"pixelValue":1,"key":"zero_t_c_ha","level":1,"parentId":null,"name":{"pt-BR":"0 t C/ha (sem vegetação)","en-US":"0 t C/ha (no vegetation)","es-ES":"0 t C/ha (sin vegetación)"},"color":"#d9d9d4","order":1,"visible":true},{"pixelValue":2,"key":"between_0_and_0_25_t_c_ha","level":1,"parentId":null,"name":{"pt-BR":"até 0,25 t C/ha","en-US":"up to 0.25 t C/ha","es-ES":"hasta 0,25 t C/ha"},"color":"#fdf0c3","order":2,"visible":true},{"pixelValue":3,"key":"between_0_25_and_0_5_t_c_ha","level":1,"parentId":null,"name":{"pt-BR":"entre 0,25 e 0,5 t C/ha","en-US":"between 0.25 and 0.5 t C/ha","es-ES":"entre 0,25 y 0,5 t C/ha"},"color":"#f3e684","order":3,"visible":true},{"pixelValue":4,"key":"between_0_5_and_0_75_t_c_ha","level":1,"parentId":null,"name":{"pt-BR":"entre 0,5 e 0,75 t C/ha","en-US":"between 0.5 and 0.75 t C/ha","es-ES":"entre 0,5 y 0,75 t C/ha"},"color":"#d5e343","order":4,"visible":true},{"pixelValue":5,"key":"between_0_75_and_1_t_c_ha","level":1,"parentId":null,"name":{"pt-BR":"entre 0,75 e 1 t C/ha","en-US":"between 0.75 and 1 t C/ha","es-ES":"entre 0,75 y 1 t C/ha"},"color":"#9ed037","order":5,"visible":true},{"pixelValue":6,"key":"between_1_and_2_t_c_ha","level":1,"parentId":null,"name":{"pt-BR":"entre 1 e 2 t C/ha","en-US":"between 1 and 2 t C/ha","es-ES":"entre 1 y 2 t C/ha"},"color":"#5bbf3d","order":6,"visible":true},{"pixelValue":7,"key":"between_2_and_5_t_c_ha","level":1,"parentId":null,"name":{"pt-BR":"entre 2 e 5 t C/ha","en-US":"between 2 and 5 t C/ha","es-ES":"entre 2 y 5 t C/ha"},"color":"#26b666","order":7,"visible":true},{"pixelValue":8,"key":"between_5_and_10_t_c_ha","level":1,"parentId":null,"name":{"pt-BR":"entre 5 e 10 t C/ha","en-US":"between 5 and 10 t C/ha","es-ES":"entre 5 y 10 t C/ha"},"color":"#059f80","order":8,"visible":true},{"pixelValue":9,"key":"between_10_and_25_t_c_ha","level":1,"parentId":null,"name":{"pt-BR":"entre 10 e 25 t C/ha","en-US":"between 10 and 25 t C/ha","es-ES":"entre 10 y 25 t C/ha"},"color":"#048f8b","order":9,"visible":true},{"pixelValue":10,"key":"between_25_and_50_t_c_ha","level":1,"parentId":null,"name":{"pt-BR":"entre 25 e 50 t C/ha","en-US":"between 25 and 50 t C/ha","es-ES":"entre 25 y 50 t C/ha"},"color":"#037987","order":10,"visible":true},{"pixelValue":11,"key":"between_50_and_100_t_c_ha","level":1,"parentId":null,"name":{"pt-BR":"entre 50 e 100 t C/ha","en-US":"between 50 and 100 t C/ha","es-ES":"entre 50 y 100 t C/ha"},"color":"#02617c","order":11,"visible":true},{"pixelValue":12,"key":"between_100_and_150_t_c_ha","level":1,"parentId":null,"name":{"pt-BR":"entre 100 e 150 t C/ha","en-US":"between 100 and 150 t C/ha","es-ES":"entre 100 y 150 t C/ha"},"color":"#024569","order":12,"visible":true},{"pixelValue":13,"key":"more_than_150_t_c_ha","level":1,"parentId":null,"name":{"pt-BR":"mais de 150 t C/ha","en-US":"more than 150 t C/ha","es-ES":"más de 150 t C/ha"},"color":"#1b2f5b","order":13,"visible":true},{"pixelValue":0,"key":"no_data","level":1,"parentId":null,"name":{"pt-BR":"Sem dado","en-US":"No data","es-ES":"Sin dato"},"color":"#ffffff","color_dark":"#ffffff","outline":"#4d4d4a","hatch":"45°, 1 px, #4d4d4a","order":14,"visible":true,"no_aggregation":true}],"aggregations":[{"type":"values","from":[0],"to":1},{"type":"range","from":{"min":0,"max":0.25},"to":2},{"type":"range","from":{"min":0.25,"max":0.5},"to":3},{"type":"range","from":{"min":0.5,"max":0.75},"to":4},{"type":"range","from":{"min":0.75,"max":1},"to":5},{"type":"range","from":{"min":1,"max":2},"to":6},{"type":"range","from":{"min":2,"max":5},"to":7},{"type":"range","from":{"min":5,"max":10},"to":8},{"type":"range","from":{"min":10,"max":25},"to":9},{"type":"range","from":{"min":25,"max":50},"to":10},{"type":"range","from":{"min":50,"max":100},"to":11},{"type":"range","from":{"min":100,"max":150},"to":12},{"type":"range","from":{"min":150,"max":1000},"to":13}]},"alternativas":[{"id":"verde","nome":"Sequencial verde","tag":"uma matiz","desc":"Só verde, do quase branco ao verde-musgo. Simples e ligada à marca, mas com 12 classes os passos ficam curtos.","cores":["#d9d9d4","#f0f7d5","#d3e7b0","#b4d68f","#93c673","#71b55c","#4fa44c","#2d9241","#017f3a","#006b39","#025835","#01452d","#0c3225"]},{"id":"acessivel","nome":"Acessível para daltonismo","tag":"azul → amarelo","logo":[2,11],"desc":"Do amarelo ao azul-marinho (família cividis): a distinção é quase a mesma para os três tipos de daltonismo, com passos mais curtos em visão normal.","cores":["#d9d9d4","#fee838","#e6d151","#cebc62","#b5a86e","#9e9675","#888478","#727373","#5e626f","#48526d","#30426e","#0e316a","#00224e"]},{"id":"contraste","nome":"Alto contraste","tag":"creme → vermelho → roxo","desc":"Giro de matiz largo, do creme ao laranja, vermelho e roxo-escuro. Chama atenção no mapa, mas o vermelho lembra alerta e foge da marca.","cores":["#d9d9d4","#fff7d1","#ffdd9c","#ffc17e","#ffa269","#ff805d","#ff545a","#e63a68","#bf3571","#91396f","#643961","#472d58","#26224d"]}],"logos":[{"svg":"<svg role=\"img\" aria-label=\"MapBiomas Carbono\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 226 212.008\" width=\"226\" height=\"212.008\" role=\"img\" aria-label=\"MapBiomas Carbono\">\n<title>MapBiomas Carbono<\/title>\n<style>@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&amp;display=swap');.mb-wm{font-family:'Josefin Sans','Montserrat',system-ui,sans-serif}<\/style>\n<path d=\"M73 11.414L73 48.586L54.414 30Z\" fill=\"#6fcf8c\"/>\n<path d=\"M73 11.414L91.586 30L73 48.586Z\" fill=\"#23b14d\"/>\n<path d=\"M94.414 30L113 11.414L131.586 30Z\" fill=\"#6fcf8c\"/>\n<path d=\"M94.414 30L131.586 30L113 48.586Z\" fill=\"#23b14d\"/>\n<path d=\"M153 11.414L153 48.586L134.414 30Z\" fill=\"#6fcf8c\"/>\n<path d=\"M153 11.414L171.586 30L153 48.586Z\" fill=\"#23b14d\"/>\n<path d=\"M34.414 50L53 31.414L71.586 50Z\" fill=\"#6fcf8c\"/>\n<path d=\"M34.414 50L71.586 50L53 68.586Z\" fill=\"#23b14d\"/>\n<path d=\"M93 31.414L93 68.586L74.414 50Z\" fill=\"#6fcf8c\"/>\n<path d=\"M93 31.414L111.586 50L93 68.586Z\" fill=\"#23b14d\"/>\n<path d=\"M114.414 50L133 31.414L151.586 50Z\" fill=\"#6fcf8c\"/>\n<path d=\"M114.414 50L151.586 50L133 68.586Z\" fill=\"#23b14d\"/>\n<path d=\"M173 31.414L173 68.586L154.414 50Z\" fill=\"#6fcf8c\"/>\n<path d=\"M173 31.414L191.586 50L173 68.586Z\" fill=\"#23b14d\"/>\n<path d=\"M54.414 70L73 51.414L91.586 70Z\" fill=\"#6fcf8c\"/>\n<path d=\"M54.414 70L91.586 70L73 88.586Z\" fill=\"#23b14d\"/>\n<path d=\"M113 51.414L113 88.586L94.414 70Z\" fill=\"#6fcf8c\"/>\n<path d=\"M113 51.414L131.586 70L113 88.586Z\" fill=\"#23b14d\"/>\n<path d=\"M134.414 70L153 51.414L171.586 70Z\" fill=\"#6fcf8c\"/>\n<path d=\"M134.414 70L171.586 70L153 88.586Z\" fill=\"#23b14d\"/>\n<path d=\"M53 71.414L53 108.586L34.414 90Z\" fill=\"#6fcf8c\"/>\n<path d=\"M53 71.414L71.586 90L53 108.586Z\" fill=\"#23b14d\"/>\n<path d=\"M74.414 90L93 71.414L111.586 90Z\" fill=\"#6fcf8c\"/>\n<path d=\"M74.414 90L111.586 90L93 108.586Z\" fill=\"#23b14d\"/>\n<path d=\"M133 71.414L133 108.586L114.414 90Z\" fill=\"#6fcf8c\"/>\n<path d=\"M133 71.414L151.586 90L133 108.586Z\" fill=\"#23b14d\"/>\n<path d=\"M154.414 90L173 71.414L191.586 90Z\" fill=\"#6fcf8c\"/>\n<path d=\"M154.414 90L191.586 90L173 108.586Z\" fill=\"#23b14d\"/>\n<path d=\"M73 91.414L73 128.586L54.414 110Z\" fill=\"#6fcf8c\"/>\n<path d=\"M73 91.414L91.586 110L73 128.586Z\" fill=\"#23b14d\"/>\n<path d=\"M94.414 110L113 91.414L131.586 110Z\" fill=\"#6fcf8c\"/>\n<path d=\"M94.414 110L131.586 110L113 128.586Z\" fill=\"#23b14d\"/>\n<path d=\"M153 91.414L153 128.586L134.414 110Z\" fill=\"#6fcf8c\"/>\n<path d=\"M153 91.414L171.586 110L153 128.586Z\" fill=\"#23b14d\"/>\n<text x=\"113\" y=\"170.4\" font-size=\"33.867\" text-anchor=\"middle\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\" class=\"mb-wm\"><tspan font-weight=\"300\" fill=\"#797d7f\">MAP<\/tspan><tspan font-weight=\"600\" fill=\"#23b14d\">BIOMAS<\/tspan><\/text>\n<text x=\"113\" y=\"200.118\" font-size=\"20.997\" text-anchor=\"middle\" letter-spacing=\"0.945\" font-weight=\"300\" fill=\"#23b14d\" class=\"mb-wm\">[CARBONO]<\/text>\n<\/svg>\n","nome":"Vertical, fundo claro","fundo":"claro","arquivo":"carbono_vertical_claro.svg"},{"svg":"<svg role=\"img\" aria-label=\"MapBiomas Carbono\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 226 212.008\" width=\"226\" height=\"212.008\" role=\"img\" aria-label=\"MapBiomas Carbono\">\n<title>MapBiomas Carbono<\/title>\n<style>@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&amp;display=swap');.mb-wm{font-family:'Josefin Sans','Montserrat',system-ui,sans-serif}<\/style>\n<path d=\"M73 11.414L73 48.586L54.414 30Z\" fill=\"#8ed9a4\"/>\n<path d=\"M73 11.414L91.586 30L73 48.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M94.414 30L113 11.414L131.586 30Z\" fill=\"#8ed9a4\"/>\n<path d=\"M94.414 30L131.586 30L113 48.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M153 11.414L153 48.586L134.414 30Z\" fill=\"#8ed9a4\"/>\n<path d=\"M153 11.414L171.586 30L153 48.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M34.414 50L53 31.414L71.586 50Z\" fill=\"#8ed9a4\"/>\n<path d=\"M34.414 50L71.586 50L53 68.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M93 31.414L93 68.586L74.414 50Z\" fill=\"#8ed9a4\"/>\n<path d=\"M93 31.414L111.586 50L93 68.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M114.414 50L133 31.414L151.586 50Z\" fill=\"#8ed9a4\"/>\n<path d=\"M114.414 50L151.586 50L133 68.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M173 31.414L173 68.586L154.414 50Z\" fill=\"#8ed9a4\"/>\n<path d=\"M173 31.414L191.586 50L173 68.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M54.414 70L73 51.414L91.586 70Z\" fill=\"#8ed9a4\"/>\n<path d=\"M54.414 70L91.586 70L73 88.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M113 51.414L113 88.586L94.414 70Z\" fill=\"#8ed9a4\"/>\n<path d=\"M113 51.414L131.586 70L113 88.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M134.414 70L153 51.414L171.586 70Z\" fill=\"#8ed9a4\"/>\n<path d=\"M134.414 70L171.586 70L153 88.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M53 71.414L53 108.586L34.414 90Z\" fill=\"#8ed9a4\"/>\n<path d=\"M53 71.414L71.586 90L53 108.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M74.414 90L93 71.414L111.586 90Z\" fill=\"#8ed9a4\"/>\n<path d=\"M74.414 90L111.586 90L93 108.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M133 71.414L133 108.586L114.414 90Z\" fill=\"#8ed9a4\"/>\n<path d=\"M133 71.414L151.586 90L133 108.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M154.414 90L173 71.414L191.586 90Z\" fill=\"#8ed9a4\"/>\n<path d=\"M154.414 90L191.586 90L173 108.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M73 91.414L73 128.586L54.414 110Z\" fill=\"#8ed9a4\"/>\n<path d=\"M73 91.414L91.586 110L73 128.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M94.414 110L113 91.414L131.586 110Z\" fill=\"#8ed9a4\"/>\n<path d=\"M94.414 110L131.586 110L113 128.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M153 91.414L153 128.586L134.414 110Z\" fill=\"#8ed9a4\"/>\n<path d=\"M153 91.414L171.586 110L153 128.586Z\" fill=\"#2ad35c\"/>\n<text x=\"113\" y=\"170.4\" font-size=\"33.867\" text-anchor=\"middle\" textLength=\"206\" lengthAdjust=\"spacingAndGlyphs\" class=\"mb-wm\"><tspan font-weight=\"300\" fill=\"#b5b0a8\">MAP<\/tspan><tspan font-weight=\"600\" fill=\"#2ad35c\">BIOMAS<\/tspan><\/text>\n<text x=\"113\" y=\"200.118\" font-size=\"20.997\" text-anchor=\"middle\" letter-spacing=\"0.945\" font-weight=\"300\" fill=\"#2ad35c\" class=\"mb-wm\">[CARBONO]<\/text>\n<\/svg>\n","nome":"Vertical, fundo escuro","fundo":"escuro","arquivo":"carbono_vertical_escuro.svg"},{"svg":"<svg role=\"img\" aria-label=\"MapBiomas Carbono\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 532.1 140\" width=\"532.1\" height=\"140\" role=\"img\" aria-label=\"MapBiomas Carbono\">\n<title>MapBiomas Carbono<\/title>\n<style>@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&amp;display=swap');.mb-wm{font-family:'Josefin Sans','Montserrat',system-ui,sans-serif}<\/style>\n<path d=\"M50 11.414L50 48.586L31.414 30Z\" fill=\"#6fcf8c\"/>\n<path d=\"M50 11.414L68.586 30L50 48.586Z\" fill=\"#23b14d\"/>\n<path d=\"M71.414 30L90 11.414L108.586 30Z\" fill=\"#6fcf8c\"/>\n<path d=\"M71.414 30L108.586 30L90 48.586Z\" fill=\"#23b14d\"/>\n<path d=\"M130 11.414L130 48.586L111.414 30Z\" fill=\"#6fcf8c\"/>\n<path d=\"M130 11.414L148.586 30L130 48.586Z\" fill=\"#23b14d\"/>\n<path d=\"M11.414 50L30 31.414L48.586 50Z\" fill=\"#6fcf8c\"/>\n<path d=\"M11.414 50L48.586 50L30 68.586Z\" fill=\"#23b14d\"/>\n<path d=\"M70 31.414L70 68.586L51.414 50Z\" fill=\"#6fcf8c\"/>\n<path d=\"M70 31.414L88.586 50L70 68.586Z\" fill=\"#23b14d\"/>\n<path d=\"M91.414 50L110 31.414L128.586 50Z\" fill=\"#6fcf8c\"/>\n<path d=\"M91.414 50L128.586 50L110 68.586Z\" fill=\"#23b14d\"/>\n<path d=\"M150 31.414L150 68.586L131.414 50Z\" fill=\"#6fcf8c\"/>\n<path d=\"M150 31.414L168.586 50L150 68.586Z\" fill=\"#23b14d\"/>\n<path d=\"M31.414 70L50 51.414L68.586 70Z\" fill=\"#6fcf8c\"/>\n<path d=\"M31.414 70L68.586 70L50 88.586Z\" fill=\"#23b14d\"/>\n<path d=\"M90 51.414L90 88.586L71.414 70Z\" fill=\"#6fcf8c\"/>\n<path d=\"M90 51.414L108.586 70L90 88.586Z\" fill=\"#23b14d\"/>\n<path d=\"M111.414 70L130 51.414L148.586 70Z\" fill=\"#6fcf8c\"/>\n<path d=\"M111.414 70L148.586 70L130 88.586Z\" fill=\"#23b14d\"/>\n<path d=\"M30 71.414L30 108.586L11.414 90Z\" fill=\"#6fcf8c\"/>\n<path d=\"M30 71.414L48.586 90L30 108.586Z\" fill=\"#23b14d\"/>\n<path d=\"M51.414 90L70 71.414L88.586 90Z\" fill=\"#6fcf8c\"/>\n<path d=\"M51.414 90L88.586 90L70 108.586Z\" fill=\"#23b14d\"/>\n<path d=\"M110 71.414L110 108.586L91.414 90Z\" fill=\"#6fcf8c\"/>\n<path d=\"M110 71.414L128.586 90L110 108.586Z\" fill=\"#23b14d\"/>\n<path d=\"M131.414 90L150 71.414L168.586 90Z\" fill=\"#6fcf8c\"/>\n<path d=\"M131.414 90L168.586 90L150 108.586Z\" fill=\"#23b14d\"/>\n<path d=\"M50 91.414L50 128.586L31.414 110Z\" fill=\"#6fcf8c\"/>\n<path d=\"M50 91.414L68.586 110L50 128.586Z\" fill=\"#23b14d\"/>\n<path d=\"M71.414 110L90 91.414L108.586 110Z\" fill=\"#6fcf8c\"/>\n<path d=\"M71.414 110L108.586 110L90 128.586Z\" fill=\"#23b14d\"/>\n<path d=\"M130 91.414L130 128.586L111.414 110Z\" fill=\"#6fcf8c\"/>\n<path d=\"M130 91.414L148.586 110L130 128.586Z\" fill=\"#23b14d\"/>\n<text x=\"184\" y=\"66.85\" font-size=\"56\" text-anchor=\"start\" textLength=\"338.1\" lengthAdjust=\"spacingAndGlyphs\" class=\"mb-wm\"><tspan font-weight=\"300\" fill=\"#797d7f\">MAP<\/tspan><tspan font-weight=\"600\" fill=\"#23b14d\">BIOMAS<\/tspan><\/text>\n<text x=\"184\" y=\"115.15\" font-size=\"33.6\" text-anchor=\"start\" letter-spacing=\"1.512\" font-weight=\"300\" fill=\"#23b14d\" class=\"mb-wm\">[CARBONO]<\/text>\n<\/svg>\n","nome":"Horizontal, fundo claro","fundo":"claro","arquivo":"carbono_horizontal_claro.svg"},{"svg":"<svg role=\"img\" aria-label=\"MapBiomas Carbono\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 532.1 140\" width=\"532.1\" height=\"140\" role=\"img\" aria-label=\"MapBiomas Carbono\">\n<title>MapBiomas Carbono<\/title>\n<style>@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&amp;display=swap');.mb-wm{font-family:'Josefin Sans','Montserrat',system-ui,sans-serif}<\/style>\n<path d=\"M50 11.414L50 48.586L31.414 30Z\" fill=\"#8ed9a4\"/>\n<path d=\"M50 11.414L68.586 30L50 48.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M71.414 30L90 11.414L108.586 30Z\" fill=\"#8ed9a4\"/>\n<path d=\"M71.414 30L108.586 30L90 48.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M130 11.414L130 48.586L111.414 30Z\" fill=\"#8ed9a4\"/>\n<path d=\"M130 11.414L148.586 30L130 48.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M11.414 50L30 31.414L48.586 50Z\" fill=\"#8ed9a4\"/>\n<path d=\"M11.414 50L48.586 50L30 68.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M70 31.414L70 68.586L51.414 50Z\" fill=\"#8ed9a4\"/>\n<path d=\"M70 31.414L88.586 50L70 68.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M91.414 50L110 31.414L128.586 50Z\" fill=\"#8ed9a4\"/>\n<path d=\"M91.414 50L128.586 50L110 68.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M150 31.414L150 68.586L131.414 50Z\" fill=\"#8ed9a4\"/>\n<path d=\"M150 31.414L168.586 50L150 68.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M31.414 70L50 51.414L68.586 70Z\" fill=\"#8ed9a4\"/>\n<path d=\"M31.414 70L68.586 70L50 88.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M90 51.414L90 88.586L71.414 70Z\" fill=\"#8ed9a4\"/>\n<path d=\"M90 51.414L108.586 70L90 88.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M111.414 70L130 51.414L148.586 70Z\" fill=\"#8ed9a4\"/>\n<path d=\"M111.414 70L148.586 70L130 88.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M30 71.414L30 108.586L11.414 90Z\" fill=\"#8ed9a4\"/>\n<path d=\"M30 71.414L48.586 90L30 108.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M51.414 90L70 71.414L88.586 90Z\" fill=\"#8ed9a4\"/>\n<path d=\"M51.414 90L88.586 90L70 108.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M110 71.414L110 108.586L91.414 90Z\" fill=\"#8ed9a4\"/>\n<path d=\"M110 71.414L128.586 90L110 108.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M131.414 90L150 71.414L168.586 90Z\" fill=\"#8ed9a4\"/>\n<path d=\"M131.414 90L168.586 90L150 108.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M50 91.414L50 128.586L31.414 110Z\" fill=\"#8ed9a4\"/>\n<path d=\"M50 91.414L68.586 110L50 128.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M71.414 110L90 91.414L108.586 110Z\" fill=\"#8ed9a4\"/>\n<path d=\"M71.414 110L108.586 110L90 128.586Z\" fill=\"#2ad35c\"/>\n<path d=\"M130 91.414L130 128.586L111.414 110Z\" fill=\"#8ed9a4\"/>\n<path d=\"M130 91.414L148.586 110L130 128.586Z\" fill=\"#2ad35c\"/>\n<text x=\"184\" y=\"66.85\" font-size=\"56\" text-anchor=\"start\" textLength=\"338.1\" lengthAdjust=\"spacingAndGlyphs\" class=\"mb-wm\"><tspan font-weight=\"300\" fill=\"#b5b0a8\">MAP<\/tspan><tspan font-weight=\"600\" fill=\"#2ad35c\">BIOMAS<\/tspan><\/text>\n<text x=\"184\" y=\"115.15\" font-size=\"33.6\" text-anchor=\"start\" letter-spacing=\"1.512\" font-weight=\"300\" fill=\"#2ad35c\" class=\"mb-wm\">[CARBONO]<\/text>\n<\/svg>\n","nome":"Horizontal, fundo escuro","fundo":"escuro","arquivo":"carbono_horizontal_escuro.svg"}],"cores_id":[["Verde claro da marca","#6fcf8c","--mb-claro, face clara do mosaico"],["Verde da marca","#23b14d","--mb-escuro, BIOMAS e [CARBONO]"],["Cinza do MAP","#797d7f","--mb-map, tema claro"],["Verde claro (escuro)","#8ed9a4","--mb-claro no tema escuro"],["Verde (escuro)","#2ad35c","--mb-escuro no tema escuro"],["Cinza do MAP (escuro)","#b5b0a8","--mb-map no tema escuro"],["Papel","#f3ede2","fundo das páginas"],["Tinta","#2a2119","texto"],["Verde de ação","#1a7f37","botões e links"]],"links":[["Documento de códigos (Google Docs)","https://docs.google.com/document/d/1s8FViWiXD8beOkteb2cktu5feP32GxcD1-e1qQLvQoo/edit?usp=sharing",true],["Planilha de códigos (Google Sheets)","https://docs.google.com/spreadsheets/d/1GEKh6xg3L1Um5JR9zTn_Gm7BZj_UFwU6QqjLrfub1xU/edit?usp=sharing",false]]};
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nf1 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const ITENS = D.legenda.items.filter((i) => i.pixelValue !== 0);     // pv 1..13, na ordem
+const SEMDADO = D.legenda.items.find((i) => i.pixelValue === 0);
+const AGG = Object.fromEntries(D.legenda.aggregations.map((a) => [a.to, a]));
+const OFICIAL = ITENS.map((i) => i.color.toLowerCase());
+let idioma = "pt-BR";
+
+// ---------- cor: sRGB -> Lab, CIEDE2000, simulação de daltonismo (Machado et al. 2009, severidade 1) ----------
+const lin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+const gam = (c) => { c = Math.min(1, Math.max(0, c)); return 255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055); };
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const MACHADO = {
+  protan: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+  deutan: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]],
+  tritan: [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.303900]],
+};
+function simular(h, t) {
+  if (!t) return rgb(h);
+  const l = rgb(h).map(lin), m = MACHADO[t];
+  return m.map((r) => Math.round(gam(r[0] * l[0] + r[1] * l[1] + r[2] * l[2])));
+}
+const hexDe = (c) => "#" + c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+function lab(h, t) {
+  const l = simular(h, t).map(lin);
+  const x = (0.4124564 * l[0] + 0.3575761 * l[1] + 0.1804375 * l[2]) / 0.95047;
+  const y = 0.2126729 * l[0] + 0.7151522 * l[1] + 0.0721750 * l[2];
+  const z = (0.0193339 * l[0] + 0.1191920 * l[1] + 0.9503041 * l[2]) / 1.08883;
+  const f = (v) => (v > 216 / 24389 ? Math.cbrt(v) : (24389 / 27 * v + 16) / 116);
+  return [116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))];
+}
+function de2000([L1, a1, b1], [L2, a2, b2]) {
+  const rad = Math.PI / 180, deg = 180 / Math.PI;
+  const C1 = Math.hypot(a1, b1), C2 = Math.hypot(a2, b2), Cb = (C1 + C2) / 2;
+  const G = 0.5 * (1 - Math.sqrt(Cb ** 7 / (Cb ** 7 + 25 ** 7)));
+  const a1p = a1 * (1 + G), a2p = a2 * (1 + G), C1p = Math.hypot(a1p, b1), C2p = Math.hypot(a2p, b2);
+  const h1p = (Math.atan2(b1, a1p) * deg + 360) % 360, h2p = (Math.atan2(b2, a2p) * deg + 360) % 360;
+  const dLp = L2 - L1, dCp = C2p - C1p;
+  let dh = h2p - h1p;
+  if (C1p * C2p === 0) dh = 0; else if (dh > 180) dh -= 360; else if (dh < -180) dh += 360;
+  const dHp = 2 * Math.sqrt(C1p * C2p) * Math.sin(dh * rad / 2);
+  const Lbp = (L1 + L2) / 2, Cbp = (C1p + C2p) / 2;
+  let hbp;
+  if (C1p * C2p === 0) hbp = h1p + h2p;
+  else if (Math.abs(h1p - h2p) <= 180) hbp = (h1p + h2p) / 2;
+  else hbp = h1p + h2p < 360 ? (h1p + h2p + 360) / 2 : (h1p + h2p - 360) / 2;
+  const T = 1 - 0.17 * Math.cos((hbp - 30) * rad) + 0.24 * Math.cos(2 * hbp * rad) + 0.32 * Math.cos((3 * hbp + 6) * rad) - 0.20 * Math.cos((4 * hbp - 63) * rad);
+  const dth = 30 * Math.exp(-(((hbp - 275) / 25) ** 2));
+  const RC = 2 * Math.sqrt(Cbp ** 7 / (Cbp ** 7 + 25 ** 7));
+  const SL = 1 + 0.015 * (Lbp - 50) ** 2 / Math.sqrt(20 + (Lbp - 50) ** 2), SC = 1 + 0.045 * Cbp, SH = 1 + 0.015 * Cbp * T;
+  const RT = -Math.sin(2 * dth * rad) * RC;
+  return Math.sqrt((dLp / SL) ** 2 + (dCp / SC) ** 2 + (dHp / SH) ** 2 + RT * (dCp / SC) * (dHp / SH));
+}
+const TIPOS = [["normal", "Visão normal", null], ["protan", "Protanopia", "protan"], ["deutan", "Deuteranopia", "deutan"], ["tritan", "Tritanopia", "tritan"]];
+const LIMITE = { normal: [8, 5], protan: [5, 3.5], deutan: [5, 3.5], tritan: [5, 3.5] };   // [aviso, forte]
+const nivel = (t, v) => (v < LIMITE[t][1] ? "fraco" : v < LIMITE[t][0] ? "medio" : "ok");
+/** ΔE2000 entre vizinhas das 12 classes com carbono (o cinza do zero fica de fora, como no documento) */
+function avaliar(p) {
+  const out = {};
+  for (const [t, , s] of TIPOS) {
+    const L = p.map((h) => lab(h, s));
+    out[t] = L.slice(2).map((l, i) => de2000(L[i + 1], l));   // pares (2,3) … (12,13)
+  }
+  out.zero = de2000(lab(p[0]), lab(p[1]));
+  out.L = p.map((h) => lab(h)[0]);
+  return out;
+}
+
+// ---------- faixas ----------
+const fmt = (v, lg) => (lg === "en-US" ? String(v) : String(v).replace(".", ","));
+function faixa(pv) {
+  const a = AGG[pv];
+  if (!a) return "sem valor";
+  if (a.type === "values") return "= 0";
+  return a.from.max >= 1000 ? `> ${fmt(a.from.min)}` : `${fmt(a.from.min)} – ${fmt(a.from.max)}`;
+}
+
+// ---------- mapa sintético ----------
+const MW = 96, MH = 60;
+const CAMPO = (() => {
+  const v = new Float32Array(MW * MH);
+  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
+    const t = 0.5 + 0.24 * Math.sin(x * 0.085 + 1.3) * Math.cos(y * 0.12 - 0.4) + 0.18 * Math.sin((x + y) * 0.05) + 0.08 * Math.sin(x * 0.33) * Math.sin(y * 0.29);
+    const rio = 30 + 9 * Math.sin(x * 0.11) + 3 * Math.sin(x * 0.37), d = Math.abs(y - rio);
+    let val;
+    if (d < 1.3) val = 0;                                               // rio (sem vegetação)
+    else if (d < 5) val = 70 + 140 * (1 - d / 5) + 20 * Math.sin(x * 0.7); // mata ciliar
+    else if (x > 66 && y < 20) val = 4.7;                               // lavoura (valor constante do GT)
+    else if (t > 0.72) val = 30 + 160 * (t - 0.72) / 0.3;               // floresta
+    else if (t > 0.55) val = 3 + 27 * (t - 0.55) / 0.17;                // savana
+    else if (t > 0.36) val = 0.2 * Math.pow(10, (t - 0.36) / 0.19);      // campo nativo 0,2–2
+    else val = 0.08 + 1.1 * Math.max(0, t) / 0.36;                      // pasto
+    if ((x - 14) ** 2 / 40 + (y - 50) ** 2 / 14 < 1) val = NaN;         // nuvem (sem dado)
+    v[y * MW + x] = val;
+  }
+  return v;
+})();
+const QB = ITENS.map((i) => AGG[i.pixelValue]);
+function classe(v) {
+  if (Number.isNaN(v)) return -1;
+  if (v === 0) return 0;
+  for (let k = 1; k < QB.length; k++) { const a = QB[k].from; if (v > a.min && v <= a.max) return k; }
+  return QB.length - 1;
+}
+const CLS = Array.from(CAMPO, classe);
+function pintar(canvas, p, tipo) {
+  const ctx = canvas.getContext("2d"), sx = canvas.width / MW, sy = canvas.height / MH;
+  const cor = p.map((h) => (tipo ? hexDe(simular(h, tipo)) : h));
+  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
+    const k = CLS[y * MW + x];
+    if (k < 0) {
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(x * sx, y * sy, Math.ceil(sx), Math.ceil(sy));
+      if ((x + y) % 3 === 0) { ctx.fillStyle = "#4d4d4a"; ctx.fillRect(x * sx, y * sy, Math.ceil(sx), 1); }
+    } else { ctx.fillStyle = cor[k]; ctx.fillRect(x * sx, y * sy, Math.ceil(sx), Math.ceil(sy)); }
+  }
+}
+const barra = (el, p) => { el.innerHTML = p.map((h, i) => `<span style="background:${h}" title="${esc(ITENS[i].name["pt-BR"])} · ${h}"></span>`).join(""); };
+
+// ---------- cabeçalho e links ----------
+$("#versao").textContent = D.versao;
+$("#links").innerHTML = D.links.map(([rot, url, prim]) => `<a class="btn${prim ? " prim" : ""}" href="${esc(url)}" target="_blank" rel="noopener">${esc(rot)} ↗</a>`).join("");
+
+// ---------- legenda oficial ----------
+function tabelaOficial() {
+  $("#idioma").innerHTML = [["pt-BR", "PT"], ["en-US", "EN"], ["es-ES", "ES"]].map(([k, r]) => `<button type="button" data-lg="${k}" aria-pressed="${k === idioma}">${r}</button>`).join("");
+  const linhas = D.legenda.items.map((i) => `<tr><td>${i.pixelValue === 0 ? '<span class="sw nd"></span>' : `<span class="sw" style="background:${i.color}"></span>`}</td>
+    <td class="num">${i.pixelValue}</td><td class="num mono">${faixa(i.pixelValue)}</td><td>${esc(i.name[idioma])}</td><td class="hex">${i.color}</td></tr>`).join("");
+  $("#tab-oficial").innerHTML = `<thead><tr><th>Cor</th><th class="num">ID do pixel</th><th class="num">t C/ha</th><th>Classe</th><th>Hex</th></tr></thead><tbody>${linhas}</tbody>`;
+}
+$("#idioma").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { idioma = b.dataset.lg; tabelaOficial(); } });
+tabelaOficial();
+barra($("#barra-oficial"), OFICIAL);
+$("#barra-oficial-rot").innerHTML = ITENS.map((i, k) => `<span>${k === 0 ? "0" : k % 2 === 0 ? fmt(AGG[i.pixelValue].from.min) : ""}</span>`).join("");
+pintar($("#mapa-oficial"), OFICIAL);
+
+// ---------- marca ----------
+$("#logos").innerHTML = D.logos.map((l) => `<div class="logo-tile ${l.fundo}">${l.svg}<small>${esc(l.nome)}</small>
+  <a href="data:image/svg+xml;charset=utf-8,${encodeURIComponent(l.svg)}" download="${esc(l.arquivo)}">Baixar SVG</a></div>`).join("");
+$("#cores-id").innerHTML = D.cores_id.map(([nome, hex, uso]) => `<div class="cor-id"><span class="sw" style="background:${hex}"></span><div><b>${esc(nome)}</b><span>${hex} · ${esc(uso)}</span></div></div>`).join("");
+barra($("#barra-marca"), OFICIAL);
+
+// ---------- logo de cada paleta: mosaico e nome com duas cores da própria paleta ----------
+const LOGO_CORES = (p, ix = [5, 9]) => [p[ix[0]], p[ix[1]]];   // face clara = classe 1–2 t C/ha (oficial), face escura = 25–50 t C/ha
+function logoSVG(p, ix) {
+  const [c, e] = LOGO_CORES(p, ix);
+  return D.logo_vars.replace(/var\(--mb-claro, #[0-9a-f]+\)/g, c).replace(/var\(--mb-(escuro|texto|tag), #[0-9a-f]+\)/g, e).replace(/var\(--mb-map, (#[0-9a-f]+)\)/g, "$1");
+}
+function logoHTML(p, id, ix) {
+  const [c, e] = LOGO_CORES(p, ix), svg = logoSVG(p, ix);
+  return `<div class="logo-alt">${svg}<div class="lg-txt"><b style="font-size:.8rem">Logo com esta paleta</b>
+    <span><span class="sw" style="background:${c}"></span>${c} face clara</span><span><span class="sw" style="background:${e}"></span>${e} face escura e nome</span>
+    <a href="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}" download="logo_carbono_${id}.svg">Baixar SVG</a></div></div>`;
+}
+
+// ---------- alternativas ----------
+const PALETAS = [{ id: "oficial", nome: `Oficial (${D.versao})`, desc: "Giro de matiz do creme ao azul-marinho, passando pelo verde.", cores: OFICIAL, tag: "atual" }].concat(D.alternativas);
+function metricasHTML(av) {
+  return TIPOS.map(([t, nome]) => { const m = Math.min(...av[t]); return `<div class="${nivel(t, m)}"><b>${nf1.format(m)}</b><span>${nome.replace("Visão ", "")}</span></div>`; }).join("");
+}
+$("#alts").innerHTML = PALETAS.map((p) => `<div class="card alt"><div class="cab-card" style="margin:0"><h3>${esc(p.nome)}</h3>${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}</div>
+  <p class="sub">${esc(p.desc)}</p><div class="barra" data-barra="${p.id}"></div>
+  <canvas width="480" height="300" data-mapa="${p.id}" aria-label="Mapa sintético com a paleta ${esc(p.nome)}"></canvas>
+  <div class="metricas">${metricasHTML(avaliar(p.cores))}</div>
+  <p class="nota" style="margin-top:6px">Menor ΔE2000 entre classes vizinhas.</p>
+  ${logoHTML(p.cores, p.id, p.logo)}
+  <div class="acoes"><button class="btn" type="button" data-editar="${p.id}">Editar a partir desta</button></div></div>`).join("");
+for (const p of PALETAS) { barra($(`[data-barra="${p.id}"]`), p.cores); pintar($(`[data-mapa="${p.id}"]`), p.cores); }
+$("#alts").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-editar]"); if (!b) return;
+  carregar(PALETAS.find((p) => p.id === b.dataset.editar).cores.slice(), b.dataset.editar);
+  $("#editor").scrollIntoView({ behavior: "smooth" });
+});
+
+// ---------- editor ----------
+let ATUAL = OFICIAL.slice(), BASE = "oficial";
+$("#partir").innerHTML = "Começar de:" + PALETAS.map((p) => ` <button class="btn" type="button" data-partir="${p.id}">${esc(p.nome.replace(/ \(.*\)/, ""))}</button>`).join("");
+$("#partir").addEventListener("click", (e) => { const b = e.target.closest("[data-partir]"); if (b) carregar(PALETAS.find((p) => p.id === b.dataset.partir).cores.slice(), b.dataset.partir); });
+$("#linhas").innerHTML = ITENS.map((i, k) => `<div class="linha" data-k="${k}">
+  <input type="color" aria-label="Cor da classe ${esc(i.name["pt-BR"])}" data-k="${k}">
+  <input type="text" aria-label="Código hex da classe ${esc(i.name["pt-BR"])}" data-k="${k}" maxlength="7" spellcheck="false">
+  <span class="rot">${esc(i.name["pt-BR"])}<small>ID ${i.pixelValue}</small></span><span class="flag" data-flag="${k}"></span></div>`).join("")
+  + `<div class="linha"><span class="sw nd" style="width:44px;height:32px;border-radius:8px"></span><span class="mono" style="font-size:.8rem">#ffffff</span><span class="rot">Sem dado<small>ID 0 · fixa</small></span><span></span></div>`;
+const HEXRE = /^#[0-9a-f]{6}$/;
+$("#linhas").addEventListener("input", (e) => {
+  const el = e.target, k = +el.dataset.k; if (Number.isNaN(k)) return;
+  let v = el.value.trim().toLowerCase(); if (v && v[0] !== "#") v = "#" + v;
+  if (el.type === "text") { const ok = HEXRE.test(v); el.setAttribute("aria-invalid", !ok); if (!ok) return; }
+  ATUAL[k] = v; BASE = "editada"; atualizar(el);
+});
+function carregar(p, base) { ATUAL = p; BASE = base || "editada"; atualizar(); }
+function atualizar(origem) {
+  document.querySelectorAll('#linhas input[type="color"]').forEach((el) => { if (el !== origem) el.value = ATUAL[+el.dataset.k]; });
+  document.querySelectorAll('#linhas input[type="text"]').forEach((el) => { if (el !== origem) { el.value = ATUAL[+el.dataset.k]; el.removeAttribute("aria-invalid"); } });
+  barra($("#ed-barra"), ATUAL);
+  pintar($("#ed-mapa"), ATUAL);
+  $("#ed-cvd").innerHTML = TIPOS.slice(1).map(([t, nome]) => `<div><span>${nome}</span><div class="barra">${ATUAL.map((h) => `<span style="background:${hexDe(simular(h, t))}"></span>`).join("")}</div></div>`).join("");
+  $("#ed-logo").innerHTML = logoHTML(ATUAL, "sugestao");
+  const av = avaliar(ATUAL);
+  $("#ed-metricas").innerHTML = metricasHTML(av);
+  // marca por classe: o pior par em que ela entra
+  document.querySelectorAll("[data-flag]").forEach((el) => {
+    const k = +el.dataset.flag; let pior = "ok", txt = "";
+    if (k >= 1) for (const [t] of TIPOS) for (const j of [k - 2, k - 1]) {
+      if (j < 0 || j >= av[t].length) continue; const n = nivel(t, av[t][j]);
+      if (n === "fraco" || (n === "medio" && pior === "ok")) { pior = n; txt = n === "fraco" ? "muito parecida" : "parecida"; }
+    }
+    if (k >= 2 && av.L[k] - av.L[k - 1] > 0.5) { pior = "fraco"; txt = "mais clara que a anterior"; }
+    el.className = "flag " + pior; el.textContent = pior === "ok" ? "ok" : txt;
+  });
+  const avisos = [];
+  const nome = (k) => `“${ITENS[k].name["pt-BR"]}”`;
+  for (const [t, rot] of TIPOS) av[t].forEach((v, j) => {
+    const n = nivel(t, v); if (n === "ok") return;
+    avisos.push([n, `${nome(j + 1)} e ${nome(j + 2)} ficam ${n === "fraco" ? "muito parecidas" : "parecidas"} ${t === "normal" ? "em visão normal" : "para quem tem " + rot.toLowerCase()} (ΔE ${nf1.format(v)}).`]);
+  });
+  if (av.zero < 8) avisos.push(["medio", `O cinza de 0 t C/ha ficou perto da primeira classe com carbono (ΔE ${nf1.format(av.zero)}).`]);
+  const quebras = av.L.slice(2).map((l, j) => [j + 1, l - av.L[j + 1]]).filter(([, d]) => d > 0.5);
+  if (quebras.length) avisos.push(["fraco", `A ordem de claro para escuro quebra em ${quebras.map(([j]) => nome(j) + " → " + nome(j + 1)).join(", ")}: mais carbono deve ser sempre mais escuro.`]);
+  const fundoClaro = de2000(lab(ATUAL[1]), lab("#fbf8f2")), fundoEscuro = de2000(lab(ATUAL[12]), lab("#201b16"));
+  if (fundoClaro < 5) avisos.push(["medio", `A primeira classe quase some no fundo claro da página (ΔE ${nf1.format(fundoClaro)}).`]);
+  if (fundoEscuro < 5) avisos.push(["medio", `A última classe quase some no fundo escuro (ΔE ${nf1.format(fundoEscuro)}).`]);
+  if (av.L[1] - av.L[12] < 50) avisos.push(["medio", `A paleta vai de L* ${Math.round(av.L[1])} a ${Math.round(av.L[12])}: pouca diferença entre a classe mais clara e a mais escura.`]);
+  avisos.sort((a, b) => (a[0] === "fraco" ? 0 : 1) - (b[0] === "fraco" ? 0 : 1));
+  const mostra = avisos.slice(0, 8);
+  $("#ed-avisos").innerHTML = mostra.length
+    ? mostra.map(([n, t]) => `<li class="${n}">${esc(t)}</li>`).join("") + (avisos.length > 8 ? `<li>e mais ${avisos.length - 8} avisos parecidos.</li>` : "")
+    : `<li class="ok">Todas as classes vizinhas se distinguem, também para daltônicos, e a ordem de claro para escuro está certa.</li>`;
+  linkAtual();
+}
+
+// ---------- link, arquivos ----------
+function linkAtual() {
+  const q = new URLSearchParams();
+  q.set("c", ATUAL.map((h) => h.slice(1)).join("-"));
+  const n = $("#ed-nome").value.trim(), m = $("#ed-com").value.trim();
+  if (n) q.set("n", n); if (m) q.set("m", m);
+  const url = location.href.split("#")[0] + "#" + q.toString();
+  const msg = `Sugestão de paleta para a legenda do MapBiomas Carbono${n ? " (" + n + ")" : ""}: ${url}`;
+  $("#bt-whats").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+  $("#bt-mail").href = "mailto:?subject=" + encodeURIComponent("Sugestão de paleta: legenda do carbono") + "&body=" + encodeURIComponent((m ? m + "\n\n" : "") + msg);
+  return url;
+}
+$("#ed-nome").addEventListener("input", linkAtual); $("#ed-com").addEventListener("input", linkAtual);
+function status(t) { $("#ed-status").textContent = t; clearTimeout(status.t); status.t = setTimeout(() => ($("#ed-status").textContent = ""), 5000); }
+$("#bt-link").addEventListener("click", async () => {
+  const url = linkAtual();
+  history.replaceState(null, "", url);
+  try { await navigator.clipboard.writeText(url); status("Link copiado. Cole no WhatsApp ou no e-mail."); }
+  catch (e) { window.prompt("Copie o link:", url); }
+});
+const slug = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 30);
+function nomeArq(ext) { const n = slug($("#ed-nome").value || ""); return `legenda_carbono_sugestao${n ? "_" + n : ""}_${new Date().toISOString().slice(0, 10)}.${ext}`; }
+function baixar(txt, nome, tipo) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: tipo })); a.download = nome;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  status(`Arquivo ${nome} baixado.`);
+}
+$("#bt-csv").addEventListener("click", () => {
+  const lg = $("#ed-idioma").value;
+  const linhas = ITENS.map((i, k) => {
+    const a = AGG[i.pixelValue];
+    const v = a.type === "values" ? String(a.from[0]) : `${a.from.min}-${a.from.max}`;
+    const rot = i.name[lg].includes(",") ? `"${i.name[lg]}"` : i.name[lg];
+    return `${v},${rot},${ATUAL[k].toUpperCase()},`;
+  });
+  baixar("﻿" + ["value,label,color,parent", ...linhas].join("\n") + "\n", nomeArq("csv"), "text/csv;charset=utf-8");
+});
+$("#bt-json").addEventListener("click", () => {
+  const j = JSON.parse(JSON.stringify(D.legenda));
+  j.items.forEach((i) => { const k = ITENS.findIndex((x) => x.pixelValue === i.pixelValue); if (k >= 0) i.color = ATUAL[k]; });
+  j.sugestao = { nome: $("#ed-nome").value.trim(), comentario: $("#ed-com").value.trim(), base: BASE === "oficial" ? D.versao : BASE, data: new Date().toISOString(), link: linkAtual() };
+  baixar(JSON.stringify(j, null, 1), nomeArq("json"), "application/json");
+});
+
+// ---------- sugestão recebida pelo link ----------
+function lerHash() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  const c = (q.get("c") || "").split("-").map((h) => "#" + h.toLowerCase());
+  if (c.length !== ITENS.length || !c.every((h) => HEXRE.test(h))) { carregar(OFICIAL.slice(), "oficial"); return; }
+  const n = q.get("n") || "", m = q.get("m") || "";
+  $("#ed-nome").value = n; $("#ed-com").value = m;
+  carregar(c, "link");
+  const r = $("#recebida"); r.hidden = false;
+  r.innerHTML = `<b>Você abriu uma sugestão de paleta${n ? " de " + esc(n) : ""}.</b> ${m ? "“" + esc(m) + "” " : ""}Ela já está no <a href="#editor">editor</a>, com a checagem de cores.`;
+}
+window.addEventListener("hashchange", () => { if (location.hash.startsWith("#c=")) lerHash(); });
+lerHash();
+if (location.hash.startsWith("#c=")) setTimeout(() => $("#editor").scrollIntoView(), 50);
+</script>
+</body>
+</html>

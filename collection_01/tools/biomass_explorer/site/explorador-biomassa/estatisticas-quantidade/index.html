@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mockup do módulo Carbono no Meu MapBiomas</title>
+<script src="../i18n-dict.js?v=9"></script>
+<script src="../i18n.js?v=9"></script>
+<style>
+:root{
+  --blue:#14667a;--blue-dark:#0c4d60;--blue-soft:#e7f4f7;--border:#d7dadd;--muted:#6f777b;--text:#253238;
+  --surface:#f5f6f5;--carbon:#4f7f31;--carbon-dark:#31551c;--carbon-soft:#eef6e9;
+  --rain:#2f6fa8;--rain-soft:#eaf2f9;--area:#a3abaf;--warn:#d37a13;--pin:#d9480f;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#e9ebeb;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.45}
+button,select{font:inherit}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.aviso{background:#fff7ea;border-bottom:1px solid #efd3a8;font-size:13px;padding-block:8px}
+.aviso a{color:var(--blue);font-weight:650;float:right;margin-left:12px}
+/* moldura do app (como o Meu MapBiomas) */
+.app{background:#fff;display:grid;grid-template-columns:270px minmax(0,1fr) 410px;grid-template-rows:62px 28px 720px;border-bottom:1px solid var(--border)}
+.brand{grid-row:1/span 2;border-right:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 16px}
+.brand img{width:170px;height:auto}
+.topbar{grid-column:2/4;display:flex;align-items:center;gap:16px;padding:0 16px;border-bottom:1px solid var(--border)}
+.busca{display:flex;align-items:center;gap:8px;height:38px;border:1px solid #cfd4d6;border-radius:20px;padding:0 6px 0 14px;color:#7d878b;max-width:430px;flex:1}
+.busca select{border:0;background:transparent;color:var(--text);height:34px;flex:1;min-width:0;outline:none}
+.topbar .acao{font-weight:650;color:#174f61;white-space:nowrap}
+.crumb{grid-column:2/4;border-bottom:1px solid var(--border);padding:4px 16px;color:#35748a;font-size:12px;font-weight:650}
+.side{background:#f8f9f8;border-right:1px solid var(--border);overflow:auto;padding:10px 10px 20px}
+.side .tabs{display:flex;gap:16px;font-size:13px;color:#566267;padding:2px 6px 10px}
+.side .tabs b{color:#1d6073;border-bottom:3px solid #1d6073;padding-bottom:6px}
+.tema{background:#fff;border:1px solid #edf0f0;border-radius:8px;margin-bottom:7px;overflow:hidden}
+.tema.ativo{border:1.5px solid #c68a38}
+.tema-h{display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:12px;font-weight:650;color:#536066}
+.tema-h .n{margin-left:auto;min-width:18px;height:18px;border-radius:9px;background:#3d7888;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.camadas{border-top:1px solid #f0f2f2;padding:6px 10px 10px}
+.cam{display:flex;align-items:flex-start;gap:8px;padding:6px 4px;font-size:12.5px;border-radius:6px}
+.cam.on{background:var(--carbon-soft)}
+.cam input{margin-top:3px;accent-color:var(--carbon)}
+.cam small{display:block;color:var(--muted);font-size:11px}
+.badge{font-size:10px;border-radius:10px;padding:1px 6px;font-weight:600;margin-left:4px;vertical-align:1px}
+.badge.alfa{background:#fdeedd;color:#8a4b06}.badge.plan{background:#eceeee;color:#6f777b}.badge.priv{background:#e7f4f7;color:#2f6576}
+.mapa{position:relative;background:#eef1f1;overflow:hidden}
+.mapa canvas,.mapa img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.mapa img{image-rendering:pixelated}
+.mapa .chuva-off{position:absolute;inset:auto 16px 70px 16px;margin:auto;max-width:420px;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:12.5px;display:none}
+.leg{position:absolute;left:12px;bottom:58px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:11.5px;box-shadow:0 3px 14px rgba(26,38,44,.12);max-width:230px}
+.leg h4{margin:0 0 4px;font-size:12px}
+.leg #legItens>div{display:flex;align-items:center;gap:6px;line-height:1.55}
+.leg i{width:12px;height:12px;border-radius:2px;flex:none;border:1px solid rgba(0,0,0,.08)}
+.linha-tempo{position:absolute;left:12px;right:12px;bottom:10px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px 10px;display:flex;gap:10px;align-items:center;font-size:12px}
+.linha-tempo input{flex:1;accent-color:var(--blue)}
+.inspetor{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:12px;box-shadow:0 3px 14px rgba(26,38,44,.18);display:none;white-space:nowrap;z-index:4}
+.inspetor b{font-size:15px}
+.painel{border-left:1px solid var(--border);overflow:auto;padding:12px 14px 20px}
+.painel h2{font-size:15px;margin:0}
+.painel .sub{color:var(--muted);font-size:12px;margin:2px 0 10px}
+.vtabs{display:flex;gap:6px;margin-bottom:10px}
+.vtabs button{border:1px solid var(--border);background:#fff;border-radius:16px;padding:5px 12px;font-size:12.5px;cursor:pointer;color:#3d4a50}
+.vtabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.kpi{border:1px solid #e3e6e6;border-radius:8px;padding:8px}
+.kpi .lab{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.kpi .val{font-size:19px;font-weight:700;white-space:nowrap}
+.kpi .val small{font-size:11px;color:var(--muted);margin-left:2px}
+.kpi .how{font-size:10.5px;color:var(--muted)}
+h3{font-size:11.5px;margin:14px 0 4px;color:#3d4a50;text-transform:uppercase;letter-spacing:.03em}
+h3 span{text-transform:none;font-weight:400;color:var(--muted);letter-spacing:0}
+.chart{position:relative}.chart svg{display:block;width:100%;height:auto}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--border);border-radius:6px;padding:5px 8px;font-size:12px;box-shadow:0 3px 10px rgba(0,0,0,.12);white-space:nowrap;display:none;z-index:5}
+.legend{display:flex;gap:12px;font-size:11.5px;color:#3d4a50;margin:2px 0 4px;flex-wrap:wrap}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.tw{overflow-x:auto;max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 5px;border-bottom:1px solid #eef0f0;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:10.5px;color:var(--muted);font-weight:600}
+td .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;border:1px solid rgba(0,0,0,.15)}
+.btn{display:inline-block;margin-top:10px;border:1px solid var(--blue);color:var(--blue);border-radius:6px;padding:5px 10px;font-size:12.5px;font-weight:600;background:#fff}
+/* marcadores do que muda */
+.pin{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:var(--pin);color:#fff;font-size:11px;font-weight:700;flex:none;vertical-align:1px;box-shadow:0 0 0 2px #fff;cursor:pointer;text-decoration:none}
+.pin-abs{position:absolute;z-index:3}
+/* notas para a equipe */
+.notas{max-width:1280px;margin:0 auto;padding-block:16px}
+.card{background:#fff;border:1px solid #e3e6e6;border-radius:10px;padding:16px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 10px}
+.muda{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.muda li{display:flex;gap:10px;align-items:flex-start}
+.muda li:target{background:#fff3ec;border-radius:6px;outline:6px solid #fff3ec}
+.muda p{margin:0}
+.muda .pb{color:var(--muted);font-size:12.5px}
+.formulas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.formula{border:1px solid #e3e6e6;border-radius:8px;padding:12px 14px;background:var(--surface)}
+.formula .eq{font-size:17px;font-weight:700;margin:4px 0}.formula .eq span{font-weight:500;color:var(--muted)}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--blue-soft);border-radius:8px;padding:12px}
+.big{font-size:17px;font-weight:700}.bad{color:#b3261e;font-weight:700}.good{color:var(--carbon-dark);font-weight:700}
+.subt{color:var(--muted);margin:0}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+pre{background:#f3f5f5;border:1px solid #e3e6e6;border-radius:6px;padding:10px;overflow:auto;margin:6px 0}
+.schema td,.schema th{text-align:left;white-space:normal}
+.foot{font-size:12px;color:var(--muted)}
+
+.topbar .mock{font-size:11px;font-weight:700;letter-spacing:.08em;color:#fff;background:var(--pin);border-radius:4px;padding:3px 7px}
+.topbar .voltar{margin-left:auto;color:var(--blue);font-weight:650;text-decoration:none;white-space:nowrap}
+.cam.dis{opacity:.6}
+/* camada de comentários: outra "sessão" que comenta o mockup */
+.coment{background:#22313a;color:#e8eef0;padding-block:28px 34px}
+.coment-in{max-width:1180px;margin:0 auto}
+.coment-head{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.coment-head .av{width:40px;height:40px;border-radius:50%;background:#23b14d;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.coment-head h1{font-size:20px;margin:0;color:#fff}
+.coment-head p{margin:2px 0 0;color:#a9bcc4;font-size:13px}
+.coment .card{color:var(--text);position:relative;margin-left:22px}
+.coment .card::before{content:"";position:absolute;left:-22px;top:18px;width:12px;height:12px;border-radius:50%;background:#23b14d;box-shadow:0 0 0 4px #22313a}
+.coment .card::after{content:"";position:absolute;left:-17px;top:30px;bottom:-14px;width:2px;background:#3b4d57}
+.coment .card:last-of-type::after{display:none}
+.coment .foot{color:#a9bcc4;margin-left:22px}
+.coment .foot b{color:#e8eef0}
+@media (max-width:1100px){
+  .app{grid-template-columns:240px minmax(0,1fr);grid-template-rows:62px 28px 560px auto}
+  .painel{grid-column:1/3;border-left:0;border-top:1px solid var(--border)}
+}
+@media (max-width:760px){
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 440px auto}
+  .brand{grid-row:auto;border-right:0;padding:10px 16px}.brand img{width:140px}
+  .topbar,.crumb{grid-column:1}.topbar{padding:8px 16px;flex-wrap:wrap}.topbar .acao{display:none}
+  .side{grid-row:6;border-right:0;border-top:1px solid var(--border)}
+  .mapa{grid-row:4}
+  .painel{grid-column:1;grid-row:5;border-top:1px solid var(--border)}
+  #legItens{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
+  .leg{max-width:230px}
+  .muda,.formulas,.ex{grid-template-columns:1fr}
+  .leg{bottom:56px;max-width:180px;font-size:10.5px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="brand"><img src="logo.png" alt="MapBiomas"></div>
+  <div class="topbar">
+    <label class="busca">⌕<select id="selTerr" aria-label="Território"></select></label>
+    <span class="acao">Temas</span><span class="acao">Downloads</span><span class="mock">MOCKUP</span><a class="voltar" href="../">← Explorador</a>
+  </div>
+  <div class="crumb" id="crumb">Brasil</div>
+
+  <aside class="side" aria-label="Temas">
+    <div class="tabs"><b>Temas</b><span>MapBiomas IA</span></div>
+    <div class="tema ativo" id="tC">
+      <div class="tema-h">◉ CARBONO <span class="badge alfa">alfa</span><span class="n">1</span></div>
+      <div class="camadas">
+        <label class="cam on"><input type="radio" name="cam" value="c" checked><span>Carbono acima do solo <a class="pin" href="#m7">7</a><small>t C/ha · 30 m · 2013–2025 · pré-integração alfa v0_2_pre</small></span></label>
+        
+        
+        
+      </div>
+    </div>
+    <div class="tema" id="tA">
+      <div class="tema-h">☁ ATMOSFERA <a class="pin" href="#m5">5</a><span class="n">1</span></div>
+      <div class="camadas">
+        <label class="cam"><input type="radio" name="cam" value="p"><span>Precipitação anual<small>mm · ERA5-Land · 2013–2025</small></span></label>
+      </div>
+    </div>
+    <div class="tema"><div class="tema-h">◎ REFERÊNCIAS DE CARBONO<span class="n">8</span></div>
+      <div class="camadas"><div class="cam"><span>ESA CCI · IFN Cerrado · GT Cerrado · Zimbres · Ometto · Avitabile<small>todas em t C/ha, mesma legenda 1-2-5</small></span></div></div></div>
+    <div class="tema"><div class="tema-h">≋ COVARIÁVEIS <span class="badge priv">privado</span><span class="n">8</span></div>
+      <div class="camadas"><div class="cam"><span>NDVI · NDMI · radar · HAND · chuva · déficit hídrico · GPP<small>usadas nos modelos; legenda contínua</small></span></div></div></div>
+    <div class="tema"><div class="tema-h">▦ COBERTURA<span class="n">5</span></div></div>
+    <div class="tema"><div class="tema-h">♨ FOGO<span class="n">10</span></div></div>
+  </aside>
+
+  <section class="mapa" id="mapa" aria-label="Mapa">
+    <img id="imgMapa" src="mapa_carbono_2024.png?v=0_2_pre" alt="Mapa do carbono acima do solo no Brasil em 2024">
+    <a class="pin pin-abs" href="#m4" style="right:14px;top:14px">4</a>
+    <div class="inspetor" id="insp"></div>
+        <div class="leg"><h4><span id="legTit"></span> <a class="pin" href="#m3">3</a><br><span style="font-weight:400;color:#6f777b" id="legSub"></span></h4><div id="legItens"></div></div>
+    <div class="linha-tempo"><span>2013</span><input type="range" id="ano" min="2013" max="2025" step="1" value="2024" aria-label="Ano"><span>2025</span><b id="anoTxt">2024</b></div>
+  </section>
+
+  <aside class="painel" aria-label="Estatísticas">
+    <h2>Estatísticas <a class="pin" href="#m1">1</a></h2>
+    <p class="sub" id="psub"></p>
+    <div class="kpis">
+      <div class="kpi"><div class="lab">Total</div><div class="val" id="kTot"></div><div class="how" id="kTotH"></div></div>
+      <div class="kpi"><div class="lab">Densidade <a class="pin" href="#m2">2</a></div><div class="val" id="kDen"></div><div class="how" id="kDenH"></div></div>
+      <div class="kpi"><div class="lab">Área</div><div class="val" id="kArea"></div><div class="how" id="kCob"></div></div>
+    </div>
+    <h3>Total e densidade no tempo</h3>
+    <div class="legend" id="comboLeg"></div>
+    <div class="chart" id="combo"></div>
+    <h3>Por classe de cobertura</h3>
+    <div class="legend"><span><i style="background:var(--area)"></i>participação na área</span><span><i id="legCor"></i>participação no total</span></div>
+    <div class="chart" id="bars"></div>
+    <div class="tw"><table id="tab"></table></div>
+    <span class="btn">⤓ Baixar CSV (total, área, densidade)</span> <a class="pin" href="#m8">8</a>
+  </aside>
+</div>
+
+<main class="coment gut"><div class="coment-in">
+  <div class="coment-head"><div class="av">GT</div><div><h1>Comentários para a equipe do Meu MapBiomas</h1>
+    <p>GT Carbono (IPAM) · sobre o mockup acima · os números <span class="pin">1</span> a <span class="pin">8</span> do mockup levam aos comentários</p></div></div>
+  <section class="card">
+    <h2>O que precisa mudar na plataforma</h2>
+    <ol class="muda">
+      <li id="m1"><span class="pin">1</span><div><p><b>Estatística de quantidade, não só de área.</b> Total por território, classe e ano: Σ (valor do pixel × área do pixel). Hoje a API só tem <code>/statistics/area</code>.</p><p class="pb">Se não couber até 11/12: tabela estática por território, gerada por nós.</p></div></li>
+      <li id="m2"><span class="pin">2</span><div><p><b>Densidade calculada pela plataforma:</b> Σ quantidade ÷ Σ área, depois de somar classes, anos ou territórios. Nunca média de médias (exemplo abaixo).</p><p class="pb">Por isso a tabela guarda as duas somas, não a densidade pronta.</p></div></li>
+      <li id="m3"><span class="pin">3</span><div><p><b>Unidade da layer</b> (t C/ha) no título, na legenda e no tooltip, nos 3 idiomas. Hoje a unidade só aparece dentro do nome de cada classe.</p></div></li>
+      <li id="m4"><span class="pin">4</span><div><p><b>Valor do pixel no clique</b> (“87,3 t C/ha”), além da classe da legenda. Passe o mouse no mapa para ver o efeito.</p></div></li>
+      <li id="m5"><span class="pin">5</span><div><p><b>Vale para qualquer variável contínua.</b> No mockup, o tema Atmosfera mostra a chuva (ERA5-Land, mm) com o mesmo painel: total em km³, lâmina em mm. Biomassa, produtividade ou temperatura × área funcionam igual.</p><p class="pb">É um tipo de estatística da plataforma, não um recurso só do Carbono.</p></div></li>
+      <li id="m6"><span class="pin">6</span><div><p><b>Duas legendas lendo bandas diferentes do mesmo asset</b> (<code>agb_{ano}</code> e <code>fonte_{ano}</code>).</p><p class="pb">Plano B: a fonte vira uma layer separada.</p></div></li>
+      <li id="m7"><span class="pin">7</span><div><p><b>Selo de versão e de provisório</b> (alfa, beta; fontes provisórias). O dado muda até o beta de 18/12.</p><p class="pb">Plano B: badge e texto na descrição.</p></div></li>
+      <li id="m8"><span class="pin">8</span><div><p><b>Download</b> da mesma tabela, com total, área e densidade.</p></div></li>
+    </ol>
+    <p class="subt" style="margin-top:12px"><b>Também na pauta:</b> a legenda editada ao criar a layer se perde (é preciso salvar e editar de novo); a plataforma só lê assets com leitura pública; a regra de borda das faixas (0,5 cai em “até 0,5” ou em “0,5 a 1”?) precisa ser confirmada.</p>
+  </section>
+
+  <section class="card">
+    <h2>Duas contas, para qualquer variável contínua</h2>
+    <div class="formulas">
+      <div class="formula"><div class="lab">TOTAL</div><div class="eq">Σ quantidade <span>dos pixels do território</span></div><div class="subt">carbono em t C, milhões de t C ou Gt C · chuva em km³ (volume)</div></div>
+      <div class="formula"><div class="lab">DENSIDADE</div><div class="eq">Σ quantidade ÷ Σ área <span>(nunca média de médias)</span></div><div class="subt">carbono em t C/ha · chuva em mm (lâmina)</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Por que não dá para fazer só com área</h2>
+    <div class="ex"><div class="box" id="why1"></div><div class="box" id="why2"></div></div>
+    <p class="subt" style="margin-top:10px">A área por faixa de legenda (“ha entre 50 e 100 t C/ha”) também não resolve: para voltar ao total seria preciso supor um valor por faixa, e a última faixa (“mais de 150”) nem tem centro. O total só sai certo somando pixel a pixel, no Earth Engine.</p>
+  </section>
+
+  <section class="card">
+    <h2>O que a plataforma precisaria receber</h2>
+    <p class="subt">Uma tabela por <b>território × classe × ano</b>, com duas somas. A densidade é calculada na hora.</p>
+    <div class="tw"><table class="schema" style="margin-top:8px">
+      <tr><th>Coluna</th><th>Exemplo</th><th>O que é</th></tr>
+      <tr><td><code>territorio_id</code></td><td>bioma 3 · UF 52 · município 5300108</td><td>mesmo identificador das estatísticas de área</td></tr>
+      <tr><td><code>classe</code></td><td>4</td><td>classe de cobertura da Coleção 11 (ou faixa da legenda)</td></tr>
+      <tr><td><code>ano</code></td><td>2024</td><td></td></tr>
+      <tr><td><code>soma_quantidade</code></td><td>t C · m³</td><td>Σ (valor do pixel × área do pixel)</td></tr>
+      <tr><td><code>soma_area_ha</code></td><td>ha</td><td>Σ área dos pixels <b>com valor</b> (denominador da densidade)</td></tr>
+      <tr><td><code>area_classe_ha</code></td><td>ha</td><td>área total da classe (mostra quanto da classe tem dado)</td></tr>
+      <tr><td><code>unidade</code></td><td>t C · m³</td><td>unidade de <code>soma_quantidade</code>; a da densidade sai dela ÷ ha</td></tr>
+    </table></div>
+    <h3>Exemplo real: uma linha da nossa estatística M14 (por carta 1:250 mil)</h3>
+    <pre id="m14"></pre>
+    <p class="subt"><code>agb_t</code> é a <code>soma_quantidade</code> (em biomassa; × 0,47 vira carbono), <code>agb_area_ha</code> é a <code>soma_area_ha</code>. Somar as cartas dá o território; a densidade sai só no fim. <span id="m14conta"></span></p>
+    <h3>Na API, por analogia com <code>/statistics/area</code> (números de exemplo)</h3>
+    <pre>GET /statistics/quantity?territory=3&amp;year=2024&amp;legend=carbono_agb
+→ [{"classe": 4, "soma_quantidade": 1.92e9, "soma_area_ha": 2.31e7, "unidade": "t C"}, …]
+   a tela mostra: total = Σ soma_quantidade · densidade = Σ soma_quantidade ÷ Σ soma_area_ha</pre>
+  </section>
+  <p class="foot" id="foot"></p>
+</div></main>
+
+<script src="dados.js?v=0_2_pre_13"></script>
+<script src="mockup.js?v=0_2_pre_mod"></script>
+<script src="modulos.js?v=10"></script>
+</body>
+</html>

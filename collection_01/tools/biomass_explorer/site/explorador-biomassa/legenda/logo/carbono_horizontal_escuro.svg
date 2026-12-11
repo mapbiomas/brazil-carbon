@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 532.1 140" width="532.1" height="140" role="img" aria-label="MapBiomas Carbono">
+<title>MapBiomas Carbono</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&amp;display=swap');.mb-wm{font-family:'Josefin Sans','Montserrat',system-ui,sans-serif}</style>
+<path d="M50 11.414L50 48.586L31.414 30Z" fill="#8ed9a4"/>
+<path d="M50 11.414L68.586 30L50 48.586Z" fill="#2ad35c"/>
+<path d="M71.414 30L90 11.414L108.586 30Z" fill="#8ed9a4"/>
+<path d="M71.414 30L108.586 30L90 48.586Z" fill="#2ad35c"/>
+<path d="M130 11.414L130 48.586L111.414 30Z" fill="#8ed9a4"/>
+<path d="M130 11.414L148.586 30L130 48.586Z" fill="#2ad35c"/>
+<path d="M11.414 50L30 31.414L48.586 50Z" fill="#8ed9a4"/>
+<path d="M11.414 50L48.586 50L30 68.586Z" fill="#2ad35c"/>
+<path d="M70 31.414L70 68.586L51.414 50Z" fill="#8ed9a4"/>
+<path d="M70 31.414L88.586 50L70 68.586Z" fill="#2ad35c"/>
+<path d="M91.414 50L110 31.414L128.586 50Z" fill="#8ed9a4"/>
+<path d="M91.414 50L128.586 50L110 68.586Z" fill="#2ad35c"/>
+<path d="M150 31.414L150 68.586L131.414 50Z" fill="#8ed9a4"/>
+<path d="M150 31.414L168.586 50L150 68.586Z" fill="#2ad35c"/>
+<path d="M31.414 70L50 51.414L68.586 70Z" fill="#8ed9a4"/>
+<path d="M31.414 70L68.586 70L50 88.586Z" fill="#2ad35c"/>
+<path d="M90 51.414L90 88.586L71.414 70Z" fill="#8ed9a4"/>
+<path d="M90 51.414L108.586 70L90 88.586Z" fill="#2ad35c"/>
+<path d="M111.414 70L130 51.414L148.586 70Z" fill="#8ed9a4"/>
+<path d="M111.414 70L148.586 70L130 88.586Z" fill="#2ad35c"/>
+<path d="M30 71.414L30 108.586L11.414 90Z" fill="#8ed9a4"/>
+<path d="M30 71.414L48.586 90L30 108.586Z" fill="#2ad35c"/>
+<path d="M51.414 90L70 71.414L88.586 90Z" fill="#8ed9a4"/>
+<path d="M51.414 90L88.586 90L70 108.586Z" fill="#2ad35c"/>
+<path d="M110 71.414L110 108.586L91.414 90Z" fill="#8ed9a4"/>
+<path d="M110 71.414L128.586 90L110 108.586Z" fill="#2ad35c"/>
+<path d="M131.414 90L150 71.414L168.586 90Z" fill="#8ed9a4"/>
+<path d="M131.414 90L168.586 90L150 108.586Z" fill="#2ad35c"/>
+<path d="M50 91.414L50 128.586L31.414 110Z" fill="#8ed9a4"/>
+<path d="M50 91.414L68.586 110L50 128.586Z" fill="#2ad35c"/>
+<path d="M71.414 110L90 91.414L108.586 110Z" fill="#8ed9a4"/>
+<path d="M71.414 110L108.586 110L90 128.586Z" fill="#2ad35c"/>
+<path d="M130 91.414L130 128.586L111.414 110Z" fill="#8ed9a4"/>
+<path d="M130 91.414L148.586 110L130 128.586Z" fill="#2ad35c"/>
+<text x="184" y="66.85" font-size="56" text-anchor="start" textLength="338.1" lengthAdjust="spacingAndGlyphs" class="mb-wm"><tspan font-weight="300" fill="#b5b0a8">MAP</tspan><tspan font-weight="600" fill="#2ad35c">BIOMAS</tspan></text>
+<text x="184" y="115.15" font-size="33.6" text-anchor="start" letter-spacing="1.512" font-weight="300" fill="#2ad35c" class="mb-wm">[CARBONO]</text>
+</svg>
