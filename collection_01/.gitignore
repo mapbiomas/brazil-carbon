@@ -1,0 +1,9 @@
+01_dados/
+**/restrito/
+agricultura/entradas/
+03_saidas/
+logs/
+*.log
+__pycache__/
+*.pyc
+.env
