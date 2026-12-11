@@ -25,6 +25,7 @@ Três partes: `mapping/` traz os métodos de mapeamento de cada tema e a integra
 | `mapping/pastagem_mosaico_ugpp/` | pastagem (15) e mosaico de usos (21) a partir do uGPP do Global Pasture Watch (C ≈ 0,001732 × uGPP) |
 | `mapping/integration/` | versão-base, `_ft01` (gapfill temporal no mesmo grupo de classe), `_ft02` (filtro espacial, em avaliação), export encadeado, tabelas preliminares (`integ_12`–`15`), versões para a plataforma (`integ_16`) e as figuras dos slides e do ATBD (`integ_04`–`06`, `09b`, `09c`, `10`, `11`), todos na mesma pasta porque importam uns aos outros |
 | `tools/explorador_biomassa/` | ferramenta: explorador de biomassa (estatísticas e páginas); `site/` é o rascunho das páginas |
+| `data/` | tabelas agregadas para uso fora do site: integração v1 (bruta, `_ft01`, `_ft02`, por UF e município), dados de entrada, 4CN e métricas de validação; dicionário de colunas e códigos de fonte no `data/README.md` |
 
 ## Convenções
 
