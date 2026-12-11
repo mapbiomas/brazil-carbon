@@ -400,8 +400,9 @@ def cancela_fila_do_par(nome, linhas, log):
             continue
         try:
             X.atualizar_estado(r, item); X.atualizar_estado(rr, item + '_rm')
-            par = {r['estado'], rr['estado']}
-            if par == {'RUNNING', 'QUEUED'}:
+            # na mbsa, DISPATCHED = já entregue a uma conta do pool para rodar: conta como RUNNING
+            roda = lambda x: x['estado'] in ('RUNNING', 'DISPATCHED')  # noqa: E731
+            if (roda(r) and rr['estado'] == 'QUEUED') or (roda(rr) and r['estado'] == 'QUEUED'):
                 fila = r if r['estado'] == 'QUEUED' else rr
                 X.cancelar(fila)
                 fila['estado'], fila['atualizado_em'] = 'CANCELLED', X.agora()

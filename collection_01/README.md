@@ -11,6 +11,7 @@ Três partes: `mapping/` traz os métodos de mapeamento de cada tema e a integra
 | `docs/` | ATBD da integração e da agricultura, plano de assets, plano da v5 das herbáceas |
 | `docs/herbaceas_validacao/` | pré-registros, relatórios e revisão do método de validação das herbáceas |
 | `docs/pantanal_bap/` | síntese metodológica da equipe Pantanal (BAP) |
+| `mapping/floresta/atlantic_forest/` | Mata Atlântica e Pampa, estrato florestal (trabalho em conjunto com o GT Mata Atlântica): amostras do IFN com covariáveis no ano de coleta, escolha do método, mapas de biomassa a 30 m e 100 m, remendo da costa e padronização em t C/ha por ano (`step_01` a `step_04`) |
 | `mapping/floresta/caatinga/` | cópia float32 do florestal do GT Caatinga |
 | `mapping/floresta/pantanal_bap/` | BAP, estrato florestal (equipe Pantanal), incluindo a entrega dos dois estratos |
 | `mapping/herbaceas/recalibred_jong/v5/` | campos nativos v5: Jong (Bagé) e Jong (Carbon Data), por estação de cada bioma, com HLS |
@@ -22,8 +23,7 @@ Três partes: `mapping/` traz os métodos de mapeamento de cada tema e a integra
 | `mapping/herbaceas/pantanal_bap/` | BAP, estrato herbáceo (equipe Pantanal) |
 | `mapping/agricultura/` | agricultura v2: só biomassa aérea, fator C 0,47 (cana, silvicultura, temporárias, perenes); `v2/`, `v1_copia_float32/` e `figuras/`, ver o README da pasta |
 | `mapping/pastagem_mosaico_ugpp/` | pastagem (15) e mosaico de usos (21) a partir do uGPP do Global Pasture Watch (C ≈ 0,001732 × uGPP) |
-| `mapping/integration/` | versão-base, `_ft01` (gapfill temporal no mesmo grupo de classe), `_ft02` (filtro espacial, em avaliação) e export encadeado |
-| `mapping/integration/figuras/` | figuras dos slides e do ATBD da integração |
+| `mapping/integration/` | versão-base, `_ft01` (gapfill temporal no mesmo grupo de classe), `_ft02` (filtro espacial, em avaliação), export encadeado, tabelas preliminares (`integ_12`–`15`), versões para a plataforma (`integ_16`) e as figuras dos slides e do ATBD (`integ_04`–`06`, `09b`, `09c`, `10`, `11`), todos na mesma pasta porque importam uns aos outros |
 | `tools/explorador_biomassa/` | ferramenta: explorador de biomassa (estatísticas e páginas); `site/` é o rascunho das páginas |
 
 ## Convenções
