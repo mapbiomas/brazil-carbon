@@ -262,83 +262,52 @@ section { margin-block: 16px; }
     <li><b>Levar o valor do Cerrado para outros biomas</b> serve para os campos e savanas da Amazônia (campo ÷ Cerrado = 0.96), superestima o Pantanal (~1.5×) e a Caatinga (~9×). O modelo espectral do Cerrado transfere pior que a própria constante.</li>
   </ul>
 </section>
-<!-- r1012:inicio (gerado por 02_codigo/36_explorador_paginas.py; não editar à mão) -->
-<section class="prosa" id="rodada-1012">
-<h2>Rodada 10/12: 4CN, herbáceas v5, agricultura v2 e integração</h2>
-<p>Estatísticas por bioma (limite IBGE 2026) dos produtos desta rodada. A integração tem página própria: <a href="../integracao/">etapas da integração</a>. Gerado em 11/12/2026 00:43.</p>
-<h3>4ª Comunicação Nacional (referência): original × retificada, banda AGB (unidade inferida t C/ha, a confirmar)</h3><table class="tb"><thead><tr><th>Bioma</th>
-<th>4CN original (2010)<br><small>Mt C · t C/ha</small></th><th>4CN retificada (2010)<br><small>Mt C · t C/ha</small></th></tr></thead><tbody>
-<tr><td>Amazônia</td><td>41.088,2 · 97,54</td><td>41.106,9 · 97,59</td></tr>
-<tr><td>Caatinga</td><td>1.658,3 · 19,23</td><td>1.538,0 · 17,83</td></tr>
-<tr><td>Cerrado</td><td>4.153,8 · 20,73</td><td>5.240,3 · 26,15</td></tr>
-<tr><td>Mata Atlântica</td><td>9.190,9 · 84,78</td><td>9.064,8 · 83,61</td></tr>
-<tr><td>Pampa</td><td>367,2 · 18,94</td><td>374,2 · 19,30</td></tr>
-<tr><td>Pantanal</td><td>403,7 · 26,75</td><td>427,6 · 28,33</td></tr>
-<tr class=tot><td>Brasil</td><td>56.862,1 · 66,84</td><td>57.751,8 · 67,88</td></tr>
+<!-- r4cn:inicio (gerado por 02_codigo/37_publica_4cn.py) -->
+<section class="prosa" id="rodada-4cn">
+<h2>Referência: mapa de carbono da 4ª Comunicação Nacional (original e retificada)</h2>
+<p>O mapa de biomassa da 4ª Comunicação Nacional do Brasil à UNFCCC entra no explorador como <b>referência de comparação</b>, em duas versões: a <b>original</b> e a <b>retificada</b>. É um mapa de vegetação de referência histórica (sem o uso atual da terra): áreas hoje ocupadas por pastagem ou agricultura aparecem com o carbono da vegetação nativa que havia ali. Por isso, a comparação com os nossos mapas só faz sentido nas classes naturais.</p>
+<p>Valores em <b>t C/ha</b> (toneladas de carbono por hectare), resolução de 30 m. As somas são por bioma (limite IBGE 2026); os grupos de classe vêm da Coleção 11 do MapBiomas em 2010 e servem só para separar os totais.</p>
+<h3>Carbono acima do solo (AGB) por bioma</h3><div class="tabw">
+<table class="tb"><thead><tr><th>Bioma</th><th>Área<br><small>Mha</small></th><th>AGB original<br><small>Gt C · t C/ha</small></th><th>AGB retificada<br><small>Gt C · t C/ha</small></th><th>Retificada − original<br><small>t C/ha</small></th></tr></thead><tbody>
+<tr><td>Amazônia</td><td>421,5</td><td>41,088 · 97,47</td><td>41,107 · 97,52</td><td>+0,04</td></tr>
+<tr><td>Caatinga</td><td>86,3</td><td>1,658 · 19,22</td><td>1,538 · 17,83</td><td>-1,39</td></tr>
+<tr><td>Cerrado</td><td>200,4</td><td>4,154 · 20,72</td><td>5,240 · 26,14</td><td>+5,42</td></tr>
+<tr><td>Mata Atlântica</td><td>108,7</td><td>9,191 · 84,56</td><td>9,065 · 83,40</td><td>-1,16</td></tr>
+<tr><td>Pampa</td><td>19,4</td><td>0,367 · 18,93</td><td>0,374 · 19,29</td><td>+0,36</td></tr>
+<tr><td>Pantanal</td><td>15,1</td><td>0,404 · 26,74</td><td>0,428 · 28,33</td><td>+1,58</td></tr>
+<tr class=tot><td>Brasil</td><td>851,4</td><td>56,862 · 66,78</td><td>57,752 · 67,83</td><td>+1,04</td></tr>
 </tbody></table>
-<h3>Herbáceas v5: Jong (Bagé) × Jong (CD), campos nativos</h3><p class="aguarda">Aguardando.</p>
-<h3>Agricultura v2 (Embrapa, só biomassa acima do solo)</h3><p class="aguarda">Aguardando.</p>
-<div class="figs">
-<figure><img src="r1012/barras_4cn_bioma.png" alt="barras_4cn_bioma.png" loading="lazy"></figure>
-<figure><img src="r1012/mapa_4cn_original_AGB.png" alt="mapa_4cn_original_AGB.png" loading="lazy"><figcaption>mapa 4cn original AGB · limite IBGE 2026</figcaption><div class="leg"><span><i style="background:#D9D9D4"></i>0</span><span><i style="background:#FFF5B8"></i>≤0,25</span><span><i style="background:#F3DF7E"></i>≤0,5</span><span><i style="background:#D6D27A"></i>≤0,75</span><span><i style="background:#B2C47F"></i>≤1</span><span><i style="background:#98B98D"></i>≤2</span><span><i style="background:#7FA99B"></i>≤5</span><span><i style="background:#5F9590"></i>≤10</span><span><i style="background:#40807F"></i>≤25</span><span><i style="background:#2C6A70"></i>≤50</span><span><i style="background:#2C5A63"></i>≤100</span><span><i style="background:#2F444A"></i>≤150</span><span><i style="background:#3B332E"></i>>150</span> t C/ha</div></figure>
-<figure><img src="r1012/mapa_4cn_retificada_AGB.png" alt="mapa_4cn_retificada_AGB.png" loading="lazy"><figcaption>mapa 4cn retificada AGB · limite IBGE 2026</figcaption><div class="leg"><span><i style="background:#D9D9D4"></i>0</span><span><i style="background:#FFF5B8"></i>≤0,25</span><span><i style="background:#F3DF7E"></i>≤0,5</span><span><i style="background:#D6D27A"></i>≤0,75</span><span><i style="background:#B2C47F"></i>≤1</span><span><i style="background:#98B98D"></i>≤2</span><span><i style="background:#7FA99B"></i>≤5</span><span><i style="background:#5F9590"></i>≤10</span><span><i style="background:#40807F"></i>≤25</span><span><i style="background:#2C6A70"></i>≤50</span><span><i style="background:#2C5A63"></i>≤100</span><span><i style="background:#2F444A"></i>≤150</span><span><i style="background:#3B332E"></i>>150</span> t C/ha</div></figure>
-<figure><img src="r1012/mapa_agricultura_v2_2024.png" alt="mapa_agricultura_v2_2024.png" loading="lazy"><figcaption>mapa agricultura v2 2024 · limite IBGE 2026</figcaption><div class="leg"><span><i style="background:#D9D9D4"></i>0</span><span><i style="background:#FFF5B8"></i>≤0,25</span><span><i style="background:#F3DF7E"></i>≤0,5</span><span><i style="background:#D6D27A"></i>≤0,75</span><span><i style="background:#B2C47F"></i>≤1</span><span><i style="background:#98B98D"></i>≤2</span><span><i style="background:#7FA99B"></i>≤5</span><span><i style="background:#5F9590"></i>≤10</span><span><i style="background:#40807F"></i>≤25</span><span><i style="background:#2C6A70"></i>≤50</span><span><i style="background:#2C5A63"></i>≤100</span><span><i style="background:#2F444A"></i>≤150</span><span><i style="background:#3B332E"></i>>150</span> t C/ha</div></figure>
 </div>
+<h3>Média por hectare em cada compartimento</h3><p>t C/ha; em cada célula, original · retificada.</p><div class="tabw">
+<table class="tb"><thead><tr><th>Bioma</th><th>AGB (acima do solo)<br><small>orig. · retif.</small></th><th>BGB (raízes)<br><small>orig. · retif.</small></th><th>CDW (madeira morta)<br><small>orig. · retif.</small></th><th>serapilheira<br><small>orig. · retif.</small></th><th>TOTAL<br><small>orig. · retif.</small></th></tr></thead><tbody>
+<tr><td>Amazônia</td><td>97,5 · 97,5</td><td>26,2 · 25,4</td><td>8,7 · 8,7</td><td>4,8 · 4,8</td><td>137,2 · 136,4</td></tr>
+<tr><td>Caatinga</td><td>19,2 · 17,8</td><td>8,9 · 8,9</td><td>2,6 · 2,3</td><td>2,4 · 2,3</td><td>33,1 · 31,2</td></tr>
+<tr><td>Cerrado</td><td>20,7 · 26,1</td><td>20,7 · 19,5</td><td>2,2 · 2,6</td><td>3,4 · 3,6</td><td>46,4 · 51,4</td></tr>
+<tr><td>Mata Atlântica</td><td>84,6 · 83,4</td><td>20,7 · 20,7</td><td>3,1 · 3,1</td><td>4,0 · 4,0</td><td>112,4 · 111,1</td></tr>
+<tr><td>Pampa</td><td>18,9 · 19,3</td><td>7,5 · 7,5</td><td>2,0 · 1,8</td><td>3,1 · 3,1</td><td>31,5 · 31,8</td></tr>
+<tr><td>Pantanal</td><td>26,7 · 28,3</td><td>15,9 · 16,6</td><td>2,6 · 2,6</td><td>3,1 · 3,4</td><td>50,3 · 52,0</td></tr>
+<tr class=tot><td>Brasil</td><td>66,8 · 67,8</td><td>21,8 · 21,1</td><td>5,6 · 5,6</td><td>4,1 · 4,1</td><td>98,2 · 98,6</td></tr>
+</tbody></table>
+</div>
+<h3>AGB por grupo de classe (Coleção 11, 2010)</h3><p>t C/ha; em cada célula, original · retificada. Pastagem e agricultura mostram o carbono da vegetação de referência, não o do uso atual.</p><div class="tabw">
+<table class="tb"><thead><tr><th>Bioma</th><th>floresta<br><small>orig. · retif.</small></th><th>herbácea<br><small>orig. · retif.</small></th><th>pastagem<br><small>orig. · retif.</small></th><th>agricultura<br><small>orig. · retif.</small></th><th>sem vegetação<br><small>orig. · retif.</small></th></tr></thead><tbody>
+<tr><td>Amazônia</td><td>102,8 · 103,1</td><td>20,5 · 15,6</td><td>101,9 · 101,6</td><td>65,8 · 65,2</td><td>41,2 · 40,2</td></tr>
+<tr><td>Caatinga</td><td>19,3 · 17,7</td><td>8,1 · 8,6</td><td>19,2 · 18,1</td><td>18,5 · 17,5</td><td>23,6 · 23,5</td></tr>
+<tr><td>Cerrado</td><td>21,0 · 29,3</td><td>12,5 · 11,2</td><td>22,5 · 26,0</td><td>19,7 · 22,5</td><td>24,6 · 26,9</td></tr>
+<tr><td>Mata Atlântica</td><td>90,6 · 90,3</td><td>46,7 · 39,5</td><td>86,2 · 84,4</td><td>82,9 · 83,0</td><td>75,3 · 74,8</td></tr>
+<tr><td>Pampa</td><td>38,6 · 52,9</td><td>15,8 · 13,6</td><td>25,1 · 19,7</td><td>17,2 · 16,8</td><td>10,9 · 10,7</td></tr>
+<tr><td>Pantanal</td><td>34,3 · 42,5</td><td>20,4 · 15,8</td><td>23,2 · 29,9</td><td>51,1 · 41,7</td><td>30,3 · 28,1</td></tr>
+</tbody></table>
+</div>
+<div class="figs">
+<figure><img src="r4cn/mapa_4cn_original_AGB.png" alt="Mapa da 4CN original, banda AGB" loading="lazy"><figcaption>4CN original · AGB · limite dos biomas IBGE 2026</figcaption><div class="leg"><span><i style="background:#D9D9D4"></i>0</span><span><i style="background:#FFF5B8"></i>≤0,25</span><span><i style="background:#F3DF7E"></i>≤0,5</span><span><i style="background:#D6D27A"></i>≤0,75</span><span><i style="background:#B2C47F"></i>≤1</span><span><i style="background:#98B98D"></i>≤2</span><span><i style="background:#7FA99B"></i>≤5</span><span><i style="background:#5F9590"></i>≤10</span><span><i style="background:#40807F"></i>≤25</span><span><i style="background:#2C6A70"></i>≤50</span><span><i style="background:#2C5A63"></i>≤100</span><span><i style="background:#2F444A"></i>≤150</span><span><i style="background:#3B332E"></i>>150</span> t C/ha</div></figure>
+<figure><img src="r4cn/mapa_4cn_retificada_AGB.png" alt="Mapa da 4CN retificada, banda AGB" loading="lazy"><figcaption>4CN retificada · AGB · limite dos biomas IBGE 2026</figcaption><div class="leg"><span><i style="background:#D9D9D4"></i>0</span><span><i style="background:#FFF5B8"></i>≤0,25</span><span><i style="background:#F3DF7E"></i>≤0,5</span><span><i style="background:#D6D27A"></i>≤0,75</span><span><i style="background:#B2C47F"></i>≤1</span><span><i style="background:#98B98D"></i>≤2</span><span><i style="background:#7FA99B"></i>≤5</span><span><i style="background:#5F9590"></i>≤10</span><span><i style="background:#40807F"></i>≤25</span><span><i style="background:#2C6A70"></i>≤50</span><span><i style="background:#2C5A63"></i>≤100</span><span><i style="background:#2F444A"></i>≤150</span><span><i style="background:#3B332E"></i>>150</span> t C/ha</div></figure>
+</div>
+<figure><img src="r4cn/barras_4cn_bioma.png" alt="AGB por bioma, original e retificada" loading="lazy" style="width:100%"></figure>
+<p><small>Estatísticas agregadas por bioma × classe em 30 m no Google Earth Engine. Tabela: <a href="r4cn/estatisticas_4cn.csv">estatisticas_4cn.csv</a> (somas em ha e t C). Atualizado em 11/12/2026.</small></p>
 </section>
-<style>.tb{border-collapse:collapse;font-size:.9em;margin:.4em 0 1.2em}.tb th,.tb td{border-bottom:1px solid var(--grid);padding:.25em .55em;text-align:right}.tb th:first-child,.tb td:first-child{text-align:left}.tb tr.tot td{font-weight:600}.aguarda{background:var(--warn-bg);border-left:3px solid var(--warn-line);padding:.5em .8em}.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1em}.figs img{width:100%}.ctl{display:flex;gap:1em;flex-wrap:wrap;margin:.6em 0}.ctl label{font-size:.9em}.leg{display:flex;flex-wrap:wrap;gap:.35em;font-size:.78em;margin:.3em 0}.leg i{display:inline-block;width:14px;height:10px;margin-right:3px}</style>
-<!-- r1012:fim -->
-<!-- v4:inicio (gerado por 02_codigo/31_painel_v4.py; não editar à mão) -->
-<section class="prosa v4" id="v4-carbon-data">
-<h2>v4: equações calibradas na base Carbon Data (09/12)</h2>
-<p>A v4 recalibra a equação de Bagé (Fonseca, UFRGS) na <strong>base Carbon Data</strong>: 482 medições de biomassa herbácea, 198 unidades (sítio × ano × mês) e 27 grupos espaciais. O erro é medido deixando um grupo inteiro de fora (validação LOGO) e resumido como fator típico (1 = acerto; 2 = erra pela metade ou pelo dobro). Gerado em 09/12/2026 13:01.</p>
-<h3>Base Carbon Data por bioma</h3><table class="v4t"><thead><tr><th>Bioma</th><th>Medições</th><th>Unidades</th><th>Grupos</th></tr></thead><tbody>
-<tr><td>Amazônia</td><td>81</td><td>57</td><td>5</td></tr>
-<tr><td>Caatinga</td><td>17</td><td>11</td><td>5</td></tr>
-<tr><td>Cerrado</td><td>250</td><td>58</td><td>10</td></tr>
-<tr><td>Mata Atlântica</td><td>30</td><td>16</td><td>2</td></tr>
-<tr><td>Pampa</td><td>89</td><td>41</td><td>4</td></tr>
-<tr><td>Pantanal</td><td>15</td><td>15</td><td>2</td></tr>
-<tr class="tot"><td>Brasil</td><td>482</td><td>198</td><td>27</td></tr></tbody></table>
-<h3>Erro na validação (LOGO, 198 unidades, 27 grupos)</h3><table class="v4t"><thead><tr><th>Versão</th><th>Fator típico por unidade</th><th>Fator típico por grupo</th><th>Razão contra CD·mediana (IC 95%)</th><th>Grupos em que bate a CD·mediana</th></tr></thead><tbody>
-<tr><td>Bagé</td><td>7,49×</td><td>7,68×</td><td>2,59 (1,59–4,92)</td><td>4/27</td></tr>
-<tr><td>CD·mediana</td><td>2,89×</td><td>2,46×</td><td>1,00</td><td></td></tr>
-<tr><td>CD·Bagé recalibrada</td><td>2,96×</td><td>2,60×</td><td>1,02 (0,82–1,23)</td><td>12/27</td></tr>
-<tr><td>CD·NDVI</td><td>2,95×</td><td>2,46×</td><td>1,02 (0,95–1,11)</td><td>15/27</td></tr>
-</tbody></table>
-<h3>Erro por estrato (fator típico)</h3><table class="v4t"><thead><tr><th>Estrato</th><th>Medições</th><th>Grupos</th><th>Campo (t MS/ha, mediana)</th><th>Bagé</th><th>CD·mediana</th><th>CD·Bagé recalibrada</th><th>CD·NDVI</th></tr></thead><tbody>
-<tr><td>Cerrado</td><td>58</td><td>10</td><td>4,8</td><td>12,80×</td><td>1,60×</td><td>1,58×</td><td>1,51×</td></tr>
-<tr><td>Úmido</td><td>50</td><td>4</td><td>5,8</td><td>5,44×</td><td>4,83×</td><td>5,12×</td><td>4,79×</td></tr>
-<tr><td>Pampa</td><td>41</td><td>4</td><td>1,3</td><td>2,24×</td><td>1,75×</td><td>1,87×</td><td>1,90×</td></tr>
-<tr><td>Pantanal</td><td>15</td><td>2</td><td>4,8</td><td>5,89×</td><td>4,88×</td><td>2,49×</td><td>4,74×</td></tr>
-<tr><td>Mata Atlântica</td><td>14</td><td>1</td><td>10,3</td><td>29,87×</td><td>3,64×</td><td>6,01×</td><td>4,67×</td></tr>
-<tr><td>Caatinga</td><td>11</td><td>5</td><td>1,4</td><td>2,87×</td><td>2,75×</td><td>2,85×</td><td>2,84×</td></tr>
-<tr><td>Amazônia</td><td>9</td><td>3</td><td>2,1</td><td>7,07×</td><td>1,50×</td><td>1,53×</td><td>1,49×</td></tr>
-<tr class="tot"><td>Brasil</td><td>198</td><td>27</td><td>3,6</td><td>7,49×</td><td>2,89×</td><td>2,96×</td><td>2,95×</td></tr>
-</tbody></table>
-<h3>Coeficientes por estrato (fator de carbono 0,47)</h3><table class="v4t"><thead><tr><th>Versão</th><th>Estrato</th><th>Intercepto</th><th>β·E0</th><th>β·NDVI</th><th>Correção de Duan</th></tr></thead><tbody>
-<tr><td>CD·Bagé recalibrada</td><td>(global)</td><td>7,329</td><td>0,087</td><td>—</td><td>1,315</td></tr>
-<tr><td>CD·Bagé recalibrada</td><td>Amazônia</td><td>6,991</td><td>0,132</td><td>—</td><td>1,001</td></tr>
-<tr><td>CD·Bagé recalibrada</td><td>Caatinga</td><td>7,444</td><td>-0,010</td><td>—</td><td>0,818</td></tr>
-<tr><td>CD·Bagé recalibrada</td><td>Cerrado</td><td>7,850</td><td>0,088</td><td>—</td><td>1,184</td></tr>
-<tr><td>CD·Bagé recalibrada</td><td>Mata Atlântica</td><td>11,088</td><td>-0,381</td><td>—</td><td>1,728</td></tr>
-<tr><td>CD·Bagé recalibrada</td><td>Pampa</td><td>8,013</td><td>-0,111</td><td>—</td><td>0,950</td></tr>
-<tr><td>CD·Bagé recalibrada</td><td>Pantanal</td><td>7,077</td><td>0,147</td><td>—</td><td>1,307</td></tr>
-<tr><td>CD·Bagé recalibrada</td><td>Úmido</td><td>2,843</td><td>0,745</td><td>—</td><td>1,819</td></tr>
-<tr><td>CD·NDVI</td><td>(global)</td><td>7,252</td><td>—</td><td>1,426</td><td>1,322</td></tr>
-<tr><td>CD·NDVI</td><td>Amazônia</td><td>7,161</td><td>—</td><td>1,426</td><td>1,047</td></tr>
-<tr><td>CD·NDVI</td><td>Caatinga</td><td>6,099</td><td>—</td><td>1,426</td><td>1,301</td></tr>
-<tr><td>CD·NDVI</td><td>Cerrado</td><td>7,843</td><td>—</td><td>1,426</td><td>1,080</td></tr>
-<tr><td>CD·NDVI</td><td>Mata Atlântica</td><td>8,520</td><td>—</td><td>1,426</td><td>1,094</td></tr>
-<tr><td>CD·NDVI</td><td>Pampa</td><td>6,354</td><td>—</td><td>1,426</td><td>1,137</td></tr>
-<tr><td>CD·NDVI</td><td>Pantanal</td><td>7,332</td><td>—</td><td>1,426</td><td>1,221</td></tr>
-<tr><td>CD·NDVI</td><td>Úmido</td><td>7,458</td><td>—</td><td>1,426</td><td>1,902</td></tr>
-</tbody></table>
-<h3>Estoque nacional 2013–2025</h3>
-<p class="v4-aguarda">Aguardando os mapas nacionais v4 (exports em andamento). Esta tabela se preenche sozinha quando <code>03_saidas/22_v4/estatisticas_v4.csv</code> existir.</p>
-<p><small>Área de campo = classes 7, 11, 12, 50, 77, 84 da Coleção 11 no ano; classe 29 fora da área. Biomas: limite IBGE 2026. Total = média do bioma × área de campo. Dados: <a href="v4/dados_v4.js">v4/dados_v4.js</a>.</small></p>
-</section>
-<style>.v4t{border-collapse:collapse;font-size:.92em;margin:.4em 0 1.2em}.v4t th,.v4t td{border-bottom:1px solid var(--grid);padding:.25em .6em;text-align:right}.v4t th:first-child,.v4t td:first-child{text-align:left}.v4t tr.tot td{font-weight:600}.v4t td.ruim{color:var(--destaque)}.v4-aguarda{background:var(--warn-bg);border-left:3px solid var(--warn-line);padding:.5em .8em}.v4figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1em}.v4figs img{width:100%}</style>
-<!-- v4:fim -->
+<style>#rodada-4cn .tb{border-collapse:collapse;font-size:.9em;margin:.4em 0 1.2em}#rodada-4cn .tb th,#rodada-4cn .tb td{border-bottom:1px solid var(--grid);padding:.25em .55em;text-align:right}#rodada-4cn .tb th:first-child,#rodada-4cn .tb td:first-child{text-align:left}#rodada-4cn .tb tr.tot td{font-weight:600}#rodada-4cn .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1em}#rodada-4cn .figs img{width:100%}#rodada-4cn .leg{display:flex;flex-wrap:wrap;gap:.35em;font-size:.78em;margin:.3em 0}#rodada-4cn .leg i{display:inline-block;width:14px;height:10px;margin-right:3px}#rodada-4cn .tabw{overflow-x:auto}</style>
+<!-- r4cn:fim -->
 <div class="kpis" id="kpis"></div>
 <section class="prosa" id="decisao-0212">
 <h2>Decisão de 02/12: candidatos por bioma</h2>
