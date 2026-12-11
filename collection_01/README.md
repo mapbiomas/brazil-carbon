@@ -20,7 +20,7 @@ Três partes: `mapping/` traz os métodos de mapeamento de cada tema e a integra
 | `mapping/herbaceas/recalibred_jong/jong_bage_landsat_superado/` | primeira versão do Jong (Bagé) com Landsat (superada pela v5) |
 | `mapping/herbaceas/original_jong/` | modelo Jong (Bagé) original da Eliana Fonseca (UFRGS), cópia sem alteração; origem em `ORIGEM.md` |
 | `mapping/herbaceas/pantanal_bap/` | BAP, estrato herbáceo (equipe Pantanal) |
-| `mapping/agricultura/` | agricultura v2: só biomassa aérea, fator C 0,47 (cana, silvicultura, temporárias, perenes) |
+| `mapping/agricultura/` | agricultura v2: só biomassa aérea, fator C 0,47 (cana, silvicultura, temporárias, perenes); `v2/`, `v1_copia_float32/` e `figuras/`, ver o README da pasta |
 | `mapping/pastagem_mosaico_ugpp/` | pastagem (15) e mosaico de usos (21) a partir do uGPP do Global Pasture Watch (C ≈ 0,001732 × uGPP) |
 | `mapping/integration/` | versão-base, `_ft01` (gapfill temporal no mesmo grupo de classe), `_ft02` (filtro espacial, em avaliação) e export encadeado |
 | `mapping/integration/figuras/` | figuras dos slides e do ATBD da integração |
@@ -35,4 +35,4 @@ Três partes: `mapping/` traz os métodos de mapeamento de cada tema e a integra
 
 ## Dados não incluídos
 
-Os scripts leem dados que não vão para o repositório: os pontos de campo em `01_dados/restrito/` (coordenadas e medições com restrição de uso) e as planilhas municipais da Embrapa em `agricultura/entradas/`. As saídas (`03_saidas/`) e os logs também ficam de fora.
+Os scripts leem dados que não vão para o repositório: os pontos de campo em `01_dados/restrito/` (coordenadas e medições com restrição de uso) e as planilhas municipais da Embrapa em `mapping/agricultura/v2/entradas/`. As saídas (`03_saidas/`) e os logs também ficam de fora.

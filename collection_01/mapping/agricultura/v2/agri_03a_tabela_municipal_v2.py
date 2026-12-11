@@ -19,7 +19,7 @@ import os, sys
 import pandas as pd
 
 sys.stdout.reconfigure(encoding='utf-8')
-SC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'entradas')  # planilhas da Embrapa (nÃ£o versionadas)
+SC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'entradas')  # planilhas da Embrapa (não versionadas)
 AQUI = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(AQUI, '..', '03_saidas', 'agricultura_v2_municipios.csv')
 F_CANA = round(0.5 * 0.47 * (25.8 + 7.7 + 3.9) / 13.0, 4)  # 0,6761

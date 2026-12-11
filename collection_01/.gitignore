@@ -1,6 +1,6 @@
 01_dados/
 **/restrito/
-agricultura/entradas/
+**/entradas/
 03_saidas/
 logs/
 *.log
