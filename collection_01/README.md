@@ -8,7 +8,7 @@ Four parts: `mapping/` holds the mapping methods for each theme and the integrat
 
 | Folder | Contents |
 |---|---|
-| `docs/` | ATBDs: integration (`ATBD_INTEGRACAO.md`), native herbaceous v5 (`ATBD_herbaceous_v5.md`), pasture and mosaic from uGPP (`ATBD_pasture_ugpp.md`) and agriculture (`ATBD_agricultura_v2.md`); asset plan, plan for version 5 of the herbaceous map |
+| `docs/` | asset plan, herbaceous v5 plan, herbaceous validation and the Pantanal (BAP) methodological summary |
 | `docs/herbaceous_validation/` | pre-registrations, reports and review of the validation method for herbaceous vegetation |
 | `docs/pantanal_bap/` | methodological summary by the Pantanal team (BAP) |
 | `mapping/forest/atlantic_forest/` | Atlantic Forest and Pampa, forest stratum (joint work with the Atlantic Forest working group, GT): National Forest Inventory (IFN) samples with covariates in the year of collection, choice of method, biomass maps at 30 m and 100 m, coastal patch and standardization in t C/ha per year (`step_01` to `step_04`) |

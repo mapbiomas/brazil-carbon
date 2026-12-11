@@ -9,7 +9,7 @@ Carbon in aboveground biomass (AGB) of the agricultural classes of Collection 11
 | Temporary crops (39, 40, 41, 62) | 4.7 | IPCC 2019, Vol. 4, Ch. 5, Table 5.9 (already AGB) |
 | Perennial crops (35, 46, 47, 48) | 23.85 | IPCC 2019, Tables 5.1 and 5.3 (Lmean AGB) |
 
-Municipality without a value: state mean; if the state has none, national mean. The full method is in [`../../docs/ATBD_agricultura_v2.md`](../../docs/ATBD_agricultura_v2.md).
+Municipality without a value: state mean; if the state has none, national mean. The full method is described in the agriculture ATBD (not published here).
 
 ## Folders
 
