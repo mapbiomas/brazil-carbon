@@ -5,7 +5,6 @@ has its own folder: `../herbaceous/recalibrated_jong/` and `../../docs/PLANO_V5_
 
 | File | What it is |
 |---|---|
-| `../../docs/ATBD_INTEGRACAO.md` | technical document of the integration: sources, rule, conversions, versions, quality control and limitations |
 | `../../docs/PLANO_ASSETS_INTEGRACAO.md` | asset organization (entregas/, auxiliares/, integrado/, _trabalho/), the class → source rule and status |
 | `integ_01_beta_v1_0.py` | base version without filters (`carbono_agb_integrado_beta_v1_0`); `--faltando` lists the missing inputs |
 | `integ_02_ft01_gapfill.py` | temporal gap filling within the same class group, first from the past and then from the future (`_ft01`) |
@@ -22,7 +21,7 @@ has its own folder: `../herbaceous/recalibrated_jong/` and `../../docs/PLANO_V5_
 |---|---|
 | `../pasture_mosaic_ugpp/ugpp_01_conferir_k.py`, `ugpp_02_export_pastagem_mosaico.py`, `ugpp_03_conferir_bioma_classe_ano.py` | `entregas/pastagem_mosaico_brasil_lapigugpp_v1` |
 | `../agriculture/v1_float32_copy/agri_01_export_embrapa_float32.py`, `agri_02_conferir_copia_float32.py` | `entregas/agricultura_brasil_embrapa_v1` |
-| `../agriculture/v2/agri_03a_tabela_municipal_v2.py`, `agri_03b_export_agricultura_v2_agb.py` | `entregas/agricultura_brasil_embrapa_v2` (AGB only: sugarcane and silviculture by municipality, Embrapa 2025–26; temporary crops 4.7; perennial crops 23.85; text in `../../docs/ATBD_agricultura_v2.md`) |
+| `../agriculture/v2/agri_03a_tabela_municipal_v2.py`, `agri_03b_export_agricultura_v2_agb.py` | `entregas/agricultura_brasil_embrapa_v2` (AGB only: sugarcane and silviculture by municipality, Embrapa 2025–26; temporary crops 4.7; perennial crops 23.85) |
 | `../forest/caatinga/caat_01_export_florestal_float32.py` | `entregas/florestal_caatinga_gt_v1` |
 | `../herbaceous/recalibrated_jong/jong_bage_landsat_superseded/` | superseded (Landsat + maximum); do not use |
 
