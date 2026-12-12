@@ -2,7 +2,7 @@
 <title>MapBiomas Carbono · Pastagem</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../v1.css?v=2"></head><body><div id="mb-topo"></div><script src="../topo.js?v=9" data-pagina="pastagem-lapig"></script>
-<div id="pn" data-mbi-nao></div><script src="../v1.js?v=2"></script><script>
+<div id="pn" data-mbi-nao></div><script src="../v1.js?v=3"></script><script>
 window.COB={titulo:'Pastagem e mosaico de usos: da produtividade ao carbono',mapas:'pastagem',mapa:'Pastagem e mosaico de usos',todas:'Pastagem e mosaico de usos',classes:{15:'Pastagem',21:'Mosaico de usos'},
 passos:[['Ponto de partida: conta de um mês','A primeira conta do LAPIG/UFG usava a produção de um mês de pastagem como estoque.','#E8590C'],['O que mudou','O estoque agora vem do tempo que a folha fica no pasto: 0,35 ano. A produtividade vem do mapa uGPP do Global Pasture Watch, de 30 m.','#495057'],['Resultado: LAPIG uGPP','Um mapa por ano, de 2013 a 2025, que varia de um pasto para outro. É o que entra na integração v1.','#2B8A3E']],
 serie:'A variação de um ano para outro junta mudança de área, chuva e manejo. Não leia como perda ou ganho permanente.',
@@ -13,4 +13,4 @@ return[`<b>A área de pastagem quase não mudou</b>: ${f(q)} Mha em 2013 e ${f(p
 `<b>Por hectare é pouco, mas a área é grande</b>: juntas, as duas coberturas guardam ${mC(p.c+m.c)} em 2025.`]},
 confia:['Contra 136 cortes de capim em Goiás, em 2022, o mapa fica em média 9% abaixo do campo: 1,44 contra 1,58 t C/ha. O erro típico é de 1,08 t C/ha (RMSE).','É um estado e um ano só. Faltam medições nos outros biomas.','No mosaico de usos ainda não há validação. Parte dele é lavoura, e o método foi feito para pasto.','Falta confirmar com o LAPIG se a versão testada em Goiás é a mesma que entra na integração.'],
 metodo:['<b>Variável:</b> carbono na parte aérea do capim, em t C/ha. Raízes e solo ficam de fora.','<b>Conta:</b> produtividade bruta (GPP) × 0,5 (o que vira planta) × 2,3 (matéria seca) × 0,43 (carbono) × 0,35 ano (tempo da folha no pasto).','<b>Onde:</b> classes 15 (pastagem) e 21 (mosaico de usos) da Coleção 11, 30 m.','<b>Campo nativo:</b> o gado do Pampa e do Pantanal está sobretudo no campo nativo, que aparece na página Herbáceas.','<b>Asset:</b> <code>projects/mapbiomas-brazil/assets/CARBON/MAPPING/public_final_assets/entregas/pastagem_mosaico_brasil_lapigugpp_v1</code>']};
-</script><script src="../cobertura.js"></script></body></html>
+</script><script src="../cobertura.js?v=2"></script></body></html>

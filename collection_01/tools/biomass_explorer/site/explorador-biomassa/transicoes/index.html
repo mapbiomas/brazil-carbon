@@ -8,7 +8,7 @@
 </style></head><body><div id="mb-topo"></div><script src="../topo.js?v=9" data-pagina="transicoes"></script>
 <div id="pn" data-mbi-nao>
 <header><h1>Transições: o que mudou e o que ficou estável</h1><p class="mut" id="dest">Carregando os dados…</p></header>
-<div class="filt"><form onsubmit="return false"><label>Bioma ou bacia<select id="bio"></select></label><label>Estado<select id="uf"></select></label><label>Ano do evento<select id="ev"></select></label></form></div>
+<div class="filt"><form onsubmit="return false"><label>Bioma ou território<select id="bio"></select></label><label>Estado<select id="uf"></select></label><label>Ano do evento<select id="ev"></select></label></form></div>
 <main><div class="g">
 <section class="card w"><h2>Como ler</h2><p class="tx">Cada pixel entra em um só grupo, pelo que aconteceu nele de 2013 a 2025. O carbono é comparado com o do próprio grupo antes do evento, porque as áreas que queimam podem já ter menos carbono antes do fogo. Ao lado fica sempre a área estável do mesmo bioma e da mesma cobertura.</p><div class="scroll"><table id="tg"></table></div>
 <p class="mut">Cobertura: Coleção 11. Fogo: Coleção 5.1. Corte seletivo: degradação da Coleção 10.1, só até 2024. Eventos anteriores a 2013 não entram. Só contam os valores medidos no próprio ano, sem os preenchidos pelos filtros.</p></section>
@@ -22,18 +22,18 @@
 <label>Medida<select id="mm"><option value="a">Área</option><option value="d">Mudança do carbono por hectare</option></select></label><div class="scroll"><table class="mx" id="tx"></table></div><p class="mut">Linha: cobertura em 2013. Coluna: cobertura em 2025. Com borda, a cobertura é a mesma nas duas pontas, mesmo que tenha mudado no meio do caminho.</p></section>
 <section class="card w"><div class="h"><div><h2>Dados para os seus próprios gráficos</h2><p class="mut">Uma linha por grupo e ano, no recorte escolhido. Para t C/ha, divida o carbono medido pela área medida.</p></div><div class="b"><button class="dl" data-d="tcsv">CSV do recorte</button></div></div></section>
 </div></main><div id="msg" role="status"></div><div id="tip"></div></div>
-<script src="../v1.js?v=2"></script><script>
+<script src="../v1.js?v=3"></script><script>
 "use strict";
 const G=['Estável','Fogo em um ano','Fogo em dois anos ou mais','Corte seletivo','Corte seletivo e fogo','Uma mudança de cobertura','Duas mudanças ou mais'];
 const RG=['Mesma cobertura nos 13 anos, sem fogo nem corte seletivo','Mesma cobertura; queimou em um ano só','Mesma cobertura; conta a partir do primeiro fogo','Floresta nos 13 anos, com corte e sem fogo; conta a partir do primeiro corte','Floresta nos 13 anos; conta a partir do que veio primeiro','Conta a partir do primeiro ano na cobertura nova','Sem um evento único; fica fora do antes e depois'];
 const CO=['Floresta','Savana','Campo e herbácea','Pastagem','Agricultura','Silvicultura','Mosaico de usos','Outros'],BI=['Amazônia','Caatinga','Cerrado','Mata Atlântica','Pampa','Pantanal','Fora dos biomas'];
 const F4=['Estável','Fogo','Corte seletivo, com ou sem fogo','Mudou de cobertura'],Q4=[0,1,1,2,2,3,3],CORES=['#B9C6C0','#C4561E','#E3B23C','#5A4A9C'];
 const FONTE='MapBiomas Carbono, Coleção 1 (beta), v1 final. Cobertura Col. 11, fogo Col. 5.1, corte seletivo Col. 10.1. Preliminar.';
-// linha: 0 uf, 1 bioma, 2 bap, 3 grupo, 4 ano do evento, 5 de, 6 para, 7 área, 8 [área medida por ano], 9 [carbono medido por ano]
-let D,L=[],SE=[];const S=()=>({b:$('bio').value,u:$('uf').value,e:+$('ev').value});
+// linha: 0 uf, 1 bioma, 2 bap (em dados_terr.json: soma de 1 Amazônia Legal, 2 MATOPIBA, 4 AMACRO, 8 Lei da Mata Atlântica, 16 Semiárido), 3 grupo, 4 ano do evento, 5 de, 6 para, 7 área, 8 [área medida por ano], 9 [carbono medido por ano]
+const BIT={aml:1,mat:2,ama:4,lma:8,sem:16};let D,DX,L=[],SE=[];const S=()=>({b:$('bio').value,u:$('uf').value,e:+$('ev').value});
 const iy=y=>D.anos.indexOf(y),pontas=()=>iy(2013)>=0&&iy(2025)>=0;
-const noB=l=>{const{b,u}=S();return(!b||(b=='bap'?l[2]:l[1]==+b))&&(!u||l[0]==u)},noE=l=>{const{e}=S();return!e||!l[3]||l[4]==e};
-const nomeR=()=>{const{b,u}=S();return[b=='bap'?REC.bap:b?BI[b]:'',u].filter(Boolean).join(' · ')||'Brasil'};
+const todas=()=>BIT[S().b]?DX||[]:D.linhas,noB=l=>{const{b,u}=S();return(!b||(b=='bap'?l[2]:BIT[b]?l[2]&BIT[b]:l[1]==+b))&&(!u||l[0]==u)},noE=l=>{const{e}=S();return!e||!l[3]||l[4]==e};
+const nomeR=()=>{const{b,u}=S();return[TER[b]?REC[b]:b?BI[b]:'',u].filter(Boolean).join(' · ')||'Brasil'};
 const area=L=>L.reduce((s,l)=>s+l[7],0),den=(L,y)=>{const i=iy(y);if(i<0)return null;let a=0,c=0;for(const l of L){a+=l[8][i];c+=l[9][i]}return a?c/a:null};
 const sinal=(v,c=1)=>{const s=n(v,c);return/[1-9]/.test(s)?(v>0?'+':'')+s:s.replace('-','')},proc='<span class="proc">em processamento</span>';
 // ---------- antes e depois, em anos relativos ao evento
@@ -66,13 +66,13 @@ const matriz=()=>{const M=CO.map(()=>CO.map(()=>[]));for(const l of SE)M[l[5]][l
 const mud=L=>{const a=den(L,2013),b=den(L,2025);return a==null||b==null?null:b-a};
 function celula(Z,m,mx,diag){const a=area(Z);if(!a)return['–',''];if(m=='a')return[mA(a).replace(' ',' '),diag?'':`background:color-mix(in srgb,#2c8a7a ${Math.round(55*Math.sqrt(a/mx))}%,transparent)`];const v=mud(Z);return v==null?[pontas()?'–':proc,'']:[sinal(v),`background:color-mix(in srgb,${v<0?'#C4561E':'#2c8a7a'} ${Math.round(55*Math.min(1,Math.sqrt(Math.abs(v)/mx)))}%,transparent)`]}
 // mapa do recorte escolhido: bioma, bacia, estado ou a combinação; num estado de um bioma só, vale o mapa do estado
-const recM=()=>{const{b,u}=S(),r=b=='bap'?'bap':b===''?'':'b'+(+b+1),p=r&&u?r+'-uf-'+u:r||(u?'uf-'+u:'BR');return D.mapas.includes(p)?p:u&&D.mapas.includes('uf-'+u)&&area(D.linhas.filter(noB))>.95*area(D.linhas.filter(l=>l[0]==u))?'uf-'+u:''};
+const recM=()=>{const{b,u}=S(),r=TER[b]?b:b===''?'':'b'+(+b+1),p=r&&u?r+'-uf-'+u:r||(u?'uf-'+u:'BR');return D.mapas.includes(p)?p:u&&D.mapas.includes('uf-'+u)&&area(todas().filter(noB))>.95*area(D.linhas.filter(l=>l[0]==u))?'uf-'+u:''};
 function mapa(){const r=recM();$('lm').innerHTML=CORES.map((c,i)=>`<span><i style="background:${c}"></i>${F4[i]}</span>`).join('');$('sm').textContent=nomeR()+', 2013 a 2025, todos os anos de evento';document.querySelector('[data-d=gpng]').disabled=!r;$('mp').innerHTML=r?`<img src="mapas/grupos_${r}.webp" alt="Mapa dos grupos de transição, ${nomeR()}" style="width:100%;object-fit:contain;max-height:520px;border-radius:8px;background:#f6f8f6">`:`<div class="vaga">${D.mapas.length?'Sem área neste recorte':'Em processamento'}</div>`}
 const legF=L=>L.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('');
 function graficos(){const T=TEMA(escuro()),P=partes(),o=evento(),m=$('med').value,c=CEV(escuro());tela($('co'),Math.max(60,P.length*30+6),(x,W)=>pilha(x,W,T,P));$('le').innerHTML=legF([[c[0],G[+$('gr').value]],[c[1],'Estável, mesmo bioma e cobertura']]);tela($('ce'),o.p.length?360:80,(x,W)=>desEv(x,W,360,T,o,m,c));return o}
 function texto(o){const q=[1,2,3].map(r=>o.p.find(p=>p.r==r)).filter(Boolean);if(!o.p.length)return'';if(!q.length)return'Ainda não há anos depois do evento neste recorte.';const a=q.reduce((s,p)=>s+p.g,0)/q.length,b=q.reduce((s,p)=>s+p.s,0)/q.length;
  return`${q.length>1?`De ${q[0].r} a ${q.at(-1).r} anos depois`:`${q[0].r} ano${q[0].r>1?'s':''} depois`}, em relação a antes, o mapa mostra ${sinal(a)} t C/ha nas áreas com o evento e ${sinal(b)} t C/ha nas estáveis. Diferença entre as duas: ${sinal(a-b)} t C/ha.`}
-function tudo(){const{e}=S();L=D.linhas.filter(noB);SE=L.filter(noE);const g=+$('gr').value,t=area(L),tr=area(SE.filter(l=>l[3])),k=D.anos.length,q=e?' com evento em '+e:'';
+async function tudo(){const{e,b}=S();nota(b);for(const o of $('uf').options)o.disabled=!!TER[b]&&o.value&&!TER[b][2].includes(o.value);if($('uf').selectedOptions[0]?.disabled)$('uf').value='';if(BIT[b]&&!DX){$('dest').textContent='Carregando os dados do território…';DX=(await(await fetch('dados_terr.json')).json()).linhas;if(S().b!=b)return tudo()}L=todas().filter(noB);SE=L.filter(noE);const g=+$('gr').value,t=area(L),tr=area(SE.filter(l=>l[3])),k=D.anos.length,q=e?' com evento em '+e:'';
  $('dest').textContent=!k?'Números e mapa em processamento. A página se completa conforme chegam os anos da versão final.':(t?`${nomeR()}: ${pct(100*tr/t)} da área mudou de cobertura, queimou ou teve corte seletivo ${e?'em '+e:'de 2013 a 2025'}.`:`${nomeR()}: sem área neste recorte.`)+(k<13?` Carbono de ${k} dos 13 anos; o resto está em processamento.`:'');
  $('tg').innerHTML='<thead><tr><th>Grupo</th><th class="es">O que entra</th><th>Área</th><th>2013<br>(t C/ha)</th><th>2025<br>(t C/ha)</th><th>Mudança<br>(t C/ha)</th></tr></thead><tbody>'+G.map((h,i)=>{const Z=SE.filter(l=>l[3]==i),f=y=>iy(y)<0?proc:den(Z,y)==null?'–':n(den(Z,y),1),m=mud(Z);return`<tr><td><b>${h}</b></td><td class="es">${RG[i]}</td><td>${!k?proc:Z.length?mA(area(Z)):'–'}</td><td>${f(2013)}</td><td>${f(2025)}</td><td>${!pontas()?proc:m==null?'–':sinal(m)}</td></tr>`}).join('')+'</tbody>';
  $('so').textContent=`${nomeR()}${q}. À direita, a parte da área que não ficou estável.`;$('lo').innerHTML=legF(CORES.map((c,i)=>[c,F4[i]]));$('se').textContent=`${G[g]}, ${nomeR()}${q||', todos os anos de evento'}`;$('pa').disabled=g!=5;
@@ -86,11 +86,11 @@ ocsv(){salva(arq(`transicoes_onde_${nomeR()}_${S().e||''}`,'csv'),csv([$('det').
 async epng(){const o=evento(),g=G[+$('gr').value],m=$('med').value;salva(arq('transicoes_antes_e_depois_'+filtros().join('_'),'png'),await blob(moldura(1000,395,`${g}: antes e depois, ${nomeR()}`,filtros().slice(S().e?3:2).join(', ')||'Todas as coberturas',(x,W,T)=>{const c=CEV(0);quad(x,[[c[0],g],[c[1],'Estável, mesmo bioma e cobertura']],0,W,T);x.translate(0,34);desEv(x,W,360,T,o,m,c)},2,S().e||'',FONTE)))},
 ecsv(){const o=evento();salva(arq('transicoes_antes_e_depois_'+filtros().join('_'),'csv'),csv(['anos_desde_o_evento','evento_tC_ha','estavel_tC_ha','evento_diferenca_para_antes','estavel_diferenca_para_antes','anos_de_evento_na_media','area_ha'],o.p.map(p=>[p.r,...[o.bg+p.g,o.bs+p.s,p.g,p.s].map(v=>+v.toFixed(3)),p.n,+p.a.toFixed(1)])))},
 mcsv(){const f=v=>v==null?null:+v.toFixed(3);salva(arq(`transicoes_matriz_${nomeR()}_${S().e||''}`,'csv'),csv(['cobertura_2013','cobertura_2025','area_ha','tC_ha_2013','tC_ha_2025'],matriz().flatMap((r,i)=>r.map((c,j)=>[CO[i],CO[j],+area(c).toFixed(1),f(den(c,2013)),f(den(c,2025))])).filter(l=>l[2])))},
-tcsv(){salva(arq(`transicoes_dados_${nomeR()}_${S().e||''}`,'csv'),csv(['estado','bioma','na_bap','grupo','ano_do_evento','cobertura_2013','cobertura_2025','area_ha','ano','area_medida_ha','carbono_medido_tC'],SE.flatMap(l=>D.anos.map((y,i)=>[l[0],BI[l[1]],l[2]?'sim':'não',G[l[3]],l[4]||'',CO[l[5]],CO[l[6]],l[7],y,l[8][i],l[9][i]]))))}};
+tcsv(){salva(arq(`transicoes_dados_${nomeR()}_${S().e||''}`,'csv'),csv(['estado','bioma',BIT[S().b]?'territorio':'na_bap','grupo','ano_do_evento','cobertura_2013','cobertura_2025','area_ha','ano','area_medida_ha','carbono_medido_tC'],SE.flatMap(l=>D.anos.map((y,i)=>[l[0],BI[l[1]],BIT[S().b]?REC[S().b]:l[2]?'sim':'não',G[l[3]],l[4]||'',CO[l[5]],CO[l[6]],l[7],y,l[8][i],l[9][i]]))))}};
 for(const k in A){const f=A[k];A[k]=()=>D.anos.length?f():aviso('Os dados desta página ainda estão em processamento.')}
-(async()=>{try{D=await(await fetch('dados.json')).json();$('bio').innerHTML=op('','Todos')+BI.slice(0,6).map((b,i)=>op(i,b)).join('')+op('bap',REC.bap);
+(async()=>{try{D=await(await fetch('dados.json')).json();$('bio').innerHTML=op('','Todos')+opG('Biomas',[0,2,1,3,4,5].map(i=>op(i,BI[i])))+opG('Territórios especiais',Object.keys(TER).map(t=>op(t,REC[t])));
 $('uf').innerHTML=op('','Todos')+'AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ').map(u=>op(u,u)).join('');$('ev').innerHTML=op(0,'Todos')+ANOS.map(a=>op(a,a)).join('');
 $('gr').innerHTML=[1,2,3,4,5].map(i=>op(i,G[i])).join('');$('de').innerHTML=$('pa').innerHTML=op('','Todas')+CO.map((c,i)=>op(i,c)).join('');
 ocupado(A);['bio','uf','ev','det','gr','de','pa','med','mm'].forEach(i=>$(i).onchange=()=>{if(i=='gr'){const g=+$('gr').value,c=g==3||g==4;$('de').value=c?0:'';$('de').disabled=c;$('pa').value=''}tudo()});
-['co','ce'].forEach(i=>dica($(i)));await document.fonts?.ready;tudo();aoMudar(graficos)}catch(e){console.error(e);$('dest').textContent='Não consegui carregar os dados. Recarregue a página.'}})();
+['co','ce'].forEach(i=>dica($(i)));await document.fonts?.ready;await tudo();aoMudar(graficos)}catch(e){console.error(e);$('dest').textContent='Não consegui carregar os dados. Recarregue a página.'}})();
 </script></body></html>
