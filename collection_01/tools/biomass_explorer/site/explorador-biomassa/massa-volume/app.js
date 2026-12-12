@@ -159,7 +159,7 @@ function painel(){const B=$('base'),[a,b]=S.L.map(l=>val(l));
     const br=el('div',null,{className:'bar'}),i=el('i');i.style.width=(v||0)/mx*100+'%';br.append(i);c.append(n,br);
     if(v==null)c.append(el('p',F[l.f].n+' não cobre este pixel'));
     else if(S.vista==='peso'){const bio=v*ha/.47;c.append(el('p',bio?`${bio>=1?fmt(bio,2)+' t':fmt(bio*1000,2)+' kg'} de biomassa seca: cubo de ${fmt(Math.cbrt(bio/.6),2)} m de lado, peso de ${fmt(bio/.45,2)} vacas Nelore`:'Nada para pesar'))}
-    else c.append(el('p',massa(v*ha)+' neste pixel'),el('p',cl!=null?'Cobertura: '+(CLS[cl]||'classe '+cl):'Unidade a confirmar'));
+    else {c.append(el('p',massa(v*ha)+' neste pixel'));if(cl!=null)c.append(el('p','Cobertura: '+(CLS[cl]||'classe '+cl)))}
     g.append(c)});
   const f=el('p',null,{id:'frase'}),[x,y]=S.L;let t;
   if(mostrado&&mostrado.o!=null&&mostrado.i===S.sel)f.append(el('b',mostrado.ok?'Acertou. ':`Era “${OPS[mostrado.c][0].toLowerCase()}”. `));
