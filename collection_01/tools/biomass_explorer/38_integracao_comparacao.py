@@ -108,16 +108,15 @@ def grava(L, p):
 def mapas():
     os.makedirs(SITE + '/integracao/mapas', exist_ok=True); os.makedirs(SITE + '/comparacao/mapas', exist_ok=True)
     tam, etapas, refs = {}, [], {}
-    v02 = SITE + '/mapas/integrado_alfa_v0_2_pre/'
     for r in RECS:
         K = {}
         for e in ETAPAS:
             ps = [f'{MAP}integrado_beta_v1_0_{e}/{r}_{a}.png' for a in ANOS]
             if all(map(os.path.exists, ps)):
                 K[e] = [indice(p, ANT, 128) for p in ps]
-        # dentro do recorte = onde alguma etapa, ano ou a versão anterior tem valor (um enclave de outro bioma fica de fora)
+        # dentro do recorte = onde alguma etapa ou ano tem valor (o ft03 cobre tudo) (um enclave de outro bioma fica de fora)
         linha = K['base'][0] == 14
-        dentro = np.any([(q > 0) for e in K for q in K[e]] + [indice(f'{v02}{r}_{a}.png', ANT, 128) > 0 for a in ANOS], axis=0)
+        dentro = np.any([(q > 0) for e in K for q in K[e]], axis=0)
         comp, n = ndimage.label(dentro | linha, np.ones((3, 3)))
         tams = ndimage.sum(dentro | linha, comp, range(1, n + 1)); cont = np.isin(comp, [i + 1 for i in range(n) if tams[i] > .004 * max(tams)])
         ys, xs = np.where(cont); y0, y1, x0, x1 = max(ys.min() - 3, 0), ys.max() + 4, max(xs.min() - 3, 0), xs.max() + 4
