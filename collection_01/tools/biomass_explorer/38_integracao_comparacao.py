@@ -106,7 +106,7 @@ def gedi():
     o = []
     for r in csv.DictReader(open(V1 + '/figuras/validacao_florestas/metricas_gedi_base.csv', encoding='utf-8-sig')):
         if r['recorte'] == 'floresta + savana' and r['bioma'] in BIO and r['tipo'] in ('regua', 'integ', 'ref') and float(r['n'] or 0) >= 30:
-            o.append([BIO[r['bioma']], r['produto'], int(float(r['n'])), round(float(r['fator']), 2), round(float(r['vies_pct']), 1)])
+            o.append([BIO[r['bioma']], r['produto'].replace('4CN (QCN)', 'QCN'), int(float(r['n'])), round(float(r['fator']), 2), round(float(r['vies_pct']), 1)])
     return o
 
 
