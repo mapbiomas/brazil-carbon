@@ -2338,17 +2338,9 @@ window.MBI18N_DICT = {
 "AGB (sobre el suelo)"
 ],
 "AGB original": "=",
-"AGB por bioma, original e retificada": [
-"AGB by biome, original and rectified",
-"AGB por bioma, original y rectificada"
-],
 "AGB por grupo de classe (Coleção {0}, {1})": [
 "AGB by class group (Collection {0}, {1})",
 "AGB por grupo de clase (Colección {0}, {1})"
-],
-"AGB retificada": [
-"Rectified AGB",
-"AGB rectificada"
 ],
 "API da Plataforma MapBiomas (mapa integrado alfa v{0}_{1} e referências do MapBiomas Carbono": [
 "MapBiomas Platform API (integrated map alpha v{0}_{1} and MapBiomas Carbon references",
@@ -4133,10 +4125,6 @@ window.MBI18N_DICT = {
 "Map of the original {0}CN, AGB band",
 "Mapa de la {0}CN original, banda AGB"
 ],
-"Mapa da {0}CN retificada, banda AGB": [
-"Map of the rectified {0}CN, AGB band",
-"Mapa de la {0}CN rectificada, banda AGB"
-],
 "Mapa das medições de campo por fonte, com tabela de referências": [
 "Map of field measurements by source, with a reference table",
 "Mapa de las mediciones de campo por fuente, con tabla de referencias"
@@ -5223,10 +5211,6 @@ window.MBI18N_DICT = {
 "Rente ao chão": [
 "Ground level",
 "Al ras del suelo"
-],
-"Retificada − original": [
-"Rectified − original",
-"Rectificada − original"
 ],
 "Riscos": [
 "Risks",
@@ -6987,10 +6971,6 @@ window.MBI18N_DICT = {
 "map above field",
 "mapa por encima del campo"
 ],
-"mapa de carbono da {0}ª Comunicação Nacional (original e retificada)": [
-"carbon map of the {0}th National Communication (original and rectified)",
-"mapa de carbono de la {0}ª Comunicación Nacional (original y rectificada)"
-],
 "mapas só ganham dela no padrão, o r de Spearman": [
 "maps only beat it in pattern, Spearman's r",
 "los mapas solo le ganan en el patrón, el r de Spearman"
@@ -7481,10 +7461,6 @@ window.MBI18N_DICT = {
 "rectif",
 "rectif"
 ],
-"retificada": [
-"rectified",
-"rectificada"
-],
 "rodando": [
 "running",
 "ejecutando"
@@ -7922,10 +7898,6 @@ window.MBI18N_DICT = {
 "{0}/{1}, usada antes en las pasturas"
 ],
 "{0}CN original": "=",
-"{0}CN retificada": [
-"{0}CN rectified",
-"{0}CN rectificada"
-],
 "{0}× (+{1}%), contra {2}× (+{3}%) de Ometto {4} e {5}× (+{6}%) da ESA, que hoje preenche a Amazônia no integrado": [
 "{0}× (+{1}%), vs {2}× (+{3}%) for Ometto {4} and {5}× (+{6}%) for ESA, which currently fills the Amazon in the integrated map",
 "{0}× (+{1}%), contra {2}× (+{3}%) de Ometto {4} y {5}× (+{6}%) de la ESA, que hoy llena la Amazonía en el integrado"
