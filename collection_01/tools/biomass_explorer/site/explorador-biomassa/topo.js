@@ -19,7 +19,7 @@
     ["integracao", "Integração", "integracao/", "Como a integração v1 foi feita e o que cada filtro mudou"],
     ["transicoes", "Transições", "transicoes/", "Onde a cobertura mudou, queimou ou teve corte, e o que o mapa mostra do carbono"],
     ["comparacao", "Comparação", "comparacao/", "O mapa integrado v1 ao lado dos mapas de referência"],
-    ["herbaceas", "Herbáceas", "herbaceas/", "Biomassa herbácea: campo × modelo"],
+    ["herbaceas", "Herbáceas", "herbaceas/", "Campos e outras herbáceas nativas: do dado de campo ao mapa"],
     ["florestas", "Florestas", "florestas/", "Florestas e savanas: IFN × mapas"],
     ["pastagem-lapig", "Pastagem (LAPIG v3)", "pastagem-lapig/", "Carbono na pastagem pelo LAPIG v3, com as versões anteriores"],
     ["agricultura", "Agricultura", "agricultura/", "Carbono da agricultura e da silvicultura por cultura, bioma e estado"],
