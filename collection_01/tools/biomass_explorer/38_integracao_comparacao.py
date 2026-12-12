@@ -72,7 +72,8 @@ def referencias():
     p = next(x for x in (SITE + '/comparacao/r4cn/estatisticas_4cn.csv', SITE + '/herbaceas/r4cn/estatisticas_4cn.csv') if os.path.exists(x))
     for r in csv.DictReader(open(p, encoding='utf-8-sig')):
         for q in ['BR'] + ([BIO[r['bioma']]] if r['bioma'] in BIO else []):
-            t = s['qcn' if r['variante'] == 'retificada' else 'qco', 0, q, GRUPO.get(int(r['classe_c11']), 's')]
+            if r['variante'] == 'retificada': continue   # só a QCN original no site (decisão de 12/12/2026)
+            t = s['qco', 0, q, GRUPO.get(int(r['classe_c11']), 's')]
             a, c = float(r['area_ha']), float(r['agb_tC'])
             t[0] += a; t[1] += a if int(r['fonte_cod']) else 0; t[2] += c
     for r in csv.DictReader(open(V1 + '/figuras/referencia_spawn_2010.csv', encoding='utf-8-sig')):   # integ_36
@@ -137,7 +138,7 @@ def mapas():
             L = [corta(np.where(linha, 14, indice(p, ANT, 64))) for p in ps]
             if not any(((q > 0) & (q < 14)).sum() > 200 for q in L): continue   # a referência não cobre este bioma
             grava(L, f'{SITE}/comparacao/mapas/{c}_{r}.webp'); refs.setdefault(c, []).append(r)
-        for c, pasta, a in (('qcn', 'ref_4cn_retificada', 0), ('qco', 'ref_4cn_original', 0), ('spa', 'ref_spawn', 2010)) if r != 'bap' else ():   # integ_35
+        for c, pasta, a in (('qco', 'ref_4cn_original', 0), ('spa', 'ref_spawn', 2010)) if r != 'bap' else ():   # integ_35
             q = indice(f'{MAP}{pasta}/{r}_{a}.png', ANT, 128); assert q.shape == linha.shape, (c, r)
             grava([corta(np.where(linha, 14, q))], f'{SITE}/comparacao/mapas/{c}_{r}.webp'); refs.setdefault(c, []).append(r)
         print(r, tam[r], {e: round(100 * float(np.mean([(corta(np.where(dentro & (q == 0), 15, q)) == 15).sum() for q in K[e]]) / cont.sum()), 2) for e in K})
