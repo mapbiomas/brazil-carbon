@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><base href="painel/"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MapBiomas Carbono · Explorador do carbono na biomassa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../v1.css?v=2"></head><body><div id="mb-topo"></div><script src="../topo.js?v=7" data-pagina="explorador"></script>
+<link rel="stylesheet" href="../v1.css?v=2"></head><body><div id="mb-topo"></div><script src="../topo.js?v=8" data-pagina="explorador"></script>
 <div id="pn" data-mbi-nao>
 <p class="note" hidden>Números e mapas da integração v1, com o filtro temporal (FT01). Os filtros FT02 e FT03, que completam o mapa, estão em processamento; esta página será atualizada quando ficarem prontos.</p>
 <header><h1>Explorador do carbono acima do solo</h1><p class="mut" id="dest">Carregando os dados…</p></header>
@@ -84,7 +84,7 @@ const altB=(G,W)=>G.length*(W<560?46:34)+4;
 function tela(c,H,d){const W=c.clientWidth,r=devicePixelRatio||1;c.width=W*r;c.height=H*r;c.style.height=H+'px';const x=c.getContext('2d');x.scale(r,r);hit[c.id]=d(x,W)||[]}
 const blob=(c,t='image/png')=>new Promise(r=>c.toBlob(r,t));
 function quebra(x,t,w){const o=[];let a='';for(const p of t.split(' ')){const q=a?a+' '+p:p;if(x.measureText(q).width>w&&a){o.push(a);a=p}else a=q}o.push(a);return o}
-function moldura(W,H,t,s,d,e=2,ano='',fonte=''){const c=document.createElement('canvas'),x=c.getContext('2d'),T=TEMA(0);ft(x,700,26);const L=quebra(x,t,W-64-(ano?110:0)),y0=40+L.length*32+30;c.width=W*e;c.height=(y0+H+50)*e;x.scale(e,e);x.fillStyle='#fff';x.fillRect(0,0,W,y0+H+50);x.fillStyle=T.i;ft(x,700,26);L.forEach((l,i)=>x.fillText(l,32,48+i*32));if(ano){x.textAlign='right';ft(x,700,36);x.fillText(ano,W-32,54);x.textAlign='left'}ft(x,400,15);x.fillStyle=T.m;x.fillText(s,32,y0-18);ft(x,400,12);x.fillText(fonte||FONTE,32,y0+H+30);x.save();x.translate(32,y0);d(x,W-64,T);x.restore();return c}
+function moldura(W,H,t,s,d,e=2,ano='',fonte=''){const c=document.createElement('canvas'),x=c.getContext('2d'),T=TEMA(0);ft(x,700,26);const L=quebra(x,t,W-64-(ano?110:0)),y0=40+L.length*32+30;c.width=W*e;c.height=(y0+H+88)*e;x.scale(e,e);x.fillStyle='#fff';x.fillRect(0,0,W,y0+H+88);x.fillStyle=T.i;ft(x,700,26);L.forEach((l,i)=>x.fillText(l,32,48+i*32));if(ano){x.textAlign='right';ft(x,700,36);x.fillText(ano,W-32,54);x.textAlign='left'}ft(x,400,15);x.fillStyle=T.m;x.fillText(s,32,y0-18);ft(x,400,12);x.fillText(fonte||FONTE,32,y0+H+30);window.MBLOGO&&MBLOGO(x,W-162,y0+H+38,130);x.save();x.translate(32,y0);d(x,W-64,T);x.restore();return c}
 // ---- mapa
 const imgs={};const carrega=r=>imgs[r]||(imgs[r]=new Promise((o,e)=>{const i=new Image;i.onload=()=>o(i);i.onerror=()=>{delete imgs[r];e(Error('mapa'))};i.src='mapas/'+r+'.webp'}));
 const legenda=(x,W,y,T)=>{const w=W/13;COR.forEach((c,i)=>{x.fillStyle=c;x.fillRect(i*w,y,w+.5,12)});x.fillStyle=T.m;ft(x,400,W<480?10:12);x.textAlign='center';LIM.forEach((l,i)=>x.fillText(l,(i+.5)*w,y+26));x.textAlign='left';quebra(x,'t C/ha, limite superior de cada faixa; cinza é zero, branco é sem valor',W).forEach((l,i)=>x.fillText(l,0,y+43+i*13))};
