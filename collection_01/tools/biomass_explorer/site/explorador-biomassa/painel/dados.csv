@@ -3452,7 +3452,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2016,Caatinga,BA,48,54613.7,54613.7,1302535.8
 2016,Caatinga,BA,75,200.1,200.1,0.0
 2016,Caatinga,BA,77,377331.1,377331.1,233480.1
-2016,Caatinga,BA,91,863.3,0.0,0.0
+2016,Caatinga,BA,91,863.3,863.3,0.0
 2016,Caatinga,CE,3,792411.7,792411.7,9827968.7
 2016,Caatinga,CE,4,10301104.1,10301104.1,36428659.6
 2016,Caatinga,CE,5,17500.3,17500.3,479784.3
@@ -3472,7 +3472,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2016,Caatinga,CE,48,256788.9,256788.9,6124415.2
 2016,Caatinga,CE,50,4729.7,4729.7,2898.0
 2016,Caatinga,CE,75,9.2,9.2,0.0
-2016,Caatinga,CE,91,413.0,0.0,0.0
+2016,Caatinga,CE,91,413.0,413.0,0.0
 2016,Caatinga,MA,33,0.3,0.3,0.0
 2016,Caatinga,MG,3,90334.9,90334.9,1284294.5
 2016,Caatinga,MG,4,1601739.5,1601739.5,12248848.8
@@ -3505,7 +3505,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2016,Caatinga,PB,41,1856.7,1856.7,8726.3
 2016,Caatinga,PB,48,60.1,60.1,1434.2
 2016,Caatinga,PB,77,1648.7,1648.7,1019.9
-2016,Caatinga,PB,91,3.0,0.0,0.0
+2016,Caatinga,PB,91,3.0,3.0,0.0
 2016,Caatinga,PE,3,52557.3,52557.3,590360.9
 2016,Caatinga,PE,4,5181893.5,5181893.5,21335126.7
 2016,Caatinga,PE,12,25730.9,25730.9,16029.6
@@ -3521,7 +3521,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2016,Caatinga,PE,41,99202.1,99202.1,466249.7
 2016,Caatinga,PE,48,63195.1,63195.1,1507202.9
 2016,Caatinga,PE,77,103067.2,103067.2,64132.2
-2016,Caatinga,PE,91,531.8,0.0,0.0
+2016,Caatinga,PE,91,531.8,531.8,0.0
 2016,Caatinga,PI,3,1057143.5,1057143.5,17242487.9
 2016,Caatinga,PI,4,9127139.0,9127139.0,51504440.5
 2016,Caatinga,PI,5,5400.6,5400.6,157929.6
@@ -3543,7 +3543,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2016,Caatinga,PI,50,4546.7,4546.7,2792.0
 2016,Caatinga,PI,62,7.4,7.4,34.8
 2016,Caatinga,PI,75,349.3,349.3,0.0
-2016,Caatinga,PI,91,755.8,0.0,0.0
+2016,Caatinga,PI,91,755.8,755.8,0.0
 2016,Caatinga,RN,3,54907.1,54907.1,456982.1
 2016,Caatinga,RN,4,2790386.5,2790386.5,9331651.9
 2016,Caatinga,RN,5,5491.5,5491.5,161614.3
@@ -3565,7 +3565,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2016,Caatinga,RN,50,2501.0,2501.0,1549.8
 2016,Caatinga,RN,75,2.3,2.3,0.0
 2016,Caatinga,RN,77,5002.5,5002.5,3099.2
-2016,Caatinga,RN,91,1038.4,0.0,0.0
+2016,Caatinga,RN,91,1038.4,1038.4,0.0
 2016,Caatinga,SE,3,24120.6,24120.6,213547.4
 2016,Caatinga,SE,4,299905.2,299905.2,1073896.8
 2016,Caatinga,SE,9,56.8,56.8,1198.7
@@ -3597,7 +3597,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2016,Cerrado,BA,48,768.5,768.5,18329.7
 2016,Cerrado,BA,62,32485.1,32485.1,152680.0
 2016,Cerrado,BA,75,448.8,448.8,0.0
-2016,Cerrado,BA,91,1078.3,0.0,0.0
+2016,Cerrado,BA,91,1078.3,1078.3,0.0
 2016,Cerrado,DF,3,79765.5,79765.5,1509274.6
 2016,Cerrado,DF,4,179522.1,179522.1,1180383.9
 2016,Cerrado,DF,9,2129.2,2129.2,44236.9
@@ -3864,7 +3864,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2016,Fora dos biomas,CE,25,5.3,5.3,0.0
 2016,Fora dos biomas,CE,33,2286.3,2286.3,0.0
 2016,Fora dos biomas,CE,50,0.1,0.1,0.1
-2016,Fora dos biomas,CE,91,0.4,0.0,0.0
+2016,Fora dos biomas,CE,91,0.4,0.4,0.0
 2016,Fora dos biomas,ES,3,0.2,0.2,4.6
 2016,Fora dos biomas,ES,11,1.7,1.7,0.8
 2016,Fora dos biomas,ES,12,2.1,2.1,0.4
@@ -4249,7 +4249,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2016,Mata Atlântica,RS,49,2449.6,2449.6,101858.4
 2016,Mata Atlântica,RS,50,6260.2,6260.2,2146.0
 2016,Mata Atlântica,RS,84,6.9,6.9,3.5
-2016,Mata Atlântica,RS,91,4.7,0.0,0.0
+2016,Mata Atlântica,RS,91,4.7,4.7,0.0
 2016,Mata Atlântica,SC,3,3864965.6,3864965.6,222290800.1
 2016,Mata Atlântica,SC,5,7535.7,7535.7,306551.5
 2016,Mata Atlântica,SC,9,1078938.0,1078938.0,46905705.2
@@ -4336,7 +4336,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2016,Pampa,RS,50,130540.7,130540.7,52792.1
 2016,Pampa,RS,75,0.3,0.3,0.0
 2016,Pampa,RS,84,8416.4,8416.4,4044.6
-2016,Pampa,RS,91,94.6,0.0,0.0
+2016,Pampa,RS,91,94.6,94.6,0.0
 2016,Pantanal,MS,3,1478197.9,1478197.9,52500128.2
 2016,Pantanal,MS,4,1872616.6,1872616.6,35708199.0
 2016,Pantanal,MS,7,129274.7,129274.7,2247351.9
@@ -4554,7 +4554,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2017,Caatinga,BA,62,3.8,3.8,18.0
 2017,Caatinga,BA,75,313.4,313.4,0.0
 2017,Caatinga,BA,77,390587.1,390587.1,243485.9
-2017,Caatinga,BA,91,1835.4,0.0,0.0
+2017,Caatinga,BA,91,1835.4,1835.4,0.0
 2017,Caatinga,CE,3,788167.9,788167.9,8344184.1
 2017,Caatinga,CE,4,10290123.1,10290123.1,37509739.5
 2017,Caatinga,CE,5,17431.1,17431.1,567571.9
@@ -4574,7 +4574,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2017,Caatinga,CE,48,253930.8,253930.8,6056250.7
 2017,Caatinga,CE,50,4911.1,4911.1,3008.3
 2017,Caatinga,CE,75,175.1,175.1,0.0
-2017,Caatinga,CE,91,882.5,0.0,0.0
+2017,Caatinga,CE,91,882.5,882.5,0.0
 2017,Caatinga,MA,33,0.3,0.3,0.0
 2017,Caatinga,MG,3,90227.3,90227.3,1081186.5
 2017,Caatinga,MG,4,1599909.6,1599909.6,11166347.7
@@ -4608,7 +4608,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2017,Caatinga,PB,41,1770.2,1770.2,8319.7
 2017,Caatinga,PB,48,61.3,61.3,1461.8
 2017,Caatinga,PB,77,1579.4,1579.4,975.2
-2017,Caatinga,PB,91,93.2,0.0,0.0
+2017,Caatinga,PB,91,93.2,93.2,0.0
 2017,Caatinga,PE,3,53005.7,53005.7,451303.3
 2017,Caatinga,PE,4,5183149.2,5183149.2,19118842.2
 2017,Caatinga,PE,12,28005.3,28005.3,17489.1
@@ -4624,7 +4624,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2017,Caatinga,PE,41,102852.0,102852.0,483404.5
 2017,Caatinga,PE,48,64204.2,64204.2,1531270.1
 2017,Caatinga,PE,77,102513.6,102513.6,63849.7
-2017,Caatinga,PE,91,624.0,0.0,0.0
+2017,Caatinga,PE,91,624.0,624.0,0.0
 2017,Caatinga,PI,3,1056995.4,1056995.4,14681155.8
 2017,Caatinga,PI,4,9118151.0,9118151.0,42813304.7
 2017,Caatinga,PI,5,5384.3,5384.3,191584.4
@@ -4646,7 +4646,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2017,Caatinga,PI,50,4508.5,4508.5,2761.8
 2017,Caatinga,PI,62,1.8,1.8,8.3
 2017,Caatinga,PI,75,538.0,538.0,0.0
-2017,Caatinga,PI,91,1010.2,0.0,0.0
+2017,Caatinga,PI,91,1010.2,1010.2,0.0
 2017,Caatinga,RN,3,54656.1,54656.1,492100.1
 2017,Caatinga,RN,4,2779673.2,2779673.2,8798653.5
 2017,Caatinga,RN,5,5201.4,5201.4,160133.4
@@ -4669,7 +4669,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2017,Caatinga,RN,50,2742.7,2742.7,1703.5
 2017,Caatinga,RN,75,248.8,248.8,0.0
 2017,Caatinga,RN,77,4746.1,4746.1,2930.6
-2017,Caatinga,RN,91,1119.2,0.0,0.0
+2017,Caatinga,RN,91,1119.2,1119.2,0.0
 2017,Caatinga,SE,3,24639.8,24639.8,266825.1
 2017,Caatinga,SE,4,298644.3,298644.3,1290361.1
 2017,Caatinga,SE,9,56.8,56.8,1198.6
@@ -4700,7 +4700,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2017,Cerrado,BA,48,817.8,817.8,19504.8
 2017,Cerrado,BA,62,90825.3,90825.3,426878.8
 2017,Cerrado,BA,75,680.5,680.5,0.0
-2017,Cerrado,BA,91,1156.2,0.0,0.0
+2017,Cerrado,BA,91,1156.2,1156.2,0.0
 2017,Cerrado,DF,3,80494.9,80494.9,1477994.6
 2017,Cerrado,DF,4,178118.2,178118.2,1172447.2
 2017,Cerrado,DF,9,2172.3,2172.3,46274.2
@@ -4758,7 +4758,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2017,Cerrado,MA,39,882375.4,882375.4,4147164.5
 2017,Cerrado,MA,41,34020.2,34020.2,159895.1
 2017,Cerrado,MA,50,231946.7,231946.7,570850.5
-2017,Cerrado,MA,91,146.3,0.0,0.0
+2017,Cerrado,MA,91,146.3,146.3,0.0
 2017,Cerrado,MG,3,4177257.4,4177257.4,80134090.4
 2017,Cerrado,MG,4,8428497.4,8428497.4,62654216.6
 2017,Cerrado,MG,9,1399579.3,1399579.3,30414661.5
@@ -4968,7 +4968,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2017,Fora dos biomas,CE,31,0.1,0.1,0.0
 2017,Fora dos biomas,CE,33,2270.0,2270.0,0.0
 2017,Fora dos biomas,CE,50,0.1,0.1,0.1
-2017,Fora dos biomas,CE,91,0.4,0.0,0.0
+2017,Fora dos biomas,CE,91,0.4,0.4,0.0
 2017,Fora dos biomas,ES,3,0.2,0.2,5.0
 2017,Fora dos biomas,ES,11,1.7,1.7,0.9
 2017,Fora dos biomas,ES,12,2.2,2.2,0.4
@@ -5354,7 +5354,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2017,Mata Atlântica,RS,49,2471.2,2471.2,113919.3
 2017,Mata Atlântica,RS,50,6133.6,6133.6,2658.6
 2017,Mata Atlântica,RS,84,6.9,6.9,3.9
-2017,Mata Atlântica,RS,91,4.7,0.0,0.0
+2017,Mata Atlântica,RS,91,4.7,4.7,0.0
 2017,Mata Atlântica,SC,3,3854611.0,3854611.0,224113872.8
 2017,Mata Atlântica,SC,5,7429.3,7429.3,305691.3
 2017,Mata Atlântica,SC,9,1088015.4,1088015.4,48877221.5
@@ -5376,7 +5376,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2017,Mata Atlântica,SC,49,87380.0,87380.0,4652620.9
 2017,Mata Atlântica,SC,50,15661.7,15661.7,5112.6
 2017,Mata Atlântica,SC,84,25.1,25.1,12.5
-2017,Mata Atlântica,SC,91,10.3,0.0,0.0
+2017,Mata Atlântica,SC,91,10.3,10.3,0.0
 2017,Mata Atlântica,SE,3,107777.8,107777.8,2907591.7
 2017,Mata Atlântica,SE,4,3300.0,3300.0,22410.3
 2017,Mata Atlântica,SE,5,22688.5,22688.5,751345.4
@@ -5396,7 +5396,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2017,Mata Atlântica,SE,41,1720.6,1720.6,8086.6
 2017,Mata Atlântica,SE,49,891.0,891.0,20423.6
 2017,Mata Atlântica,SE,50,44919.5,44919.5,10420.7
-2017,Mata Atlântica,SE,91,28.6,0.0,0.0
+2017,Mata Atlântica,SE,91,28.6,28.6,0.0
 2017,Mata Atlântica,SP,3,3726890.3,3726890.3,209993406.0
 2017,Mata Atlântica,SP,4,7.0,7.0,36.3
 2017,Mata Atlântica,SP,5,18311.0,18311.0,804799.2
@@ -5444,7 +5444,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2017,Pampa,RS,50,129717.2,129717.2,51443.3
 2017,Pampa,RS,75,1.4,1.4,0.0
 2017,Pampa,RS,84,8409.3,8409.3,3626.6
-2017,Pampa,RS,91,879.4,0.0,0.0
+2017,Pampa,RS,91,879.4,879.4,0.0
 2017,Pantanal,MS,3,1474767.6,1474767.6,52154138.5
 2017,Pantanal,MS,4,1874823.7,1874823.7,34482155.4
 2017,Pantanal,MS,7,113245.5,113245.5,1861939.1
@@ -5663,7 +5663,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2018,Caatinga,BA,62,1.4,1.4,6.6
 2018,Caatinga,BA,75,619.2,619.2,0.0
 2018,Caatinga,BA,77,406121.4,406121.4,253858.1
-2018,Caatinga,BA,91,2381.9,0.0,0.0
+2018,Caatinga,BA,91,2381.9,2381.9,0.0
 2018,Caatinga,CE,3,786895.4,786895.4,9384250.8
 2018,Caatinga,CE,4,10259941.2,10259941.2,41610245.5
 2018,Caatinga,CE,5,17480.9,17480.9,555108.8
@@ -5683,7 +5683,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2018,Caatinga,CE,48,258968.5,258968.5,6176399.9
 2018,Caatinga,CE,50,4966.9,4966.9,3046.3
 2018,Caatinga,CE,75,511.6,511.6,0.0
-2018,Caatinga,CE,91,933.8,0.0,0.0
+2018,Caatinga,CE,91,933.8,933.8,0.0
 2018,Caatinga,MA,33,0.3,0.3,0.0
 2018,Caatinga,MG,3,90100.2,90100.2,1195694.0
 2018,Caatinga,MG,4,1608273.5,1608273.5,11204487.9
@@ -5718,7 +5718,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2018,Caatinga,PB,48,101.1,101.1,2410.8
 2018,Caatinga,PB,75,131.2,131.2,0.0
 2018,Caatinga,PB,77,1670.2,1670.2,1031.3
-2018,Caatinga,PB,91,93.1,0.0,0.0
+2018,Caatinga,PB,91,93.1,93.1,0.0
 2018,Caatinga,PE,3,53444.0,53444.0,535333.1
 2018,Caatinga,PE,4,5191903.3,5191903.3,18938605.4
 2018,Caatinga,PE,12,29565.2,29565.2,18468.3
@@ -5735,7 +5735,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2018,Caatinga,PE,48,64749.1,64749.1,1544265.8
 2018,Caatinga,PE,75,14.8,14.8,0.0
 2018,Caatinga,PE,77,102036.8,102036.8,63810.2
-2018,Caatinga,PE,91,778.6,0.0,0.0
+2018,Caatinga,PE,91,778.6,778.6,0.0
 2018,Caatinga,PI,3,1057252.2,1057252.2,14460189.1
 2018,Caatinga,PI,4,9120428.7,9120428.7,45756376.5
 2018,Caatinga,PI,5,5394.4,5394.4,179972.4
@@ -5757,7 +5757,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2018,Caatinga,PI,50,4523.1,4523.1,2770.8
 2018,Caatinga,PI,62,3.7,3.7,17.4
 2018,Caatinga,PI,75,868.5,868.5,0.0
-2018,Caatinga,PI,91,1377.0,0.0,0.0
+2018,Caatinga,PI,91,1377.0,1377.0,0.0
 2018,Caatinga,RN,3,54532.6,54532.6,535347.8
 2018,Caatinga,RN,4,2767899.8,2767899.8,10567711.9
 2018,Caatinga,RN,5,5219.4,5219.4,178326.3
@@ -5780,7 +5780,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2018,Caatinga,RN,50,3063.6,3063.6,1893.3
 2018,Caatinga,RN,75,318.8,318.8,0.0
 2018,Caatinga,RN,77,5352.0,5352.0,3305.0
-2018,Caatinga,RN,91,1266.3,0.0,0.0
+2018,Caatinga,RN,91,1266.3,1266.3,0.0
 2018,Caatinga,SE,3,24739.0,24739.0,197890.3
 2018,Caatinga,SE,4,298358.6,298358.6,939103.7
 2018,Caatinga,SE,9,57.6,57.6,1215.2
@@ -5811,7 +5811,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2018,Cerrado,BA,48,1116.7,1116.7,26634.3
 2018,Cerrado,BA,62,91561.5,91561.5,430339.2
 2018,Cerrado,BA,75,759.1,759.1,0.0
-2018,Cerrado,BA,91,1192.4,0.0,0.0
+2018,Cerrado,BA,91,1192.4,1192.4,0.0
 2018,Cerrado,DF,3,81009.9,81009.9,1525887.4
 2018,Cerrado,DF,4,176594.3,176594.3,1123629.4
 2018,Cerrado,DF,9,2309.1,2309.1,50400.9
@@ -5870,7 +5870,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2018,Cerrado,MA,41,46279.0,46279.0,217511.4
 2018,Cerrado,MA,48,1.2,1.2,27.7
 2018,Cerrado,MA,50,232476.6,232476.6,568701.4
-2018,Cerrado,MA,91,147.2,0.0,0.0
+2018,Cerrado,MA,91,147.2,147.2,0.0
 2018,Cerrado,MG,3,4202482.2,4202482.2,82913000.5
 2018,Cerrado,MG,4,8392019.2,8392019.2,59870265.7
 2018,Cerrado,MG,9,1405994.9,1405994.9,30489177.6
@@ -6083,7 +6083,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2018,Fora dos biomas,CE,31,0.1,0.1,0.0
 2018,Fora dos biomas,CE,33,2264.4,2264.4,0.0
 2018,Fora dos biomas,CE,50,0.1,0.1,0.1
-2018,Fora dos biomas,CE,91,0.4,0.0,0.0
+2018,Fora dos biomas,CE,91,0.4,0.4,0.0
 2018,Fora dos biomas,ES,3,0.1,0.1,3.2
 2018,Fora dos biomas,ES,11,1.5,1.5,0.8
 2018,Fora dos biomas,ES,12,1.4,1.4,0.3
@@ -6429,7 +6429,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2018,Mata Atlântica,RJ,46,7.4,7.4,177.6
 2018,Mata Atlântica,RJ,49,27379.9,27379.9,1014980.3
 2018,Mata Atlântica,RJ,50,52813.7,52813.7,13197.5
-2018,Mata Atlântica,RJ,91,14.3,0.0,0.0
+2018,Mata Atlântica,RJ,91,14.3,14.3,0.0
 2018,Mata Atlântica,RN,3,25946.4,25946.4,676086.8
 2018,Mata Atlântica,RN,4,847.3,847.3,4385.5
 2018,Mata Atlântica,RN,5,7595.7,7595.7,298678.8
@@ -6468,7 +6468,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2018,Mata Atlântica,RS,49,2583.3,2583.3,109985.5
 2018,Mata Atlântica,RS,50,5938.1,5938.1,2324.8
 2018,Mata Atlântica,RS,84,5.7,5.7,3.3
-2018,Mata Atlântica,RS,91,5.1,0.0,0.0
+2018,Mata Atlântica,RS,91,5.1,5.1,0.0
 2018,Mata Atlântica,SC,3,3836764.4,3836764.4,211518427.6
 2018,Mata Atlântica,SC,5,7681.0,7681.0,303640.3
 2018,Mata Atlântica,SC,9,1101938.1,1101938.1,51042719.7
@@ -6490,7 +6490,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2018,Mata Atlântica,SC,49,87533.6,87533.6,4361249.1
 2018,Mata Atlântica,SC,50,15430.4,15430.4,5436.2
 2018,Mata Atlântica,SC,84,25.0,25.0,12.6
-2018,Mata Atlântica,SC,91,32.3,0.0,0.0
+2018,Mata Atlântica,SC,91,32.3,32.3,0.0
 2018,Mata Atlântica,SE,3,106630.2,106630.2,2945076.2
 2018,Mata Atlântica,SE,4,3298.2,3298.2,20043.9
 2018,Mata Atlântica,SE,5,22602.5,22602.5,700024.3
@@ -6510,7 +6510,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2018,Mata Atlântica,SE,41,1746.3,1746.3,8207.5
 2018,Mata Atlântica,SE,49,845.3,845.3,19886.1
 2018,Mata Atlântica,SE,50,43019.0,43019.0,8950.2
-2018,Mata Atlântica,SE,91,35.8,0.0,0.0
+2018,Mata Atlântica,SE,91,35.8,35.8,0.0
 2018,Mata Atlântica,SP,3,3742487.8,3742487.8,211587472.5
 2018,Mata Atlântica,SP,4,6.2,6.2,38.9
 2018,Mata Atlântica,SP,5,18325.4,18325.4,788861.7
@@ -6558,7 +6558,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2018,Pampa,RS,50,129001.9,129001.9,52914.0
 2018,Pampa,RS,75,1.6,1.6,0.0
 2018,Pampa,RS,84,8384.1,8384.1,3613.7
-2018,Pampa,RS,91,964.6,0.0,0.0
+2018,Pampa,RS,91,964.6,964.6,0.0
 2018,Pantanal,MS,3,1469583.6,1469583.6,54704392.9
 2018,Pantanal,MS,4,1662204.2,1662204.2,37712845.8
 2018,Pantanal,MS,7,307940.3,307940.3,6290984.4
@@ -6779,7 +6779,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2019,Caatinga,BA,62,28.3,28.3,133.0
 2019,Caatinga,BA,75,790.9,790.9,0.0
 2019,Caatinga,BA,77,436428.2,436428.2,271616.0
-2019,Caatinga,BA,91,3109.2,0.0,0.0
+2019,Caatinga,BA,91,3109.2,3109.2,0.0
 2019,Caatinga,CE,3,781825.1,781825.1,10329563.0
 2019,Caatinga,CE,4,10225095.4,10225095.4,45025718.2
 2019,Caatinga,CE,5,17636.8,17636.8,589292.3
@@ -6800,7 +6800,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2019,Caatinga,CE,48,272125.7,272125.7,6490196.8
 2019,Caatinga,CE,50,5093.7,5093.7,3116.0
 2019,Caatinga,CE,75,558.4,558.4,0.0
-2019,Caatinga,CE,91,1861.9,0.0,0.0
+2019,Caatinga,CE,91,1861.9,1861.9,0.0
 2019,Caatinga,MA,33,0.3,0.3,0.0
 2019,Caatinga,MG,3,90004.7,90004.7,1218344.4
 2019,Caatinga,MG,4,1606931.4,1606931.4,12506184.7
@@ -6836,7 +6836,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2019,Caatinga,PB,48,198.8,198.8,4741.2
 2019,Caatinga,PB,75,130.7,130.7,0.0
 2019,Caatinga,PB,77,1886.3,1886.3,1164.5
-2019,Caatinga,PB,91,131.8,0.0,0.0
+2019,Caatinga,PB,91,131.8,131.8,0.0
 2019,Caatinga,PE,3,53310.6,53310.6,681335.9
 2019,Caatinga,PE,4,5195669.0,5195669.0,22669761.7
 2019,Caatinga,PE,12,31590.1,31590.1,19684.2
@@ -6852,7 +6852,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2019,Caatinga,PE,48,68203.7,68203.7,1626657.3
 2019,Caatinga,PE,75,58.9,58.9,0.0
 2019,Caatinga,PE,77,97860.2,97860.2,61025.3
-2019,Caatinga,PE,91,836.5,0.0,0.0
+2019,Caatinga,PE,91,836.5,836.5,0.0
 2019,Caatinga,PI,3,1056381.4,1056381.4,15604874.0
 2019,Caatinga,PI,4,9123283.0,9123283.0,48989404.5
 2019,Caatinga,PI,5,5425.2,5425.2,201251.7
@@ -6874,7 +6874,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2019,Caatinga,PI,50,4628.2,4628.2,2830.7
 2019,Caatinga,PI,62,1.1,1.1,5.0
 2019,Caatinga,PI,75,978.4,978.4,0.0
-2019,Caatinga,PI,91,1710.9,0.0,0.0
+2019,Caatinga,PI,91,1710.9,1710.9,0.0
 2019,Caatinga,RN,3,55665.4,55665.4,648295.2
 2019,Caatinga,RN,4,2756544.6,2756544.6,11509282.0
 2019,Caatinga,RN,5,5134.7,5134.7,174728.9
@@ -6897,7 +6897,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2019,Caatinga,RN,50,2882.7,2882.7,1769.9
 2019,Caatinga,RN,75,326.8,326.8,0.0
 2019,Caatinga,RN,77,6470.0,6470.0,3982.9
-2019,Caatinga,RN,91,4325.5,0.0,0.0
+2019,Caatinga,RN,91,4325.5,4325.5,0.0
 2019,Caatinga,SE,3,24427.7,24427.7,234186.5
 2019,Caatinga,SE,4,297643.4,297643.4,1201784.0
 2019,Caatinga,SE,9,58.8,58.8,1239.2
@@ -6928,7 +6928,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2019,Cerrado,BA,48,4049.5,4049.5,96579.8
 2019,Cerrado,BA,62,62322.2,62322.2,292914.2
 2019,Cerrado,BA,75,961.9,961.9,0.0
-2019,Cerrado,BA,91,1239.3,0.0,0.0
+2019,Cerrado,BA,91,1239.3,1239.3,0.0
 2019,Cerrado,DF,3,81613.2,81613.2,1503361.4
 2019,Cerrado,DF,4,175076.5,175076.5,1121291.6
 2019,Cerrado,DF,9,2375.7,2375.7,53103.5
@@ -6988,7 +6988,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2019,Cerrado,MA,41,50672.9,50672.9,238162.8
 2019,Cerrado,MA,48,7.8,7.8,185.2
 2019,Cerrado,MA,50,232749.5,232749.5,565216.2
-2019,Cerrado,MA,91,268.2,0.0,0.0
+2019,Cerrado,MA,91,268.2,268.2,0.0
 2019,Cerrado,MG,3,4204435.6,4204435.6,82139815.2
 2019,Cerrado,MG,4,8370378.6,8370378.6,59343794.9
 2019,Cerrado,MG,9,1422546.9,1422546.9,30778465.7
@@ -7202,7 +7202,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2019,Fora dos biomas,CE,31,0.2,0.2,0.0
 2019,Fora dos biomas,CE,33,2224.1,2224.1,0.0
 2019,Fora dos biomas,CE,50,0.1,0.1,0.1
-2019,Fora dos biomas,CE,91,2.1,0.0,0.0
+2019,Fora dos biomas,CE,91,2.1,2.1,0.0
 2019,Fora dos biomas,ES,3,0.2,0.2,5.3
 2019,Fora dos biomas,ES,11,1.6,1.6,0.9
 2019,Fora dos biomas,ES,12,0.8,0.8,0.1
@@ -7491,7 +7491,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2019,Mata Atlântica,PB,41,68805.8,68805.8,323387.5
 2019,Mata Atlântica,PB,48,2.8,2.8,67.8
 2019,Mata Atlântica,PB,50,116.9,116.9,34.3
-2019,Mata Atlântica,PB,91,52.0,0.0,0.0
+2019,Mata Atlântica,PB,91,52.0,52.0,0.0
 2019,Mata Atlântica,PE,3,214555.4,214555.4,6140608.2
 2019,Mata Atlântica,PE,4,106407.2,106407.2,645780.3
 2019,Mata Atlântica,PE,5,15286.4,15286.4,548385.1
@@ -7556,7 +7556,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2019,Mata Atlântica,RJ,46,7.5,7.5,179.6
 2019,Mata Atlântica,RJ,49,27327.7,27327.7,1022249.4
 2019,Mata Atlântica,RJ,50,52825.3,52825.3,12471.7
-2019,Mata Atlântica,RJ,91,15.2,0.0,0.0
+2019,Mata Atlântica,RJ,91,15.2,15.2,0.0
 2019,Mata Atlântica,RN,3,25857.1,25857.1,662199.0
 2019,Mata Atlântica,RN,4,835.2,835.2,4648.6
 2019,Mata Atlântica,RN,5,7576.0,7576.0,294304.2
@@ -7575,7 +7575,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2019,Mata Atlântica,RN,48,302.8,302.8,7222.4
 2019,Mata Atlântica,RN,49,788.5,788.5,15783.7
 2019,Mata Atlântica,RN,50,15011.9,15011.9,4349.7
-2019,Mata Atlântica,RN,91,80.1,0.0,0.0
+2019,Mata Atlântica,RN,91,80.1,80.1,0.0
 2019,Mata Atlântica,RS,3,2761841.9,2761841.9,132320059.4
 2019,Mata Atlântica,RS,9,400258.9,400258.9,16506994.8
 2019,Mata Atlântica,RS,11,2427.1,2427.1,1155.5
@@ -7597,7 +7597,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2019,Mata Atlântica,RS,50,5760.9,5760.9,2142.9
 2019,Mata Atlântica,RS,75,0.9,0.9,0.0
 2019,Mata Atlântica,RS,84,5.7,5.7,3.0
-2019,Mata Atlântica,RS,91,5.1,0.0,0.0
+2019,Mata Atlântica,RS,91,5.1,5.1,0.0
 2019,Mata Atlântica,SC,3,3817379.9,3817379.9,209528012.5
 2019,Mata Atlântica,SC,5,7698.9,7698.9,355923.9
 2019,Mata Atlântica,SC,9,1122516.4,1122516.4,53576267.4
@@ -7620,7 +7620,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2019,Mata Atlântica,SC,50,15080.6,15080.6,4287.5
 2019,Mata Atlântica,SC,75,1.1,1.1,0.0
 2019,Mata Atlântica,SC,84,25.0,25.0,11.6
-2019,Mata Atlântica,SC,91,36.1,0.0,0.0
+2019,Mata Atlântica,SC,91,36.1,36.1,0.0
 2019,Mata Atlântica,SE,3,106070.1,106070.1,3100545.4
 2019,Mata Atlântica,SE,4,3340.2,3340.2,31324.7
 2019,Mata Atlântica,SE,5,22556.8,22556.8,729852.7
@@ -7640,7 +7640,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2019,Mata Atlântica,SE,41,1846.1,1846.1,8676.8
 2019,Mata Atlântica,SE,49,827.7,827.7,20281.8
 2019,Mata Atlântica,SE,50,41547.8,41547.8,10851.2
-2019,Mata Atlântica,SE,91,37.9,0.0,0.0
+2019,Mata Atlântica,SE,91,37.9,37.9,0.0
 2019,Mata Atlântica,SP,3,3750834.5,3750834.5,212118711.4
 2019,Mata Atlântica,SP,4,7.1,7.1,55.8
 2019,Mata Atlântica,SP,5,18485.5,18485.5,878461.3
@@ -7688,7 +7688,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2019,Pampa,RS,50,127430.8,127430.8,42612.9
 2019,Pampa,RS,75,1.6,1.6,0.0
 2019,Pampa,RS,84,8326.0,8326.0,3367.9
-2019,Pampa,RS,91,1009.0,0.0,0.0
+2019,Pampa,RS,91,1009.0,1009.0,0.0
 2019,Pantanal,MS,3,1456032.8,1456032.8,51516210.5
 2019,Pantanal,MS,4,1854206.2,1854206.2,37383765.1
 2019,Pantanal,MS,7,90060.1,90060.1,1692690.0
@@ -7909,7 +7909,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2020,Caatinga,BA,62,193.9,193.9,911.1
 2020,Caatinga,BA,75,1143.6,1143.6,0.0
 2020,Caatinga,BA,77,463854.5,463854.5,287824.5
-2020,Caatinga,BA,91,3732.7,0.0,0.0
+2020,Caatinga,BA,91,3732.7,3732.7,0.0
 2020,Caatinga,CE,3,776620.5,776620.5,11340274.8
 2020,Caatinga,CE,4,10157558.3,10157558.3,47058334.4
 2020,Caatinga,CE,5,17759.1,17759.1,621352.4
@@ -7930,7 +7930,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2020,Caatinga,CE,48,272835.5,272835.5,6507127.6
 2020,Caatinga,CE,50,5117.1,5117.1,3128.1
 2020,Caatinga,CE,75,981.1,981.1,0.0
-2020,Caatinga,CE,91,2128.4,0.0,0.0
+2020,Caatinga,CE,91,2128.4,2128.4,0.0
 2020,Caatinga,MA,33,0.3,0.3,0.0
 2020,Caatinga,MG,3,89289.6,89289.6,1261608.5
 2020,Caatinga,MG,4,1596093.0,1596093.0,11353845.5
@@ -7965,7 +7965,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2020,Caatinga,PB,48,198.3,198.3,4730.6
 2020,Caatinga,PB,75,273.2,273.2,0.0
 2020,Caatinga,PB,77,2105.5,2105.5,1292.0
-2020,Caatinga,PB,91,428.2,0.0,0.0
+2020,Caatinga,PB,91,428.2,428.2,0.0
 2020,Caatinga,PE,3,53085.7,53085.7,762061.1
 2020,Caatinga,PE,4,5189920.4,5189920.4,24288272.8
 2020,Caatinga,PE,12,33487.0,33487.0,20732.1
@@ -7981,7 +7981,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2020,Caatinga,PE,48,74179.2,74179.2,1769175.0
 2020,Caatinga,PE,75,62.9,62.9,0.0
 2020,Caatinga,PE,77,92593.6,92593.6,57488.3
-2020,Caatinga,PE,91,867.0,0.0,0.0
+2020,Caatinga,PE,91,867.0,867.0,0.0
 2020,Caatinga,PI,3,1055969.5,1055969.5,14208476.6
 2020,Caatinga,PI,4,9126889.1,9126889.1,52082046.9
 2020,Caatinga,PI,5,5456.6,5456.6,205554.9
@@ -8003,7 +8003,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2020,Caatinga,PI,50,4594.1,4594.1,2810.9
 2020,Caatinga,PI,62,12.1,12.1,57.0
 2020,Caatinga,PI,75,1085.3,1085.3,0.0
-2020,Caatinga,PI,91,2010.3,0.0,0.0
+2020,Caatinga,PI,91,2010.3,2010.3,0.0
 2020,Caatinga,RN,3,56297.5,56297.5,728332.7
 2020,Caatinga,RN,4,2744344.9,2744344.9,12873320.2
 2020,Caatinga,RN,5,5153.9,5153.9,180954.8
@@ -8026,7 +8026,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2020,Caatinga,RN,50,2565.9,2565.9,1580.4
 2020,Caatinga,RN,75,337.8,337.8,0.0
 2020,Caatinga,RN,77,7863.9,7863.9,4831.6
-2020,Caatinga,RN,91,5143.6,0.0,0.0
+2020,Caatinga,RN,91,5143.6,5143.6,0.0
 2020,Caatinga,SE,3,24115.2,24115.2,260265.5
 2020,Caatinga,SE,4,294342.4,294342.4,1450185.4
 2020,Caatinga,SE,9,66.0,66.0,1391.0
@@ -8057,7 +8057,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2020,Cerrado,BA,48,16923.8,16923.8,403632.4
 2020,Cerrado,BA,62,153114.4,153114.4,719637.8
 2020,Cerrado,BA,75,965.9,965.9,0.0
-2020,Cerrado,BA,91,1274.0,0.0,0.0
+2020,Cerrado,BA,91,1274.0,1274.0,0.0
 2020,Cerrado,DF,3,82853.4,82853.4,1517822.6
 2020,Cerrado,DF,4,172385.2,172385.2,1119265.2
 2020,Cerrado,DF,9,2394.3,2394.3,54778.7
@@ -8119,7 +8119,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2020,Cerrado,MA,48,7.8,7.8,185.2
 2020,Cerrado,MA,50,233177.2,233177.2,582321.4
 2020,Cerrado,MA,62,1.8,1.8,8.3
-2020,Cerrado,MA,91,342.8,0.0,0.0
+2020,Cerrado,MA,91,342.8,342.8,0.0
 2020,Cerrado,MG,3,4204720.1,4204720.1,82232335.1
 2020,Cerrado,MG,4,8318357.8,8318357.8,58304357.9
 2020,Cerrado,MG,9,1428576.4,1428576.4,30847037.8
@@ -8331,7 +8331,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2020,Fora dos biomas,CE,31,0.2,0.2,0.0
 2020,Fora dos biomas,CE,33,2252.3,2252.3,0.0
 2020,Fora dos biomas,CE,50,0.1,0.1,0.1
-2020,Fora dos biomas,CE,91,2.4,0.0,0.0
+2020,Fora dos biomas,CE,91,2.4,2.4,0.0
 2020,Fora dos biomas,ES,3,0.2,0.2,4.9
 2020,Fora dos biomas,ES,11,1.8,1.8,1.0
 2020,Fora dos biomas,ES,12,0.7,0.7,0.1
@@ -8615,7 +8615,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2020,Mata Atlântica,PB,41,74946.1,74946.1,352246.6
 2020,Mata Atlântica,PB,48,3.1,3.1,74.2
 2020,Mata Atlântica,PB,50,111.6,111.6,31.7
-2020,Mata Atlântica,PB,91,56.8,0.0,0.0
+2020,Mata Atlântica,PB,91,56.8,56.8,0.0
 2020,Mata Atlântica,PE,3,214771.0,214771.0,6165850.3
 2020,Mata Atlântica,PE,4,102057.6,102057.6,754554.5
 2020,Mata Atlântica,PE,5,15338.6,15338.6,550067.3
@@ -8679,7 +8679,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2020,Mata Atlântica,RJ,46,7.6,7.6,181.6
 2020,Mata Atlântica,RJ,49,27396.8,27396.8,1098384.2
 2020,Mata Atlântica,RJ,50,51875.5,51875.5,15213.9
-2020,Mata Atlântica,RJ,91,15.1,0.0,0.0
+2020,Mata Atlântica,RJ,91,15.1,15.1,0.0
 2020,Mata Atlântica,RN,3,25855.0,25855.0,650130.8
 2020,Mata Atlântica,RN,4,821.2,821.2,6055.2
 2020,Mata Atlântica,RN,5,7535.8,7535.8,286501.3
@@ -8698,7 +8698,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2020,Mata Atlântica,RN,48,306.2,306.2,7303.0
 2020,Mata Atlântica,RN,49,791.8,791.8,15907.1
 2020,Mata Atlântica,RN,50,14744.9,14744.9,4525.8
-2020,Mata Atlântica,RN,91,103.8,0.0,0.0
+2020,Mata Atlântica,RN,91,103.8,103.8,0.0
 2020,Mata Atlântica,RS,3,2750438.6,2750438.6,130472354.9
 2020,Mata Atlântica,RS,9,412203.6,412203.6,16940169.1
 2020,Mata Atlântica,RS,11,2436.2,2436.2,1209.6
@@ -8719,7 +8719,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2020,Mata Atlântica,RS,50,5493.3,5493.3,1926.3
 2020,Mata Atlântica,RS,75,2.4,2.4,0.0
 2020,Mata Atlântica,RS,84,5.7,5.7,2.9
-2020,Mata Atlântica,RS,91,6.5,0.0,0.0
+2020,Mata Atlântica,RS,91,6.5,6.5,0.0
 2020,Mata Atlântica,SC,3,3800541.6,3800541.6,215804721.0
 2020,Mata Atlântica,SC,5,7531.7,7531.7,311606.2
 2020,Mata Atlântica,SC,9,1132874.7,1132874.7,55665228.3
@@ -8742,7 +8742,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2020,Mata Atlântica,SC,50,14769.6,14769.6,4723.5
 2020,Mata Atlântica,SC,75,1.1,1.1,0.0
 2020,Mata Atlântica,SC,84,23.5,23.5,9.1
-2020,Mata Atlântica,SC,91,37.5,0.0,0.0
+2020,Mata Atlântica,SC,91,37.5,37.5,0.0
 2020,Mata Atlântica,SE,3,104120.6,104120.6,2960203.5
 2020,Mata Atlântica,SE,4,3205.7,3205.7,29984.1
 2020,Mata Atlântica,SE,5,22631.8,22631.8,721238.9
@@ -8762,7 +8762,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2020,Mata Atlântica,SE,41,1844.6,1844.6,8669.8
 2020,Mata Atlântica,SE,49,820.9,820.9,21114.1
 2020,Mata Atlântica,SE,50,40270.3,40270.3,10688.2
-2020,Mata Atlântica,SE,91,38.4,0.0,0.0
+2020,Mata Atlântica,SE,91,38.4,38.4,0.0
 2020,Mata Atlântica,SP,3,3759498.1,3759498.1,214287305.9
 2020,Mata Atlântica,SP,4,7.5,7.5,45.8
 2020,Mata Atlântica,SP,5,18422.3,18422.3,866787.0
@@ -8810,7 +8810,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2020,Pampa,RS,50,127466.1,127466.1,48287.0
 2020,Pampa,RS,75,1.7,1.7,0.0
 2020,Pampa,RS,84,8292.6,8292.6,3555.9
-2020,Pampa,RS,91,1091.4,0.0,0.0
+2020,Pampa,RS,91,1091.4,1091.4,0.0
 2020,Pantanal,MS,3,1443132.2,1443132.2,50316118.7
 2020,Pantanal,MS,4,1978917.6,1978917.6,35104930.2
 2020,Pantanal,MS,7,41189.8,41189.8,640224.9
@@ -9030,7 +9030,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2021,Caatinga,BA,48,80537.6,80537.6,1920821.5
 2021,Caatinga,BA,75,1731.0,1731.0,0.0
 2021,Caatinga,BA,77,464302.0,464301.9,289637.6
-2021,Caatinga,BA,91,4521.0,0.0,0.0
+2021,Caatinga,BA,91,4521.0,4521.0,0.0
 2021,Caatinga,CE,3,770673.6,770673.6,11666772.0
 2021,Caatinga,CE,4,10082152.4,10082152.4,47904351.7
 2021,Caatinga,CE,5,18096.4,18096.4,636412.9
@@ -9051,7 +9051,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2021,Caatinga,CE,48,273003.8,273003.8,6511139.7
 2021,Caatinga,CE,50,5058.4,5058.4,3109.4
 2021,Caatinga,CE,75,1385.5,1385.5,0.0
-2021,Caatinga,CE,91,2336.3,0.0,0.0
+2021,Caatinga,CE,91,2336.3,2336.3,0.0
 2021,Caatinga,MA,33,0.3,0.3,0.0
 2021,Caatinga,MG,3,89219.7,89219.7,1227013.1
 2021,Caatinga,MG,4,1578536.5,1578536.5,11178348.3
@@ -9086,7 +9086,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2021,Caatinga,PB,48,197.0,197.0,4698.8
 2021,Caatinga,PB,75,394.1,394.1,0.0
 2021,Caatinga,PB,77,2260.4,2260.4,1393.4
-2021,Caatinga,PB,91,501.8,0.0,0.0
+2021,Caatinga,PB,91,501.8,501.8,0.0
 2021,Caatinga,PE,3,52584.6,52584.6,738979.0
 2021,Caatinga,PE,4,5183955.7,5183955.7,25068364.4
 2021,Caatinga,PE,12,36321.9,36321.9,22618.6
@@ -9102,7 +9102,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2021,Caatinga,PE,48,74148.8,74148.8,1768449.6
 2021,Caatinga,PE,75,554.6,554.6,0.0
 2021,Caatinga,PE,77,89562.0,89562.0,55928.2
-2021,Caatinga,PE,91,930.0,0.0,0.0
+2021,Caatinga,PE,91,930.0,930.0,0.0
 2021,Caatinga,PI,3,1055522.5,1055522.5,14962175.0
 2021,Caatinga,PI,4,9096215.0,9096215.0,48948087.6
 2021,Caatinga,PI,5,5525.9,5525.9,201437.4
@@ -9123,7 +9123,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2021,Caatinga,PI,48,5206.8,5206.8,124181.3
 2021,Caatinga,PI,50,4687.6,4687.6,2885.3
 2021,Caatinga,PI,75,1087.4,1087.4,0.0
-2021,Caatinga,PI,91,2429.8,0.0,0.0
+2021,Caatinga,PI,91,2429.8,2429.8,0.0
 2021,Caatinga,RN,3,57220.3,57220.3,590733.2
 2021,Caatinga,RN,4,2716453.0,2716453.0,11651758.1
 2021,Caatinga,RN,5,5165.4,5165.4,179480.9
@@ -9146,7 +9146,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2021,Caatinga,RN,50,2416.1,2416.1,1496.1
 2021,Caatinga,RN,75,422.1,422.1,0.0
 2021,Caatinga,RN,77,8494.4,8494.4,5244.1
-2021,Caatinga,RN,91,6189.1,0.0,0.0
+2021,Caatinga,RN,91,6189.1,6189.1,0.0
 2021,Caatinga,SE,3,23851.8,23851.8,225826.1
 2021,Caatinga,SE,4,289230.2,289230.2,1230976.9
 2021,Caatinga,SE,9,85.4,85.4,1800.0
@@ -9177,7 +9177,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2021,Cerrado,BA,48,15751.6,15751.6,375676.4
 2021,Cerrado,BA,62,147882.3,147882.3,695046.9
 2021,Cerrado,BA,75,971.5,971.5,0.0
-2021,Cerrado,BA,91,1293.1,0.0,0.0
+2021,Cerrado,BA,91,1293.1,1293.1,0.0
 2021,Cerrado,DF,3,82428.3,82428.3,1461212.2
 2021,Cerrado,DF,4,173111.1,173111.1,1107313.5
 2021,Cerrado,DF,9,2344.2,2344.2,54864.9
@@ -9239,7 +9239,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2021,Cerrado,MA,48,7.8,7.8,185.2
 2021,Cerrado,MA,50,233359.2,233359.2,587766.3
 2021,Cerrado,MA,62,6147.5,6147.5,28893.2
-2021,Cerrado,MA,91,375.2,0.0,0.0
+2021,Cerrado,MA,91,375.2,375.2,0.0
 2021,Cerrado,MG,3,4211668.7,4211668.7,83748450.0
 2021,Cerrado,MG,4,8288537.9,8288537.9,58630329.1
 2021,Cerrado,MG,9,1427374.5,1427374.5,30763262.5
@@ -9453,7 +9453,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2021,Fora dos biomas,CE,31,0.1,0.1,0.0
 2021,Fora dos biomas,CE,33,2257.3,2257.3,0.0
 2021,Fora dos biomas,CE,50,0.1,0.1,0.1
-2021,Fora dos biomas,CE,91,2.5,0.0,0.0
+2021,Fora dos biomas,CE,91,2.5,2.5,0.0
 2021,Fora dos biomas,ES,3,0.3,0.3,9.0
 2021,Fora dos biomas,ES,11,1.9,1.9,1.1
 2021,Fora dos biomas,ES,12,1.8,1.8,0.4
@@ -9739,7 +9739,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2021,Mata Atlântica,PB,41,79486.4,79486.4,373586.1
 2021,Mata Atlântica,PB,48,2.8,2.8,67.8
 2021,Mata Atlântica,PB,50,110.2,110.2,37.2
-2021,Mata Atlântica,PB,91,59.9,0.0,0.0
+2021,Mata Atlântica,PB,91,59.9,59.9,0.0
 2021,Mata Atlântica,PE,3,214872.8,214872.8,6181383.7
 2021,Mata Atlântica,PE,4,97742.1,97742.1,704038.2
 2021,Mata Atlântica,PE,5,15433.0,15433.0,541945.3
@@ -9804,7 +9804,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2021,Mata Atlântica,RJ,46,7.4,7.4,175.6
 2021,Mata Atlântica,RJ,49,27246.3,27246.3,1020669.3
 2021,Mata Atlântica,RJ,50,50001.6,50001.6,14875.4
-2021,Mata Atlântica,RJ,91,15.5,0.0,0.0
+2021,Mata Atlântica,RJ,91,15.5,15.5,0.0
 2021,Mata Atlântica,RN,3,25955.9,25955.9,662995.0
 2021,Mata Atlântica,RN,4,799.3,799.3,4805.5
 2021,Mata Atlântica,RN,5,7572.2,7572.2,285330.0
@@ -9823,7 +9823,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2021,Mata Atlântica,RN,48,306.4,306.4,7307.3
 2021,Mata Atlântica,RN,49,794.3,794.3,17037.4
 2021,Mata Atlântica,RN,50,14410.0,14410.0,4327.2
-2021,Mata Atlântica,RN,91,118.5,0.0,0.0
+2021,Mata Atlântica,RN,91,118.5,118.5,0.0
 2021,Mata Atlântica,RS,3,2717250.9,2717250.9,127421785.9
 2021,Mata Atlântica,RS,9,429316.5,429316.5,17420769.8
 2021,Mata Atlântica,RS,11,2505.5,2505.5,1214.8
@@ -9844,7 +9844,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2021,Mata Atlântica,RS,50,5294.0,5294.0,1719.8
 2021,Mata Atlântica,RS,75,2.5,2.5,0.0
 2021,Mata Atlântica,RS,84,5.7,5.7,3.1
-2021,Mata Atlântica,RS,91,6.5,0.0,0.0
+2021,Mata Atlântica,RS,91,6.5,6.5,0.0
 2021,Mata Atlântica,SC,3,3780305.7,3780305.7,216560565.5
 2021,Mata Atlântica,SC,5,7618.7,7618.7,336470.1
 2021,Mata Atlântica,SC,9,1146720.1,1146720.1,57992057.8
@@ -9867,7 +9867,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2021,Mata Atlântica,SC,50,14630.7,14630.7,4723.2
 2021,Mata Atlântica,SC,75,1.4,1.4,0.0
 2021,Mata Atlântica,SC,84,25.6,25.6,11.4
-2021,Mata Atlântica,SC,91,37.5,0.0,0.0
+2021,Mata Atlântica,SC,91,37.5,37.5,0.0
 2021,Mata Atlântica,SE,3,102844.1,102844.1,2731172.4
 2021,Mata Atlântica,SE,4,3069.4,3069.4,24665.7
 2021,Mata Atlântica,SE,5,22809.8,22809.8,708597.2
@@ -9887,7 +9887,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2021,Mata Atlântica,SE,41,1881.6,1881.6,8843.8
 2021,Mata Atlântica,SE,49,823.8,823.8,20124.9
 2021,Mata Atlântica,SE,50,39331.0,39331.0,12407.4
-2021,Mata Atlântica,SE,91,40.5,0.0,0.0
+2021,Mata Atlântica,SE,91,40.5,40.5,0.0
 2021,Mata Atlântica,SP,3,3765558.2,3765558.2,207508515.1
 2021,Mata Atlântica,SP,4,7.9,7.9,48.8
 2021,Mata Atlântica,SP,5,18536.4,18536.4,800979.4
@@ -9935,7 +9935,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2021,Pampa,RS,50,129432.2,129432.2,42510.3
 2021,Pampa,RS,75,1.9,1.9,0.0
 2021,Pampa,RS,84,8210.4,8210.4,3320.2
-2021,Pampa,RS,91,1185.0,0.0,0.0
+2021,Pampa,RS,91,1185.0,1185.0,0.0
 2021,Pantanal,MS,3,1417969.3,1417969.3,45438076.8
 2021,Pantanal,MS,4,2020686.3,2020686.3,30811966.5
 2021,Pantanal,MS,7,41184.1,41184.1,583923.5
@@ -10156,7 +10156,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2022,Caatinga,BA,62,136.2,136.2,640.3
 2022,Caatinga,BA,75,3310.0,3310.0,0.0
 2022,Caatinga,BA,77,481648.5,481648.5,298389.3
-2022,Caatinga,BA,91,5281.4,0.0,0.0
+2022,Caatinga,BA,91,5281.4,5281.4,0.0
 2022,Caatinga,CE,3,763149.9,763149.9,11567044.7
 2022,Caatinga,CE,4,9930985.8,9930985.8,49892800.3
 2022,Caatinga,CE,5,17738.9,17738.9,589109.4
@@ -10177,7 +10177,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2022,Caatinga,CE,48,273005.9,273005.9,6511191.8
 2022,Caatinga,CE,50,4998.8,4998.8,3066.6
 2022,Caatinga,CE,75,1664.0,1664.0,0.0
-2022,Caatinga,CE,91,2449.4,0.0,0.0
+2022,Caatinga,CE,91,2449.4,2449.4,0.0
 2022,Caatinga,MA,33,0.3,0.3,0.0
 2022,Caatinga,MG,3,88130.7,88130.7,1278621.9
 2022,Caatinga,MG,4,1560785.0,1560785.0,11374562.2
@@ -10212,7 +10212,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2022,Caatinga,PB,48,196.3,196.3,4681.8
 2022,Caatinga,PB,75,852.1,852.1,0.0
 2022,Caatinga,PB,77,2735.5,2735.5,1685.1
-2022,Caatinga,PB,91,616.2,0.0,0.0
+2022,Caatinga,PB,91,616.2,616.2,0.0
 2022,Caatinga,PE,3,52244.6,52244.6,825014.0
 2022,Caatinga,PE,4,5121402.0,5121402.0,24735838.0
 2022,Caatinga,PE,12,40597.9,40597.9,25182.8
@@ -10228,7 +10228,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2022,Caatinga,PE,48,73707.7,73707.7,1757928.8
 2022,Caatinga,PE,75,1172.7,1172.7,0.0
 2022,Caatinga,PE,77,85635.2,85635.2,53107.2
-2022,Caatinga,PE,91,1035.3,0.0,0.0
+2022,Caatinga,PE,91,1035.3,1035.3,0.0
 2022,Caatinga,PI,3,1055112.5,1055112.5,13377174.6
 2022,Caatinga,PI,4,9043182.0,9043182.0,48689619.6
 2022,Caatinga,PI,5,5490.1,5490.1,195080.9
@@ -10250,7 +10250,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2022,Caatinga,PI,50,4734.2,4734.2,2907.2
 2022,Caatinga,PI,62,24.4,24.4,114.6
 2022,Caatinga,PI,75,1292.8,1292.8,0.0
-2022,Caatinga,PI,91,2847.9,0.0,0.0
+2022,Caatinga,PI,91,2847.9,2847.9,0.0
 2022,Caatinga,RN,3,56530.9,56530.9,741920.2
 2022,Caatinga,RN,4,2693612.3,2693612.3,13039872.4
 2022,Caatinga,RN,5,5022.7,5022.7,158508.7
@@ -10273,7 +10273,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2022,Caatinga,RN,50,2441.2,2441.2,1505.2
 2022,Caatinga,RN,75,951.0,951.0,0.0
 2022,Caatinga,RN,77,10125.1,10125.1,6233.4
-2022,Caatinga,RN,91,7310.2,0.0,0.0
+2022,Caatinga,RN,91,7310.2,7310.2,0.0
 2022,Caatinga,SE,3,23431.2,23431.2,258684.5
 2022,Caatinga,SE,4,280573.0,280573.0,1428843.5
 2022,Caatinga,SE,9,119.3,119.3,2464.7
@@ -10304,7 +10304,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2022,Cerrado,BA,48,14236.1,14236.1,339530.8
 2022,Cerrado,BA,62,182622.8,182622.8,858327.3
 2022,Cerrado,BA,75,972.4,972.4,0.0
-2022,Cerrado,BA,91,1495.1,0.0,0.0
+2022,Cerrado,BA,91,1495.1,1495.1,0.0
 2022,Cerrado,DF,3,82343.6,82343.6,1414856.0
 2022,Cerrado,DF,4,172363.9,172363.9,1109910.2
 2022,Cerrado,DF,9,2295.8,2295.8,54941.9
@@ -10365,7 +10365,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2022,Cerrado,MA,48,7.8,7.8,185.2
 2022,Cerrado,MA,50,233640.7,233640.7,591793.0
 2022,Cerrado,MA,62,13999.2,13999.2,65796.4
-2022,Cerrado,MA,91,410.2,0.0,0.0
+2022,Cerrado,MA,91,410.2,410.2,0.0
 2022,Cerrado,MG,3,4197583.3,4197583.3,79258201.5
 2022,Cerrado,MG,4,8229724.7,8229724.7,54615674.7
 2022,Cerrado,MG,9,1429539.6,1429539.6,30755057.3
@@ -10580,7 +10580,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2022,Fora dos biomas,CE,31,0.1,0.1,0.0
 2022,Fora dos biomas,CE,33,2269.2,2269.2,0.0
 2022,Fora dos biomas,CE,50,0.1,0.1,0.1
-2022,Fora dos biomas,CE,91,3.0,0.0,0.0
+2022,Fora dos biomas,CE,91,3.0,3.0,0.0
 2022,Fora dos biomas,ES,3,0.4,0.4,10.7
 2022,Fora dos biomas,ES,11,2.2,2.2,1.3
 2022,Fora dos biomas,ES,12,1.8,1.8,0.3
@@ -10862,7 +10862,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2022,Mata Atlântica,PB,41,85063.3,85063.3,399797.5
 2022,Mata Atlântica,PB,48,2.8,2.8,67.8
 2022,Mata Atlântica,PB,50,112.2,112.2,35.6
-2022,Mata Atlântica,PB,91,65.7,0.0,0.0
+2022,Mata Atlântica,PB,91,65.7,65.7,0.0
 2022,Mata Atlântica,PE,3,215488.3,215488.3,5801452.3
 2022,Mata Atlântica,PE,4,93208.1,93208.1,613791.8
 2022,Mata Atlântica,PE,5,15279.7,15279.7,533707.7
@@ -10881,7 +10881,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2022,Mata Atlântica,PE,41,7.3,7.3,34.5
 2022,Mata Atlântica,PE,50,1.3,1.3,0.8
 2022,Mata Atlântica,PE,75,1.5,1.5,0.0
-2022,Mata Atlântica,PE,91,16.2,0.0,0.0
+2022,Mata Atlântica,PE,91,16.2,16.2,0.0
 2022,Mata Atlântica,PR,3,5075059.3,5075059.3,275691911.9
 2022,Mata Atlântica,PR,5,20743.6,20743.6,786838.5
 2022,Mata Atlântica,PR,9,1173462.2,1173462.2,54422450.1
@@ -10930,7 +10930,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2022,Mata Atlântica,RJ,46,7.0,7.0,167.7
 2022,Mata Atlântica,RJ,49,27256.1,27256.1,1007223.8
 2022,Mata Atlântica,RJ,50,48410.1,48410.1,12340.7
-2022,Mata Atlântica,RJ,91,15.6,0.0,0.0
+2022,Mata Atlântica,RJ,91,15.6,15.6,0.0
 2022,Mata Atlântica,RN,3,26005.2,26005.2,645870.9
 2022,Mata Atlântica,RN,4,786.0,786.0,4721.0
 2022,Mata Atlântica,RN,5,7450.2,7450.2,277876.2
@@ -10949,7 +10949,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2022,Mata Atlântica,RN,48,307.0,307.0,7322.1
 2022,Mata Atlântica,RN,49,793.7,793.7,15965.4
 2022,Mata Atlântica,RN,50,14117.6,14117.6,4812.9
-2022,Mata Atlântica,RN,91,121.3,0.0,0.0
+2022,Mata Atlântica,RN,91,121.3,121.3,0.0
 2022,Mata Atlântica,RS,3,2701002.4,2701002.4,127588493.8
 2022,Mata Atlântica,RS,9,431816.8,431816.8,17482944.3
 2022,Mata Atlântica,RS,11,2537.8,2537.8,1239.6
@@ -10970,7 +10970,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2022,Mata Atlântica,RS,50,5104.4,5104.4,1739.1
 2022,Mata Atlântica,RS,75,2.5,2.5,0.0
 2022,Mata Atlântica,RS,84,5.7,5.7,3.2
-2022,Mata Atlântica,RS,91,6.5,0.0,0.0
+2022,Mata Atlântica,RS,91,6.5,6.5,0.0
 2022,Mata Atlântica,SC,3,3762701.2,3762701.2,213386775.5
 2022,Mata Atlântica,SC,5,7358.3,7358.3,312766.7
 2022,Mata Atlântica,SC,9,1145546.5,1145546.5,59584967.1
@@ -10993,7 +10993,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2022,Mata Atlântica,SC,50,14511.1,14511.1,5280.8
 2022,Mata Atlântica,SC,75,1.6,1.6,0.0
 2022,Mata Atlântica,SC,84,26.0,26.0,11.7
-2022,Mata Atlântica,SC,91,37.5,0.0,0.0
+2022,Mata Atlântica,SC,91,37.5,37.5,0.0
 2022,Mata Atlântica,SE,3,102992.5,102992.5,2644229.9
 2022,Mata Atlântica,SE,4,2939.4,2939.4,25079.4
 2022,Mata Atlântica,SE,5,22057.8,22057.8,633618.2
@@ -11013,7 +11013,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2022,Mata Atlântica,SE,41,1946.0,1946.0,9146.0
 2022,Mata Atlântica,SE,49,867.9,867.9,20051.5
 2022,Mata Atlântica,SE,50,38687.5,38687.5,13459.6
-2022,Mata Atlântica,SE,91,40.7,0.0,0.0
+2022,Mata Atlântica,SE,91,40.7,40.7,0.0
 2022,Mata Atlântica,SP,3,3776960.2,3776960.2,215185105.7
 2022,Mata Atlântica,SP,4,6.9,6.9,37.9
 2022,Mata Atlântica,SP,5,18145.5,18145.5,790010.8
@@ -11062,7 +11062,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2022,Pampa,RS,50,128571.4,128571.4,40148.1
 2022,Pampa,RS,75,1.9,1.9,0.0
 2022,Pampa,RS,84,8178.1,8178.1,2811.4
-2022,Pampa,RS,91,1424.6,0.0,0.0
+2022,Pampa,RS,91,1424.6,1424.6,0.0
 2022,Pantanal,MS,3,1407128.3,1407128.3,46468474.1
 2022,Pantanal,MS,4,2057586.0,2057586.0,34321166.5
 2022,Pantanal,MS,7,43462.6,43462.6,683043.4
@@ -11285,7 +11285,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2023,Caatinga,BA,62,237.7,237.7,1117.3
 2023,Caatinga,BA,75,3710.1,3710.1,0.0
 2023,Caatinga,BA,77,484300.0,484300.0,300536.6
-2023,Caatinga,BA,91,6062.3,0.0,0.0
+2023,Caatinga,BA,91,6062.3,6062.3,0.0
 2023,Caatinga,CE,3,754344.9,754344.9,11582209.4
 2023,Caatinga,CE,4,9743659.3,9743659.3,46603564.1
 2023,Caatinga,CE,5,18160.2,18160.2,619915.7
@@ -11306,7 +11306,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2023,Caatinga,CE,48,272905.3,272905.3,6508792.4
 2023,Caatinga,CE,50,4893.0,4893.0,2994.5
 2023,Caatinga,CE,75,2603.4,2603.4,0.0
-2023,Caatinga,CE,91,2580.5,0.0,0.0
+2023,Caatinga,CE,91,2580.5,2580.5,0.0
 2023,Caatinga,MA,33,0.3,0.3,0.0
 2023,Caatinga,MG,3,88654.7,88654.7,1435136.4
 2023,Caatinga,MG,4,1545049.9,1545049.9,15771822.9
@@ -11342,7 +11342,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2023,Caatinga,PB,48,196.1,196.1,4677.6
 2023,Caatinga,PB,75,1135.2,1135.2,0.0
 2023,Caatinga,PB,77,3437.5,3437.5,2127.3
-2023,Caatinga,PB,91,719.5,0.0,0.0
+2023,Caatinga,PB,91,719.5,719.5,0.0
 2023,Caatinga,PE,3,51524.5,51524.5,863314.3
 2023,Caatinga,PE,4,5053695.3,5053695.3,25195766.9
 2023,Caatinga,PE,12,41380.6,41380.6,25716.5
@@ -11358,7 +11358,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2023,Caatinga,PE,48,73781.3,73781.3,1759684.4
 2023,Caatinga,PE,75,2354.1,2354.1,0.0
 2023,Caatinga,PE,77,87796.7,87796.7,54476.2
-2023,Caatinga,PE,91,1109.6,0.0,0.0
+2023,Caatinga,PE,91,1109.6,1109.6,0.0
 2023,Caatinga,PI,3,1051042.2,1051042.2,15741882.6
 2023,Caatinga,PI,4,8970452.0,8970452.0,54345760.9
 2023,Caatinga,PI,5,5511.6,5511.6,205206.0
@@ -11380,7 +11380,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2023,Caatinga,PI,50,4794.7,4794.7,2943.4
 2023,Caatinga,PI,62,25.7,25.7,120.8
 2023,Caatinga,PI,75,1730.0,1730.0,0.0
-2023,Caatinga,PI,91,3235.0,0.0,0.0
+2023,Caatinga,PI,91,3235.0,3235.0,0.0
 2023,Caatinga,RN,3,55757.4,55757.4,747297.6
 2023,Caatinga,RN,4,2662715.5,2662715.5,12876308.2
 2023,Caatinga,RN,5,5010.5,5010.5,171821.4
@@ -11403,7 +11403,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2023,Caatinga,RN,50,2795.6,2795.6,1723.7
 2023,Caatinga,RN,75,2206.2,2206.2,0.0
 2023,Caatinga,RN,77,12485.2,12485.2,7712.7
-2023,Caatinga,RN,91,8034.8,0.0,0.0
+2023,Caatinga,RN,91,8034.8,8034.8,0.0
 2023,Caatinga,SE,3,22884.9,22884.9,230223.1
 2023,Caatinga,SE,4,272317.8,272317.8,1071267.2
 2023,Caatinga,SE,9,137.5,137.5,2809.5
@@ -11433,7 +11433,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2023,Cerrado,BA,48,13787.8,13787.8,328838.0
 2023,Cerrado,BA,62,185533.9,185533.9,872009.4
 2023,Cerrado,BA,75,1504.4,1504.4,0.0
-2023,Cerrado,BA,91,1574.4,0.0,0.0
+2023,Cerrado,BA,91,1574.4,1574.4,0.0
 2023,Cerrado,DF,3,82897.4,82897.4,1566333.1
 2023,Cerrado,DF,4,171768.0,171768.0,1126023.0
 2023,Cerrado,DF,9,2259.2,2259.2,54065.6
@@ -11494,7 +11494,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2023,Cerrado,MA,48,7.8,7.8,185.2
 2023,Cerrado,MA,50,233779.6,233779.6,576990.5
 2023,Cerrado,MA,62,13999.3,13999.3,65796.8
-2023,Cerrado,MA,91,431.1,0.0,0.0
+2023,Cerrado,MA,91,431.1,431.1,0.0
 2023,Cerrado,MG,3,4176066.7,4176066.7,85282583.6
 2023,Cerrado,MG,4,8174188.8,8174188.8,56680120.1
 2023,Cerrado,MG,9,1435056.2,1435056.2,30874031.0
@@ -11709,7 +11709,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2023,Fora dos biomas,CE,31,0.1,0.1,0.0
 2023,Fora dos biomas,CE,33,2221.8,2221.8,0.0
 2023,Fora dos biomas,CE,50,0.1,0.1,0.1
-2023,Fora dos biomas,CE,91,4.2,0.0,0.0
+2023,Fora dos biomas,CE,91,4.2,4.2,0.0
 2023,Fora dos biomas,ES,3,0.3,0.3,9.5
 2023,Fora dos biomas,ES,11,1.7,1.7,1.0
 2023,Fora dos biomas,ES,12,1.4,1.4,0.3
@@ -11996,7 +11996,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2023,Mata Atlântica,PB,48,3.2,3.2,76.3
 2023,Mata Atlântica,PB,50,117.4,117.4,44.5
 2023,Mata Atlântica,PB,75,0.2,0.2,0.0
-2023,Mata Atlântica,PB,91,69.3,0.0,0.0
+2023,Mata Atlântica,PB,91,69.3,69.3,0.0
 2023,Mata Atlântica,PE,3,216131.3,216131.3,6022976.1
 2023,Mata Atlântica,PE,4,89002.3,89002.3,664847.8
 2023,Mata Atlântica,PE,5,15292.8,15292.8,576296.7
@@ -12015,7 +12015,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2023,Mata Atlântica,PE,41,15.7,15.7,73.7
 2023,Mata Atlântica,PE,50,1.3,1.3,0.8
 2023,Mata Atlântica,PE,75,82.4,82.4,0.0
-2023,Mata Atlântica,PE,91,29.8,0.0,0.0
+2023,Mata Atlântica,PE,91,29.8,29.8,0.0
 2023,Mata Atlântica,PR,3,5076275.0,5076275.0,278739908.8
 2023,Mata Atlântica,PR,5,20758.0,20758.0,851029.2
 2023,Mata Atlântica,PR,9,1166603.9,1166603.9,54077861.3
@@ -12064,7 +12064,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2023,Mata Atlântica,RJ,46,7.0,7.0,167.7
 2023,Mata Atlântica,RJ,49,27562.9,27562.9,1062856.3
 2023,Mata Atlântica,RJ,50,47032.2,47032.2,10052.1
-2023,Mata Atlântica,RJ,91,15.6,0.0,0.0
+2023,Mata Atlântica,RJ,91,15.6,15.6,0.0
 2023,Mata Atlântica,RN,3,26169.7,26169.7,670306.3
 2023,Mata Atlântica,RN,4,789.1,789.1,5496.6
 2023,Mata Atlântica,RN,5,7384.3,7384.3,279733.8
@@ -12083,7 +12083,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2023,Mata Atlântica,RN,48,311.0,311.0,7417.5
 2023,Mata Atlântica,RN,49,796.6,796.6,16817.1
 2023,Mata Atlântica,RN,50,13638.9,13638.9,4558.1
-2023,Mata Atlântica,RN,91,122.9,0.0,0.0
+2023,Mata Atlântica,RN,91,122.9,122.9,0.0
 2023,Mata Atlântica,RS,3,2691485.8,2691485.8,135206820.3
 2023,Mata Atlântica,RS,9,432016.1,432016.1,17596090.2
 2023,Mata Atlântica,RS,11,2893.0,2893.0,1449.9
@@ -12104,7 +12104,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2023,Mata Atlântica,RS,50,4895.1,4895.1,2057.2
 2023,Mata Atlântica,RS,75,2.9,2.9,0.0
 2023,Mata Atlântica,RS,84,6.0,6.0,3.6
-2023,Mata Atlântica,RS,91,6.5,0.0,0.0
+2023,Mata Atlântica,RS,91,6.5,6.5,0.0
 2023,Mata Atlântica,SC,3,3751476.6,3751476.6,228581970.4
 2023,Mata Atlântica,SC,5,7423.1,7423.1,325430.4
 2023,Mata Atlântica,SC,9,1125610.7,1125610.7,58540356.8
@@ -12127,7 +12127,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2023,Mata Atlântica,SC,50,14206.3,14206.3,5816.3
 2023,Mata Atlântica,SC,75,1.8,1.8,0.0
 2023,Mata Atlântica,SC,84,24.5,24.5,12.7
-2023,Mata Atlântica,SC,91,37.6,0.0,0.0
+2023,Mata Atlântica,SC,91,37.6,37.6,0.0
 2023,Mata Atlântica,SE,3,103780.6,103780.6,2761143.7
 2023,Mata Atlântica,SE,4,2858.7,2858.7,25337.9
 2023,Mata Atlântica,SE,5,22155.4,22155.4,701400.0
@@ -12147,7 +12147,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2023,Mata Atlântica,SE,41,1987.5,1987.5,9341.5
 2023,Mata Atlântica,SE,49,880.1,880.1,22437.6
 2023,Mata Atlântica,SE,50,37482.0,37482.0,10919.8
-2023,Mata Atlântica,SE,91,41.6,0.0,0.0
+2023,Mata Atlântica,SE,91,41.6,41.6,0.0
 2023,Mata Atlântica,SP,3,3786907.1,3786907.1,215340240.8
 2023,Mata Atlântica,SP,4,6.5,6.5,35.5
 2023,Mata Atlântica,SP,5,18257.4,18257.4,862856.1
@@ -12196,7 +12196,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2023,Pampa,RS,50,126796.1,126796.1,53356.0
 2023,Pampa,RS,75,1.9,1.9,0.0
 2023,Pampa,RS,84,8265.5,8265.5,3445.4
-2023,Pampa,RS,91,1506.4,0.0,0.0
+2023,Pampa,RS,91,1506.4,1506.4,0.0
 2023,Pantanal,MS,3,1388147.0,1388147.0,48987086.2
 2023,Pantanal,MS,4,1943405.4,1943405.4,39829483.2
 2023,Pantanal,MS,7,154552.6,154552.6,2647434.5
@@ -12419,7 +12419,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2024,Caatinga,BA,62,172.7,172.7,811.6
 2024,Caatinga,BA,75,3965.8,3965.8,0.0
 2024,Caatinga,BA,77,488813.0,488813.0,302694.4
-2024,Caatinga,BA,91,6624.8,0.0,0.0
+2024,Caatinga,BA,91,6624.8,6624.8,0.0
 2024,Caatinga,CE,3,745865.2,745865.2,10924554.1
 2024,Caatinga,CE,4,9576980.7,9576980.7,44771726.6
 2024,Caatinga,CE,5,18118.5,18118.5,643401.2
@@ -12440,7 +12440,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2024,Caatinga,CE,48,272815.4,272815.4,6506646.5
 2024,Caatinga,CE,50,4813.3,4813.3,2951.0
 2024,Caatinga,CE,75,3550.9,3550.9,0.0
-2024,Caatinga,CE,91,2646.8,0.0,0.0
+2024,Caatinga,CE,91,2646.8,2646.8,0.0
 2024,Caatinga,MA,33,0.3,0.3,0.0
 2024,Caatinga,MG,3,90130.5,90130.5,1290195.4
 2024,Caatinga,MG,4,1535134.1,1535134.1,13294907.5
@@ -12476,7 +12476,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2024,Caatinga,PB,48,197.1,197.1,4700.9
 2024,Caatinga,PB,75,1382.6,1382.6,0.0
 2024,Caatinga,PB,77,3708.3,3708.3,2284.7
-2024,Caatinga,PB,91,1026.2,0.0,0.0
+2024,Caatinga,PB,91,1026.2,1026.2,0.0
 2024,Caatinga,PE,3,50726.9,50726.9,752006.2
 2024,Caatinga,PE,4,4993267.5,4993267.5,25089021.7
 2024,Caatinga,PE,12,38902.7,38902.7,24113.9
@@ -12492,7 +12492,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2024,Caatinga,PE,48,73827.2,73827.2,1760778.8
 2024,Caatinga,PE,75,2750.7,2750.7,0.0
 2024,Caatinga,PE,77,90849.9,90849.9,56386.8
-2024,Caatinga,PE,91,1184.6,0.0,0.0
+2024,Caatinga,PE,91,1184.6,1184.6,0.0
 2024,Caatinga,PI,3,1044964.4,1044964.4,15464418.3
 2024,Caatinga,PI,4,8893221.6,8893221.6,53852671.0
 2024,Caatinga,PI,5,5517.3,5517.3,206370.3
@@ -12513,7 +12513,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2024,Caatinga,PI,48,5203.3,5203.3,124097.6
 2024,Caatinga,PI,50,4790.0,4790.0,2941.5
 2024,Caatinga,PI,75,2317.0,2317.0,0.0
-2024,Caatinga,PI,91,3352.9,0.0,0.0
+2024,Caatinga,PI,91,3352.9,3352.9,0.0
 2024,Caatinga,RN,3,56312.6,56312.6,773622.3
 2024,Caatinga,RN,4,2640687.3,2640687.3,12406584.2
 2024,Caatinga,RN,5,5007.8,5007.8,172701.1
@@ -12536,7 +12536,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2024,Caatinga,RN,50,2767.6,2767.6,1706.1
 2024,Caatinga,RN,75,3826.1,3826.1,0.0
 2024,Caatinga,RN,77,12763.0,12763.0,7881.1
-2024,Caatinga,RN,91,8578.8,0.0,0.0
+2024,Caatinga,RN,91,8578.8,8578.8,0.0
 2024,Caatinga,SE,3,22690.3,22690.3,208246.8
 2024,Caatinga,SE,4,265008.9,265008.9,979846.7
 2024,Caatinga,SE,9,123.5,123.5,2535.8
@@ -12566,7 +12566,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2024,Cerrado,BA,48,13031.7,13031.7,310804.9
 2024,Cerrado,BA,62,134618.6,134618.6,632707.3
 2024,Cerrado,BA,75,1740.7,1740.7,0.0
-2024,Cerrado,BA,91,1684.5,0.0,0.0
+2024,Cerrado,BA,91,1684.5,1684.5,0.0
 2024,Cerrado,DF,3,82114.6,82114.6,1587872.6
 2024,Cerrado,DF,4,172014.3,172014.3,1178004.8
 2024,Cerrado,DF,9,2231.4,2231.4,53400.0
@@ -12626,7 +12626,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2024,Cerrado,MA,41,41798.3,41798.3,196452.0
 2024,Cerrado,MA,48,7.8,7.8,185.2
 2024,Cerrado,MA,50,233364.0,233364.0,575598.5
-2024,Cerrado,MA,91,437.0,0.0,0.0
+2024,Cerrado,MA,91,437.0,437.0,0.0
 2024,Cerrado,MG,3,4163889.9,4163889.9,86737390.8
 2024,Cerrado,MG,4,8175272.9,8175272.9,59790912.6
 2024,Cerrado,MG,9,1439253.6,1439253.6,30967989.1
@@ -12837,7 +12837,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2024,Fora dos biomas,CE,32,0.1,0.1,0.0
 2024,Fora dos biomas,CE,33,2211.4,2211.4,0.0
 2024,Fora dos biomas,CE,50,0.1,0.1,0.1
-2024,Fora dos biomas,CE,91,4.2,0.0,0.0
+2024,Fora dos biomas,CE,91,4.2,4.2,0.0
 2024,Fora dos biomas,ES,3,0.7,0.7,17.9
 2024,Fora dos biomas,ES,11,2.2,2.2,1.3
 2024,Fora dos biomas,ES,12,1.1,1.1,0.2
@@ -13125,7 +13125,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2024,Mata Atlântica,PB,48,3.4,3.4,80.5
 2024,Mata Atlântica,PB,50,106.1,106.1,39.5
 2024,Mata Atlântica,PB,75,0.9,0.9,0.0
-2024,Mata Atlântica,PB,91,72.9,0.0,0.0
+2024,Mata Atlântica,PB,91,72.9,72.9,0.0
 2024,Mata Atlântica,PE,3,216417.2,216417.2,6202257.8
 2024,Mata Atlântica,PE,4,84926.5,84926.5,597598.8
 2024,Mata Atlântica,PE,5,15277.8,15277.8,568011.5
@@ -13144,7 +13144,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2024,Mata Atlântica,PE,41,16.9,16.9,79.5
 2024,Mata Atlântica,PE,50,1.3,1.3,0.5
 2024,Mata Atlântica,PE,75,91.8,91.8,0.0
-2024,Mata Atlântica,PE,91,31.2,0.0,0.0
+2024,Mata Atlântica,PE,91,31.2,31.2,0.0
 2024,Mata Atlântica,PR,3,5085471.7,5085471.7,276001344.2
 2024,Mata Atlântica,PR,5,20778.3,20778.3,842433.6
 2024,Mata Atlântica,PR,9,1155471.7,1155471.7,53577870.6
@@ -13192,7 +13192,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2024,Mata Atlântica,RJ,46,6.9,6.9,165.7
 2024,Mata Atlântica,RJ,49,27821.4,27821.4,1017333.3
 2024,Mata Atlântica,RJ,50,46742.6,46742.6,9732.1
-2024,Mata Atlântica,RJ,91,15.6,0.0,0.0
+2024,Mata Atlântica,RJ,91,15.6,15.6,0.0
 2024,Mata Atlântica,RN,3,26389.9,26389.9,637287.5
 2024,Mata Atlântica,RN,4,785.8,785.8,5795.2
 2024,Mata Atlântica,RN,5,7389.7,7389.7,262737.5
@@ -13211,7 +13211,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2024,Mata Atlântica,RN,48,309.8,309.8,7389.9
 2024,Mata Atlântica,RN,49,809.8,809.8,15682.4
 2024,Mata Atlântica,RN,50,13248.2,13248.2,4244.8
-2024,Mata Atlântica,RN,91,129.5,0.0,0.0
+2024,Mata Atlântica,RN,91,129.5,129.5,0.0
 2024,Mata Atlântica,RS,3,2682985.4,2682985.4,133619345.0
 2024,Mata Atlântica,RS,9,432171.8,432171.8,17648510.7
 2024,Mata Atlântica,RS,11,2913.7,2913.7,1449.3
@@ -13233,7 +13233,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2024,Mata Atlântica,RS,50,4777.5,4777.5,1781.9
 2024,Mata Atlântica,RS,75,3.4,3.4,0.0
 2024,Mata Atlântica,RS,84,5.8,5.8,3.5
-2024,Mata Atlântica,RS,91,6.5,0.0,0.0
+2024,Mata Atlântica,RS,91,6.5,6.5,0.0
 2024,Mata Atlântica,SC,3,3744445.1,3744445.1,219859031.7
 2024,Mata Atlântica,SC,5,7375.5,7375.5,313951.4
 2024,Mata Atlântica,SC,9,1113614.4,1113614.4,57973717.0
@@ -13256,7 +13256,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2024,Mata Atlântica,SC,50,14132.9,14132.9,5314.3
 2024,Mata Atlântica,SC,75,3.8,3.8,0.0
 2024,Mata Atlântica,SC,84,23.8,23.8,13.0
-2024,Mata Atlântica,SC,91,37.5,0.0,0.0
+2024,Mata Atlântica,SC,91,37.5,37.5,0.0
 2024,Mata Atlântica,SE,3,104839.2,104839.2,2844180.1
 2024,Mata Atlântica,SE,4,2829.8,2829.8,24962.2
 2024,Mata Atlântica,SE,5,22064.2,22064.2,686283.7
@@ -13276,7 +13276,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2024,Mata Atlântica,SE,41,1976.4,1976.4,9289.0
 2024,Mata Atlântica,SE,49,901.6,901.6,23015.5
 2024,Mata Atlântica,SE,50,37571.2,37571.2,9493.7
-2024,Mata Atlântica,SE,91,43.0,0.0,0.0
+2024,Mata Atlântica,SE,91,43.0,43.0,0.0
 2024,Mata Atlântica,SP,3,3797729.8,3797729.8,213418529.2
 2024,Mata Atlântica,SP,4,6.0,6.0,38.1
 2024,Mata Atlântica,SP,5,18257.5,18257.5,843988.4
@@ -13324,7 +13324,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2024,Pampa,RS,50,124035.9,124035.9,50851.7
 2024,Pampa,RS,75,2.5,2.5,0.0
 2024,Pampa,RS,84,8275.3,8275.3,3997.5
-2024,Pampa,RS,91,1590.6,0.0,0.0
+2024,Pampa,RS,91,1590.6,1590.6,0.0
 2024,Pantanal,MS,3,1365967.7,1365967.7,45289187.5
 2024,Pantanal,MS,4,2046136.9,2046136.9,37001828.1
 2024,Pantanal,MS,7,26632.2,26632.2,403468.4
@@ -13548,7 +13548,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2025,Caatinga,BA,62,291.1,291.1,1368.1
 2025,Caatinga,BA,75,5118.7,5118.7,0.0
 2025,Caatinga,BA,77,512760.9,512760.9,318029.6
-2025,Caatinga,BA,91,6760.2,0.0,0.0
+2025,Caatinga,BA,91,6760.2,6760.2,0.0
 2025,Caatinga,CE,3,742095.6,742095.6,10411432.7
 2025,Caatinga,CE,4,9302794.6,9302794.6,45940291.6
 2025,Caatinga,CE,5,18718.5,18718.5,643119.2
@@ -13569,7 +13569,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2025,Caatinga,CE,48,272281.7,272281.7,6493918.9
 2025,Caatinga,CE,50,4593.9,4593.9,2812.1
 2025,Caatinga,CE,75,4477.0,4477.0,0.0
-2025,Caatinga,CE,91,2780.1,0.0,0.0
+2025,Caatinga,CE,91,2780.1,2780.1,0.0
 2025,Caatinga,MA,33,0.3,0.3,0.0
 2025,Caatinga,MG,3,90534.8,90534.8,1321251.6
 2025,Caatinga,MG,4,1534273.8,1534273.8,14425539.3
@@ -13605,7 +13605,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2025,Caatinga,PB,48,196.1,196.1,4677.6
 2025,Caatinga,PB,75,1395.8,1395.8,0.0
 2025,Caatinga,PB,77,5281.1,5281.1,3266.1
-2025,Caatinga,PB,91,1168.8,0.0,0.0
+2025,Caatinga,PB,91,1168.8,1168.8,0.0
 2025,Caatinga,PE,3,50639.5,50639.5,706976.2
 2025,Caatinga,PE,4,4921272.8,4921272.8,24430413.7
 2025,Caatinga,PE,12,37379.4,37379.4,23229.3
@@ -13621,7 +13621,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2025,Caatinga,PE,48,73884.9,73884.9,1762153.9
 2025,Caatinga,PE,75,3061.9,3061.9,0.0
 2025,Caatinga,PE,77,95907.6,95907.6,59475.7
-2025,Caatinga,PE,91,1225.7,0.0,0.0
+2025,Caatinga,PE,91,1225.7,1225.7,0.0
 2025,Caatinga,PI,3,1035211.1,1035211.1,15372286.8
 2025,Caatinga,PI,4,8800294.3,8800294.3,53303559.6
 2025,Caatinga,PI,5,5716.6,5716.6,210171.2
@@ -13642,7 +13642,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2025,Caatinga,PI,48,5222.3,5222.3,124552.9
 2025,Caatinga,PI,50,4806.2,4806.2,2949.3
 2025,Caatinga,PI,75,2345.5,2345.5,0.0
-2025,Caatinga,PI,91,3445.7,0.0,0.0
+2025,Caatinga,PI,91,3445.7,3445.7,0.0
 2025,Caatinga,RN,3,59709.3,59709.3,825569.8
 2025,Caatinga,RN,4,2606486.2,2606486.2,12226564.1
 2025,Caatinga,RN,5,5197.9,5197.9,178167.8
@@ -13665,7 +13665,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2025,Caatinga,RN,50,2621.0,2621.0,1617.1
 2025,Caatinga,RN,75,4496.5,4496.5,0.0
 2025,Caatinga,RN,77,15160.2,15160.2,9366.5
-2025,Caatinga,RN,91,9063.4,0.0,0.0
+2025,Caatinga,RN,91,9063.4,9063.4,0.0
 2025,Caatinga,SE,3,22861.4,22861.4,203633.2
 2025,Caatinga,SE,4,254250.5,254250.5,930374.3
 2025,Caatinga,SE,9,104.1,104.1,2179.5
@@ -13696,7 +13696,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2025,Cerrado,BA,48,12912.9,12912.9,307972.7
 2025,Cerrado,BA,62,292514.9,292514.9,1374820.2
 2025,Cerrado,BA,75,1743.8,1743.8,0.0
-2025,Cerrado,BA,91,1728.9,0.0,0.0
+2025,Cerrado,BA,91,1728.9,1728.9,0.0
 2025,Cerrado,DF,3,81744.6,81744.6,1559373.2
 2025,Cerrado,DF,4,167266.8,167266.8,1145010.2
 2025,Cerrado,DF,9,2022.3,2022.3,48395.9
@@ -13757,7 +13757,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2025,Cerrado,MA,41,38684.8,38684.8,181818.3
 2025,Cerrado,MA,48,7.9,7.9,187.4
 2025,Cerrado,MA,50,233401.3,233401.3,566252.5
-2025,Cerrado,MA,91,451.3,0.0,0.0
+2025,Cerrado,MA,91,451.3,451.3,0.0
 2025,Cerrado,MG,3,4133564.6,4133564.6,85611314.7
 2025,Cerrado,MG,4,7928007.1,7928007.1,57293328.0
 2025,Cerrado,MG,9,1437350.9,1437350.9,30925931.1
@@ -13969,7 +13969,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2025,Fora dos biomas,CE,32,0.1,0.1,0.0
 2025,Fora dos biomas,CE,33,2234.0,2234.0,0.0
 2025,Fora dos biomas,CE,50,0.1,0.1,0.1
-2025,Fora dos biomas,CE,91,4.8,0.0,0.0
+2025,Fora dos biomas,CE,91,4.8,4.8,0.0
 2025,Fora dos biomas,ES,3,0.7,0.7,15.0
 2025,Fora dos biomas,ES,11,2.8,2.8,1.8
 2025,Fora dos biomas,ES,12,0.6,0.6,0.1
@@ -14261,7 +14261,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2025,Mata Atlântica,PB,48,3.4,3.4,80.5
 2025,Mata Atlântica,PB,50,115.0,115.0,43.6
 2025,Mata Atlântica,PB,75,1.0,1.0,0.0
-2025,Mata Atlântica,PB,91,75.8,0.0,0.0
+2025,Mata Atlântica,PB,91,75.8,75.8,0.0
 2025,Mata Atlântica,PE,3,217303.4,217303.4,6418171.1
 2025,Mata Atlântica,PE,4,84725.8,84725.8,651773.3
 2025,Mata Atlântica,PE,5,15337.0,15337.0,577808.5
@@ -14279,7 +14279,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2025,Mata Atlântica,PE,33,17778.5,17778.5,0.0
 2025,Mata Atlântica,PE,41,17.0,17.0,79.9
 2025,Mata Atlântica,PE,75,89.5,89.5,0.0
-2025,Mata Atlântica,PE,91,34.9,0.0,0.0
+2025,Mata Atlântica,PE,91,34.9,34.9,0.0
 2025,Mata Atlântica,PR,3,5095356.8,5095356.8,278944929.5
 2025,Mata Atlântica,PR,5,20762.0,20762.0,877024.6
 2025,Mata Atlântica,PR,9,1150295.8,1150295.8,53350033.8
@@ -14327,7 +14327,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2025,Mata Atlântica,RJ,46,7.2,7.2,171.6
 2025,Mata Atlântica,RJ,49,28001.5,28001.5,1061305.2
 2025,Mata Atlântica,RJ,50,47230.1,47230.1,10315.7
-2025,Mata Atlântica,RJ,91,15.6,0.0,0.0
+2025,Mata Atlântica,RJ,91,15.6,15.6,0.0
 2025,Mata Atlântica,RN,3,26462.7,26462.7,706307.9
 2025,Mata Atlântica,RN,4,788.7,788.7,6944.5
 2025,Mata Atlântica,RN,5,7583.3,7583.3,293606.7
@@ -14346,7 +14346,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2025,Mata Atlântica,RN,48,309.8,309.8,7387.8
 2025,Mata Atlântica,RN,49,818.3,818.3,16524.9
 2025,Mata Atlântica,RN,50,13294.7,13294.7,3994.9
-2025,Mata Atlântica,RN,91,134.3,0.0,0.0
+2025,Mata Atlântica,RN,91,134.3,134.3,0.0
 2025,Mata Atlântica,RS,3,2687774.2,2687774.2,133484530.7
 2025,Mata Atlântica,RS,9,434821.8,434821.8,17833867.7
 2025,Mata Atlântica,RS,11,3005.6,3005.6,1565.2
@@ -14368,7 +14368,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2025,Mata Atlântica,RS,50,4729.6,4729.6,1997.8
 2025,Mata Atlântica,RS,75,3.4,3.4,0.0
 2025,Mata Atlântica,RS,84,5.8,5.8,3.5
-2025,Mata Atlântica,RS,91,7.2,0.0,0.0
+2025,Mata Atlântica,RS,91,7.2,7.2,0.0
 2025,Mata Atlântica,SC,3,3751170.3,3751170.3,217590964.3
 2025,Mata Atlântica,SC,5,7434.1,7434.1,311733.7
 2025,Mata Atlântica,SC,9,1116795.6,1116795.6,58246121.9
@@ -14391,7 +14391,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2025,Mata Atlântica,SC,50,13800.3,13800.3,5369.3
 2025,Mata Atlântica,SC,75,3.8,3.8,0.0
 2025,Mata Atlântica,SC,84,24.7,24.7,12.7
-2025,Mata Atlântica,SC,91,44.6,0.0,0.0
+2025,Mata Atlântica,SC,91,44.6,44.6,0.0
 2025,Mata Atlântica,SE,3,105593.6,105593.6,2813948.4
 2025,Mata Atlântica,SE,4,2835.2,2835.2,23272.4
 2025,Mata Atlântica,SE,5,22217.4,22217.4,709410.1
@@ -14411,7 +14411,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2025,Mata Atlântica,SE,41,1978.6,1978.6,9299.3
 2025,Mata Atlântica,SE,49,912.0,912.0,21951.3
 2025,Mata Atlântica,SE,50,37228.1,37228.1,9860.4
-2025,Mata Atlântica,SE,91,45.4,0.0,0.0
+2025,Mata Atlântica,SE,91,45.4,45.4,0.0
 2025,Mata Atlântica,SP,3,3803490.1,3803490.1,211815301.4
 2025,Mata Atlântica,SP,4,4.6,4.6,28.4
 2025,Mata Atlântica,SP,5,18237.1,18237.1,849380.3
@@ -14459,7 +14459,7 @@ ano,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2025,Pampa,RS,50,126535.1,126535.1,55495.5
 2025,Pampa,RS,75,2.5,2.5,0.0
 2025,Pampa,RS,84,8283.2,8283.2,3916.4
-2025,Pampa,RS,91,1695.6,0.0,0.0
+2025,Pampa,RS,91,1695.6,1695.6,0.0
 2025,Pantanal,MS,3,1364080.7,1364080.7,45431571.8
 2025,Pantanal,MS,4,1939161.9,1939161.9,35837899.3
 2025,Pantanal,MS,7,112649.0,112649.0,1706988.1
