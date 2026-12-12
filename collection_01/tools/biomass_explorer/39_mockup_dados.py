@@ -1,6 +1,6 @@
-"""Mockup do explorador: números e mapas de UMA etapa da v1.
-Uso: python 39_mockup_dados.py base|ft01|ft02 <pasta mockup> <pasta integracao_v1> [--conferir]
-Os mapas do Mockup que não têm par na etapa (BAP) são apagados: a página avisa que estão em processamento.
+"""Painel da página principal: números e mapas de UMA etapa da v1.
+Uso: python 39_mockup_dados.py base|ft01|ft02|ft03 <pasta painel> <pasta integracao_v1> [--conferir]
+Os mapas do painel que não têm par na etapa (BAP) são apagados: a página avisa que estão em processamento.
 Só grava com os 13 anos da MESMA etapa. --conferir: só lê o que existe e mostra os totais."""
 import sys,os,pandas as pd
 R=sys.argv[3]; F=R+'/figuras/estatisticas_explorador_fontes/'
@@ -30,12 +30,13 @@ if '--conferir' not in sys.argv:
         for q in Q:
             k=np.abs(q[...,None,:3].astype(int)-O).max(-1); ok=k.min(-1)<=6; q=q.copy(); q[...,:3]=np.where(ok[...,None],N[k.argmin(-1)],q[...,:3]); v=m&(q[...,3]>127); q[...,3]=np.where(v,255,0); q[~v]=0; fr.append(q[s])
         tam[rec]=[fr[0].shape[1],fr[0].shape[0]]; Image.fromarray(np.concatenate(fr)).save(f'{out}/mapas/{rec}.webp',lossless=True,quality=80,method=4)
-    p=out+'/index.html'; h_=open(p,encoding='utf8').read()
+    p=out+'/../index.html'; h_=open(p,encoding='utf8').read()
     # a página diz qual etapa é: troca o aviso do topo e a fonte dos PNGs e GIFs
     AV={'base':'versão bruta, ainda sem os filtros que preenchem falhas. Serão trocados pela versão final quando ela ficar pronta.',
-        'ft01':'com o filtro temporal, ainda sem o filtro espacial. Serão trocados pela versão final quando ela ficar pronta.',
-        'ft02':'versão final, com os filtros temporal e espacial. Números preliminares, sujeitos a revisão.'}
-    FO={'base':'v1 bruta, sem filtros','ft01':'v1 com filtro temporal','ft02':'v1 final, com filtros'}
+        'ft01':'com o filtro temporal (FT01). Os filtros FT02 e FT03, que completam o mapa, estão em processamento; esta página será atualizada quando ficarem prontos.',
+        'ft02':'com os filtros temporal (FT01) e espacial (FT02). O FT03, que completa o mapa, está em processamento.',
+        'ft03':'versão completa, com os três filtros. Números preliminares, sujeitos a revisão.'}
+    FO={'base':'v1 bruta, sem filtros','ft01':'v1 com filtro temporal','ft02':'v1 com filtros temporal e espacial','ft03':'v1 completa, com os três filtros'}
     h_,n1=re.subn(r'(Números e mapas da integração v1, ).*?(</p>)',lambda m:m[1]+AV[et]+m[2],h_,count=1)
     h_,n2=re.subn(r"(FONTE='MapBiomas Carbono, Coleção 1 \(beta\), ).*?(\. Carbono vivo)",lambda m:m[1]+FO[et]+m[2],h_,count=1); assert n1==n2==1
     i=h_.index('/*TAM*/')+7; j=h_.index('/*FIM*/'); velho=json.loads(h_[i:j])
