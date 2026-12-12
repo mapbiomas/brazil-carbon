@@ -1,223 +1,34 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Massa e volume · Explorador do carbono na biomassa</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@500;600&family=Josefin+Sans:wght@300;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script defer src="app.js"></script>
-  <script defer src="area.js"></script>
-  <script defer src="ponto.js"></script>
-  <script type="module" src="paisagem.js"></script>
-</head>
-<body>
-<div id="mb-topo"></div>
-<script src="../topo.js" data-pagina="massa-volume"></script>
-<nav class="wrap versoes" aria-label="Versão da página"><span><a href="./" aria-current="page">Old</a><a href="new/">New</a></span></nav>
-<main class="wrap layout">
-  <aside class="painel" aria-label="Escolhas da simulação">
-    <div class="pgrupo">
-      <span class="flabel">1 · Escolha um lugar</span>
-      <div class="chips" id="lugares" role="group" aria-label="Lugares"></div>
-      <p class="pnota">Toque para abrir um pixel real. Número: média de 2020 da classe no bioma, em t C/ha.</p>
-    </div>
-    <div class="pgrupo">
-      <label class="flabel" for="dens-slider">…ou ajuste o carbono acima do solo</label>
-      <div class="dens-row"><input type="range" id="dens-slider" min="0" max="1000" step="1" aria-describedby="dens-esc">
-        <input id="dens-num" class="num" inputmode="decimal" aria-label="Carbono em toneladas por hectare"><span class="un">t C/ha</span></div>
-      <div class="range-scale" id="dens-esc"><span>0,1</span><span>1</span><span>10</span><span>100</span><span>300</span></div>
-    </div>
-    <div class="pgrupo">
-      <span class="flabel">2 · Escolha a área</span>
-      <div class="chips" id="areas" role="group" aria-label="Área"></div>
-    </div>
-    <div class="pgrupo">
-      <span class="flabel">3 · Compare com</span>
-      <div class="chips" id="objetos" role="group" aria-label="Objeto de comparação"></div>
-    </div>
-    <details class="pgrupo params">
-      <summary class="flabel">Mais opções</summary>
-      <span class="flabel">Grades de satélite (visto de cima)</span>
-      <label class="tog"><input type="checkbox" id="g30"> Landsat, pixel de 30 m</label>
-      <label class="tog"><input type="checkbox" id="g10"> Sentinel-2, pixel de 10 m</label>
-      <span class="flabel">Parâmetros</span>
-      <label class="prm" for="fc">Fração de carbono na biomassa seca <output id="fc-out"></output></label>
-      <input type="range" id="fc" min="40" max="55" step="1">
-      <label class="prm" for="rho">Densidade básica da madeira <output id="rho-out"></output></label>
-      <input type="range" id="rho" min="0.3" max="1.1" step="0.01">
-      <p class="pnota">Densidade básica = massa seca ÷ volume da madeira verde. Florestas tropicais ficam, em média, perto de 0,6 g/cm³.</p>
-      <button type="button" class="chip" id="repor">Voltar ao padrão</button>
-    </details>
-  </aside>
-
-  <div class="conteudo">
-    <div class="cab">
-      <h2>Quanto pesa o carbono de um lugar?</h2>
-      <p class="intro">Do pixel no mapa ao peso nas mãos: quanto pesa, quanto espaço ocupa e o que vira se for queimado.</p>
-    </div>
-    <nav class="secoes" role="tablist" aria-label="Seções da página">
-      <button type="button" role="tab" data-secao="ponto" aria-selected="true">Ponto e paisagem</button>
-      <button type="button" role="tab" data-secao="comparacoes" aria-selected="false">Comparações</button>
-      <button type="button" role="tab" data-secao="brasil" aria-selected="false">Brasil</button>
-      <button type="button" role="tab" data-secao="metodo" aria-selected="false">Como ler e metodologia</button>
-    </nav>
-
-    <section class="card bloco secao" id="cartao-ponto" data-secao-corpo="ponto" aria-label="Ponto e paisagem">
-      <div class="pt-grid">
-        <div class="pt-mapa-box">
-          <div id="mapa" class="pt-mapa" role="application" aria-label="Mapa: clique para inspecionar um ponto"></div>
-          <div class="pt-leg-linha"><div class="pt-leg" id="pt-leg"></div><label class="tog pt-tog-mini"><input type="checkbox" id="pt-camada" checked> camada no mapa</label></div>
-        </div>
-        <div class="pt-lado">
-          <div class="pt-ctrl">
-            <form id="pt-form" class="pt-form"><input id="pt-coord" class="num pt-coord" placeholder="lat, lon (ex.: -15.6, -47.7)" aria-label="Latitude e longitude"><button class="chip" type="submit">Ir</button><button class="chip" type="button" id="pt-gps" title="Usa a localização do navegador">📍 Onde estou</button></form>
-            <div class="chips pt-atalhos"><span class="flabel">Experimente</span>
-              <button type="button" class="chip" data-pt="-2.599875,-60.199875">Manaus</button>
-              <button type="button" class="chip" data-pt="-15.600125,-47.699875">DF</button>
-              <button type="button" class="chip" data-pt="-8.999875,-42.549875">Caatinga</button>
-              <button type="button" class="chip" data-pt="-18.999875,-57.299875">Pantanal</button>
-              <button type="button" class="chip" data-pt="-23.549875,-46.629875">São Paulo</button>
-            </div>
-            <div class="chips pt-atalhos" id="pt-recentes" hidden><span class="flabel">Recentes</span><span id="pt-recentes-chips" class="chips"></span></div>
-            <div class="pt-fonte-linha">
-              <select id="pt-fonte" aria-label="Carbono de qual mapa" title="O integrado e as referências públicas do MapBiomas Carbono. Camadas de imagem única não têm série no tempo."><option>carregando as camadas…</option></select>
-              <div class="pt-tempo" id="pt-tempo" hidden>
-                <button type="button" class="chip" id="pt-play" aria-pressed="false">▶ Play</button>
-                <input type="range" id="pt-ano" min="0" max="0" step="1" aria-label="Ano">
-                <output id="pt-ano-out" class="pt-ano-out"></output>
-              </div>
-            </div>
-            <div class="range-scale pt-ano-esc" id="pt-ano-esc" hidden></div>
-          </div>
-          <p class="sub" id="pt-status" role="status">Clique em qualquer lugar do Brasil, ou num lugar do painel.</p>
-          <div id="pt-res" hidden>
-            <p class="pt-local" id="pt-local"></p>
-            <p class="pt-valor" id="pt-valor"></p>
-            <p class="sub" id="pt-classe"></p>
-            <div class="pt-dupla">
-              <div><svg id="pt-janela" class="pt-janela" viewBox="0 0 200 200" role="group" aria-label="Janela de 3 por 3 pixels de 30 m em volta do ponto"></svg></div>
-              <div id="pt-serie-box"><p class="pt-area-tit">No tempo</p>
-                <svg id="pt-serie" class="pt-serie" viewBox="0 0 560 140" role="group" aria-label="Série do carbono no pixel; escolha um ano"></svg>
-                <p class="pnota">Em cima, o carbono; embaixo, a classe de cada ano. Toque num ano.</p></div>
-            </div>
-            <div class="abas-mini" role="tablist" aria-label="Detalhes do ponto">
-              <button type="button" role="tab" data-aba="pixel" aria-selected="true">Pixel</button>
-              <button type="button" role="tab" data-aba="historico" aria-selected="false">Histórico</button>
-              <button type="button" role="tab" data-aba="area" aria-selected="false">Área em volta</button>
-              <button type="button" role="tab" data-aba="legenda" aria-selected="false">Como ler as casas</button>
-            </div>
-            <div class="aba-corpo" data-aba-corpo="pixel">
-              <p class="note pt-saltos" id="pt-saltos" hidden></p>
-              <ul class="pt-attrs" id="pt-attrs"></ul>
-            </div>
-            <div class="aba-corpo" data-aba-corpo="historico" hidden>
-              <div id="pt-hist-box" class="pt-hist-box" hidden><p class="pt-area-tit">Uso e cobertura do pixel, 1985–2025 (Coleção 11)</p>
-                <svg id="pt-hist" class="pt-hist" viewBox="0 -2 560 44" role="group" aria-label="Classe de uso e cobertura do pixel em cada ano"></svg>
-                <div class="pt-hist-per" id="pt-hist-per"></div></div>
-            </div>
-            <div class="aba-corpo" data-aba-corpo="area" hidden><div id="pt-area"></div></div>
-            <div class="aba-corpo" data-aba-corpo="legenda" hidden><p class="sub" id="pt-janela-nota"></p></div>
-          </div>
-        </div>
-        <div class="pt-cena-box" id="cartao-paisagem" aria-labelledby="pais-tit">
-          <div class="pt-cena-head"><p class="pt-area-tit" id="pais-tit">A paisagem <span class="sub" id="pais-sub"></span></p>
-            <div class="seg" role="group" aria-label="Câmera"><button type="button" data-cam="iso" aria-pressed="true">Por cima</button><button type="button" data-cam="rente" aria-pressed="false">Rente ao chão</button></div></div>
-          <div class="cena" id="cena"><p class="cena-msg" id="cena-msg">Carregando a paisagem 3D…</p></div>
-          <details class="pt-cena-mais">
-            <summary class="pnota">Camadas da cena e explicação</summary>
-            <div class="pt-cena-tog" role="group" aria-label="Camadas da paisagem">
-              <label class="tog"><input type="checkbox" data-camada3d="grade" checked> Grade e medidas</label>
-              <label class="tog"><input type="checkbox" data-camada3d="valores" checked> Valores dos pixels</label>
-              <label class="tog"><input type="checkbox" data-camada3d="parede" checked> Parede de carbono</label>
-              <label class="tog"><input type="checkbox" data-camada3d="comp" checked> Comparação</label>
-            </div>
-            <p class="sub" id="pais-nota"></p>
-          </details>
-        </div>
-      </div>
-      <div class="pt-rodape">
-        <section id="resultado" aria-live="polite">
-          <div class="pt-rodape-cab"><p class="eyebrow" id="k-area"></p><p class="origem" id="origem" role="status"></p></div>
-          <div class="kpis cadeia">
-            <div class="kpi"><div class="label">Carbono</div><div class="value" id="k-c">—</div><div class="tnote" id="k-c-nota"></div></div>
-            <div class="kpi"><div class="label">Biomassa seca acima do solo</div><div class="value" id="k-b">—</div><div class="tnote" id="k-b-nota"></div></div>
-            <div class="kpi"><div class="label">Volume, se fosse só madeira</div><div class="value" id="k-v">—</div><div class="tnote" id="k-v-nota"></div></div>
-            <div class="kpi"><div class="label">CO₂, se fosse queimada</div><div class="value" id="k-co2">—</div><div class="tnote" id="k-co2-nota"></div></div>
-          </div>
-        </section>
-      </div>
-    </section>
-
-    <div class="secao" data-secao-corpo="comparacoes" hidden>
-      <div class="grid2">
-        <section class="card" aria-labelledby="cima-tit">
-          <h3 id="cima-tit">Visto de cima</h3>
-          <p class="sub" id="eq-titulo"></p>
-          <svg id="cima" class="svg" role="img" viewBox="0 0 640 640"></svg>
-          <p class="sub" id="eq-nota"></p>
-          <p class="sub" id="cima-nota"></p>
-        </section>
-        <div>
-          <section class="card bloco" aria-labelledby="lado-tit">
-            <h3 id="lado-tit">Visto de lado, na mesma escala</h3>
-            <p class="sub">A biomassa compactada num cubo de madeira, o carbono sozinho num cubo de grafite e o CO₂ que sairia da queima.</p>
-            <svg id="lado" class="svg" role="img" viewBox="0 0 640 300"></svg>
-            <p class="sub" id="lado-nota"></p>
-          </section>
-          <section class="card bloco desafio" aria-labelledby="des-tit">
-            <div class="card-head"><div><h3 id="des-tit">Desafio</h3><p class="sub" id="des-pergunta"></p></div><span class="tag" id="des-placar" aria-live="polite"></span></div>
-            <div class="chips" id="des-ops"></div>
-            <p class="sub resp" id="des-resp" hidden></p>
-            <div class="acoes"><button type="button" class="chip" id="des-novo">Outro desafio</button><button type="button" class="chip" id="des-ver" hidden>Ver este lugar</button></div>
-          </section>
-        </div>
-      </div>
-    </div>
-
-    <section class="card bloco secao" data-secao-corpo="brasil" aria-labelledby="br-tit" hidden>
-      <h3 id="br-tit">E o Brasil inteiro?</h3>
-      <div id="br-corpo"></div>
-    </section>
-
-    <div class="secao grid2" data-secao-corpo="metodo" hidden>
-      <section class="card prosa" aria-labelledby="ler-tit">
-        <h3 id="ler-tit">Como ler</h3>
-        <ul>
-          <li><b>Só a vegetação viva acima do solo.</b> Raízes, madeira morta, serapilheira e o carbono do solo ficam de fora. O estoque total do lugar é maior.</li>
-          <li><b>Biomassa não é toda madeira.</b> Inclui folhas, galhos e capim. O cubo de madeira mostra o volume <i>se</i> toda essa massa seca tivesse a densidade de uma madeira, não o volume de tora que se poderia tirar.</li>
-          <li><b>Seca, não fresca.</b> A árvore viva pesa mais, porque tem água. Os números aqui são de massa seca.</li>
-          <li><b>A camada de CO₂ é um experimento mental.</b> No ar de verdade, o gás se mistura e se espalha pela atmosfera inteira.</li>
-          <li><b>Médias escondem variação.</b> Cada lugar do painel começa pela média da classe no bioma; ao abrir o ponto, os números passam a ser os pixels de verdade.</li>
-          <li><b>A paisagem 3D é ilustrativa.</b> A cobertura e o carbono de cada pixel são reais; as espécies e as formas das plantas, não.</li>
-        </ul>
-      </section>
-      <section class="card prosa metodo" aria-labelledby="met-tit">
-        <h3 id="met-tit">Como calculamos</h3>
-        <p><code>carbono (t C) = densidade (t C/ha) × área (ha)</code></p>
-        <p><code>biomassa seca (t) = carbono ÷ 0,47</code></p>
-        <p><code>volume de madeira (m³) = biomassa seca ÷ densidade básica (t/m³)</code></p>
-        <p><code>grafite (m³) = carbono ÷ 2,26 t/m³</code> · <code>CO₂ (t) = carbono × 44/12</code></p>
-        <p><code>altura da camada de CO₂ (m) = CO₂ (kg) ÷ 1,80 kg/m³ ÷ área (m²)</code> · <code>gasolina (L) = CO₂ (kg) ÷ 2,27</code></p>
-        <h4>Fontes</h4>
-        <ul class="fontes">
-          <li>Pixels: API da Plataforma MapBiomas (mapa integrado alfa v0_1 e referências do MapBiomas Carbono; Coleção 11; Fogo 5.1; Degradação, borda). Área em volta lida dos blocos de imagem do mapa.</li>
-          <li>Médias dos lugares: estatística de 30 m por carta do explorador (dados.json, 29/11/2026), ano 2020.</li>
-          <li>Fração de carbono 0,47: IPCC (2006), Diretrizes para Inventários Nacionais, v. 4, cap. 4, tabela 4.3.</li>
-          <li>Densidade da madeira: Chave et al. (2009), <i>Ecology Letters</i> 12: 351–366; Zanne et al. (2009), Global Wood Density Database.</li>
-          <li>Gasolina: fator de emissão 69,3 t CO₂/TJ e poder calorífico 44,3 TJ/Gg, IPCC (2006), v. 2, cap. 1, tabelas 1.2 e 1.4; densidade 0,74 kg/L.</li>
-          <li>CO₂ a 25 °C e 1 atm: 44,01 g/mol ÷ 24,47 L/mol. Grafite: 2,26 g/cm³.</li>
-          <li>Humanidade ≈ 60,0 milhões de t C: Bar-On, Phillips e Milo (2018), <i>PNAS</i> 115: 6506–6511. Emissões fósseis de 2024: Global Carbon Budget 2024.</li>
-          <li>Massas dos objetos: valores típicos e arredondados, só para comparação.</li>
-        </ul>
-      </section>
-    </div>
-  </div>
-</main>
-<footer class="wrap">Página exploratória do Explorador do carbono na biomassa.</footer>
-</body>
-</html>
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Massa e volume · Explorador do carbono na biomassa</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="../logo/favicon.svg">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<script type="module" src="app.js"></script>
+</head><body>
+<header id="barra"><b>Massa e volume</b><p>Protótipo em teste</p><a href="../">Explorador</a></header>
+<div id="app">
+ <div id="palco"><canvas id="c" aria-label="Maquete 3D do lugar, dividida entre as duas épocas"></canvas>
+  <div id="cort" role="slider" tabindex="0" aria-label="Cortina entre os dois lados" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i><svg width="26" height="16" viewBox="0 0 26 16" fill="none" stroke="#11261c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2 2 8l6 6M18 2l6 6-6 6"/></svg></i></div>
+  <div id="topo"><button id="lugar" aria-haspopup="dialog"></button><button id="info">Como ler</button></div>
+  <div id="lados"><button class="ch" id="chA"></button><button class="ch" id="chB"></button></div>
+  <p id="dica" role="status" hidden></p>
+  <div id="acoes"><button id="bModo" aria-pressed="false">Dois lados</button><button id="bPe" aria-pressed="false">A pé</button><button id="bPeso" aria-pressed="false">Peso</button></div>
+  <button id="andar" hidden>Segure e ande</button>
+ </div>
+ <div id="base" aria-live="polite"><h1 id="espera">Preparando a maquete…</h1></div>
+</div>
+<div class="folha" id="fSel" role="dialog" aria-modal="true" aria-labelledby="tSel" hidden><section><div class="cab"><h2 id="tSel"></h2><button data-x>Pronto</button></div>
+ <h3>Época</h3><div class="rol" id="anos"></div><p id="aviso" role="status"></p><h3>Mapa de carbono</h3><div class="lin" id="fontes"></div><div id="versao" hidden><h3>Versão da QCN (a confirmar)</h3><div class="lin"><button id="vr">Retificada</button><button id="vo">Original</button></div></div>
+ <h3>Atalhos</h3><div class="lin" id="atalhos"></div></section></div>
+<div class="folha" id="fMapa" role="dialog" aria-modal="true" aria-labelledby="tMapa" hidden><section><div class="cab"><h2 id="tMapa">Para onde vamos?</h2><button data-x>Fechar</button></div>
+ <div id="mapa"><img alt="Mapa do carbono acima do solo do Brasil em 2025, com os limites dos biomas" data-src="brasil.webp"></div><div id="leg"><p>Carbono acima do solo em 2025, em t C/ha (até o valor indicado)</p><div><span><i style="background:#D9D9D4"></i>0</span><span><i style="background:#FFF5B8"></i>0,25</span><span><i style="background:#F3DF7E"></i>0,5</span><span><i style="background:#D6D27A"></i>0,75</span><span><i style="background:#B2C47F"></i>1</span><span><i style="background:#98B98D"></i>2</span><span><i style="background:#7FA99B"></i>5</span><span><i style="background:#5F9590"></i>10</span><span><i style="background:#40807F"></i>25</span><span><i style="background:#2C6A70"></i>50</span><span><i style="background:#2C5A63"></i>100</span><span><i style="background:#2F444A"></i>150</span><span><i style="background:#3B332E"></i>mais</span></div></div><div id="lista"></div></section></div>
+<div class="folha" id="fInfo" role="dialog" aria-modal="true" aria-labelledby="tInfo" hidden><section><div class="cab"><h2 id="tInfo">Como ler</h2><button data-x>Fechar</button></div>
+ <p>Cada quadrado da maquete é um pixel de cerca de 30 m. São 25 pixels. Toque num deles para ver os valores dos dois lados.</p>
+ <h3>O que é dado</h3><ul><li>Carbono na biomassa acima do solo, em t C/ha, lido em cada pixel.</li><li>Uso e cobertura da terra de cada ano: MapBiomas, Coleção 11.</li><li>Imagem em volta da maquete: Landsat do ano escolhido. “Antes” não tem imagem.</li><li>Cubo do botão Peso: a biomassa seca do pixel (carbono ÷ 0,47), como se fosse toda madeira de 0,6 g/cm³.</li></ul>
+ <h3>O que é ilustração</h3><ul><li>Espécies, formas e posição das plantas, bichos e prédios. Nas árvores e arbustos, mais carbono vira mais plantas.</li><li>A vegetação de “antes” foi deduzida do bioma e do carbono da QCN. Ainda não há um mapa de vegetação original aqui.</li></ul>
+ <h3>Falta confirmar</h3><ul><li>QCN, da Quarta Comunicação Nacional: a versão retificada está como provisória. Entre estes 9 lugares, ela só difere da original em “Cerrado no DF”.</li><li>Unidade da QCN: lida como t C/ha.</li></ul>
+ <h3>Cuidado ao comparar</h3><p>QCN e Integrado são mapas feitos com métodos diferentes. A diferença entre eles não é só perda de vegetação. Referências mais grossas repetem o mesmo valor em vários pixels.</p>
+ <p>Protótipo com números preliminares do MapBiomas Carbono (Integrado beta v1.0). Não é uma página oficial.</p></section></div>
+</body></html>
