@@ -45,3 +45,11 @@ if '--conferir' not in sys.argv:
     for f in os.listdir(out+'/mapas'):
         if f[:-5] not in tam: os.remove(out+'/mapas/'+f); print('sem par, apagado',f)
     open(p,'w',encoding='utf8',newline='\n').write(h_[:i]+json.dumps(tam,separators=(',',':'))+h_[j:]); print('mapas',len(tam),{r:t for r,t in tam.items() if max(t)<520})
+    # faixa do topo: etapa e data dos dados nas páginas que usam a v1 (a página principal, Herbáceas, Pastagem e Agricultura leem painel/)
+    import datetime
+    q=out+'/../topo.js'; s=open(q,encoding='utf8').read(); hoje=datetime.date.today().strftime('%d/%m/%Y')
+    V={'base':'integração v1 sem filtros','ft01':'integração v1 com o filtro FT01; FT02 e FT03 em processamento','ft02':'integração v1 com os filtros FT01 e FT02; FT03 em processamento','ft03':'integração v1 completa, com os três filtros'}
+    s,n3=re.subn(r'var V1 = ".*?";',f'var V1 = "{V[et]}";',s); assert n3==1
+    for pg in ('explorador','herbaceas','pastagem-lapig','agricultura'):
+        s,k=re.subn(rf'("{pg}": \[")[\d/]*(")',lambda m:m[1]+hoje+m[2],s); assert k==1,pg
+    open(q,'w',encoding='utf8',newline='\n').write(s)

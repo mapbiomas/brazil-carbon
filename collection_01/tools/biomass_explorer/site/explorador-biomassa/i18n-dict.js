@@ -906,6 +906,18 @@ window.MBI18N_DICT = {
 "Page",
 "Página"
 ],
+"Plataforma beta, não oficial.": [
+"Beta platform, unofficial.",
+"Plataforma beta, no oficial."
+],
+"Os números são preliminares e podem mudar. Para dados oficiais, use a plataforma do MapBiomas Carbono quando ela for pública.": [
+"Figures are preliminary and may change. For official data, use the MapBiomas Carbon platform once it is public.",
+"Las cifras son preliminares y pueden cambiar. Para datos oficiales, use la plataforma de MapBiomas Carbono cuando sea pública."
+],
+"Data de cada dado": [
+"Date of each dataset",
+"Fecha de cada dato"
+],
 "não oficial e exploratória": [
 "unofficial and exploratory",
 "no oficial y exploratoria"

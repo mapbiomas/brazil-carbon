@@ -20,19 +20,29 @@
     ["transicoes", "Transições", "transicoes/", "Onde a cobertura mudou, queimou ou teve corte, e o que o mapa mostra do carbono"],
     ["comparacao", "Comparação", "comparacao/", "O mapa integrado v1 ao lado dos mapas de referência"],
     ["herbaceas", "Herbáceas", "herbaceas/", "Campos e outras herbáceas nativas: do dado de campo ao mapa"],
-    ["florestas", "Florestas", "florestas/", "Florestas e savanas: IFN × mapas"],
-    ["pastagem-lapig", "Pastagem (LAPIG v3)", "pastagem-lapig/", "Carbono na pastagem pelo LAPIG v3, com as versões anteriores"],
-    ["agricultura", "Agricultura", "agricultura/", "Carbono da agricultura e da silvicultura por cultura, bioma e estado"],
+    ["florestas", "Florestas", "florestas/", "Florestas e savanas: os mapas contra o GEDI e o inventário de campo"],
+    ["pastagem-lapig", "Pastagem", "pastagem-lapig/", "Pastagem e mosaico de usos: da produtividade ao carbono"],
+    ["agricultura", "Agricultura", "agricultura/", "Carbono da agricultura e da silvicultura por cultura e bioma"],
     ["massa-volume", "Massa e volume", "massa-volume/", "Uma leitura complementar do carbono acima do solo"],
-    ["legenda", "Legenda", "legenda/", "Código de legenda, marca e sugestão de paletas"],
+    ["legenda", "Legenda", "legenda/", "Classes, códigos e cores do mapa de carbono"],
   ];
+  // última atualização dos DADOS de cada página (dd/mm/aaaa) e o que ela mostra. Mudar aqui sempre que trocar os dados.
+  var V1 = "integração v1 com o filtro FT01; FT02 e FT03 em processamento";
+  var DADOS = {
+    "explorador": ["12/12/2026", V1], "integracao": ["12/12/2026", V1], "comparacao": ["12/12/2026", V1],
+    "transicoes": ["", "em processamento; depende dos filtros FT02 e FT03"],
+    "herbaceas": ["12/12/2026", "herbáceas v5; " + V1], "pastagem-lapig": ["12/12/2026", "LAPIG uGPP v1; " + V1],
+    "agricultura": ["12/12/2026", "Embrapa v2; " + V1], "florestas": ["11/12/2026", "mapas dos GTs e integração v1, contra GEDI e IFN"],
+    "legenda": ["", ""]
+  };
   var LOGO = "<svg aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 159.63 42\" width=\"159.63\" height=\"42\" role=\"img\" aria-label=\"MapBiomas Carbono\">\n<title>MapBiomas Carbono</title>\n<style>.mb-wm{font-family:'Josefin Sans','Montserrat',system-ui,sans-serif}</style>\n<path d=\"M15 3.424L15 14.576L9.424 9Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M15 3.424L20.576 9L15 14.576Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M21.424 9L27 3.424L32.576 9Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M21.424 9L32.576 9L27 14.576Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M39 3.424L39 14.576L33.424 9Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M39 3.424L44.576 9L39 14.576Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M3.424 15L9 9.424L14.576 15Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M3.424 15L14.576 15L9 20.576Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M21 9.424L21 20.576L15.424 15Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M21 9.424L26.576 15L21 20.576Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M27.424 15L33 9.424L38.576 15Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M27.424 15L38.576 15L33 20.576Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M45 9.424L45 20.576L39.424 15Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M45 9.424L50.576 15L45 20.576Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M9.424 21L15 15.424L20.576 21Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M9.424 21L20.576 21L15 26.576Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M27 15.424L27 26.576L21.424 21Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M27 15.424L32.576 21L27 26.576Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M33.424 21L39 15.424L44.576 21Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M33.424 21L44.576 21L39 26.576Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M9 21.424L9 32.576L3.424 27Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M9 21.424L14.576 27L9 32.576Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M15.424 27L21 21.424L26.576 27Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M15.424 27L26.576 27L21 32.576Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M33 21.424L33 32.576L27.424 27Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M33 21.424L38.576 27L33 32.576Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M39.424 27L45 21.424L50.576 27Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M39.424 27L50.576 27L45 32.576Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M15 27.424L15 38.576L9.424 33Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M15 27.424L20.576 33L15 38.576Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M21.424 33L27 27.424L32.576 33Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M21.424 33L32.576 33L27 38.576Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<path d=\"M39 27.424L39 38.576L33.424 33Z\" fill=\"var(--mb-claro, #6fcf8c)\"/>\n<path d=\"M39 27.424L44.576 33L39 38.576Z\" fill=\"var(--mb-escuro, #23b14d)\"/>\n<text x=\"55.2\" y=\"20.055\" font-size=\"16.8\" text-anchor=\"start\" textLength=\"101.43\" lengthAdjust=\"spacingAndGlyphs\" class=\"mb-wm\"><tspan font-weight=\"300\" fill=\"var(--mb-map, #797d7f)\">MAP</tspan><tspan font-weight=\"600\" fill=\"var(--mb-texto, #23b14d)\">BIOMAS</tspan></text>\n<text x=\"55.2\" y=\"34.545\" font-size=\"10.08\" text-anchor=\"start\" letter-spacing=\"0.454\" font-weight=\"300\" fill=\"var(--mb-tag, #23b14d)\" class=\"mb-wm\">[CARBONO]</text>\n</svg>\n";
   var css = [
     ".mbt{--mbt-bg:#fbf8f2;--mbt-ink:#2a2119;--mbt-ink2:#5b4a3b;--mbt-line:rgba(70,50,30,.14);--mbt-chip:#ece4d6;--mbt-ac:#1a7f37;--mbt-on:#fbf8f2;",
     "--mb-claro:#6fcf8c;--mb-escuro:#23b14d;--mb-map:#797d7f;--mb-texto:#23b14d;--mb-tag:#23b14d;font-family:'Source Sans 3',system-ui,'Segoe UI',sans-serif}",
     ":root[data-theme=dark] .mbt{--mbt-bg:#201b16;--mbt-ink:#f2ece2;--mbt-ink2:#cdbfac;--mbt-line:rgba(255,240,220,.12);--mbt-chip:#2a231c;--mbt-ac:#5fcf7c;--mbt-on:#16120e;",
     "--mb-claro:#8ed9a4;--mb-escuro:#2ad35c;--mb-map:#b5b0a8;--mb-texto:#2ad35c;--mb-tag:#2ad35c}",
-    ".mbt-oficial{background:var(--mbt-chip);color:var(--mbt-ink2);font-size:.78rem;text-align:center;padding:5px 12px}",
+    ".mbt-oficial{background:#7a3a10;color:#fff;font-size:.88rem;line-height:1.4;text-align:center;padding:8px 14px}",
+    ".mbt-dados{background:var(--mbt-chip);color:var(--mbt-ink2);font-size:.82rem;text-align:center;padding:5px 12px}.mbt-dados a{color:inherit}",
     ".mbt-bar{background:var(--mbt-bg);border-bottom:1px solid var(--mbt-line)}",
     ".mbt-in{max-width:1400px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap}",
     ".mbt-marca{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none;color:inherit;flex:1 1 auto}",
@@ -61,14 +71,16 @@
     if (b) { var esc = raiz.dataset.theme === "dark"; b.setAttribute("aria-pressed", esc); b.textContent = esc ? "◐ Tema claro" : "◐ Tema escuro"; }
   }
   var pg = PAGINAS.filter(function (p) { return p[0] === atual; })[0] || PAGINAS[0];
-  var html = '<div class="mbt"><div class="mbt-oficial">Página <b>não oficial e exploratória</b> do GT Carbono do MapBiomas. Números preliminares, sujeitos a revisão.</div>'
+  var d = DADOS[atual] || ["", ""];
+  var html = '<div class="mbt"><div class="mbt-oficial"><b>Plataforma beta, não oficial.</b> Os números são preliminares e podem mudar. Para dados oficiais, use a plataforma do MapBiomas Carbono quando ela for pública.</div>'
     + '<header class="mbt-bar"><div class="mbt-in">'
     + '<a class="mbt-marca" href="' + base + '" title="Explorador do carbono na biomassa">' + LOGO
     + '<span class="mbt-txt"><b>Explorador do carbono na biomassa</b><span>' + pg[3] + "</span></span></a>"
     + '<nav class="mbt-nav" aria-label="Páginas do explorador">'
     + PAGINAS.filter(function (p) { return !p[4]; }).map(function (p) { return '<a href="' + base + p[2] + '"' + (p[0] === atual ? ' aria-current="page"' : "") + ' title="' + p[3] + '">' + p[1] + "</a>"; }).join("")
     + (comTema ? '<button type="button" class="mbt-tema" id="mbt-tema" aria-pressed="false">◐ Tema escuro</button>' : "")
-    + "</nav></div></header></div>";
+    + "</nav></div></header>"
+    + (d[1] ? '<div class="mbt-dados">' + (d[0] ? "<b>Dados atualizados em " + d[0] + "</b> · " : "<b>Dados:</b> ") + d[1] + '. <a href="' + base + 'integracao/#datas">Data de cada dado</a></div>' : "") + "</div>";
   var alvo = document.getElementById("mb-topo");
   if (alvo) alvo.outerHTML = html; else s.insertAdjacentHTML("beforebegin", html);
   aplicar(lerTema());
@@ -79,5 +91,5 @@
     aplicar(t); window.dispatchEvent(new CustomEvent("mb:tema", { detail: t }));
   };
   // i18n (edição manual): síncrono, para valer antes dos scripts da página
-  if (!window.MBI18N) document.write('<script src="' + base + 'i18n-dict.js?v=9"><\/script><script src="' + base + 'i18n.js?v=9"><\/script>');
+  if (!window.MBI18N) document.write('<script src="' + base + 'i18n-dict.js?v=10"><\/script><script src="' + base + 'i18n.js?v=9"><\/script>');
 })();

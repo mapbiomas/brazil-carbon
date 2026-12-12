@@ -160,23 +160,24 @@ td.hex { font-family: var(--mono); font-size: 0.8rem; white-space: nowrap; }
 @media (max-width: 560px) { #tab-oficial th:nth-child(5), #tab-oficial td:nth-child(5) { display: none; } }
 td.num.mono { white-space: nowrap; }
 .privacidade { font-size: 0.78rem; color: var(--muted); margin: 8px 0 0; }
+section[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div id="mb-topo"></div>
-<script src="../topo.js" data-pagina="legenda"></script>
+<script src="../topo.js?v=6" data-pagina="legenda"></script>
 
 <main class="wrap">
   <div class="cabeca">
     <div>
       <p class="sobre">Código de legenda · versão <span id="versao"></span></p>
       <h1>Uma escala de cor para o carbono, do pasto à floresta</h1>
-      <p>Classes, códigos, faixas e cores do mapa de carbono na biomassa viva acima do solo (t C/ha), a marca do MapBiomas Carbono e um editor para você testar e sugerir outra paleta.</p>
+      <p>Classes, códigos, faixas e cores do mapa de carbono na biomassa viva acima do solo (t C/ha) e a marca do MapBiomas Carbono.</p>
     </div>
     <div class="links" id="links"></div>
   </div>
   <nav class="indice" aria-label="Seções da página">
-    <a href="#oficial">Legenda oficial</a><a href="#marca">Marca</a><a href="#alternativas">Paletas alternativas</a><a href="#editor">Sugerir cores</a>
+    <a href="#oficial">Legenda oficial</a><a href="#marca">Marca</a>
   </nav>
 
   <div id="recebida" class="sugestao-recebida" hidden></div>
@@ -241,13 +242,13 @@ td.num.mono { white-space: nowrap; }
     </div>
   </section>
 
-  <section id="alternativas">
+  <section id="alternativas" hidden>
     <h2>Paletas alternativas</h2>
     <p class="lead">Três propostas com as mesmas 13 classes, ao lado da oficial. Os números medem quanto duas classes vizinhas se distinguem (ΔE2000, quanto maior melhor) em visão normal e para os três tipos de daltonismo; abaixo de 8 em visão normal ou de 5 para daltônicos (em laranja), duas classes começam a se confundir; abaixo de 5 e de 3,5 (em vermelho), quase não se separam.</p>
     <div class="alts" id="alts"></div>
   </section>
 
-  <section id="editor">
+  <section id="editor" hidden>
     <h2>Sugira outra paleta</h2>
     <p class="lead">Escolha uma cor por classe e veja o resultado na hora. A página avisa quando duas classes vizinhas ficam parecidas. Depois copie o link ou baixe o arquivo e mande para a equipe por WhatsApp ou e-mail.</p>
     <div class="ed">
@@ -579,9 +580,9 @@ function lerHash() {
   const r = $("#recebida"); r.hidden = false;
   r.innerHTML = `<b>Você abriu uma sugestão de paleta${n ? " de " + esc(n) : ""}.</b> ${m ? "“" + esc(m) + "” " : ""}Ela já está no <a href="#editor">editor</a>, com a checagem de cores.`;
 }
-window.addEventListener("hashchange", () => { if (location.hash.startsWith("#c=")) lerHash(); });
-lerHash();
-if (location.hash.startsWith("#c=")) setTimeout(() => $("#editor").scrollIntoView(), 50);
+
+carregar(OFICIAL.slice(), "oficial");
+
 </script>
 </body>
 </html>
