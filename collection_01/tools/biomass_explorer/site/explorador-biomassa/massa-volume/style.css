@@ -298,3 +298,10 @@ footer { padding-block:20px 40px; color:var(--muted); font-size:.8rem; }
 }
 @media (max-width:620px) { .pt-dupla { grid-template-columns:minmax(0,1fr); } .pt-janela { max-width:320px; } }
 .pt-fonte-linha select { min-width:0; max-width:100%; }
+
+/* seletor Old | New */
+.versoes { padding-top:10px; }
+.versoes span { display:inline-flex; gap:3px; padding:3px; border-radius:10px; background:var(--paper-2); }
+.versoes a { min-height:34px; padding:0 14px; display:grid; place-items:center; border-radius:7px; font-size:.82rem; font-weight:600; color:var(--ink-2); text-decoration:none; }
+.versoes a[aria-current="page"] { background:var(--surface); color:var(--ink); box-shadow:0 0 0 1px var(--axis); }
+@media (max-width:900px) { .versoes a { min-height:42px; } }
