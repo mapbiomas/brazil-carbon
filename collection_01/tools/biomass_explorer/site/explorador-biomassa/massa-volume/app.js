@@ -7,7 +7,7 @@ const $=i=>document.getElementById(i),T=THREE;
 const D=await fetch("dados.json").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).catch(e=>{$("espera").textContent="Não consegui carregar os dados. Confira a internet e recarregue a página.";throw e});
 const IDS=Object.keys(D),ANOSF=[2007,2008,2010,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],SERIE=ANOSF.slice(3),PASSO=0.00026949458523585647;
 // mapas de carbono: anos disponíveis e tamanho do pixel original
-const F={integrado:{n:'Integrado',r:'MapBiomas, 30 m',a:SERIE},qcn:{n:'QCN',r:'4ª Comunicação, 30 m',a:[0]},esa:{n:'ESA CCI v6',r:'pixel de 100 m',a:[2007,2010,2015,2016,2017,2018,2019,2020,2021,2022]},avi:{n:'Avitabile',r:'pixel de 1 km',a:[2008]},spawn:{n:'Spawn',r:'pixel de 300 m',a:[2010]},ometto:{n:'Ometto',r:'pixel de 250 m',a:[2016]},zim:{n:'Zimbres',r:'pixel de 30 m',a:[2018]}};
+const F={integrado:{n:'Integrado',r:'MapBiomas, 30 m',a:SERIE},qcn:{n:'QCN',r:'retificada, 30 m',a:[0]},esa:{n:'ESA CCI v6',r:'pixel de 100 m',a:[2007,2010,2015,2016,2017,2018,2019,2020,2021,2022]},avi:{n:'Avitabile',r:'pixel de 1 km',a:[2008]},spawn:{n:'Spawn',r:'pixel de 300 m',a:[2010]},ometto:{n:'Ometto',r:'pixel de 250 m',a:[2016]},zim:{n:'Zimbres',r:'pixel de 30 m',a:[2018]}};
 const EPOCAS=[0,...ANOSF],nomeE=e=>e?String(e):'Antes das grandes conversões';
 const NOTA={pam:'Este pixel já era campo em 1985, mas a QCN marca ali um valor de floresta. Pode ser diferença de mapa, não vegetação perdida.',pan:'O Pantanal enche e seca: em vários anos este pixel era água, com carbono zero no Integrado.',df:'Em 2018 e 2019 a classe deste pixel virou campo alagado e o valor caiu. Depois voltou: parece troca de classe, não perda.',am:'Aqui a floresta ficou de pé nos mapas de cobertura. A diferença pode vir dos métodos.',pa:'Este pixel ainda era floresta em 2013. Em “mudar”, use “Passar os anos”.'};
 const CLS={3:'floresta',4:'savana',5:'mangue',6:'floresta alagável',9:'silvicultura',11:'campo alagado',12:'campo',15:'pastagem',18:'agricultura',19:'lavoura',20:'cana',21:'mosaico de usos',24:'área urbana',25:'área não vegetada',29:'afloramento',33:'água',39:'soja',40:'arroz',41:'lavoura temporária',46:'café',48:'lavoura perene',62:'algodão',30:'mineração',75:'usina fotovoltaica'};
@@ -32,11 +32,11 @@ const LENH=new Set(['amazonica','arvoreta','mata','embauba','acai','buriti','tor
 const MATA={'Amazônia':'amazonia','Mata Atlântica':'mata',Cerrado:'cerradao',Caatinga:'caatinga',Pantanal:'cerradao',Pampa:'mata'},ABERTO={'Amazônia':'campo','Mata Atlântica':'campo',Cerrado:'savana',Caatinga:'caatinga',Pantanal:'pantanal',Pampa:'pampa'};
 const ecoC=(c,b)=>c===3||c===5||c===6?MATA[b]:c===4?(b==='Caatinga'?'caatinga':'savana'):c===9?'silvi':c===11?(b==='Pantanal'?'pantanal':'umido'):c===12?(b==='Pantanal'?'pantanal':b==='Pampa'?'pampa':'campo'):c===15||c===21?'pastagem':[18,19,20,39,40,41,46,48,62].includes(c)?'soja':c===24?'cidade':c===33?'agua':'vazio';
 
-const S={p:'pa',L:[{f:'qcn',e:0},{f:'integrado',e:2025}],sel:12,modo:'cortina',vista:'alto',x:.5,qv:'qcnr',ed:0};
+const S={p:'pa',L:[{f:'qcn',e:0},{f:'integrado',e:2025}],sel:12,modo:'cortina',vista:'alto',x:.5,ed:0};
 let resp={},mostrado=null,msg='',toca=0,sweep=0,modoAnt='cortina',tD;
 try{resp=JSON.parse(localStorage.getItem('carboncal:massa-volume-new:v1')||'{}')||{}}catch(_){}
 const fmt=(n,s=3)=>new Intl.NumberFormat('pt-BR',{maximumSignificantDigits:s}).format(n);
-const chave=l=>l.f==='qcn'?S.qv:['esa','integrado'].includes(l.f)?l.f+'_'+l.e:l.f;
+const chave=l=>l.f==='qcn'?'qcnr':['esa','integrado'].includes(l.f)?l.f+'_'+l.e:l.f;
 const val=(l,i=S.sel)=>{const a=D[S.p].d[chave(l)];return a?a[i]:null};
 const haPix=()=>{const m=PASSO*111320;return m*m*Math.cos(D[S.p].lat*Math.PI/180)/1e4};
 const massa=t=>t>=1?fmt(t)+' t C':t>0?fmt(t*1000)+' kg C':'0 t C';
@@ -159,7 +159,7 @@ function painel(){const B=$('base'),[a,b]=S.L.map(l=>val(l));
     const br=el('div',null,{className:'bar'}),i=el('i');i.style.width=(v||0)/mx*100+'%';br.append(i);c.append(n,br);
     if(v==null)c.append(el('p',F[l.f].n+' não cobre este pixel'));
     else if(S.vista==='peso'){const bio=v*ha/.47;c.append(el('p',bio?`${bio>=1?fmt(bio,2)+' t':fmt(bio*1000,2)+' kg'} de biomassa seca: cubo de ${fmt(Math.cbrt(bio/.6),2)} m de lado, peso de ${fmt(bio/.45,2)} vacas Nelore`:'Nada para pesar'))}
-    else c.append(el('p',massa(v*ha)+' neste pixel'),el('p',cl!=null?'Cobertura: '+(CLS[cl]||'classe '+cl):'Versão e unidade a confirmar'));
+    else c.append(el('p',massa(v*ha)+' neste pixel'),el('p',cl!=null?'Cobertura: '+(CLS[cl]||'classe '+cl):'Unidade a confirmar'));
     g.append(c)});
   const f=el('p',null,{id:'frase'}),[x,y]=S.L;let t;
   if(mostrado&&mostrado.o!=null&&mostrado.i===S.sel)f.append(el('b',mostrado.ok?'Acertou. ':`Era “${OPS[mostrado.c][0].toLowerCase()}”. `));
@@ -184,7 +184,7 @@ function seletor(rolar){const k=S.ed,l=S.L[k];$('tSel').textContent=k?'Lado dire
   N.scrollLeft=pos;if(rolar){const p=N.querySelector('[aria-pressed=true]');N.scrollLeft=p.offsetLeft-N.offsetLeft-120}
   const G=$('fontes');G.replaceChildren();Object.entries(F).forEach(([f,o])=>{const tem=o.a.includes(l.e),q=l.e||2025,alvo=tem?l.e:o.a.reduce((m,y)=>Math.abs(y-q)<Math.abs(m-q)?y:m),v=val({f,e:alvo}),b=el('button',o.n,{className:'f'+(tem?'':' fora')});b.setAttribute('aria-pressed',String(l.f===f));b.append(el('small',v==null?'não cobre este pixel':tem?o.r:'vai para '+(alvo||'antes')));
     b.onclick=()=>{l.f=f;l.e=alvo;msg=tem?'':`${o.n} é ${alvo?'de '+alvo:'de antes das grandes conversões'}. Levei você para lá.`;muda(k,1)};G.append(b)});
-  $('versao').hidden=l.f!=='qcn';liga('vr',S.qv==='qcnr');liga('vo',S.qv==='qcno');$('aviso').textContent=msg}
+  $('aviso').textContent=msg}
 const ATALHOS=[['Antes × agora',['qcn',0],['integrado',2025]],['Nossa série',['integrado',2013],['integrado',2025]],['Mesmo ano, outro mapa',['integrado',2020],['esa',2020]]];
 ATALHOS.forEach(([n,...v])=>{const b=el('button',n);b.onclick=()=>{S.L=v.map(([f,e])=>({f,e}));msg='';atualiza();fecha()};$('atalhos').append(b)});
 {const p=el('button','Passar os anos, 2013 a 2025');p.onclick=()=>{fecha();passar()};$('atalhos').append(p)}
@@ -192,7 +192,7 @@ function muda(k,rolar){montar(k);marcar(1-k);chips();painel();seletor(rolar)}
 function atualiza(){montar(0);montar(1);marcar(0);chips();painel();pedir()}
 function passar(){const id=++toca;if(!mostrado)mostrado={o:null};if(S.vista==='peso')vista('alto');S.L=[{f:'integrado',e:2013},{f:'integrado',e:2013}];S.modo='cortina';liga('bModo',false);poeX(.3);atualiza();dica('À esquerda, 2013 parado. À direita, o tempo passa.');
   (function f(){if(toca!==id||S.L[1].e>=2025)return;setTimeout(()=>{if(toca!==id)return;S.L[1].e++;montar(1);marcar(0);chips();painel();f()},1000)})()}
-$('vr').onclick=()=>{S.qv='qcnr';atualiza();seletor()};$('vo').onclick=()=>{S.qv='qcno';atualiza();seletor()};
+
 ['chA','chB'].forEach((i,k)=>$(i).onclick=()=>{toca++;S.ed=k;msg='';abre('fSel');seletor(1)});
 $('info').onclick=()=>abre('fInfo');$('lugar').onclick=()=>{mapa();abre('fMapa')};
 function mapa(){const im=$('mapa').querySelector('img');if(!im.src)im.src=im.dataset.src;const M=$('mapa'),L=$('lista');M.querySelectorAll('button').forEach(b=>b.remove());L.replaceChildren();IDS.forEach(id=>{const p=D[id];for(const z of[0,1]){const b=el('button',z?p.nome:null);b.setAttribute('aria-pressed',String(id===S.p));if(z)b.append(el('small',id in resp?(resp[id]?'você acertou':'já palpitou'):p.bioma));else{b.setAttribute('aria-label',p.nome);b.className=id in resp?'ok':'';b.style.left=(p.lon+74.2)/39.6*100+'%';b.style.top=(5.5-p.lat)/39.5*100+'%'}b.onclick=()=>{fecha();ir(id)};(z?L:M).append(b)}})}
