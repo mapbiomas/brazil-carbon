@@ -30,7 +30,7 @@
   var V1 = "integração v1 completa, com os três filtros";
   var DADOS = {
     "explorador": ["12/12/2026", V1], "integracao": ["12/12/2026", V1], "comparacao": ["12/12/2026", V1],
-    "transicoes": ["", "em processamento; depende dos filtros FT02 e FT03"],
+    "transicoes": ["12/12/2026", V1],
     "herbaceas": ["12/12/2026", "herbáceas v5; " + V1], "pastagem-lapig": ["12/12/2026", "LAPIG uGPP v1; " + V1],
     "agricultura": ["12/12/2026", "Embrapa v2; " + V1], "florestas": ["11/12/2026", "mapas dos GTs e integração v1, contra GEDI e IFN"],
     "legenda": ["12/12/2026", "paleta usada em todos os mapas do site"]
