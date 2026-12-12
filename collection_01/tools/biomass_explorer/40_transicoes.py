@@ -10,12 +10,12 @@ EST, SITE = sys.argv[1:3]
 G = ['estavel', 'fogo_1x', 'fogo_2x_mais', 'corte', 'corte_e_fogo', 'mudou_1x', 'mudou_2x_mais']
 C = ['floresta', 'savana', 'campo e herbácea', 'pastagem', 'agricultura', 'silvicultura', 'mosaico', 'outros']
 B = ['Amazônia', 'Caatinga', 'Cerrado', 'Mata Atlântica', 'Pampa', 'Pantanal', 'fora']
-arq = lambda a: f'{EST}/transicoes_ft02_{a}.csv'
+arq = lambda a: f'{EST}/transicoes_ft03_{a}.csv'
 anos = [a for a in range(2013, 2026) if os.path.exists(arq(a))]
 K = {}
 for i, a in enumerate(anos):
     for r in csv.DictReader(open(arq(a), encoding='utf-8-sig')):
-        assert int(r['ano']) == a and r['etapa'] == 'ft02', (a, 'ano ou etapa trocados')
+        assert int(r['ano']) == a and r['etapa'] == 'ft03', (a, 'ano ou etapa trocados')
         k = (r['uf_sigla'], B.index(r['bioma']), int(r['bap']), G.index(r['grupo']), int(r['ano_evento']),
              C.index(r['cobertura_2013']), C.index(r['cobertura_2025']))
         v = K.setdefault(k, [0, [0] * len(anos), [0] * len(anos)])

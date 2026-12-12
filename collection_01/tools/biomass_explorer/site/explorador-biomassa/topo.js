@@ -27,7 +27,7 @@
     ["legenda", "Legenda", "legenda/", "Classes, códigos e cores do mapa de carbono"],
   ];
   // última atualização dos DADOS de cada página (dd/mm/aaaa) e o que ela mostra. Mudar aqui sempre que trocar os dados.
-  var V1 = "integração v1 com o filtro FT01; FT02 e FT03 em processamento";
+  var V1 = "integração v1 completa, com os três filtros";
   var DADOS = {
     "explorador": ["12/12/2026", V1], "integracao": ["12/12/2026", V1], "comparacao": ["12/12/2026", V1],
     "transicoes": ["", "em processamento; depende dos filtros FT02 e FT03"],
