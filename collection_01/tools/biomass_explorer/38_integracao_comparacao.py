@@ -16,7 +16,7 @@ from scipy import ndimage
 V1, SITE = sys.argv[1:3]
 EST, MAP = V1 + '/figuras/estatisticas_explorador_fontes/', V1 + '/figuras/explorador_mapas/'
 ANOS, ETAPAS = list(range(2013, 2026)), ['base', 'ft01', 'ft02', 'ft03']
-RECS = ['BR'] + [f'b{i}' for i in range(1, 7)]
+RECS = ['BR'] + [f'b{i}' for i in range(1, 7)] + ['bap']
 BIO = {'Amazônia': 'b1', 'Caatinga': 'b2', 'Cerrado': 'b3', 'Mata Atlântica': 'b4', 'Pampa': 'b5', 'Pantanal': 'b6'}
 GRUPO = {**{c: 'f' for c in (3, 4, 5, 6, 49)}, **{c: 'h' for c in (7, 11, 12, 29, 50, 77, 84)}, **{c: 'p' for c in (15, 21)},
          **{c: 'a' for c in (9, 20, 35, 39, 40, 41, 46, 47, 48, 62)}}   # o resto: 's', sem vegetação (zero por regra)
@@ -75,6 +75,11 @@ def referencias():
             t = s['qcn' if r['variante'] == 'retificada' else 'qco', 0, q, GRUPO.get(int(r['classe_c11']), 's')]
             a, c = float(r['area_ha']), float(r['agb_tC'])
             t[0] += a; t[1] += a if int(r['fonte_cod']) else 0; t[2] += c
+    for r in csv.DictReader(open(V1 + '/figuras/referencia_spawn_2010.csv', encoding='utf-8-sig')):   # integ_36
+        for q in ['BR'] + ([f"b{r['cod_bioma']}"] if r['cod_bioma'] != '0' else []):
+            t = s['spa', 2010, q, GRUPO.get(int(r['classe_c11']), 's')]
+            for i, k in enumerate(('area_ha', 'area_valor_ha', 'carbono_tC')):
+                t[i] += float(r[k])
     return [[*k, *map(round, v)] for k, v in sorted(s.items())]
 
 
@@ -132,17 +137,14 @@ def mapas():
             L = [corta(np.where(linha, 14, indice(p, ANT, 64))) for p in ps]
             if not any(((q > 0) & (q < 14)).sum() > 200 for q in L): continue   # a referência não cobre este bioma
             grava(L, f'{SITE}/comparacao/mapas/{c}_{r}.webp'); refs.setdefault(c, []).append(r)
-        if r == 'BR':
-            for c, v in (('qcn', 'retificada'), ('qco', 'original')):
-                p = next(x for x in (f'{SITE}/{g}/r4cn/mapa_4cn_{v}_AGB.png' for g in ('comparacao', 'herbaceas')) if os.path.exists(x))
-                q = indice(p, OFI, 128, linha.shape[::-1]); m = (q > 0); 
-                print(v, 'encaixe com o contorno da v1 (IoU):', round((m & cont).sum() / (m | cont).sum(), 4))
-                grava([corta(np.where(linha, 14, np.where(q == 14, 0, q)))], f'{SITE}/comparacao/mapas/{c}_BR.webp'); refs[c] = ['BR']
+        for c, pasta, a in (('qcn', 'ref_4cn_retificada', 0), ('qco', 'ref_4cn_original', 0), ('spa', 'ref_spawn', 2010)) if r != 'bap' else ():   # integ_35
+            q = indice(f'{MAP}{pasta}/{r}_{a}.png', ANT, 128); assert q.shape == linha.shape, (c, r)
+            grava([corta(np.where(linha, 14, q))], f'{SITE}/comparacao/mapas/{c}_{r}.webp'); refs.setdefault(c, []).append(r)
         print(r, tam[r], {e: round(100 * float(np.mean([(corta(np.where(dentro & (q == 0), 15, q)) == 15).sum() for q in K[e]]) / cont.sum()), 2) for e in K})
     return tam, etapas, refs
 
 
 t = tabelas(); tam, etapas, refs = mapas()
 salva({**t, 'mapas': etapas, 'tam': tam}, SITE + '/integracao/dados.json')
-salva({'linhas': referencias(), 'gedi': gedi(), 'mapas': refs, 'tam': tam}, SITE + '/comparacao/dados.json')
+salva({'linhas': referencias(), 'gedi': gedi(), 'mapas': refs, 'tam': {r: t for r, t in tam.items() if r != 'bap'}}, SITE + '/comparacao/dados.json')
 print({e: len(a) for e, a in t['anos'].items()}, refs)
