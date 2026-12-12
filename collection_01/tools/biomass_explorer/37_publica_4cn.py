@@ -6,6 +6,7 @@ sem herbáceas v5, sem agricultura v2 e sem a página da integração.
 Entradas: 03_saidas/35_explorador/estatisticas_4cn_bandas.csv (12 tabelas GEE: bioma IBGE 2026 × classe Col. 11 2010)
           03_saidas/para_subir/explorador_1012/.../herbaceas/r1012/mapa_4cn_{original,retificada}_AGB.png (36 --mapas)
           03_saidas/para_subir/explorador_4cn/_index_main_atual.html (cópia do main no ar)
+ATENÇÃO (12/12/2026): no site, a seção 4CN e a pasta r4cn passaram de herbaceas/ para comparacao/; ajuste PH antes de rodar de novo.
 Saída:    03_saidas/para_subir/explorador_4cn/docs/explorador-biomassa/herbaceas/{index.html, r4cn/*}
 """
 import datetime as dt, os, shutil

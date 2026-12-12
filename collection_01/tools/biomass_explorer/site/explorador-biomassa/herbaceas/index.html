@@ -263,52 +263,7 @@ section { margin-block: 16px; }
     <li><b>Levar o valor do Cerrado para outros biomas</b> serve para os campos e savanas da Amazônia (campo ÷ Cerrado = 0.96), superestima o Pantanal (~1.5×) e a Caatinga (~9×). O modelo espectral do Cerrado transfere pior que a própria constante.</li>
   </ul>
 </section>
-<!-- r4cn:inicio (gerado por 02_codigo/37_publica_4cn.py) -->
-<section class="prosa" id="rodada-4cn">
-<h2>Referência: mapa de carbono da 4ª Comunicação Nacional (original e retificada)</h2>
-<p>O mapa de biomassa da 4ª Comunicação Nacional do Brasil à UNFCCC entra no explorador como <b>referência de comparação</b>, em duas versões: a <b>original</b> e a <b>retificada</b>. É um mapa de vegetação de referência histórica (sem o uso atual da terra): áreas hoje ocupadas por pastagem ou agricultura aparecem com o carbono da vegetação nativa que havia ali. Por isso, a comparação com os nossos mapas só faz sentido nas classes naturais.</p>
-<p>Valores em <b>t C/ha</b> (toneladas de carbono por hectare), resolução de 30 m. As somas são por bioma (limite IBGE 2026); os grupos de classe vêm da Coleção 11 do MapBiomas em 2010 e servem só para separar os totais.</p>
-<h3>Carbono acima do solo (AGB) por bioma</h3><div class="tabw">
-<table class="tb"><thead><tr><th>Bioma</th><th>Área<br><small>Mha</small></th><th>AGB original<br><small>Gt C · t C/ha</small></th><th>AGB retificada<br><small>Gt C · t C/ha</small></th><th>Retificada − original<br><small>t C/ha</small></th></tr></thead><tbody>
-<tr><td>Amazônia</td><td>421,5</td><td>41,088 · 97,47</td><td>41,107 · 97,52</td><td>+0,04</td></tr>
-<tr><td>Caatinga</td><td>86,3</td><td>1,658 · 19,22</td><td>1,538 · 17,83</td><td>-1,39</td></tr>
-<tr><td>Cerrado</td><td>200,4</td><td>4,154 · 20,72</td><td>5,240 · 26,14</td><td>+5,42</td></tr>
-<tr><td>Mata Atlântica</td><td>108,7</td><td>9,191 · 84,56</td><td>9,065 · 83,40</td><td>-1,16</td></tr>
-<tr><td>Pampa</td><td>19,4</td><td>0,367 · 18,93</td><td>0,374 · 19,29</td><td>+0,36</td></tr>
-<tr><td>Pantanal</td><td>15,1</td><td>0,404 · 26,74</td><td>0,428 · 28,33</td><td>+1,58</td></tr>
-<tr class=tot><td>Brasil</td><td>851,4</td><td>56,862 · 66,78</td><td>57,752 · 67,83</td><td>+1,04</td></tr>
-</tbody></table>
-</div>
-<h3>Média por hectare em cada compartimento</h3><p>t C/ha; em cada célula, original · retificada.</p><div class="tabw">
-<table class="tb"><thead><tr><th>Bioma</th><th>AGB (acima do solo)<br><small>orig. · retif.</small></th><th>BGB (raízes)<br><small>orig. · retif.</small></th><th>CDW (madeira morta)<br><small>orig. · retif.</small></th><th>serapilheira<br><small>orig. · retif.</small></th><th>TOTAL<br><small>orig. · retif.</small></th></tr></thead><tbody>
-<tr><td>Amazônia</td><td>97,5 · 97,5</td><td>26,2 · 25,4</td><td>8,7 · 8,7</td><td>4,8 · 4,8</td><td>137,2 · 136,4</td></tr>
-<tr><td>Caatinga</td><td>19,2 · 17,8</td><td>8,9 · 8,9</td><td>2,6 · 2,3</td><td>2,4 · 2,3</td><td>33,1 · 31,2</td></tr>
-<tr><td>Cerrado</td><td>20,7 · 26,1</td><td>20,7 · 19,5</td><td>2,2 · 2,6</td><td>3,4 · 3,6</td><td>46,4 · 51,4</td></tr>
-<tr><td>Mata Atlântica</td><td>84,6 · 83,4</td><td>20,7 · 20,7</td><td>3,1 · 3,1</td><td>4,0 · 4,0</td><td>112,4 · 111,1</td></tr>
-<tr><td>Pampa</td><td>18,9 · 19,3</td><td>7,5 · 7,5</td><td>2,0 · 1,8</td><td>3,1 · 3,1</td><td>31,5 · 31,8</td></tr>
-<tr><td>Pantanal</td><td>26,7 · 28,3</td><td>15,9 · 16,6</td><td>2,6 · 2,6</td><td>3,1 · 3,4</td><td>50,3 · 52,0</td></tr>
-<tr class=tot><td>Brasil</td><td>66,8 · 67,8</td><td>21,8 · 21,1</td><td>5,6 · 5,6</td><td>4,1 · 4,1</td><td>98,2 · 98,6</td></tr>
-</tbody></table>
-</div>
-<h3>AGB por grupo de classe (Coleção 11, 2010)</h3><p>t C/ha; em cada célula, original · retificada. Pastagem e agricultura mostram o carbono da vegetação de referência, não o do uso atual.</p><div class="tabw">
-<table class="tb"><thead><tr><th>Bioma</th><th>floresta<br><small>orig. · retif.</small></th><th>herbácea<br><small>orig. · retif.</small></th><th>pastagem<br><small>orig. · retif.</small></th><th>agricultura<br><small>orig. · retif.</small></th><th>sem vegetação<br><small>orig. · retif.</small></th></tr></thead><tbody>
-<tr><td>Amazônia</td><td>102,8 · 103,1</td><td>20,5 · 15,6</td><td>101,9 · 101,6</td><td>65,8 · 65,2</td><td>41,2 · 40,2</td></tr>
-<tr><td>Caatinga</td><td>19,3 · 17,7</td><td>8,1 · 8,6</td><td>19,2 · 18,1</td><td>18,5 · 17,5</td><td>23,6 · 23,5</td></tr>
-<tr><td>Cerrado</td><td>21,0 · 29,3</td><td>12,5 · 11,2</td><td>22,5 · 26,0</td><td>19,7 · 22,5</td><td>24,6 · 26,9</td></tr>
-<tr><td>Mata Atlântica</td><td>90,6 · 90,3</td><td>46,7 · 39,5</td><td>86,2 · 84,4</td><td>82,9 · 83,0</td><td>75,3 · 74,8</td></tr>
-<tr><td>Pampa</td><td>38,6 · 52,9</td><td>15,8 · 13,6</td><td>25,1 · 19,7</td><td>17,2 · 16,8</td><td>10,9 · 10,7</td></tr>
-<tr><td>Pantanal</td><td>34,3 · 42,5</td><td>20,4 · 15,8</td><td>23,2 · 29,9</td><td>51,1 · 41,7</td><td>30,3 · 28,1</td></tr>
-</tbody></table>
-</div>
-<div class="figs">
-<figure><img src="r4cn/mapa_4cn_original_AGB.png" alt="Mapa da 4CN original, banda AGB" loading="lazy"><figcaption>4CN original · AGB · limite dos biomas IBGE 2026</figcaption><div class="leg"><span><i style="background:#D9D9D4"></i>0</span><span><i style="background:#FFF5B8"></i>≤0,25</span><span><i style="background:#F3DF7E"></i>≤0,5</span><span><i style="background:#D6D27A"></i>≤0,75</span><span><i style="background:#B2C47F"></i>≤1</span><span><i style="background:#98B98D"></i>≤2</span><span><i style="background:#7FA99B"></i>≤5</span><span><i style="background:#5F9590"></i>≤10</span><span><i style="background:#40807F"></i>≤25</span><span><i style="background:#2C6A70"></i>≤50</span><span><i style="background:#2C5A63"></i>≤100</span><span><i style="background:#2F444A"></i>≤150</span><span><i style="background:#3B332E"></i>>150</span> t C/ha</div></figure>
-<figure><img src="r4cn/mapa_4cn_retificada_AGB.png" alt="Mapa da 4CN retificada, banda AGB" loading="lazy"><figcaption>4CN retificada · AGB · limite dos biomas IBGE 2026</figcaption><div class="leg"><span><i style="background:#D9D9D4"></i>0</span><span><i style="background:#FFF5B8"></i>≤0,25</span><span><i style="background:#F3DF7E"></i>≤0,5</span><span><i style="background:#D6D27A"></i>≤0,75</span><span><i style="background:#B2C47F"></i>≤1</span><span><i style="background:#98B98D"></i>≤2</span><span><i style="background:#7FA99B"></i>≤5</span><span><i style="background:#5F9590"></i>≤10</span><span><i style="background:#40807F"></i>≤25</span><span><i style="background:#2C6A70"></i>≤50</span><span><i style="background:#2C5A63"></i>≤100</span><span><i style="background:#2F444A"></i>≤150</span><span><i style="background:#3B332E"></i>>150</span> t C/ha</div></figure>
-</div>
-<figure><img src="r4cn/barras_4cn_bioma.png" alt="AGB por bioma, original e retificada" loading="lazy" style="width:100%"></figure>
-<p><small>Estatísticas agregadas por bioma × classe em 30 m no Google Earth Engine. Tabela: <a href="r4cn/estatisticas_4cn.csv">estatisticas_4cn.csv</a> (somas em ha e t C). Atualizado em 11/12/2026.</small></p>
-</section>
-<style>#rodada-4cn .tb{border-collapse:collapse;font-size:.9em;margin:.4em 0 1.2em}#rodada-4cn .tb th,#rodada-4cn .tb td{border-bottom:1px solid var(--grid);padding:.25em .55em;text-align:right}#rodada-4cn .tb th:first-child,#rodada-4cn .tb td:first-child{text-align:left}#rodada-4cn .tb tr.tot td{font-weight:600}#rodada-4cn .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1em}#rodada-4cn .figs img{width:100%}#rodada-4cn .leg{display:flex;flex-wrap:wrap;gap:.35em;font-size:.78em;margin:.3em 0}#rodada-4cn .leg i{display:inline-block;width:14px;height:10px;margin-right:3px}#rodada-4cn .tabw{overflow-x:auto}</style>
-<!-- r4cn:fim -->
+<section class="prosa" id="rodada-4cn"><p>A comparação com o mapa da 4ª Comunicação Nacional (original e retificada) está na página <a href="../comparacao/#qcn">Comparação com referências</a>.</p></section>
 <div class="kpis" id="kpis"></div>
 <section class="prosa" id="decisao-0212">
 <h2>Decisão de 02/12: candidatos por bioma</h2>
