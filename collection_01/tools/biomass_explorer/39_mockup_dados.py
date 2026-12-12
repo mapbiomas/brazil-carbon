@@ -2,6 +2,7 @@
 Uso: python 39_mockup_dados.py base|ft01|ft02|ft03 <pasta painel> <pasta integracao_v1> [--conferir] [--so=uf-ES,uf-PE]
 Os mapas do painel que não têm par na etapa são apagados. painel/cob: grupo de cobertura de cada pixel (integ_35), com que a página monta
 o mapa de cada guia; painel/mapas/<grupo>_<recorte>: o mesmo, já pronto, para as páginas Herbáceas, Pastagem e Agricultura.
+dados_terr.csv: territórios especiais (integ_37), uma linha por território; um pixel entra em todos os territórios em que está.
 Só grava com os 13 anos da MESMA etapa. --conferir: só lê o que existe e mostra os totais."""
 import sys,os,pandas as pd
 R=sys.argv[3]; F=R+'/figuras/estatisticas_explorador_fontes/'
@@ -17,6 +18,11 @@ t=d.groupby(K,as_index=False)[V].sum(); b=d[d.bap==1].copy(); b['zona']=b.bioma.
 print((t.groupby('ano')[V].sum()/[1e6,1e6,1e9]).round(3)); print('BAP',(b.groupby('ano')[V].sum()/[1e6,1e6,1e9]).round(4).to_string()); print((t[t.ano==2025].groupby('bioma').carbono_tC.sum()/1e9).round(4).to_string()); print('classes',sorted(t.classe_c11.unique()),'bap',sorted(d.bap.unique()),'ufs',t.uf.nunique())
 if '--conferir' not in sys.argv:
     t.round(1).to_csv(out+'/dados.csv',index=False); b.round(1).to_csv(out+'/dados_bap.csv',index=False); print('GRAVADO',len(t),len(b))
+    BIT={'aml':1,'mat':2,'ama':4,'lma':8,'sem':16}; M=[]
+    for a in A:
+        x=pd.read_csv(f'{R}/figuras/estatisticas_municipios_territorios/mun_terr_{et}_{a}.csv'); assert set(x.ano)=={a} and set(x.etapa)=={et}; x['bioma']=x.bioma.replace('fora','Fora dos biomas')
+        M+=[x[x.terr&v>0].rename(columns={'area_valor_ha':'area_com_valor_ha'}).assign(territorio=k).groupby(['ano','territorio','bioma','uf','classe_c11'],as_index=False)[V].sum() for k,v in BIT.items()]
+    pd.concat(M).round(1).to_csv(out+'/dados_terr.csv',index=False); print('territórios',sum(map(len,M)))
 
     # mapas: miniaturas da mesma etapa, na paleta oficial, sem as ilhas oceânicas; branco = sem valor
     import json,re,numpy as np
@@ -30,7 +36,7 @@ if '--conferir' not in sys.argv:
     if so: tam={r:list(Image.open(f'{out}/mapas/{r}.webp').size) for r in sorted({x.rsplit('_',1)[0] for x in os.listdir(P)}-set(so))}; tam={r:[w,h_//13] for r,(w,h_) in tam.items()}
     for rec in sorted({x.rsplit('_',1)[0] for x in os.listdir(P)}&set(so or [x.rsplit('_',1)[0] for x in os.listdir(P)])):
         Q=[np.array(Image.open(f'{P}{rec}_{a}.png').convert('RGBA')) for a in A]; m=np.any([q[...,3]>127 for q in Q],0)
-        c,n=ndimage.label(m,np.ones((3,3))); z=ndimage.sum(m,c,range(1,n+1)); m=np.isin(c,[i+1 for i in range(n) if z[i]>.01*z.max()]); ys,xs=np.where(m); s=slice(ys.min(),ys.max()+1),slice(xs.min(),xs.max()+1); fr=[]
+        c,n=ndimage.label(m,np.ones((3,3))); z=ndimage.sum(m,c,range(1,n+1)); m=np.isin(c,[i+1 for i in range(n) if z[i]>(.0002 if rec[:3]=='lma' else .01)*z.max()]); ys,xs=np.where(m); s=slice(ys.min(),ys.max()+1),slice(xs.min(),xs.max()+1); fr=[]
         for q in Q:
             k=np.abs(q[...,None,:3].astype(int)-O).max(-1); ok=k.min(-1)<=6; q=q.copy(); q[...,:3]=np.where(ok[...,None],N[k.argmin(-1)],q[...,:3]); v=m&(q[...,3]>127); q[...,3]=np.where(v,255,0); q[~v]=0; fr.append(q[s])
         tam[rec]=[fr[0].shape[1],fr[0].shape[0]]; Image.fromarray(np.concatenate(fr)).save(f'{out}/mapas/{rec}.webp',lossless=True,quality=80,method=4)
@@ -38,7 +44,7 @@ if '--conferir' not in sys.argv:
         for a,q in zip(A,Q):
             x=np.array(Image.open(f'{C}{rec}_{a}.png').convert('RGBA')).astype(int); x[x[...,3]<128]=255; x=x[...,:3]; assert x.shape[:2]==q.shape[:2],(rec,a,x.shape,q.shape); dd=np.abs(x[...,None,:]-COB).max(-1); assert dd.min(-1).max()<=3,(rec,a); co.append(dd.argmin(-1)[s].astype('uint8'))
         k=np.concatenate(co); Image.fromarray(np.dstack([k*60]*3)).save(f'{out}/cob/{rec}.webp',lossless=True,quality=80,method=4)
-        if len(rec)<4:
+        if len(rec)==2 or rec=='bap':
             f_=np.concatenate(fr); lin=np.abs(f_[...,None,:3].astype(int)-N).max(-1).min(-1)>0
             for g,j in GU.items():
                 z=f_.copy(); z[lin,:3]=(42,33,25); z[(k!=j)&~lin]=0; z[f_[...,3]==0]=0; Image.fromarray(z).save(f'{out}/mapas/{g}_{rec}.webp',lossless=True,quality=80,method=4,exact=True)

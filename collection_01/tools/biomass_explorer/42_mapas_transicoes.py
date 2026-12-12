@@ -16,7 +16,7 @@ for f in sorted(os.listdir(P + 'transicoes_grupos')):
     b = np.array(Image.open(f'{P}integrado_beta_v1_0_ft03/{r}_2025.png').convert('RGBA')); assert g.shape[:2] == b.shape[:2], r
     d = np.abs(g[..., None, :] - COD).max(-1); assert d.min(-1).max() <= 3, r; k = d.argmin(-1)
     lin = np.abs(b[..., None, :3].astype(int) - CARB).max(-1).min(-1) > 6; m = b[..., 3] > 127
-    c, n = ndimage.label(m, np.ones((3, 3))); z = ndimage.sum(m, c, range(1, n + 1)); m = np.isin(c, [i + 1 for i in range(n) if z[i] > .01 * z.max()])
+    c, n = ndimage.label(m, np.ones((3, 3))); z = ndimage.sum(m, c, range(1, n + 1)); m = np.isin(c, [i + 1 for i in range(n) if z[i] > (.0002 if r[:3] == 'lma' else .01) * z.max()])
     x = np.where(lin[..., None], (42, 33, 25), COR[k]).astype('uint8'); ys, xs = np.where(m); s = slice(ys.min(), ys.max() + 1), slice(xs.min(), xs.max() + 1)
     Image.fromarray(np.dstack([x, np.where(m, 255, 0).astype('uint8')])[s]).save(f'{out}/grupos_{r}.webp', lossless=True, quality=80, method=4)
     print(r, {int(i): int(v) for i, v in zip(*np.unique(k[m & ~lin], return_counts=True))})

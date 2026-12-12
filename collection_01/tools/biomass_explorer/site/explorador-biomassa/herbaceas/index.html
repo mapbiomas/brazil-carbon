@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../v1.css?v=2"></head><body><div id="mb-topo"></div><script src="../topo.js?v=10" data-pagina="herbaceas"></script>
 <div id="pn" data-mbi-nao>
 <header><h1>Campos e outras herbáceas nativas: do campo ao mapa</h1><p class="mut" id="dest">Carregando os dados…</p></header>
-<div class="filt"><form onsubmit="return false"><label>Bioma ou bacia<select id="rec"></select></label><label>Ano<select id="ano"></select></label></form></div>
+<div class="filt"><form onsubmit="return false"><label>Bioma, território ou estado<select id="rec"></select></label><label>Ano<select id="ano"></select></label></form></div>
 <main><div class="kpi" id="kpi"></div><div class="g">
 <section class="card w"><h2>De onde partimos e aonde chegamos</h2></section>
 <div class="et w">
@@ -34,7 +34,7 @@
 <li><b>Assets:</b> <code>HERBACEAS/BRASIL_v5/jong_cd_brasil</code> e <code>jong_bage_brasil</code>, em <code>projects/mapbiomas-brazil/assets/CARBON/MAPPING/</code>.</li></ul></section>
 <section class="card w"><div class="h"><div><h2>Dados para os seus próprios gráficos</h2><p class="mut">Uma linha por ano, recorte e método. Área em hectares, carbono em toneladas. CSV para o Excel em português.</p></div><div class="b"><button class="dl" data-d="tcsv">CSV completo</button></div></div></section>
 </div></main><div id="msg" role="status"></div><div id="tip"></div></div>
-<script src="../v1.js?v=2"></script><script>
+<script src="../v1.js?v=3"></script><script>
 "use strict";
 const MT={20:['Jong (Carbon Data)','Amazônia, Cerrado e Caatinga','#2B8A3E'],21:['Jong (Bagé)','Mata Atlântica e Pampa','#E8590C'],10:['Equipe do Pantanal','Bacia do Alto Paraguai','#1C7ED6']};
 const KL={12:'Formação campestre',11:'Campo alagado e área pantanosa',77:'Formação herbáceo-arbustiva',29:'Afloramento rochoso',50:'Restinga herbácea ou arbustiva',7:'Savana alagada',84:'Marisma'};
@@ -45,7 +45,7 @@ const MED={c:['Carbono total',mC],d:['Carbono por hectare',v=>n(v,2)+' t C/ha'],
 let D,V,K,E,toca=0,vez=0;const S=()=>({r:$('rec').value,y:+$('ano').value,m:$('med').value});
 const sm=L=>L.reduce((o,l)=>(o.a+=l[5],o.v+=l[6],o.c+=l[7],o),{a:0,v:0,c:0}),lin=(y,r,q=()=>1)=>sm(D.filter(l=>l[1]==y&&l[2]==r&&q(l)));
 const val=(o,m)=>m=='c'?o.c:m=='a'?o.a:o.v?o.c/o.v:0,serie=(r,m)=>ANOS.map(y=>val(lin(y,r),m));
-const tm=async r=>{const i=await tira(`../painel/mapas/herbaceas_${r}.webp`);return[i.width,i.height/13]},mq=(y,r,t)=>quadro(`../painel/mapas/herbaceas_${r}.webp`,y-2013,t);
+const pronto=r=>r=='BR'||r=='bap'||BIOS.includes(r),arqM=r=>`../painel/mapas/${pronto(r)?'herbaceas_':''}${r}.webp`,tm=async r=>{const i=await tira(arqM(r));return[i.width,i.height/13]},mq=(y,r,t)=>pronto(r)?quadro(arqM(r),y-2013,t):quadroGrupo(r,y-2013,2);
 async function mapa(){const{r,y}=S(),v=++vez;$('tm').textContent=`Mapa, ${REC[r]}, ${y}`;$('oa').textContent=$('sl').value=y;try{const t=await tm(r),q=await mq(y,r,t);if(v==vez){poe($('cm'),pinta(q,t,normal(q)));$('cm').setAttribute('aria-label',`Carbono das herbáceas, ${REC[r]}, ${y}`)}}catch(e){console.error(e)}}
 const divi=(m,V)=>{const x=Math.max(...V);return m=='d'?[1,'t C/ha']:m=='a'?(x>=1e6?[1e6,'Mha']:[1e3,'mil ha']):x>=1e8?[1e9,'Gt C']:x>=1e6?[1e6,'milhões de t C']:[1,'t C']};
 function dSerie(x,W,H,T){const{r,m}=S(),v=serie(r,m),[d,u]=divi(m,v);return linhas(x,W,H,T,[{n:MED[m][0],c:T.f=='#fff'?'#2c6a70':'#7fb5ad',v:v.map(q=>q/d)}],q=>MED[m][1](q*d),u)}
@@ -55,8 +55,8 @@ const LN=()=>ORD.map(b=>[rotu(b),[V[b].obs,V[b].bage.prev,V[b].cd.prev]]),LE=()=
 const f2=v=>n(v,2),fx=v=>n(v,1)+'×',leg=(C,N)=>N.map((t,i)=>`<span><i style="background:${esc(C[i])}"></i>${t}</span>`).join('');
 function graficos(){const T=TEMA(escuro());tela($('cs'),300,(x,W)=>dSerie(x,W,300,T));$('ln').innerHTML=leg(CN,NN);$('le').innerHTML=leg(CE,NE);let c=$('cn');tela(c,altG(LN(),3,c.clientWidth),(x,W)=>grupo(x,W,T,LN(),CN.map(esc),NN,f2));c=$('ce');tela(c,altG(LE(),3,c.clientWidth),(x,W)=>grupo(x,W,T,LE(),CE,NE,fx))}
 const metodos=(y,r)=>[20,21,10].map(k=>[k,lin(y,r,l=>l[4]%100==k)]).filter(([,o])=>o.a>1e3);
-const classes=(y,r)=>{const b=r=='bap'?K.b:K.t,m={};for(const l of b)if(l.ano==y&&(r=='BR'||r=='bap'||l.bioma==REC[r])){const o=m[l.classe_c11]??={a:0,v:0,c:0};o.a+=+l.area_ha;o.v+=+l.area_com_valor_ha;o.c+=+l.carbono_tC}return Object.entries(m).filter(([,o])=>o.a>=1e3).sort((a,b)=>b[1].a-a[1].a)};
-function tudo(){const{r,y,m}=S(),o=lin(y,r),q=(a,b,c)=>`<div class="card"><span class="mut">${a}</span><strong>${b}</strong><span class="mut">${c}</span></div>`,o0=lin(2013,r);
+const classes=(y,r)=>{const b=r=='bap'?K.b:TER[r]?K.x:K.t,m={};for(const l of b)if(l.ano==y&&(r=='BR'||r=='bap'||(TER[r]?l.territorio==r:r[2]=='-'?l.uf==r.slice(3):l.bioma==REC[r]))){const o=m[l.classe_c11]??={a:0,v:0,c:0};o.a+=+l.area_ha;o.v+=+l.area_com_valor_ha;o.c+=+l.carbono_tC}return Object.entries(m).filter(([,o])=>o.a>=1e3).sort((a,b)=>b[1].a-a[1].a)};
+function tudo(){const{r,y,m}=S(),o=lin(y,r),q=(a,b,c)=>`<div class="card"><span class="mut">${a}</span><strong>${b}</strong><span class="mut">${c}</span></div>`,o0=lin(2013,r);nota(r);
  $('dest').textContent=`${REC[r]}, ${y}: ${mC(o.c)} em ${mA(o.a)}, média de ${n(val(o,'d'),1)} t C/ha.`;
  $('kpi').innerHTML=q('Carbono acima do solo',mC(o.c),y)+q('Média',n(val(o,'d'),2)+' t C/ha','na área com valor no mapa')+q('Área',mA(o.a),n(100*o.a/o0.a-100,1).replace('-','−')+'% desde 2013')+q('Parte da área',pct(100*o.a/TOT[r][y][0]),pct(100*o.c/TOT[r][y][1])+' do carbono de todas as coberturas');
  $('ts').textContent=MED[m][0]+', 2013 a 2025';$('ss').textContent=REC[r];$('tt').textContent=`Método por região, ${REC[r]}, ${y}`;
@@ -84,8 +84,8 @@ epng:()=>barra(LE(),CE,NE,fx,'Herbáceas: erro em regiões que a equação não 
 vcsv(){salva('carbono_herbaceas_validacao.csv',csv(['bioma','medicoes','grupos','media_campo_tC_ha','mapa','media_prevista_tC_ha','fator_tipico','razao_contra_mediana','erro_medio_tC_ha','erro_nivel_tC_ha','erro_lugar_tC_ha'],['Brasil',...ORD].flatMap(b=>['reg','bage','cd','bap'].filter(k=>V[b][k]).map(k=>{const q=V[b][k];return[rotu(b),V[b].n,V[b].g,V[b].obs,{reg:'Mediana do bioma',bage:'Jong (Bagé)',cd:'Jong (Carbon Data)',bap:'Equipe do Pantanal'}[k],q.prev,q.fator,q.razao,q.mad,q.nivel,q.lugar]}))))},
 tcsv(){salva('carbono_herbaceas_completo.csv',csv(['etapa','ano','recorte','mapa','area_ha','area_com_valor_ha','carbono_tC'],D.map(l=>[l[0],l[1],REC[l[2]],MT[l[4]%100]?MT[l[4]%100][0]:'Sem valor',l[5],l[6],l[7]])))}};
 const lecsv=t=>{const[c,...L]=t.replace(/^\ufeff/,'').trim().split(/\r?\n/).map(l=>l.split(','));return L.map(l=>Object.fromEntries(c.map((k,i)=>[k,l[i]]))).filter(l=>KL[l.classe_c11])};
-(async()=>{try{const g=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r},[I,v,a,b]=await Promise.all([g('../integracao/dados.json').then(r=>r.json()),g('validacao.json').then(r=>r.json()),g('../painel/dados.csv').then(r=>r.text()),g('../painel/dados_bap.csv').then(r=>r.text())]);
-V=v;K={t:lecsv(a),b:lecsv(b)};E=['ft03','ft02','ft01'].find(e=>(I.anos[e]||[]).length==13)||'base';D=I.linhas.filter(l=>l[0]==E&&l[3]=='h');for(const l of I.linhas)if(l[0]==E){const q=(TOT[l[2]]??={})[l[1]]??=[0,0];q[0]+=l[5];q[1]+=l[7]}
-$('rec').innerHTML=Object.entries(REC).map(([k,v])=>op(k,v)).join('');$('ano').innerHTML=[...ANOS].reverse().map(a=>op(a,a)).join('');$('leg').innerHTML=legHtml();ocupado(A);['rec','ano','med'].forEach(i=>$(i).onchange=()=>{para();tudo()});$('sl').oninput=e=>{para();$('ano').value=e.target.value;tudo()};
+(async()=>{try{const g=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r},[I,v,a,b,x]=await Promise.all([g('../integracao/dados.json').then(r=>r.json()),g('validacao.json').then(r=>r.json()),g('../painel/dados.csv').then(r=>r.text()),g('../painel/dados_bap.csv').then(r=>r.text()),g('../painel/dados_terr.csv').then(r=>r.text())]);
+V=v;K={t:lecsv(a),b:lecsv(b),x:lecsv(x)};E=['ft03','ft02','ft01'].find(e=>(I.anos[e]||[]).length==13)||'base';D=I.linhas.filter(l=>l[0]==E&&l[3]=='h');for(const l of I.linhas)if(l[0]==E){const q=(TOT[l[2]]??={})[l[1]]??=[0,0];q[0]+=l[5];q[1]+=l[7]}
+$('rec').innerHTML=opRec();$('ano').innerHTML=[...ANOS].reverse().map(a=>op(a,a)).join('');$('leg').innerHTML=legHtml();ocupado(A);['rec','ano','med'].forEach(i=>$(i).onchange=()=>{para();tudo()});$('sl').oninput=e=>{para();$('ano').value=e.target.value;tudo()};
 $('play').onclick=()=>{if(toca)return para();$('play').textContent='Parar';toca=setInterval(()=>{const y=S().y;$('ano').value=y==2025?2013:y+1;tudo()},1100)};['cs','cn','ce'].forEach(i=>dica($(i)));fixos();await document.fonts?.ready;tudo();aoMudar(graficos)}catch(e){console.error(e);$('dest').textContent='Não consegui carregar os dados. Recarregue a página.'}})();
 </script></body></html>
