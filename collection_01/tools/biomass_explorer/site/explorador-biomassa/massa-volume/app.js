@@ -24,7 +24,7 @@ savana:{s:0xb3a05e,i:[['tortuosa',200],['ipe',10],['arbusto',200,{copa:[0x7a9440
 caatinga:{s:0xbfae8e,i:[['caatinga',380],['tortuosa',40,{copa:[0x8f9a6a,0x9aa070]}],['mandacaru',30],['rocha',30],['capim',200,{cor:0xbfae86,cor2:0xa99a76}]],ref:14},
 soja:{s:0x8a5a38,soja:1,i:[],ref:4.7},
 pantanal:{s:0x7f9a4a,i:[['capim',700,{cor:0x88a84a,cor2:0x6f9a3e}],['buriti',7],['murundu',9]],ref:.8},
-pastagem:{s:0x93a24e,i:[['capim',700,VERDE],['tortuosa',3,{esc:1.4}],['cupinzeiro',8],['nelore',2.5]],ref:2.4,fixo:1},
+pastagem:{s:0x93a24e,i:[['capim',700,VERDE],['tortuosa',3,{esc:1.4}],['cupinzeiro',8],['nelore',2.5]],ref:1.7,fixo:1},
 umido:{s:0x6f8a46,i:[['capim',700,{cor:0x7fa24a,cor2:0x6a8f3e}],['murundu',20],['sempreviva',120]],ref:1.5},
 campo:{s:0xb8a462,i:[['capim',800,PALHA],['arbusto',30,{copa:[0x7a9440,0x6f8a3a]}]],ref:.8},
 pampa:{s:0x6f8f45,i:[['capim',800,{cor:0x7aa64e,cor2:0x5e8a3e,esc:.8}],['rocha',5],['ema',1.5]],ref:.5},
