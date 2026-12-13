@@ -2,7 +2,7 @@
    Gerado por scripts/montar_v2.py a partir de app2/topo_modelo.js; a logo vem da skill mapbiomas-logos
    (mapbiomas_logo.py --tema carbono --layout horizontal --css-vars mb). Não edite topo.js à mão.
    EDIÇÃO MANUAL (11/12/2026): carrega i18n-dict.js e i18n.js (tradução PT · ES · EN) logo depois do topo,
-   antes dos scripts da página; 12/12/2026: páginas Integração e Transições no menu; o painel da v1 é a página principal. Ao regenerar pelo montar_v2.py, refazer este trecho (procure "i18n").
+   antes dos scripts da página; 12/12/2026: páginas Integração e Transições no menu; página Destaques da série no menu; o painel da v1 é a página principal. Ao regenerar pelo montar_v2.py, refazer este trecho (procure "i18n").
 
    Uso em qualquer página da pasta explorador-biomassa (logo no começo do <body>):
      <div id="mb-topo"></div>
@@ -17,6 +17,7 @@
   var PAGINAS = [
     ["explorador", "Explorador", "", "Integração v1: filtrar, ver e baixar mapas, gráficos e tabelas"],
     ["destaques", "Destaques", "destaques/", "As principais leituras do mapa, por ano e na série, prontas para baixar"],
+    ["destaques-serie", "Destaques da série", "destaques-serie/", "Tendências e variação do carbono de 2013 a 2025: Brasil, biomas e coberturas"],
     ["municipios", "Municípios", "municipios/", "Cada município com uma cor só: carbono total e carbono por hectare"],
     ["integracao", "Integração", "integracao/", "Como a integração v1 foi feita e o que cada filtro mudou"],
     ["transicoes", "Transições", "transicoes/", "Onde a cobertura mudou, queimou ou teve corte, e o que o mapa mostra do carbono"],
@@ -32,7 +33,7 @@
   var V1 = "integração v1 completa, com os três filtros";
   var DADOS = {
     "explorador": ["12/12/2026", V1], "integracao": ["12/12/2026", V1], "comparacao": ["12/12/2026", V1],
-    "transicoes": ["12/12/2026", V1], "destaques": ["12/12/2026", V1], "municipios": ["12/12/2026", V1],
+    "transicoes": ["12/12/2026", V1], "destaques": ["12/12/2026", V1], "destaques-serie": ["12/12/2026", V1], "municipios": ["12/12/2026", V1],
     "herbaceas": ["12/12/2026", "herbáceas v5; " + V1], "pastagem-lapig": ["12/12/2026", "LAPIG uGPP v1; " + V1],
     "agricultura": ["12/12/2026", "Embrapa v2; " + V1], "florestas": ["11/12/2026", "mapas dos GTs e integração v1, contra GEDI e IFN"],
     "legenda": ["12/12/2026", "paleta usada em todos os mapas do site"]
