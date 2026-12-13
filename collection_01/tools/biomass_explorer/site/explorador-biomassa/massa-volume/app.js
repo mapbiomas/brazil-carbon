@@ -8,7 +8,9 @@ const D=await fetch("dados.json").then(r=>{if(!r.ok)throw new Error("HTTP "+r.st
 const IDS=Object.keys(D),ANOSF=[2007,2008,2010,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],SERIE=ANOSF.slice(3),PASSO=0.00026949458523585647;
 // mapas de carbono: anos disponíveis e tamanho do pixel original
 const F={integrado:{n:'Integrado',r:'MapBiomas, 30 m',a:SERIE},qcn:{n:'QCN',r:'30 m',a:[0]},esa:{n:'ESA CCI v6',r:'pixel de 100 m',a:[2007,2010,2015,2016,2017,2018,2019,2020,2021,2022]},avi:{n:'Avitabile',r:'pixel de 1 km',a:[2008]},spawn:{n:'Spawn',r:'pixel de 300 m',a:[2010]},ometto:{n:'Ometto',r:'pixel de 250 m',a:[2016]},zim:{n:'Zimbres',r:'pixel de 30 m',a:[2018]}};
-const EPOCAS=[0,...ANOSF],nomeE=e=>e?String(e):'Antes das grandes conversões';
+const EPOCAS=[0,...ANOSF],nomeE=e=>e?String(e):TR('Antes das grandes conversões');
+// nomes no idioma da tela; frases com valor no meio usam L3(pt, en, es), de ../i18n.js
+for(const k in F)for(const i of'nr')F[k][i]=TR(F[k][i]);
 const NOTA={pam:'Este pixel já era campo em 1985, mas a QCN marca ali um valor de floresta. Pode ser diferença de mapa, não vegetação perdida.',pan:'O Pantanal enche e seca: em vários anos este pixel era água, com carbono zero no Integrado.',df:'Em 2018 e 2019 a classe deste pixel virou campo alagado e o valor caiu. Depois voltou: parece troca de classe, não perda.',am:'Aqui a floresta ficou de pé nos mapas de cobertura. A diferença pode vir dos métodos.',pa:'Este pixel ainda era floresta em 2013. Em “mudar”, use “Passar os anos”.'};
 const CLS={3:'floresta',4:'savana',5:'mangue',6:'floresta alagável',9:'silvicultura',11:'campo alagado',12:'campo',15:'pastagem',18:'agricultura',19:'lavoura',20:'cana',21:'mosaico de usos',24:'área urbana',25:'área não vegetada',29:'afloramento',33:'água',39:'soja',40:'arroz',41:'lavoura temporária',46:'café',48:'lavoura perene',62:'algodão',30:'mineração',75:'usina fotovoltaica'};
 const PALHA={cor:0xc9b26a,cor2:0xb89d55},VERDE={cor:0x8fae4a,cor2:0x7a9a3e};
@@ -147,29 +149,30 @@ function varrer(){if(calmo||S.modo==='dois')return;const id=++sweep,t0=performan
 function dica(t){clearTimeout(tD);$('dica').textContent=t;$('dica').hidden=!t;if(t)tD=setTimeout(()=>$('dica').hidden=true,6000)}
 const el=(t,txt,o={})=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;Object.assign(e,o);return e};
 const liga=(b,v)=>$(b).setAttribute('aria-pressed',String(v));
-function chips(){['A','B'].forEach((x,k)=>{const l=S.L[k],b=$('ch'+x);b.replaceChildren(el('b',nomeE(l.e)),el('span',F[l.f].n+' · mudar'));b.setAttribute('aria-label',`Lado ${k?'direito':'esquerdo'}: ${nomeE(l.e)}, ${F[l.f].n}. Mudar`)});
+function chips(){['A','B'].forEach((x,k)=>{const l=S.L[k],b=$('ch'+x);b.replaceChildren(el('b',nomeE(l.e)),el('span',F[l.f].n+L3(' · mudar',' · change',' · cambiar')));b.setAttribute('aria-label',L3(`Lado ${k?'direito':'esquerdo'}: ${nomeE(l.e)}, ${F[l.f].n}. Mudar`,`${k?'Right':'Left'} side: ${nomeE(l.e)}, ${F[l.f].n}. Change`,`Lado ${k?'derecho':'izquierdo'}: ${nomeE(l.e)}, ${F[l.f].n}. Cambiar`))});
   $('lugar').innerHTML='<svg width="18" height="22" viewBox="0 0 18 22" fill="#ffd034" aria-hidden="true"><path fill-rule="evenodd" d="M9 0a9 9 0 0 0-9 9c0 6 9 13 9 13s9-7 9-13a9 9 0 0 0-9-9Zm0 12.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7Z"/></svg>';$('lugar').append(D[S.p].nome)}
 const OPS=[['Muito menos','menos de um quarto'],['Menos','de um quarto a 80%'],['Parecido','de 80% a 125%'],['Mais','acima de 125%']];
 const faixa=(a,b)=>{const q=b/a;return q<.25?0:q<.8?1:q<=1.25?2:3};
+const pesa=(b,l,v)=>L3(`${b} de biomassa seca: cubo de ${l} m de lado, peso de ${v} vacas Nelore`,`${b} of dry biomass: a cube with ${l} m sides, the weight of ${v} Nelore cows`,`${b} de biomasa seca: cubo de ${l} m de lado, el peso de ${v} vacas Nelore`);
 function painel(){const B=$('base'),[a,b]=S.L.map(l=>val(l));
   if(!mostrado&&a>0&&b!=null){B.replaceChildren(el('h1','Quanto carbono o lado direito tem, comparado ao esquerdo?'));const g=el('div',null,{className:'ops'});OPS.forEach(([t,s],i)=>{const x=el('button',t);x.append(el('small',s));x.onclick=()=>palpite(i);g.append(x)});const v=el('button','Mostrar sem palpitar',{className:'link'});v.onclick=()=>palpite(null);B.append(g,v);return}
   const mx=Math.max(a||0,b||0)||1,g=el('div',null,{className:'vals'}),ha=haPix();
   [a,b].forEach((v,k)=>{const l=S.L[k],c=el('div',null,{id:k?'vB':'vA'}),cl=l.e?D[S.p].d['cls_'+l.e][S.sel]:null;
     const n=el('div',v==null?'Sem valor aqui':fmt(v),{className:'n'+(v==null?' vz':'')});if(v!=null)n.append(el('small','t C/ha'));
     const br=el('div',null,{className:'bar'}),i=el('i');i.style.width=(v||0)/mx*100+'%';br.append(i);c.append(n,br);
-    if(v==null)c.append(el('p',F[l.f].n+' não cobre este pixel'));
-    else if(S.vista==='peso'){const bio=v*ha/.47;c.append(el('p',bio?`${bio>=1?fmt(bio,2)+' t':fmt(bio*1000,2)+' kg'} de biomassa seca: cubo de ${fmt(Math.cbrt(bio/.6),2)} m de lado, peso de ${fmt(bio/.45,2)} vacas Nelore`:'Nada para pesar'))}
-    else {c.append(el('p',massa(v*ha)+' neste pixel'));if(cl!=null)c.append(el('p','Cobertura: '+(CLS[cl]||'classe '+cl)))}
+    if(v==null)c.append(el('p',F[l.f].n+L3(' não cobre este pixel',' does not cover this pixel',' no cubre este píxel')));
+    else if(S.vista==='peso'){const bio=v*ha/.47;c.append(el('p',bio?pesa(bio>=1?fmt(bio,2)+' t':fmt(bio*1000,2)+' kg',fmt(Math.cbrt(bio/.6),2),fmt(bio/.45,2)):'Nada para pesar'))}
+    else {c.append(el('p',massa(v*ha)+L3(' neste pixel',' in this pixel',' en este píxel')));if(cl!=null)c.append(el('p',L3('Cobertura: ','Land cover: ','Cobertura: ')+(CLS[cl]?TR(CLS[cl]):L3('classe ','class ','clase ')+cl)))}
     g.append(c)});
   const f=el('p',null,{id:'frase'}),[x,y]=S.L;let t;
-  if(mostrado&&mostrado.o!=null&&mostrado.i===S.sel)f.append(el('b',mostrado.ok?'Acertou. ':`Era “${OPS[mostrado.c][0].toLowerCase()}”. `));
+  if(mostrado&&mostrado.o!=null&&mostrado.i===S.sel)f.append(el('b',mostrado.ok?L3('Acertou. ','Correct. ','Acertó. '):L3('Era ','It was ','Era ')+`“${TR(OPS[mostrado.c][0]).toLowerCase()}”. `));
   if(a==null||b==null)t='Escolha outro pixel, ano ou mapa para comparar.';
   else if(x.f===y.f&&x.e===y.e)t='Os dois lados estão iguais. Toque num deles para mudar.';
   else if(x.f===y.f)t='É o mesmo mapa em dois anos: mostra o tempo, com a oscilação do próprio mapa.';
   else if(x.e===y.e)t='É o mesmo ano em dois mapas: mostra o quanto eles discordam, não uma mudança.';
   else t='São mapas diferentes: a diferença mistura mudança real e método.';
   if(NOTA[S.p]&&S.sel===12&&x.f==='qcn'&&y.f==='integrado'&&y.e===2025)t=NOTA[S.p];
-  f.append(t);B.replaceChildren(g,f)}
+  f.append(TR(t));B.replaceChildren(g,f)}
 function palpite(o){const[a,b]=S.L.map(l=>val(l)),c=faixa(a,b);mostrado={o,c,ok:o===c,i:S.sel};if(o!=null){resp[S.p]=o===c?1:0;try{localStorage.setItem('carboncal:massa-volume-new:v1',JSON.stringify(resp))}catch(_){}}painel();dica('Arraste a cortina. Toque num pixel para ler outro valor.');varrer()}
 let volta=null;
 function abre(id){volta=document.activeElement;$(id).hidden=false;$(id).querySelector('section').scrollTop=0;$(id).querySelector('[data-x]').focus({preventScroll:true})}
@@ -180,10 +183,10 @@ function seletor(rolar){const k=S.ed,l=S.L[k];$('tSel').textContent=k?'Lado dire
   const N=$('anos'),pos=N.scrollLeft,vs=EPOCAS.map(e=>F[l.f].a.includes(e)?val({f:l.f,e}):null),mx=Math.max(...vs.map(v=>v||0),.001);N.replaceChildren();
   EPOCAS.forEach((e,i)=>{const tem=F[l.f].a.includes(e),b=el('button',null,{className:'ano'+(e?'':' longo')+(tem?'':' fora')});b.setAttribute('aria-pressed',String(l.e===e));
     if(mostrado&&vs[i]!=null){const h=el('i');h.style.height=Math.max(2,vs[i]/mx*38)+'px';b.append(h)}b.append(nomeE(e));
-    b.onclick=()=>{const de=l.f;l.e=e;if(!tem){const op=Object.keys(F).filter(f=>F[f].a.includes(e));l.f=op.find(f=>val({f,e})!=null)||op[0]}msg=de!==l.f?`${F[de].n} não tem ${e||'essa época'}. Mudei para ${F[l.f].n}.`:'';muda(k)};N.append(b)});
+    b.onclick=()=>{const de=l.f;l.e=e;if(!tem){const op=Object.keys(F).filter(f=>F[f].a.includes(e));l.f=op.find(f=>val({f,e})!=null)||op[0]}msg=de!==l.f?L3(`${F[de].n} não tem ${e||'essa época'}. Mudei para ${F[l.f].n}.`,`${F[de].n} has no map for ${e||'that period'}. Switched to ${F[l.f].n}.`,`${F[de].n} no tiene ${e||'esa época'}. Cambié a ${F[l.f].n}.`):'';muda(k)};N.append(b)});
   N.scrollLeft=pos;if(rolar){const p=N.querySelector('[aria-pressed=true]');N.scrollLeft=p.offsetLeft-N.offsetLeft-120}
-  const G=$('fontes');G.replaceChildren();Object.entries(F).forEach(([f,o])=>{const tem=o.a.includes(l.e),q=l.e||2025,alvo=tem?l.e:o.a.reduce((m,y)=>Math.abs(y-q)<Math.abs(m-q)?y:m),v=val({f,e:alvo}),b=el('button',o.n,{className:'f'+(tem?'':' fora')});b.setAttribute('aria-pressed',String(l.f===f));b.append(el('small',v==null?'não cobre este pixel':tem?o.r:'vai para '+(alvo||'antes')));
-    b.onclick=()=>{l.f=f;l.e=alvo;msg=tem?'':`${o.n} é ${alvo?'de '+alvo:'de antes das grandes conversões'}. Levei você para lá.`;muda(k,1)};G.append(b)});
+  const G=$('fontes');G.replaceChildren();Object.entries(F).forEach(([f,o])=>{const tem=o.a.includes(l.e),q=l.e||2025,alvo=tem?l.e:o.a.reduce((m,y)=>Math.abs(y-q)<Math.abs(m-q)?y:m),v=val({f,e:alvo}),b=el('button',o.n,{className:'f'+(tem?'':' fora')});b.setAttribute('aria-pressed',String(l.f===f));b.append(el('small',v==null?'não cobre este pixel':tem?o.r:L3('vai para ','goes to ','va a ')+(alvo||L3('antes','“before”','“antes”'))));
+    b.onclick=()=>{l.f=f;l.e=alvo;msg=tem?'':L3(`${o.n} é ${alvo?'de '+alvo:'de antes das grandes conversões'}. Levei você para lá.`,`${o.n} is from ${alvo||'before the large conversions'}. We took you there.`,`${o.n} es de ${alvo||'antes de las grandes conversiones'}. Lo llevamos hasta ahí.`);muda(k,1)};G.append(b)});
   $('aviso').textContent=msg}
 const ATALHOS=[['Antes × agora',['qcn',0],['integrado',2025]],['Nossa série',['integrado',2013],['integrado',2025]],['Mesmo ano, outro mapa',['integrado',2020],['esa',2020]]];
 ATALHOS.forEach(([n,...v])=>{const b=el('button',n);b.onclick=()=>{S.L=v.map(([f,e])=>({f,e}));msg='';atualiza();fecha()};$('atalhos').append(b)});
@@ -210,4 +213,7 @@ an.onkeydown=e=>{if(!e.repeat&&(e.key===' '||e.key==='Enter')){andando=true;ante
 
 try{R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio||1,1.75));R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.1;cam=new T.PerspectiveCamera(45,1,.3,2600)}catch(e){R=null}
 const ro=new ResizeObserver(tam);ro.observe($('palco'));tam();
-fita.onload=fita.onerror=()=>{ir(S.p);if(!R)dica('Este navegador não abriu o 3D. Os valores continuam funcionando.')};fita.src="landsat.jpg";
+// lugar, pixel e mapas escolhidos voltam depois da troca de idioma
+MBI18N.antes=()=>sessionStorage.setItem('carboncal:massa-volume',JSON.stringify([S.p,S.sel,S.L,mostrado]));
+let guardado=null;try{guardado=JSON.parse(sessionStorage.getItem('carboncal:massa-volume'));sessionStorage.removeItem('carboncal:massa-volume')}catch(_){}
+fita.onload=fita.onerror=()=>{if(guardado&&D[guardado[0]]){ir(guardado[0]);[,S.sel,S.L,mostrado]=guardado;atualiza()}else ir(S.p);if(!R)dica('Este navegador não abriu o 3D. Os valores continuam funcionando.')};fita.src="landsat.jpg";

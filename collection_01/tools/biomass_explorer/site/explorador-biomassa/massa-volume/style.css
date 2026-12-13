@@ -64,4 +64,6 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;disp
 @media(min-width:800px) and (min-aspect-ratio:1/1){#app{flex-direction:row}#base{width:350px;padding-top:calc(24px + var(--st));order:-1}.ops{grid-template-columns:1fr}}
 #barra{display:flex;align-items:center;gap:12px;padding:calc(4px + env(safe-area-inset-top,0px)) 12px 4px;background:var(--mata)}
 #barra p{flex:1;margin:0;font-size:14px;color:var(--ipe)}#barra>a{color:var(--ink2);font-size:14px;min-height:44px;display:flex;align-items:center}
+#barra{--mbt-bg:var(--mata2);--mbt-ink2:var(--ink);--mbt-line:var(--lin);--mbt-ac:var(--ipe);--mbt-on:#1c1a08}#barra .mbi-sel button{border-radius:0;min-width:38px;min-height:40px;padding:4px 8px}
+@media(max-width:560px){#barra{gap:8px}#barra b{font-size:15px;line-height:1.15}#barra p{font-size:12px;line-height:1.2}}
 #barra a:focus-visible{outline:3px solid var(--ipe);outline-offset:-3px}
