@@ -32,10 +32,10 @@
   // última atualização dos DADOS de cada página (dd/mm/aaaa) e o que ela mostra. Mudar aqui sempre que trocar os dados.
   var V1 = "integração v1 completa, com os três filtros";
   var DADOS = {
-    "explorador": ["13/12/2026", V1], "integracao": ["13/12/2026", V1], "comparacao": ["13/12/2026", V1],
+    "explorador": ["14/12/2026", V1], "integracao": ["13/12/2026", V1], "comparacao": ["13/12/2026", V1],
     "transicoes": ["13/12/2026", V1], "destaques": ["13/12/2026", V1], "destaques-serie": ["13/12/2026", V1], "municipios": ["13/12/2026", V1],
-    "herbaceas": ["13/12/2026", "herbáceas v5; " + V1], "pastagem-lapig": ["13/12/2026", "LAPIG v5 e Global Pasture Watch; " + V1],
-    "agricultura": ["13/12/2026", "Embrapa v2; " + V1], "florestas": ["11/12/2026", "mapas dos GTs e integração v1, contra GEDI e IFN"],
+    "herbaceas": ["14/12/2026", "herbáceas v5; " + V1], "pastagem-lapig": ["14/12/2026", "LAPIG v5 e Global Pasture Watch; " + V1],
+    "agricultura": ["14/12/2026", "Embrapa v2; " + V1], "florestas": ["11/12/2026", "mapas dos GTs e integração v1, contra GEDI e IFN"],
     "legenda": ["12/12/2026", "paleta usada em todos os mapas do site"]
   };
   // logo MapBiomas Carbono, Coleção Beta (modelo do usuário, 12/12/2026). Fica sobre branco no tema escuro.

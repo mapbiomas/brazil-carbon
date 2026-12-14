@@ -1,7 +1,7 @@
 """Painel da página principal: números e mapas de UMA etapa da v1.
 Uso: python 39_mockup_dados.py base|ft01|ft02|ft03 <pasta painel> <pasta integracao_v1> [--conferir] [--so=uf-ES,uf-PE]
-Os mapas do painel que não têm par na etapa são apagados. painel/cob: grupo de cobertura de cada pixel (integ_35), com que a página monta
-o mapa de cada guia; painel/mapas/<grupo>_<recorte>: o mesmo, já pronto, para as páginas Herbáceas, Pastagem e Agricultura.
+Os mapas do painel que não têm par na etapa são apagados. painel/tema: em cada pixel, grupo predominante x 16 + faixa da legenda do carbono só desse grupo (integ_48);
+com isso a página monta o mapa de cada guia; painel/mapas/<grupo>_<recorte>: o mesmo, já pronto, para as páginas Herbáceas, Pastagem e Agricultura.
 dados_terr.csv: territórios especiais (integ_37), uma linha por território; um pixel entra em todos os territórios em que está.
 Só grava com os 13 anos da MESMA etapa. --conferir: só lê o que existe e mostra os totais."""
 import sys,os,pandas as pd
@@ -30,8 +30,8 @@ if '--conferir' not in sys.argv:
     from scipy import ndimage
     h=lambda s:np.array([[int(x[k:k+2],16) for k in (0,2,4)] for x in s.split()])
     O=h('d9d9d4 fdf0c3 f3e684 d5e343 9ed037 5bbf3d 26b666 059f80 048f8b 037987 02617c 024569 1b2f5b'); N=h('D9D9D4 FFF5B8 F3DF7E D6D27A B2C47F 98B98D 7FA99B 5F9590 40807F 2C6A70 2C5A63 2F444A 3B332E')
-    P=f'{R}/figuras/explorador_mapas/integrado_beta_v1_0_{et}/'; C=f'{R}/figuras/explorador_mapas/cobertura_grupos/'; tam={}; os.makedirs(out+'/cob',exist_ok=True)
-    COB=np.array([[255,255,255],[255,0,0],[0,255,0],[0,0,255],[255,255,0]]); GU={'herbaceas':2,'pastagem':3,'agricultura':4}
+    P=f'{R}/figuras/explorador_mapas/integrado_beta_v1_0_{et}/'; C=f'{R}/figuras/explorador_mapas/tema_codigo/'; tam={}; os.makedirs(out+'/tema',exist_ok=True)
+    GU={'herbaceas':2,'pastagem':3,'agricultura':4}
     so=next((x[5:].split(',') for x in sys.argv if x.startswith('--so=')),None)   # refaz só estes recortes; os outros ficam como estão
     if so: tam={r:list(Image.open(f'{out}/mapas/{r}.webp').size) for r in sorted({x.rsplit('_',1)[0] for x in os.listdir(P)}-set(so))}; tam={r:[w,h_//13] for r,(w,h_) in tam.items()}
     for rec in sorted({x.rsplit('_',1)[0] for x in os.listdir(P)}&set(so or [x.rsplit('_',1)[0] for x in os.listdir(P)])):
@@ -42,12 +42,16 @@ if '--conferir' not in sys.argv:
         tam[rec]=[fr[0].shape[1],fr[0].shape[0]]; Image.fromarray(np.concatenate(fr)).save(f'{out}/mapas/{rec}.webp',lossless=True,quality=80,method=4)
         co=[]
         for a,q in zip(A,Q):
-            x=np.array(Image.open(f'{C}{rec}_{a}.png').convert('RGBA')).astype(int); x[x[...,3]<128]=255; x=x[...,:3]; assert x.shape[:2]==q.shape[:2],(rec,a,x.shape,q.shape); dd=np.abs(x[...,None,:]-COB).max(-1); assert dd.min(-1).max()<=3,(rec,a); co.append(dd.argmin(-1)[s].astype('uint8'))
-        k=np.concatenate(co); Image.fromarray(np.dstack([k*60]*3)).save(f'{out}/cob/{rec}.webp',lossless=True,quality=80,method=4)
+            x=np.array(Image.open(f'{C}{rec}_{a}.png').convert('RGB'))[...,0]; assert x.shape==q.shape[:2] and (x//16).max()<=4 and (x%16).max()<=13,(rec,a,x.shape,q.shape); x=x[s].copy()
+            for j in range(1,5):                       # poucas células sem valor na origem: repetem a célula mais próxima do mesmo grupo
+                f,ok=(x//16==j)&(x%16==0)&m[s],(x//16==j)&(x%16>0)
+                if f.any() and ok.any(): i=ndimage.distance_transform_edt(~ok,return_distances=False,return_indices=True); x[f]=x[i[0][f],i[1][f]]
+            co.append(x)
+        k=np.concatenate(co); Image.fromarray(np.dstack([k]*3)).save(f'{out}/tema/{rec}.webp',lossless=True,quality=80,method=4)
         if len(rec)==2 or rec=='bap':
             f_=np.concatenate(fr); lin=np.abs(f_[...,None,:3].astype(int)-N).max(-1).min(-1)>0
             for g,j in GU.items():
-                z=f_.copy(); z[lin,:3]=(42,33,25); z[(k!=j)&~lin]=0; z[f_[...,3]==0]=0; Image.fromarray(z).save(f'{out}/mapas/{g}_{rec}.webp',lossless=True,quality=80,method=4,exact=True)
+                v=(k//16==j)&(k%16>0); z=np.zeros_like(f_); z[v,:3]=N[k[v]%16-1]; z[v,3]=255; z[lin]=(42,33,25,255); z[f_[...,3]==0]=0; Image.fromarray(z).save(f'{out}/mapas/{g}_{rec}.webp',lossless=True,quality=80,method=4,exact=True)
     p=out+'/../index.html'; h_=open(p,encoding='utf8').read()
     # a página diz qual etapa é: troca o aviso do topo e a fonte dos PNGs e GIFs
     AV={'base':'versão bruta, ainda sem os filtros que preenchem falhas. Serão trocados pela versão final quando ela ficar pronta.',

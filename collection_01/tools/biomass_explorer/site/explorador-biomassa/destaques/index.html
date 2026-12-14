@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../v1.css?v=3">
 <style>#pn .bl{font-size:24px;margin:26px 0 12px}#pn .bl:first-child{margin-top:4px}#pn .fr{font-size:17px;max-width:75ch}#pn .duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start}#pn #cm{max-width:430px;margin:auto}#pn .kpi{margin:0}#pn .kpi .k{background:var(--bg);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
 @media(max-width:900px){#pn .duo{grid-template-columns:minmax(0,1fr)}}
-@media print{.mbt,.filt,.mbt-pe,.b,.mbt-oficial{display:none!important}#pn .card{break-inside:avoid;border:1px solid #cfdad5}body{background:#fff}}</style></head><body><div id="mb-topo"></div><script src="../topo.js?v=13" data-pagina="destaques"></script>
+@media print{.mbt,.filt,.mbt-pe,.b,.mbt-oficial{display:none!important}#pn .card{break-inside:avoid;border:1px solid #cfdad5}body{background:#fff}}</style></head><body><div id="mb-topo"></div><script src="../topo.js?v=14" data-pagina="destaques"></script>
 <div id="pn">
 <header><h1 id="h1">Destaques do carbono</h1><p class="mut">As principais leituras do mapa, prontas para usar. Carbono acima do solo, na vegetação viva.</p></header>
 <div class="filt"><form onsubmit="return false" style=""><label>Ano<select id="ano"></select></label><label>Bioma, território ou estado<select id="rec"></select></label><button type="button" id="pdf">Imprimir ou salvar PDF</button></form></div>
@@ -20,7 +20,7 @@
 <section class="card"><div class="h"><h2>Coberturas: área</h2><div class="b"><button class="dl" data-d="p7">PNG</button><button class="dl" data-d="v7">CSV</button></div></div><p class="fr" id="f7"></p><canvas id="c7" role="img"></canvas><p class="mut">Saldo de área entre 2013 e 2025. As cinco classes que mais cresceram e as cinco que mais encolheram.</p></section>
 <section class="card"><div class="h"><h2>Coberturas: carbono por hectare</h2><div class="b"><button class="dl" data-d="p8">PNG</button><button class="dl" data-d="v8">CSV</button></div></div><p class="fr" id="f8"></p><div class="lg" id="l8"></div><canvas id="c8" role="img"></canvas><p class="mut">Grupos de cobertura. A agricultura varia pouco porque cada cultura recebe um valor da literatura.</p></section>
 </div></main><div id="msg" role="status"></div><div id="tip"></div></div>
-<script src="../v1.js?v=4"></script><script>
+<script src="../v1.js?v=5"></script><script>
 "use strict";
 const CL={3:'Formação Florestal',6:'Floresta Alagável',4:'Formação Savânica',7:'Savana Alagada',5:'Mangue',49:'Restinga Arbórea',12:'Formação Campestre',77:'Formação Herbáceo Arbustiva',11:'Campo Alagado e Área Pantanosa',84:'Marisma',50:'Restinga Herbácea ou Arbustiva',32:'Apicum',29:'Afloramento Rochoso',15:'Pastagem',39:'Soja',20:'Cana',40:'Arroz',62:'Algodão',41:'Outras Lavouras Temporárias',46:'Café',47:'Citrus',35:'Dendê',48:'Outras Lavouras Perenes',9:'Silvicultura',21:'Mosaico de Usos',23:'Praia, Duna e Areal',24:'Área Urbanizada',30:'Mineração',75:'Usina Fotovoltaica',91:'Parque Eólico',25:'Outras Áreas não Vegetadas',33:'Rio, Lago e Oceano',31:'Aquicultura',0:'Não observado'};for(const k in CL)CL[k]=TR(CL[k]);
 const GC={};for(const[g,l]of Object.entries({f:[3,4,5,6,49],h:[7,11,12,29,50,77,84],p:[15,21],a:[9,20,35,39,40,41,46,47,48,62]}))l.forEach(k=>GC[k]=g);const gr=k=>GC[k]||'s';
