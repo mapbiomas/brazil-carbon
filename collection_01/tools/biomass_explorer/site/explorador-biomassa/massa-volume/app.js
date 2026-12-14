@@ -88,19 +88,53 @@ function montar(k){
   const lage=lixo(new T.BoxGeometry(LX,1.5,LZ),new T.MeshLambertMaterial({color:0x5a3d28}));lage.position.y=-.77;
   sc.userData={cx,cz,LX,LZ,alto};marcar(k);pedir();
 }
-// moldura do pixel escolhido, cubo de madeira e pessoa para dar escala
+// moldura do pixel escolhido, toras, bloco de carbono e pessoa para dar escala
 function marcar(k){
-  const sc=cenas[k];if(!sc)return;const u=sc.userData;if(u.m){sc.remove(u.m);u.m.traverse(o=>{if(o.userData.meu)o.geometry.dispose()})}
+  const sc=cenas[k];if(!sc)return;const u=sc.userData;if(u.m){sc.remove(u.m);u.m.traverse(o=>{if(o.userData.meu)o.geometry.dispose();if(o.userData.giz)o.material.map.dispose();if(o.isInstancedMesh)o.dispose()})}
   const g=new T.Group();u.m=g;sc.add(g);const am=new T.MeshBasicMaterial({color:0xffd034}),q=S.sel%5,r=Math.floor(S.sel/5),x=-u.LX/2+(q+.5)*u.cx,z=-u.LZ/2+(r+.5)*u.cz;
   const topo=Math.max(...cenas.map(s=>s&&s.userData.alto||3))*1.02+1;
   const b=(sx,sy,sz,px,py,pz,mat=am)=>{const o=new T.Mesh(new T.BoxGeometry(sx,sy,sz),mat);o.position.set(px,py,pz);o.userData.meu=1;g.add(o);return o};
   if(S.vista!=='pe'){for(const y of[.15,topo]){const e=y>1?.55:.4;b(u.cx,e,e,x,y,z-u.cz/2);b(u.cx,e,e,x,y,z+u.cz/2);b(e,e,u.cz,x-u.cx/2,y,z);b(e,e,u.cz,x+u.cx/2,y,z)}
     for(const a of[-1,1])for(const c of[-1,1])b(.3,topo,.3,x+a*u.cx/2,topo/2,z+c*u.cz/2)}
-  const C=(val(S.L[k])||0)*haPix(),lado=Math.cbrt(C/.47/.6),zc=u.LZ/2+9;
-  if(lado>.02){const cb=b(lado,lado,lado,0,-1.5+lado/2,zc,new T.MeshLambertMaterial({color:0xb9783f}));cb.castShadow=cb.receiveShadow=true;
-    const n=Math.max(2,Math.round(lado/.5)),esc=new T.MeshLambertMaterial({color:0x7c4a22});for(let j=1;j<n;j++){b(lado+.02,.03,lado+.02,0,-1.5+j*lado/n,zc,esc);b(.03,lado+.02,lado+.02,-lado/2+j*lado/n,-1.5+lado/2,zc,esc)}}
-  const p=instanciar(T,moldeDe('pessoa'),[{x:0,z:0,rot:-Math.PI/2}]);p.position.set(-lado/2-.9,-1.5,zc+.3);g.add(p);sombra=true;
+  // peso: toras de 100 kg (biomassa seca, madeira de 0,6 g/cm³) e bloco preto (só o carbono, compacto como grafite, 2,2 g/cm³)
+  const M=medidas(),q0=M.q[k],ch=-1.5,zc=u.LZ/2+9,meu=o=>{o.userData.meu=1;o.castShadow=o.receiveShadow=true;g.add(o);return o};
+  if(q0.n){const xB=M.U*-.09,geo=new T.CylinderGeometry(RT,RT,1,14);geo.rotateX(Math.PI/2);
+    const cas=new T.MeshLambertMaterial({color:0x7a5638}),cor=new T.MeshLambertMaterial({color:0xe9bd7c}),tn=Math.ceil(q0.n),im=meu(new T.InstancedMesh(geo,[cas,cor,cor],tn)),o=new T.Object3D(),c=new T.Color(),r=rng(S.sel*31+7),tons=[0xffffff,0xeadbc8,0xd8c4ad,0xf6e8d4];
+    let t=0;for(let f=0;f<q0.fl&&t<tn;f++)for(let a=0,resta=Math.ceil((tn-f)/q0.fl);a<q0.b&&resta>0;a++)for(let e=0,m=Math.min(q0.b-a,resta);e<m&&t<tn;e++,resta--){
+      const L=CT*(t===tn-1&&q0.n%1?q0.n%1:1);   // a última tora é cortada para o peso fechar
+      o.position.set(xB+(e-(q0.b-a-1)/2)*RT*2.03,ch+RT+a*RT*1.76,zc+(q0.fl-1)*(CT+.12)/2-f*(CT+.12)+(r()-.5)*.08);o.rotation.z=r()*6.28;o.scale.set(1,1,L);o.updateMatrix();im.setMatrixAt(t,o.matrix);im.setColorAt(t,c.setHex(tons[Math.floor(r()*4)]));t++}
+    im.count=t;const xC=M.U*.31;
+    const bl=meu(new T.Mesh(new T.BoxGeometry(q0.c,q0.c,q0.c),new T.MeshPhongMaterial({color:0x2b2d31,specular:0x6a6e74,shininess:28,flatShading:true})));bl.position.set(xC,ch+q0.c/2,zc);
+    const ar=new T.LineSegments(new T.EdgesGeometry(bl.geometry),new T.LineBasicMaterial({color:0x83888f}));ar.position.copy(bl.position);ar.userData.meu=1;g.add(ar)}
+  const p=instanciar(T,moldeDe('pessoa'),[{x:0,z:0,rot:-Math.PI/2,esc:1.7/1.608}]);p.position.set(M.U*-.41,ch,zc+.2);g.add(p);sombra=true;
+  if(S.vista==='peso')riscar(g,M,q0,zc+M.fundo/2+.35);
 }
+// medidas das duas peças, iguais nos dois lados para a escala ser a mesma
+const RT=.15,CT=.1/.6/(Math.PI*RT*RT);
+function medidas(){
+  const q=S.L.map(l=>{const C=(val(l)||0)*haPix(),n=C/.47*10,tn=Math.ceil(n),fl=n>200?3:n>60?2:1,face=Math.ceil(tn/fl);let b=1;while(b*(b+1)/2<face||(face>3&&b*Math.ceil(b*.8)-Math.ceil(b*.8)*(Math.ceil(b*.8)-1)/2<face))b++;return{C,n,fl,b,c:Math.cbrt(C/2.2)}});
+  const wB=Math.max(...q.map(x=>x.b*RT*2.03)),wC=Math.max(...q.map(x=>x.c)),fundo=Math.max(...q.map(x=>Math.max(x.n?x.fl*CT:0,x.c)));
+  return{q,U:Math.max((wB+.3)/.42,(wC+.4)/.36,5),fundo};
+}
+const kgt=t=>{const x=t>=1?fmt(t,2)+' t':fmt(t*1000,2)+' kg';return L3(x,x.replace(',','.'),x)};
+const toras=n=>{const x=n<1?null:fmt(Math.round(n));return n<1?L3('menos de uma tora de 100 kg','less than one 100 kg log','menos de un tronco de 100 kg'):Math.round(n)===1?L3('1 tora de 100 kg','one 100 kg log','1 tronco de 100 kg'):L3(`${x} toras de 100 kg`,`${x} logs of 100 kg`,`${x} troncos de 100 kg`)};
+const ladoC=c=>{const x=c>=1?fmt(c,2)+' m':fmt(c*100,2)+' cm';return L3(`${x} de lado`,`${x.replace(',','.')} per side`,`${x} de lado`)};
+// números riscados no chão, como giz
+function riscar(g,M,q,z){
+  const cv=document.createElement('canvas'),X=1536,Y=560;cv.width=X;cv.height=Y;const x=cv.getContext('2d');x.textAlign='center';x.lineJoin='round';
+  const t=(s,cx,y,px,max,cor)=>{let f=px;do{x.font=`700 ${f}px "Barlow Semi Condensed",Barlow,"Arial Narrow",Arial,sans-serif`;f-=3}while(x.measureText(s).width>max);x.lineWidth=px*.16;x.strokeStyle='#0b1a12b0';x.strokeText(s,cx,y);x.fillStyle=cor||'#fffdf2';x.fillText(s,cx,y)};
+  const A=X*.4,B=X*.81;
+  t(L3('pessoa','person','persona'),X*.09,200,120,X*.135,'#ffd034');t(L3('1,7 m','1.7 m','1,7 m'),X*.09,325,112,X*.135,'#ffd034');t('70 kg',X*.09,445,100,X*.135,'#ffd034');
+  if(q.n){t(kgt(q.C/.47),A,200,205,X*.33,'#f3c48a');t(L3('de biomassa seca','of dry biomass','de biomasa seca'),A,325,112,X*.36,'#f3c48a');t(toras(q.n),A,445,100,X*.36,'#f3c48a');
+    t(kgt(q.C),B,200,205,X*.31);t(L3('de carbono','of carbon','de carbono'),B,325,112,X*.31);t(ladoC(q.c),B,445,100,X*.31)}
+  else t(L3('Nada para pesar','Nothing to weigh','Nada que pesar'),X*.6,250,150,X*.7);
+  // falhas do giz
+  x.globalCompositeOperation='destination-out';const r=rng(9);for(let i=0;i<5200;i++){x.globalAlpha=.25+r()*.5;x.fillRect(r()*X,r()*Y,1+r()*3.2,1+r()*1.6)}
+  const tx=texto(cv);tx.anisotropy=R?R.capabilities.getMaxAnisotropy():1;const pf=M.U*Y/X*2.1,o=new T.Mesh(new T.PlaneGeometry(M.U,pf),new T.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,fog:false,toneMapped:false}));
+  o.rotation.x=-Math.PI/2;o.position.set(0,-1.48,z+pf/2);o.userData.meu=1;o.userData.giz=1;g.add(o);
+}
+// câmera do peso: enquadra as duas peças e os números nos dois lados
+function enquadra(){const M=medidas(),u=cenas[0].userData,as=W/2/H,tg=Math.tan(Math.PI/8),pf=M.U*.77;O.el=.5;O.az=.1;O.d=Math.max(M.U*1.12/(2*tg*as)+M.fundo/2,M.U*1.15/(2*tg)+M.fundo/2,9);O.t.set(0,-1.5+M.U*.06,u.LZ/2+9+M.fundo/2+pf*.2)}
 
 // ---------- câmera ----------
 function poses(){
@@ -138,7 +172,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();if(S.vista!=='pe'){voo=null;O
 const raio=new T.Raycaster(),solo=new T.Plane(new T.Vector3(0,1,0),0);
 function toque(e){if(S.vista==='pe'||!cenas[0])return;const b=cv.getBoundingClientRect();let x=e.clientX-b.left,w=W;const y=e.clientY-b.top;if(S.modo==='dois'){w=W/2;x%=w}
   raio.setFromCamera(new T.Vector2(x/w*2-1,1-y/H*2),cam);const p=raio.ray.intersectPlane(solo,new T.Vector3());if(!p)return;const u=cenas[0].userData,q=Math.floor((p.x+u.LX/2)/u.cx),r=Math.floor((p.z+u.LZ/2)/u.cz);
-  if(q<0||r<0||q>4||r>4)return;S.sel=r*5+q;marcar(0);marcar(1);painel();pedir()}
+  if(q<0||r<0||q>4||r>4)return;S.sel=r*5+q;marcar(0);marcar(1);painel();if(S.vista==='peso')enquadra();pedir()}
 const cb=$('cort'),poeX=x=>{S.x=Math.max(.02,Math.min(.98,x));cortina();pedir()};
 cb.addEventListener('pointerdown',e=>{cb.setPointerCapture(e.pointerId);sweep++});
 cb.addEventListener('pointermove',e=>{if(!cb.hasPointerCapture(e.pointerId))return;const b=$('palco').getBoundingClientRect();poeX((e.clientX-b.left)/b.width)});
@@ -153,7 +187,7 @@ function chips(){['A','B'].forEach((x,k)=>{const l=S.L[k],b=$('ch'+x);b.replaceC
   $('lugar').innerHTML='<svg width="18" height="22" viewBox="0 0 18 22" fill="#ffd034" aria-hidden="true"><path fill-rule="evenodd" d="M9 0a9 9 0 0 0-9 9c0 6 9 13 9 13s9-7 9-13a9 9 0 0 0-9-9Zm0 12.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7Z"/></svg>';$('lugar').append(D[S.p].nome)}
 const OPS=[['Muito menos','menos de um quarto'],['Menos','de um quarto a 80%'],['Parecido','de 80% a 125%'],['Mais','acima de 125%']];
 const faixa=(a,b)=>{const q=b/a;return q<.25?0:q<.8?1:q<=1.25?2:3};
-const pesa=(b,l,v)=>L3(`${b} de biomassa seca: cubo de ${l} m de lado, peso de ${v} vacas Nelore`,`${b} of dry biomass: a cube with ${l} m sides, the weight of ${v} Nelore cows`,`${b} de biomasa seca: cubo de ${l} m de lado, el peso de ${v} vacas Nelore`);
+const pesa=(b,v)=>L3(`${kgt(b)} de biomassa seca, o peso de ${v} vacas Nelore`,`${kgt(b)} of dry biomass, the weight of ${v} Nelore cows`,`${kgt(b)} de biomasa seca, el peso de ${v} vacas Nelore`),pesaC=c=>L3(`${kgt(c)} são carbono`,`${kgt(c)} of it is carbon`,`${kgt(c)} son carbono`);
 function painel(){const B=$('base'),[a,b]=S.L.map(l=>val(l));
   if(!mostrado&&a>0&&b!=null){B.replaceChildren(el('h1','Quanto carbono o lado direito tem, comparado ao esquerdo?'));const g=el('div',null,{className:'ops'});OPS.forEach(([t,s],i)=>{const x=el('button',t);x.append(el('small',s));x.onclick=()=>palpite(i);g.append(x)});const v=el('button','Mostrar sem palpitar',{className:'link'});v.onclick=()=>palpite(null);B.append(g,v);return}
   const mx=Math.max(a||0,b||0)||1,g=el('div',null,{className:'vals'}),ha=haPix();
@@ -161,7 +195,7 @@ function painel(){const B=$('base'),[a,b]=S.L.map(l=>val(l));
     const n=el('div',v==null?'Sem valor aqui':fmt(v),{className:'n'+(v==null?' vz':'')});if(v!=null)n.append(el('small','t C/ha'));
     const br=el('div',null,{className:'bar'}),i=el('i');i.style.width=(v||0)/mx*100+'%';br.append(i);c.append(n,br);
     if(v==null)c.append(el('p',F[l.f].n+L3(' não cobre este pixel',' does not cover this pixel',' no cubre este píxel')));
-    else if(S.vista==='peso'){const bio=v*ha/.47;c.append(el('p',bio?pesa(bio>=1?fmt(bio,2)+' t':fmt(bio*1000,2)+' kg',fmt(Math.cbrt(bio/.6),2),fmt(bio/.45,2)):'Nada para pesar'))}
+    else if(S.vista==='peso'){const bio=v*ha/.47;c.append(el('p',bio?pesa(bio,fmt(bio/.45,2)):'Nada para pesar'));if(bio)c.append(el('p',pesaC(v*ha)))}
     else {c.append(el('p',massa(v*ha)+L3(' neste pixel',' in this pixel',' en este píxel')));if(cl!=null)c.append(el('p',L3('Cobertura: ','Land cover: ','Cobertura: ')+(CLS[cl]?TR(CLS[cl]):L3('classe ','class ','clase ')+cl)))}
     g.append(c)});
   const f=el('p',null,{id:'frase'}),[x,y]=S.L;let t;
@@ -191,7 +225,7 @@ function seletor(rolar){const k=S.ed,l=S.L[k];$('tSel').textContent=k?'Lado dire
 const ATALHOS=[['Antes × agora',['qcn',0],['integrado',2025]],['Nossa série',['integrado',2013],['integrado',2025]],['Mesmo ano, outro mapa',['integrado',2020],['esa',2020]]];
 ATALHOS.forEach(([n,...v])=>{const b=el('button',n);b.onclick=()=>{S.L=v.map(([f,e])=>({f,e}));msg='';atualiza();fecha()};$('atalhos').append(b)});
 {const p=el('button','Passar os anos, 2013 a 2025');p.onclick=()=>{fecha();passar()};$('atalhos').append(p)}
-function muda(k,rolar){montar(k);marcar(1-k);chips();painel();seletor(rolar)}
+function muda(k,rolar){montar(k);marcar(1-k);if(S.vista==='peso')enquadra();chips();painel();seletor(rolar)}
 function atualiza(){montar(0);montar(1);marcar(0);chips();painel();pedir()}
 function passar(){const id=++toca;if(!mostrado)mostrado={o:null};if(S.vista==='peso')vista('alto');S.L=[{f:'integrado',e:2013},{f:'integrado',e:2013}];S.modo='cortina';liga('bModo',false);poeX(.3);atualiza();dica('À esquerda, 2013 parado. À direita, o tempo passa.');
   (function f(){if(toca!==id||S.L[1].e>=2025)return;setTimeout(()=>{if(toca!==id)return;S.L[1].e++;montar(1);marcar(0);chips();painel();f()},1000)})()}
@@ -202,9 +236,9 @@ function mapa(){const im=$('mapa').querySelector('img');if(!im.src)im.src=im.dat
 function ir(id){toca++;sweep++;S.p=id;S.sel=12;S.x=.5;S.L=[{f:'qcn',e:0},{f:'integrado',e:2025}];if(S.vista!=='alto')vista('alto',1);mostrado=null;atualiza();cortina();voo=null;O.t.set(0,0,0);O.d=1000;O.el=1.45;O.az=.1;voar(padrao,1900);dica('Olhe os dois lados antes de palpitar.')}
 function vista(v,seco){const ant=S.vista;if(v==='peso'&&ant!=='peso')modoAnt=S.modo;const de=poses();S.vista=v;liga('bPe',v==='pe');liga('bPeso',v==='peso');$('andar').hidden=v!=='pe';$('palco').classList.toggle('pe',v==='pe');andando=false;
   if(v==='peso'){S.modo='dois';if(!mostrado)mostrado={o:null}}else if(ant==='peso')S.modo=modoAnt;liga('bModo',S.modo==='dois');cortina();marcar(0);marcar(1);if(seco)return;painel();
-  if(v==='peso'){O.t.set(0,.8,cenas[0].userData.LZ/2+9);O.d=W<H?21:15;O.el=.2;O.az=.22}else if(v==='pe'){A.x=0;A.z=26;A.yaw=0;A.pit=.12}else padrao();
+  if(v==='peso')enquadra();else if(v==='pe'){A.x=0;A.z=26;A.yaw=0;A.pit=.12}else padrao();
   voo=calmo?null:{de,t0:performance.now(),ms:900,at:de};pedir();
-  dica(v==='pe'?'Arraste para olhar em volta.':v==='peso'?'A biomassa do pixel como um cubo de madeira, ao lado de uma pessoa.':'')}
+  dica(v==='pe'?'Arraste para olhar em volta.':v==='peso'?'Toras: a biomassa seca do pixel. Bloco preto: só o carbono que há nela.':'')}
 $('bPe').onclick=()=>vista(S.vista==='pe'?'alto':'pe');$('bPeso').onclick=()=>vista(S.vista==='peso'?'alto':'peso');
 $('bModo').onclick=()=>{S.modo=S.modo==='dois'?'cortina':'dois';liga('bModo',S.modo==='dois');cortina();if(S.vista==='alto')voar(padrao);pedir()};
 const an=$('andar'),para=()=>{andando=false};
