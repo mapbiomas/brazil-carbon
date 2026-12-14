@@ -22,7 +22,8 @@ Four parts: `mapping/` holds the mapping methods for each theme and the integrat
 | `mapping/herbaceous/original_jong/` | original Jong (Bagé) model by Eliana Fonseca (UFRGS), unchanged copy; origin in `ORIGIN.md` |
 | `mapping/herbaceous/pantanal_bap/` | BAP, herbaceous stratum (Pantanal team) |
 | `mapping/agriculture/` | agriculture v2: aboveground biomass only, carbon factor 0.47 (sugarcane, silviculture, temporary and perennial crops); `v2/`, `v1_float32_copy/` and `figures/`, see the folder README |
-| `mapping/pasture_mosaic_ugpp/` | pasture (15) and mosaic of uses (21) from the uGPP of Global Pasture Watch (C ≈ 0.001732 × uGPP), as used in V1; V2 is in `mapping/integration/v2/step1_pasture.py` |
+| `mapping/pasture/` | **pasture (15) and mosaic of uses (21), current code**: LAPIG v5 in class 15 and the uGPP of Global Pasture Watch, converted, in class 21 |
+| `mapping/pasture_mosaic_ugpp/` | first version (V1, history), with another conversion factor; superseded by `mapping/pasture/` |
 | `mapping/integration/v2/` | **code of the current maps (V2)**: the full sequence, from the inputs to the ten final maps, with the check against the published maps |
 | `mapping/integration/` | V1 (history): base version, `_ft01` (temporal gap filling within the same class group), `_ft02` (spatial filter), chained export, preliminary tables (`integ_12`–`15`), platform versions (`integ_16`) and the figures for slides and the ATBD (`integ_04`–`06`, `09b`, `09c`, `10`, `11`), all in the same folder because they import each other |
 | `tools/biomass_explorer/` | tool: biomass explorer (statistics and pages); `site/` holds the pages, served by GitHub Pages at <https://mapbiomas.github.io/brazil-carbon/> (Portuguese, with Spanish and English) |
