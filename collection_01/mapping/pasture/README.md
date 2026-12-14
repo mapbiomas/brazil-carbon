@@ -5,7 +5,7 @@ Annual maps for Brazil, 2013 to 2025, 30 m, t C/ha, used in MapBiomas Carbon, Co
 Code: [`pasture_mosaic_carbon.py`](pasture_mosaic_carbon.py). It works on its own (Python, `earthengine-api`).
 
 **Where it applies:** in V2, the whole country. In V3, every biome except the Pantanal, where classes 15 and 21 come from the maps of the
-Pantanal team (see [Pantanal biome](#pantanal-biome-v3)). On 2026-12-14 the official addresses still held V2.
+Pantanal team (see [Pantanal biome](#pantanal-biome-v3)). The official addresses hold V3 since 2026-12-14.
 
 ## Which source in each class
 
@@ -52,8 +52,8 @@ filters. The code and its check are in [`../integration/v3/`](../integration/v3/
 
 ## Check
 
-`python pasture_mosaic_carbon.py --check` compares the script with the published national map (version 2) in every 30 m pixel of five windows of 0.1
-degree (Amazônia, Cerrado, Caatinga, Mata Atlântica and Pampa), in 2013, 2020 and 2025. On 2026-12-14, the 539,834 pasture pixels and the 233,882 mosaic
+`python pasture_mosaic_carbon.py --check` compares the script with the published national map in every 30 m pixel of five windows of 0.1
+degree (Amazônia, Cerrado, Caatinga, Mata Atlântica and Pampa), in 2013, 2020 and 2025. On 2026-12-14, with versions 2 and 3, the 539,834 pasture pixels and the 233,882 mosaic
 pixels compared were equal, in carbon (tolerance of 0.002 t C/ha) and in source code. The windows are a sample, and `--export` was not run.
 
 ## Access and changes
