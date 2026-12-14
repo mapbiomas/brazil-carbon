@@ -87,8 +87,8 @@ ano,zona,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2013,Planalto,Cerrado,MT,39,740297.2,740297.2,3479397.1
 2013,Planalto,Cerrado,MT,41,155739.4,155739.4,731975.3
 2013,Planalto,Cerrado,MT,62,2329.0,2329.0,10946.1
-2013,Planalto,Fora dos biomas,MS,3,0.8,0.8,25.6
-2013,Planalto,Fora dos biomas,MS,33,0.5,0.5,0.0
+2013,Planalto,Linha de costa,MS,3,0.8,0.8,25.6
+2013,Planalto,Linha de costa,MS,33,0.5,0.5,0.0
 2014,Pantanal,Pantanal,MS,3,1487252.1,1487252.1,52130805.8
 2014,Pantanal,Pantanal,MS,4,1706830.7,1706830.7,31099310.2
 2014,Pantanal,Pantanal,MS,7,360062.0,360062.0,6311631.1
@@ -177,8 +177,8 @@ ano,zona,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2014,Planalto,Cerrado,MT,39,749040.3,749040.3,3520489.4
 2014,Planalto,Cerrado,MT,41,145180.8,145180.8,682349.7
 2014,Planalto,Cerrado,MT,62,5311.4,5311.4,24963.4
-2014,Planalto,Fora dos biomas,MS,3,0.7,0.7,26.9
-2014,Planalto,Fora dos biomas,MS,33,0.6,0.6,0.0
+2014,Planalto,Linha de costa,MS,3,0.7,0.7,26.9
+2014,Planalto,Linha de costa,MS,33,0.6,0.6,0.0
 2015,Pantanal,Pantanal,MS,3,1482558.2,1482558.2,52233480.9
 2015,Pantanal,Pantanal,MS,4,1933898.3,1933898.3,37664484.5
 2015,Pantanal,Pantanal,MS,7,118843.3,118843.3,2113596.4
@@ -268,8 +268,8 @@ ano,zona,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2015,Planalto,Cerrado,MT,39,772649.6,772649.6,3631453.0
 2015,Planalto,Cerrado,MT,41,130933.8,130933.8,615388.7
 2015,Planalto,Cerrado,MT,62,3603.6,3603.6,16936.7
-2015,Planalto,Fora dos biomas,MS,3,0.8,0.8,27.5
-2015,Planalto,Fora dos biomas,MS,33,0.5,0.5,0.0
+2015,Planalto,Linha de costa,MS,3,0.8,0.8,27.5
+2015,Planalto,Linha de costa,MS,33,0.5,0.5,0.0
 2016,Pantanal,Pantanal,MS,3,1478197.8,1478197.8,52500124.5
 2016,Pantanal,Pantanal,MS,4,1872616.6,1872616.6,35708199.0
 2016,Pantanal,Pantanal,MS,7,129274.7,129274.7,2247351.9
@@ -359,8 +359,8 @@ ano,zona,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2016,Planalto,Cerrado,MT,39,782693.3,782693.3,3678658.6
 2016,Planalto,Cerrado,MT,41,139293.6,139293.6,654679.7
 2016,Planalto,Cerrado,MT,62,4062.4,4062.4,19093.1
-2016,Planalto,Fora dos biomas,MS,3,0.8,0.8,28.6
-2016,Planalto,Fora dos biomas,MS,33,0.5,0.5,0.0
+2016,Planalto,Linha de costa,MS,3,0.8,0.8,28.6
+2016,Planalto,Linha de costa,MS,33,0.5,0.5,0.0
 2017,Pantanal,Pantanal,MS,3,1474767.5,1474767.5,52154134.8
 2017,Pantanal,Pantanal,MS,4,1874823.7,1874823.7,34482155.4
 2017,Pantanal,Pantanal,MS,7,113245.5,113245.5,1861939.1
@@ -450,8 +450,8 @@ ano,zona,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2017,Planalto,Cerrado,MT,39,808507.9,808507.9,3799987.0
 2017,Planalto,Cerrado,MT,41,133960.2,133960.2,629612.9
 2017,Planalto,Cerrado,MT,62,1566.1,1566.1,7360.8
-2017,Planalto,Fora dos biomas,MS,3,0.8,0.8,29.7
-2017,Planalto,Fora dos biomas,MS,33,0.5,0.5,0.0
+2017,Planalto,Linha de costa,MS,3,0.8,0.8,29.7
+2017,Planalto,Linha de costa,MS,33,0.5,0.5,0.0
 2018,Pantanal,Pantanal,MS,3,1469583.5,1469583.5,54704389.4
 2018,Pantanal,Pantanal,MS,4,1662204.1,1662204.1,37712842.7
 2018,Pantanal,Pantanal,MS,7,307940.3,307940.3,6290984.4
@@ -543,8 +543,8 @@ ano,zona,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2018,Planalto,Cerrado,MT,39,822629.7,822629.7,3866359.5
 2018,Planalto,Cerrado,MT,41,116085.0,116085.0,545599.4
 2018,Planalto,Cerrado,MT,62,2340.6,2340.6,11000.9
-2018,Planalto,Fora dos biomas,MS,3,0.8,0.8,29.3
-2018,Planalto,Fora dos biomas,MS,33,0.5,0.5,0.0
+2018,Planalto,Linha de costa,MS,3,0.8,0.8,29.3
+2018,Planalto,Linha de costa,MS,33,0.5,0.5,0.0
 2019,Pantanal,Pantanal,MS,3,1456032.7,1456032.7,51516206.9
 2019,Pantanal,Pantanal,MS,4,1854206.1,1854206.1,37383762.4
 2019,Pantanal,Pantanal,MS,7,90060.1,90060.1,1692690.0
@@ -632,8 +632,8 @@ ano,zona,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2019,Planalto,Cerrado,MT,39,846913.8,846913.8,3980494.8
 2019,Planalto,Cerrado,MT,41,104036.5,104036.5,488971.4
 2019,Planalto,Cerrado,MT,62,3422.1,3422.1,16083.7
-2019,Planalto,Fora dos biomas,MS,3,0.8,0.8,28.9
-2019,Planalto,Fora dos biomas,MS,33,0.5,0.5,0.0
+2019,Planalto,Linha de costa,MS,3,0.8,0.8,28.9
+2019,Planalto,Linha de costa,MS,33,0.5,0.5,0.0
 2020,Pantanal,Pantanal,MS,3,1443132.1,1443132.1,50316115.7
 2020,Pantanal,Pantanal,MS,4,1978917.5,1978917.5,35104927.7
 2020,Pantanal,Pantanal,MS,7,41189.8,41189.8,640224.9
@@ -720,8 +720,8 @@ ano,zona,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2020,Planalto,Cerrado,MT,39,842823.0,842823.0,3961268.0
 2020,Planalto,Cerrado,MT,41,111201.4,111201.4,522646.5
 2020,Planalto,Cerrado,MT,62,4557.6,4557.6,21420.7
-2020,Planalto,Fora dos biomas,MS,3,0.8,0.8,29.2
-2020,Planalto,Fora dos biomas,MS,33,0.5,0.5,0.0
+2020,Planalto,Linha de costa,MS,3,0.8,0.8,29.2
+2020,Planalto,Linha de costa,MS,33,0.5,0.5,0.0
 2021,Pantanal,Pantanal,MS,3,1417969.2,1417969.2,45438073.3
 2021,Pantanal,Pantanal,MS,4,2020686.2,2020686.2,30811964.5
 2021,Pantanal,Pantanal,MS,7,41184.1,41184.1,583923.5
@@ -808,8 +808,8 @@ ano,zona,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2021,Planalto,Cerrado,MT,39,865924.6,865924.6,4069845.5
 2021,Planalto,Cerrado,MT,41,94368.5,94368.5,443532.2
 2021,Planalto,Cerrado,MT,62,2021.9,2021.9,9503.1
-2021,Planalto,Fora dos biomas,MS,3,0.7,0.7,26.4
-2021,Planalto,Fora dos biomas,MS,33,0.6,0.6,0.0
+2021,Planalto,Linha de costa,MS,3,0.7,0.7,26.4
+2021,Planalto,Linha de costa,MS,33,0.6,0.6,0.0
 2022,Pantanal,Pantanal,MS,3,1407128.1,1407128.1,46468468.0
 2022,Pantanal,Pantanal,MS,4,2057586.0,2057586.0,34321166.5
 2022,Pantanal,Pantanal,MS,7,43462.6,43462.6,683043.4
@@ -898,8 +898,8 @@ ano,zona,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2022,Planalto,Cerrado,MT,39,888031.8,888031.8,4173749.6
 2022,Planalto,Cerrado,MT,41,74509.6,74509.6,350195.3
 2022,Planalto,Cerrado,MT,62,3659.8,3659.8,17201.1
-2022,Planalto,Fora dos biomas,MS,3,0.8,0.8,28.8
-2022,Planalto,Fora dos biomas,MS,33,0.5,0.5,0.0
+2022,Planalto,Linha de costa,MS,3,0.8,0.8,28.8
+2022,Planalto,Linha de costa,MS,33,0.5,0.5,0.0
 2023,Pantanal,Pantanal,MS,3,1388146.8,1388146.8,48987079.5
 2023,Pantanal,Pantanal,MS,4,1943405.4,1943405.4,39829483.2
 2023,Pantanal,Pantanal,MS,7,154552.6,154552.6,2647434.5
@@ -989,8 +989,8 @@ ano,zona,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2023,Planalto,Cerrado,MT,39,892677.3,892677.3,4195583.3
 2023,Planalto,Cerrado,MT,41,71057.1,71057.1,333968.2
 2023,Planalto,Cerrado,MT,62,3657.9,3657.9,17192.2
-2023,Planalto,Fora dos biomas,MS,3,0.8,0.8,29.7
-2023,Planalto,Fora dos biomas,MS,33,0.5,0.5,0.0
+2023,Planalto,Linha de costa,MS,3,0.8,0.8,29.7
+2023,Planalto,Linha de costa,MS,33,0.5,0.5,0.0
 2024,Pantanal,Pantanal,MS,3,1365967.5,1365967.5,45289181.1
 2024,Pantanal,Pantanal,MS,4,2046136.9,2046136.9,37001828.1
 2024,Pantanal,Pantanal,MS,7,26632.2,26632.2,403468.4
@@ -1078,8 +1078,8 @@ ano,zona,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2024,Planalto,Cerrado,MT,39,910333.1,910333.1,4278565.5
 2024,Planalto,Cerrado,MT,41,58725.3,58725.3,276008.8
 2024,Planalto,Cerrado,MT,62,706.4,706.4,3320.3
-2024,Planalto,Fora dos biomas,MS,3,0.8,0.8,27.6
-2024,Planalto,Fora dos biomas,MS,33,0.5,0.5,0.0
+2024,Planalto,Linha de costa,MS,3,0.8,0.8,27.6
+2024,Planalto,Linha de costa,MS,33,0.5,0.5,0.0
 2025,Pantanal,Pantanal,MS,3,1364080.6,1364080.6,45431565.5
 2025,Pantanal,Pantanal,MS,4,1939161.9,1939161.9,35837899.3
 2025,Pantanal,Pantanal,MS,7,112649.0,112649.0,1706988.1
@@ -1164,5 +1164,5 @@ ano,zona,bioma,uf,classe_c11,area_ha,area_com_valor_ha,carbono_tC
 2025,Planalto,Cerrado,MT,33,57240.8,57240.4,0.0
 2025,Planalto,Cerrado,MT,39,909975.3,909975.3,4276883.9
 2025,Planalto,Cerrado,MT,41,59551.0,59551.0,279889.8
-2025,Planalto,Fora dos biomas,MS,3,0.8,0.8,28.8
-2025,Planalto,Fora dos biomas,MS,33,0.5,0.5,0.0
+2025,Planalto,Linha de costa,MS,3,0.8,0.8,28.8
+2025,Planalto,Linha de costa,MS,33,0.5,0.5,0.0

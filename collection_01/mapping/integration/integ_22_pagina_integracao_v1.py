@@ -52,7 +52,7 @@ def montar_dados(etapas):
         if L:
             por_etapa[e] = L; ufs_all.update(ufs)
     siglas = sorted(ufs_all)
-    out = {'ufs': siglas, 'biomas': {1: 'Amazônia', 2: 'Caatinga', 3: 'Cerrado', 4: 'Mata Atlântica', 5: 'Pampa', 6: 'Pantanal', 0: 'Fora dos biomas'},
+    out = {'ufs': siglas, 'biomas': {1: 'Amazônia', 2: 'Caatinga', 3: 'Cerrado', 4: 'Mata Atlântica', 5: 'Pampa', 6: 'Pantanal', 0: 'Linha de costa'},
            'fontes': {str(k): v for k, v in FONTES.items()}, 'grupos': {str(k): v for k, v in GRUPO.items()},
            'camada_fonte': {str(k): v for k, v in CAMADA_FONTE.items()},
            'etapas': {}, 'linhas': {}}

@@ -5,7 +5,7 @@
 #pn .mx td{text-align:center;min-width:88px}#pn .mx td:first-child,#pn .mx th:first-child{text-align:left}#pn .mx td.ig{outline:2px solid var(--mut);outline-offset:-2px}#pn .mx .b0{font-weight:700}
 #pn .fx{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}#pn td.es,#pn th.es{text-align:left}
 @media(max-width:700px){#pn .fx{grid-template-columns:1fr 1fr}}
-</style></head><body><div id="mb-topo"></div><script src="../topo.js?v=18" data-pagina="transicoes"></script>
+</style></head><body><div id="mb-topo"></div><script src="../topo.js?v=19" data-pagina="transicoes"></script>
 <div id="pn">
 <header><h1>Transições: o que mudou e o que ficou estável</h1><p class="mut" id="dest">Carregando os dados…</p></header>
 <div class="filt"><form onsubmit="return false"><label>Bioma ou território<select id="bio"></select></label><label>Estado<select id="uf"></select></label><label>Ano do evento<select id="ev"></select></label></form></div>
@@ -26,7 +26,7 @@
 "use strict";
 const G=['Estável','Fogo em um ano','Fogo em dois anos ou mais','Corte seletivo','Corte seletivo e fogo','Uma mudança de cobertura','Duas mudanças ou mais'].map(TR);
 const RG=['Mesma cobertura nos 13 anos, sem fogo nem corte seletivo','Mesma cobertura; queimou em um ano só','Mesma cobertura; conta a partir do primeiro fogo','Floresta nos 13 anos, com corte e sem fogo; conta a partir do primeiro corte','Floresta nos 13 anos; conta a partir do que veio primeiro','Conta a partir do primeiro ano na cobertura nova','Sem um evento único; fica fora do antes e depois'].map(TR);
-const CO=['Floresta','Savana','Campo e herbácea','Pastagem','Agricultura','Silvicultura','Mosaico de usos','Outros'].map(TR),BI=['Amazônia','Caatinga','Cerrado','Mata Atlântica','Pampa','Pantanal','Fora dos biomas'].map(TR);
+const CO=['Floresta','Savana','Campo e herbácea','Pastagem','Agricultura','Silvicultura','Mosaico de usos','Outros'].map(TR),BI=['Amazônia','Caatinga','Cerrado','Mata Atlântica','Pampa','Pantanal','Linha de costa'].map(TR);
 const F4=['Estável','Fogo','Corte seletivo, com ou sem fogo','Mudou de cobertura'].map(TR),Q4=[0,1,1,2,2,3,3],CORES=['#B9C6C0','#C4561E','#E3B23C','#5A4A9C'];
 const FONTE='MapBiomas Carbono, Coleção 1 (beta), v1 final. Cobertura Col. 11, fogo Col. 5.1, corte seletivo Col. 10.1. Preliminar.';
 // linha: 0 uf, 1 bioma, 2 bap (em dados_terr.json: soma de 1 Amazônia Legal, 2 MATOPIBA, 4 AMACRO, 8 Lei da Mata Atlântica, 16 Semiárido), 3 grupo, 4 ano do evento, 5 de, 6 para, 7 área, 8 [área medida por ano], 9 [carbono medido por ano]

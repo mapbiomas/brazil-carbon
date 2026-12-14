@@ -145,9 +145,9 @@ window.MBI18N_DICT = {
 "Brazil",
 "Brasil"
 ],
-"Fora dos biomas": [
-"Outside the biomes",
-"Fuera de los biomas"
+"Linha de costa": [
+"Coastline",
+"Línea de costa"
 ],
 "Mata Atlântica e Pampa": [
 "Atlantic Forest and Pampa",
@@ -6007,7 +6007,7 @@ window.MBI18N_DICT = {
 "$t1, BAP $t2",
 "$t1, BAP $t2"
 ],
-"/^(.+?), (Brasil|Amazônia|Caatinga|Cerrado|Mata Atlântica|Pampa|Pantanal|Fora dos biomas)$/": [
+"/^(.+?), (Brasil|Amazônia|Caatinga|Cerrado|Mata Atlântica|Pampa|Pantanal|Linha de costa)$/": [
 "$t1, $t2",
 "$t1, $t2"
 ],
@@ -8800,7 +8800,7 @@ Object.assign(window.MBI18N_DICT, {
 "Campo e herbácea": ["Grassland and herbaceous", "Campo y herbácea"],
 "Mosaico de usos": ["Mosaic of uses", "Mosaico de usos"],
 "Outros": ["Other", "Otros"],
-"Fora dos biomas": ["Outside the biomes", "Fuera de los biomas"],
+"Linha de costa": ["Coastline", "Línea de costa"],
 "Diferença para antes": ["Difference from before", "Diferencia con antes"],
 "Estável, mesmo bioma e cobertura": ["Stable, same biome and land cover", "Estable, mismo bioma y cobertura"],
 "Carbono por hectare antes e depois do evento, ao lado da área estável": ["Carbon per hectare before and after the event, next to the stable area", "Carbono por hectárea antes y después del evento, al lado del área estable"],
