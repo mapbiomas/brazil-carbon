@@ -1,5 +1,8 @@
 # Integration code: MapBiomas Carbon, Collection 1 (beta)
 
+> This is V2, the previous version. [`V3`](../v3/) starts from these maps and changes only the Pantanal biome. On 2026-12-14 the official
+> addresses still held V2. Once they hold V3, `step5_check.py` will show differences in its Pantanal window.
+
 Annual maps of live aboveground carbon for Brazil, 2013 to 2025, 30 m, t C/ha. These scripts join the carbon sources, fill the
 gaps and write the ten final maps. They run on Google Earth Engine (Python API, `earthengine-api`).
 

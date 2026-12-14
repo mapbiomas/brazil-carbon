@@ -6,6 +6,9 @@
 Classes: MapBiomas Collection 11, year by year. Pixels with no LAPIG v5 and no uGPP stay empty here; the gap filters of
 the national map fill them later (../integration/v2/step3_filters.py).
 
+From V3 of the national map on, these values apply outside the Pantanal biome only. Inside it, classes 15 and 21 come from the maps of
+the Pantanal team (../integration/v3/).
+
 This file works on its own. Set PROJECT, and OUTPUT if you want to export.
 
   python pasture_mosaic_carbon.py --check     compares with the published national map; exports nothing
