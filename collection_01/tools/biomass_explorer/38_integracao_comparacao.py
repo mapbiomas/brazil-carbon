@@ -14,6 +14,7 @@ from PIL import Image
 from scipy import ndimage
 
 V1, SITE = sys.argv[1:3]
+CTR, ACTR = V1 + '/../ctrees', list(range(2015, 2026))   # integ_54: CTrees, só leitura
 EST, MAP = V1 + '/figuras/estatisticas_explorador_fontes/', V1 + '/figuras/explorador_mapas/'
 ANOS, ETAPAS = list(range(2013, 2026)), ['base', 'ft01', 'ft02', 'ft03']
 TERR = {'aml': 1, 'mat': 2, 'ama': 4, 'lma': 8, 'sem': 16}   # territórios especiais, bits do integ_37
@@ -99,6 +100,12 @@ def referencias():
                     t = s[c, a, q, GRUPO.get(int(r['classe_c11']), 's')]
                     for i, k in enumerate(('area_ha', 'area_valor_ha', 'carbono_tC')):
                         t[i] += float(r[k])
+    for a in ACTR:   # CTrees, integ_54: todos os recortes saem da mesma tabela
+        for r in csv.DictReader(open(f'{CTR}/estatisticas_municipios_territorios/ref_ctr_{a}.csv', encoding='utf-8-sig')):
+            for q in ['BR', 'uf-' + r['uf']] + ([BIO[r['bioma']]] if r['bioma'] in BIO else []) + (['bap'] if int(r['bap']) else []) + [k for k, b in TERR.items() if int(r['terr']) & b]:
+                t = s['ctr', a, q, GRUPO.get(int(r['classe_c11']), 's')]
+                for i, k in enumerate(('area_ha', 'area_valor_ha', 'carbono_tC')):
+                    t[i] += float(r[k])
     return [[*k, *map(round, v)] for k, v in sorted(s.items())]
 
 
@@ -136,7 +143,7 @@ def mapas():
         if '--so-novos' in sys.argv and r in ANTIGOS + ['bap'] and os.path.exists(f'{SITE}/integracao/mapas/ft03_{r}.webp'):
             im = Image.open(f'{SITE}/integracao/mapas/ft03_{r}.webp'); tam[r] = [im.width, im.height // 13]
             if r != 'bap':
-                for c in ('esa', 'avi', 'zim', 'ome', 'qcn', 'qco', 'spa'):
+                for c in ('esa', 'ctr', 'avi', 'zim', 'ome', 'qcn', 'qco', 'spa'):
                     if os.path.exists(f'{SITE}/comparacao/mapas/{c}_{r}.webp'): refs.setdefault(c, []).append(r)
                 continue
         K = {}
@@ -164,6 +171,8 @@ def mapas():
         for c, pasta, a in (('qco', 'ref_4cn_original', 0), ('spa', 'ref_spawn', 2010)):   # integ_35 e integ_40
             q = indice(f'{MAP}{pasta}/{r}_{a}.png', ANT, 128); assert q.shape == linha.shape, (c, r)
             grava([corta(np.where(linha, 14, q))], f'{SITE}/comparacao/mapas/{c}_{r}.webp'); refs.setdefault(c, []).append(r)
+        # CTrees: as miniaturas do integ_54 já estão na paleta oficial
+        grava([corta(np.where(linha, 14, indice(f'{CTR}/explorador_mapas/ref_ctrees/{r}_{a}.png', OFI, 128))) for a in ACTR], f'{SITE}/comparacao/mapas/ctr_{r}.webp'); refs.setdefault('ctr', []).append(r)
         print(r, tam[r], {e: round(100 * float(np.mean([(corta(np.where(dentro & (q == 0), 15, q)) == 15).sum() for q in K[e]]) / cont.sum()), 2) for e in K})
     return tam, etapas, refs
 
