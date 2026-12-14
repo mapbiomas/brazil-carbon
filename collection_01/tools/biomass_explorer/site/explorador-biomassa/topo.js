@@ -40,7 +40,7 @@
   };
   // logo MapBiomas Carbono, Coleção Beta (modelo do usuário, 12/12/2026). Fica sobre branco no tema escuro.
   var MOS = ["M242 235L331 235L286.5 190ZM184 192L184 282L139 237ZM386 193L386 282L340 237.5ZM91 286L180 286L135.5 240ZM292 286L381 286L336.5 241ZM234 243L234 332L189 287.5ZM436 243L436 332L390 287.5ZM141 336L231 336L186 291ZM342 336L432 336L387 291ZM285 293L285 383L240 338ZM192 386L281 386L236.5 341ZM393 387L482 387L437.5 341ZM335 343L335 433L290 388ZM133 344L133 433L88 388.5ZM242 437L331 437L286.5 391ZM184 394L184 484L139 439ZM386 394L386 483L340 438.5Z", "M389 192L389 282L435 237ZM188 193L188 282L233 237.5ZM243 239L331 239L287 285ZM238 243L238 333L284 288ZM440 243L440 332L485 287.5ZM91 290L180 290L135.5 335ZM292 290L381 290L336.5 335ZM289 293L289 382L334 337.5ZM141 340L231 340L186 385ZM343 340L432 340L387.5 385ZM137 343L137 433L183 388ZM339 343L339 433L384 388ZM192 390L281 390L236.5 435ZM394 390L482 390L438 436ZM188 394L188 484L233 439ZM389 394L389 484L434 439ZM242 441L331 441L286.5 486Z"];
-  var LOGO = "<svg class=\"mb-logo\" data-mbi-nao xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"80 182 992 312\" role=\"img\" aria-label=\"MapBiomas Carbono, Coleção Beta\"><path d=\"M242 235L331 235L286.5 190ZM184 192L184 282L139 237ZM386 193L386 282L340 237.5ZM91 286L180 286L135.5 240ZM292 286L381 286L336.5 241ZM234 243L234 332L189 287.5ZM436 243L436 332L390 287.5ZM141 336L231 336L186 291ZM342 336L432 336L387 291ZM285 293L285 383L240 338ZM192 386L281 386L236.5 341ZM393 387L482 387L437.5 341ZM335 343L335 433L290 388ZM133 344L133 433L88 388.5ZM242 437L331 437L286.5 391ZM184 394L184 484L139 439ZM386 394L386 483L340 438.5Z\" fill=\"#7fa99b\"/><path d=\"M389 192L389 282L435 237ZM188 193L188 282L233 237.5ZM243 239L331 239L287 285ZM238 243L238 333L284 288ZM440 243L440 332L485 287.5ZM91 290L180 290L135.5 335ZM292 290L381 290L336.5 335ZM289 293L289 382L334 337.5ZM141 340L231 340L186 385ZM343 340L432 340L387.5 385ZM137 343L137 433L183 388ZM339 343L339 433L384 388ZM192 390L281 390L236.5 435ZM394 390L482 390L438 436ZM188 394L188 484L233 439ZM389 394L389 484L434 439ZM242 441L331 441L286.5 486Z\" fill=\"#3b332e\"/><g fill=\"#3b332e\" font-family=\"Jost,Josefin Sans,sans-serif\"><text x=\"515\" y=\"341\" font-size=\"78\" font-weight=\"200\" fill=\"#797d7f\" textLength=\"158\">MAP</text><text x=\"677\" y=\"341\" font-size=\"78\" font-weight=\"450\" textLength=\"299\">BIOMAS</text><text x=\"517\" y=\"395\" font-size=\"36\" font-weight=\"400\" textLength=\"247\">[CARBONO]</text><path d=\"M792 360h272v43H792z\"/><text x=\"814\" y=\"390.5\" font-size=\"26\" font-weight=\"500\" fill=\"#fff\" textLength=\"228\">COLEÇÃO BETA</text></g></svg>";
+  var LOGO = '<img class="mb-logo" src="' + base + 'logo/mapbiomas-carbono-beta.png" width="1984" height="624" alt="MapBiomas Carbono, Coleção Beta">';
   // a mesma logo no canvas, para as figuras baixadas: canto superior esquerdo (X, Y) e largura W
   window.MBLOGO = function (x, X, Y, W) {
     var e = W / 977; x.save(); x.translate(X - 88 * e, Y - 190 * e); x.scale(e, e); x.textAlign = "left";
@@ -61,9 +61,9 @@
     ".mbt-bar{background:var(--mbt-bg);border-bottom:1px solid var(--mbt-line)}",
     ".mbt-in{max-width:1400px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap}",
     ".mbt-marca{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none;color:inherit;flex:1 1 auto}",
-    ".mbt-marca svg{height:68px;width:auto;flex:none;display:block}",
+    ".mbt-marca .mb-logo{height:68px;width:auto;flex:none;display:block}",
     ":root[data-theme=dark] .mb-logo{background:#fff;border-radius:8px}",
-    ".mbt-pe{background:#fff;border-top:1px solid rgba(70,50,30,.14);color:#5b4a3b;font:400 .88rem/1.5 'Source Sans 3',system-ui,sans-serif;padding:22px 16px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:center}.mbt-pe svg{width:300px;max-width:100%;height:auto;display:block}.mbt-pe p{margin:0;max-width:440px}.mbt-pe a{color:#1a7f37}",
+    ".mbt-pe{background:#fff;border-top:1px solid rgba(70,50,30,.14);color:#5b4a3b;font:400 .88rem/1.5 'Source Sans 3',system-ui,sans-serif;padding:22px 16px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:center}.mbt-pe .mb-logo{width:300px;max-width:100%;height:auto;display:block}.mbt-pe p{margin:0;max-width:440px}.mbt-pe a{color:#1a7f37}",
     ".mbt-txt{border-left:1px solid var(--mbt-line);padding-left:14px;min-width:0}",
     ".mbt-txt b{display:block;font:600 1.05rem/1.2 Fraunces,Georgia,serif;color:var(--mbt-ink)}",
     ".mbt-txt span{display:block;font-size:.8rem;color:var(--mbt-ink2)}",
@@ -72,7 +72,7 @@
     ".mbt-nav a:hover,.mbt-tema:hover{color:var(--mbt-ink);border-color:var(--mbt-ink2)}",
     ".mbt-nav a[aria-current=page]{background:var(--mbt-ac);border-color:var(--mbt-ac);color:var(--mbt-on)}",
     ".mbt :focus-visible{outline:2px solid var(--mbt-ac);outline-offset:2px}",
-    "@media (max-width:720px){.mbt-txt{display:none}.mbt-marca svg{height:60px}.mbt-nav{width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}}",
+    "@media (max-width:720px){.mbt-txt{display:none}.mbt-marca .mb-logo{height:60px}.mbt-nav{width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}}",
   ].join("\n");
   // fonte do wordmark e favicon (só se a página ainda não tiver)
   function head(tag, attrs) { var e = document.createElement(tag); for (var k in attrs) e.setAttribute(k, attrs[k]); document.head.appendChild(e); }
