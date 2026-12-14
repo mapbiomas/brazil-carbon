@@ -206,7 +206,9 @@ function painel(){const B=$('base'),[a,b]=S.L.map(l=>val(l));
   else if(x.e===y.e)t='É o mesmo ano em dois mapas: mostra o quanto eles discordam, não uma mudança.';
   else t='São mapas diferentes: a diferença mistura mudança real e método.';
   if(NOTA[S.p]&&S.sel===12&&x.f==='qcn'&&y.f==='integrado'&&y.e===2025)t=NOTA[S.p];
-  f.append(TR(t));B.replaceChildren(g,f)}
+  f.append(TR(t));const oq=x.f==='qcn'?y:y.f==='qcn'?x:null,u=oq&&oq.f!=='qcn'&&oq.e&&QTAB(D[S.p]['d']['cls_'+oq.e][S.sel],D[S.p].bioma);if(u)f.append(' '+L3(`Aqui a QCN mostra a vegetação original. Para ${u[0]}, a tabela do 4º Inventário dá ${fmt(u[1])} t C/ha acima do solo.`,`Here QCN shows the original vegetation. For ${u[0]}, the 4th Inventory table gives ${fmt(u[1])} t C/ha above the ground.`,`Aquí la QCN muestra la vegetación original. Para ${u[0]}, la tabla del 4.º Inventario da ${fmt(u[1])} t C/ha sobre el suelo.`));B.replaceChildren(g,f)}
+// valores por uso e bioma, os mesmos da página Comparação (integ_58)
+function QTAB(c,b){const i=['Amazônia','Caatinga','Cerrado','Mata Atlântica','Pampa','Pantanal'].indexOf(b),T=[[[15],L3('pastagem','pasture','pastura'),[3.85,null,2.91,2.6,2.91,2.91]],[[39,40,41,62],L3('lavoura anual','annual crops','cultivo anual'),[null,null,5,3.83,5,5]],[[35,46,47,48],L3('lavoura perene','perennial crops','cultivo perenne'),[9.32,15.4,21,15.27,21,21]]].find(t=>t[0].includes(c));return T&&T[2][i]?[T[1],T[2][i]]:null}
 function palpite(o){const[a,b]=S.L.map(l=>val(l)),c=faixa(a,b);mostrado={o,c,ok:o===c,i:S.sel};if(o!=null){resp[S.p]=o===c?1:0;try{localStorage.setItem('carboncal:massa-volume-new:v1',JSON.stringify(resp))}catch(_){}}painel();dica('Arraste a cortina. Toque num pixel para ler outro valor.');varrer()}
 let volta=null;
 function abre(id){volta=document.activeElement;$(id).hidden=false;$(id).querySelector('section').scrollTop=0;$(id).querySelector('[data-x]').focus({preventScroll:true})}
