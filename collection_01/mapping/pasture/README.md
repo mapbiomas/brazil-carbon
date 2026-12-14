@@ -4,6 +4,9 @@ Annual maps for Brazil, 2013 to 2025, 30 m, t C/ha, used in MapBiomas Carbon, Co
 
 Code: [`pasture_mosaic_carbon.py`](pasture_mosaic_carbon.py). It works on its own (Python, `earthengine-api`).
 
+**Where it applies:** in V2, the whole country. In V3, every biome except the Pantanal, where classes 15 and 21 come from the maps of the
+Pantanal team (see [Pantanal biome](#pantanal-biome-v3)). The official addresses hold V3 since 2026-12-14.
+
 ## Which source in each class
 
 | Collection 11 class | Source | Source code in the national map |
@@ -38,14 +41,22 @@ The parameters are those of the LAPIG v5 script. Their use in class 21 is an ext
 
 `pasture_mosaic_carbon.py` gives the values of sources 30 and 31 directly, without the gap filters.
 
+## Pantanal biome (V3)
+
+Inside the Pantanal biome (IBGE 2026), and not in the whole Upper Paraguay Basin, V3 uses the sum of the woody and herbaceous maps of the Pantanal
+team in pasture and mosaic (source code 10), and LAPIG v5 and uGPP are no longer used there. The team's maps also enter in water and areas without
+vegetation, where they have a value; agriculture stays with Embrapa. Pixels of classes 15 and 21 without a value from the team are filled by the gap
+filters. The code and its check are in [`../integration/v3/`](../integration/v3/).
+
+`pasture_mosaic_carbon.py` has no biome filter: with V3, do not use its values inside the Pantanal biome.
+
 ## Check
 
-`python pasture_mosaic_carbon.py --check` compares the script with the published national map (version 2) in every 30 m pixel of five windows of 0.1
-degree (Amazônia, Cerrado, Caatinga, Mata Atlântica and Pampa), in 2013, 2020 and 2025. On 2026-12-14, the 539,834 pasture pixels and the 233,882 mosaic
+`python pasture_mosaic_carbon.py --check` compares the script with the published national map in every 30 m pixel of five windows of 0.1
+degree (Amazônia, Cerrado, Caatinga, Mata Atlântica and Pampa), in 2013, 2020 and 2025. On 2026-12-14, with versions 2 and 3, the 539,834 pasture pixels and the 233,882 mosaic
 pixels compared were equal, in carbon (tolerance of 0.002 t C/ha) and in source code. The windows are a sample, and `--export` was not run.
 
 ## Access and changes
 
 - The script reads the LAPIG v5 collection and an IBGE 2026 biome boundary that may not be open to every account. The addresses are at the top of the file.
-- An update of the Pantanal biome is under way. Inside that biome, classes 15 and 21 will come from the map of the Pantanal team.
 - The first version of this code, with another factor, is kept as history in [`pasture_mosaic_ugpp/`](../pasture_mosaic_ugpp/).
