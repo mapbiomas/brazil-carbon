@@ -3,8 +3,8 @@
 V3 is V2 with one change, and only inside the **Pantanal biome** (IBGE 2026), not in the whole Upper Paraguay Basin. These scripts take the V2
 maps, apply the new rule and write the eleven final maps. Everything that did not change runs from [`../v2/`](../v2/) and is not repeated here.
 
-**State of the official addresses on 2026-12-14: they still hold V2.** The V3 maps are exported and checked, and wait in a separate folder. The
-addresses will keep the same names (ending in `_v1`); the property `version` of each map tells which version it holds.
+**The official addresses hold V3 since 2026-12-14.** They kept the same names, ending in `_v1`, and `_gm2` is new. The property `version` of each map
+tells which version it holds. The V2 maps were kept in the folder `v2_ate_20261214/`.
 
 ## The rule
 
@@ -58,7 +58,8 @@ largest value of the main map is 267.96 t C/ha, in 2013.
 
 ## Access (checked on 2026-12-14)
 
-The biome boundary (`biomas_ibge_2026`) and the V3 maps, while they wait, are not public, so the scripts only run for accounts with access. The
-V2 maps and the source maps are found by the property `version`, in any of the addresses listed in `config.py`.
+The eleven V3 maps and the two maps of the Pantanal team are public. The biome boundary (`biomas_ibge_2026`) and the stored V2 maps, which these
+scripts read, are not, so the code only runs for accounts with access. Each version is found by the property `version`, in the addresses listed in
+`config.py`.
 
 The check, with what was not tested, is in [`VALIDATION.md`](VALIDATION.md).
