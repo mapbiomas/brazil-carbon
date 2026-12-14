@@ -1,5 +1,7 @@
 # Integration v1: integrated aboveground carbon (MapBiomas Carbon)
 
+> The code of the current maps (V2) is in [`v2/`](v2/). The scripts listed below produced V1 and are kept as history.
+
 This folder holds the code and documentation of the integration. The herbaceous map (v5, Jong Bagé and Jong Carbon Data)
 has its own folder: `../herbaceous/recalibrated_jong/` and `../../docs/PLANO_V5_HERBACEAS.md`.
 
