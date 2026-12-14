@@ -12,7 +12,7 @@ if len(tem)<13 and '--conferir' not in sys.argv: sys.exit('PARADO: série incomp
 L=[]
 for a in tem:
     x=pd.read_csv(arq[a]); assert set(x.ano)=={a} and set(x.etapa)=={et},(a,'ano ou etapa trocados'); L.append(x)
-d=pd.concat(L); d['bioma']=d.bioma.replace('fora','Fora dos biomas'); d=d.rename(columns={'uf_sigla':'uf','area_valor_ha':'area_com_valor_ha'})
+d=pd.concat(L); d['bioma']=d.bioma.replace('fora','Linha de costa'); d=d.rename(columns={'uf_sigla':'uf','area_valor_ha':'area_com_valor_ha'})
 V=['area_ha','area_com_valor_ha','carbono_tC']; K=['ano','bioma','uf','classe_c11']
 t=d.groupby(K,as_index=False)[V].sum(); b=d[d.bap==1].copy(); b['zona']=b.bioma.map(lambda x:'Pantanal' if x=='Pantanal' else 'Planalto'); b=b.groupby(['ano','zona','bioma','uf','classe_c11'],as_index=False)[V].sum()
 print((t.groupby('ano')[V].sum()/[1e6,1e6,1e9]).round(3)); print('BAP',(b.groupby('ano')[V].sum()/[1e6,1e6,1e9]).round(4).to_string()); print((t[t.ano==2025].groupby('bioma').carbono_tC.sum()/1e9).round(4).to_string()); print('classes',sorted(t.classe_c11.unique()),'bap',sorted(d.bap.unique()),'ufs',t.uf.nunique())
@@ -20,7 +20,7 @@ if '--conferir' not in sys.argv:
     t.round(1).to_csv(out+'/dados.csv',index=False); b.round(1).to_csv(out+'/dados_bap.csv',index=False); print('GRAVADO',len(t),len(b))
     BIT={'aml':1,'mat':2,'ama':4,'lma':8,'sem':16}; M=[]
     for a in A:
-        x=pd.read_csv(f'{R}/figuras/estatisticas_municipios_territorios/mun_terr_{et}_{a}.csv'); assert set(x.ano)=={a} and set(x.etapa)=={et}; x['bioma']=x.bioma.replace('fora','Fora dos biomas')
+        x=pd.read_csv(f'{R}/figuras/estatisticas_municipios_territorios/mun_terr_{et}_{a}.csv'); assert set(x.ano)=={a} and set(x.etapa)=={et}; x['bioma']=x.bioma.replace('fora','Linha de costa')
         M+=[x[x.terr&v>0].rename(columns={'area_valor_ha':'area_com_valor_ha'}).assign(territorio=k).groupby(['ano','territorio','bioma','uf','classe_c11'],as_index=False)[V].sum() for k,v in BIT.items()]
     pd.concat(M).round(1).to_csv(out+'/dados_terr.csv',index=False); print('territórios',sum(map(len,M)))
 
