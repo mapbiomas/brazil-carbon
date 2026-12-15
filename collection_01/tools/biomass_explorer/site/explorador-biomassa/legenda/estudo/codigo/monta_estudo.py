@@ -538,7 +538,7 @@ small.tg {{ color: var(--muted); font-size: .7rem; }}
 <script>
 window.PAL_ANC = {json.dumps(PAL)}; window.ESTUDO_BASE = "estudo/"; window.FX_EXTRA = {json.dumps(FXE, ensure_ascii=False)};
 </script>
-<script src="estudo/estudo.js?v=19"></script>
+<script src="estudo/estudo.js?v=20"></script>
 </body>
 </html>
 '''
