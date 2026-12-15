@@ -56,6 +56,7 @@ h1 { font: 600 clamp(1.5rem, 3vw, 2.1rem)/1.15 var(--display); margin: 4px 0 6px
 .ctl .chip { white-space: normal; text-align: left; }
 .ctl { overflow-x: hidden; }
 .mais { display: none; }
+.inv-l { margin-top: 6px; }
 .link-btn { margin-top: 14px; width: 100%; border: 1px dashed var(--axis); background: transparent; color: var(--ink-2); border-radius: 8px; padding: 6px; cursor: pointer; font-size: .8rem; }
 .conteudo { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 .mapa-box { position: relative; border-radius: 10px; overflow: hidden; background: var(--paper-2); }
@@ -177,7 +178,7 @@ ul.refs li { font-size: .85rem; }
 
   <div class="es">
     <aside class="card ctl" id="ctl">
-      <div class="grupo"><b>Paleta</b><div class="chips" id="c-pal"></div></div>
+      <div class="grupo"><b>Paleta</b><div class="chips" id="c-pal"></div><div class="chips inv-l"><button type="button" class="chip" id="inv" aria-pressed="false">⇄ Inverter as cores</button></div></div>
       <div class="grupo oc"><b>Visão</b><div class="chips" id="c-vis"></div></div>
       <div class="grupo oc"><b>Região</b><div class="chips" id="c-reg"></div></div>
       <div class="grupo oc"><b>Faixas</b><div class="chips" id="c-fx"></div>
@@ -241,6 +242,6 @@ ul.refs li { font-size: .85rem; }
 <script>
 window.PAL_ANC = {"atual": ["#FFF5B8", "#F3DF7E", "#D6D27A", "#B2C47F", "#98B98D", "#7FA99B", "#5F9590", "#40807F", "#2C6A70", "#2C5A63", "#2F444A", "#3B332E"], "logo_suave": ["#FBF6E2", "#EFE4B5", "#D5D49F", "#B7C599", "#98B598", "#7BA598", "#619493", "#48838D", "#3D7082", "#345D76", "#304B66", "#293955", "#1F2A44"], "logo_grafite": ["#FBF6E2", "#EEE1AA", "#C5CE9A", "#7FA99B", "#4F7F7A", "#3B332E"], "logo_clara": ["#FFF8D6", "#F0E3A0", "#CFD49A", "#A6C49A", "#7FA99B", "#5F9A9A", "#3F8696", "#2E6F8A"], "viridis": ["#FDE725", "#B5DE2B", "#6ECE58", "#35B779", "#1F9E89", "#26828E", "#31688E", "#3E4989", "#482878", "#440154"], "cividis": ["#FFEA46", "#D3C164", "#AFA36F", "#8F8A73", "#737475", "#575D6D", "#3B496C", "#00326F", "#00224E"], "batlow": ["#FACCFA", "#FDB4A0", "#E89E59", "#B58B33", "#7F7A2C", "#4D6A3F", "#295C56", "#134862", "#011959"], "ylgnbu": ["#FFFFD9", "#EDF8B1", "#C7E9B4", "#7FCDBB", "#41B6C4", "#1D91C0", "#225EA8", "#253494", "#081D58"]}; window.ESTUDO_BASE = "estudo/"; window.FX_EXTRA = [["iguais", "Intervalos iguais (13)", "Equal intervals (13)", "Intervalos iguales (13)", [13.03, 26.06, 39.09, 52.13, 65.16, 78.19, 91.22, 104.25, 117.28, 130.32, 143.35, 156.38]], ["carbono", "Mesmo carbono por faixa (13)", "Equal carbon per class (13)", "Mismo carbono por rango (13)", [34.72, 68.19, 90.23, 103.78, 112.43, 118.19, 124.25, 129.32, 135.27, 140.8, 147.28, 156.38]], ["geom", "Progressão geométrica (13)", "Geometric progression (13)", "Progresión geométrica (13)", [0.25, 0.45, 0.82, 1.48, 2.68, 4.84, 8.75, 15.83, 28.63, 51.79, 93.66, 169.41]], ["jenkslin", "Quebras naturais (Jenks) (13)", "Natural breaks (Jenks) (13)", "Cortes naturales (Jenks) (13)", [6.18, 16.25, 29.36, 43.99, 59.84, 76.16, 92.01, 106.34, 118.84, 130.58, 142.93, 157.1]], ["cauda", "Cabeça e cauda (10)", "Head/tail breaks (10)", "Cabeza y cola (10)", [48.38, 114.0, 135.92, 149.18, 158.95, 167.18, 174.49, 180.61, 186.16]]];
 </script>
-<script src="estudo/estudo.js?v=13"></script>
+<script src="estudo/estudo.js?v=14"></script>
 </body>
 </html>
