@@ -9293,6 +9293,14 @@ Object.assign(window.MBI18N_DICT, {
 "amostra de pixels: posição, t C/ha e classe da Coleção 11": ["pixel sample: position, t C/ha and Collection 11 class", "muestra de píxeles: posición, t C/ha y clase de la Colección 11"],
 "cores-âncora das paletas": ["palette anchor colors", "colores ancla de las paletas"]
 });
+/* ---- topo: tema ---- */
+Object.assign(window.MBI18N_DICT, {
+"☀ Claro": ["☀ Light", "☀ Claro"],
+"☾ Escuro": ["☾ Dark", "☾ Oscuro"],
+"Tema claro": ["Light theme", "Tema claro"],
+"Tema escuro": ["Dark theme", "Tema oscuro"],
+"Tema": ["Theme", "Tema"]
+});
 // cabeçalhos dos CSV: { código: [english, español] }
 window.MBI18N_COLS = {
 "ano": ["year", "año"],
