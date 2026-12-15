@@ -21,8 +21,8 @@ os.makedirs('legenda_faixas', exist_ok=True); os.makedirs('estudo_dados', exist_
 FINAL = [0.25, 0.5, 1, 1.5, 2, 5, 10, 20, 30, 50, 80, 120]
 ATUAL = [0.25, 0.5, 0.75, 1, 2, 5, 10, 25, 50, 100, 150]
 PAL = json.load(open('paletas_candidatas.json', encoding='utf8'))
-ORDEM = ['logo_suave', 'atual', 'logo_grafite', 'logo_clara', 'viridis', 'cividis', 'batlow', 'ylgnbu']
-LETRA = dict(zip(ORDEM, 'ABCDEFGH'))
+ORDEM = ['logo_suave', 'atual', 'logo_grafite', 'logo_clara', 'viridis', 'cividis', 'batlow', 'ylgnbu', 'equipe']
+LETRA = dict(zip(ORDEM, 'ABCDEFGHI'))
 
 h = carrega()
 p = h[h.caixa > 0]; c, a = p.c.values, p.area.values; w = a / a.sum()

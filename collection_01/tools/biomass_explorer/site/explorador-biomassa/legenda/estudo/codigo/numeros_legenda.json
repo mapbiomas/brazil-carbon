@@ -336,7 +336,8 @@
    "viridis": 5.8,
    "cividis": 8.0,
    "batlow": 6.5,
-   "ylgnbu": 7.5
+   "ylgnbu": 7.5,
+   "equipe": 3.4
   },
   {
    "n": 9,
@@ -349,7 +350,8 @@
    "viridis": 5.0,
    "cividis": 6.3,
    "batlow": 5.0,
-   "ylgnbu": 3.2
+   "ylgnbu": 3.2,
+   "equipe": 3.4
   },
   {
    "n": 10,
@@ -362,7 +364,8 @@
    "viridis": 5.0,
    "cividis": 5.0,
    "batlow": 5.0,
-   "ylgnbu": 6.0
+   "ylgnbu": 6.0,
+   "equipe": 1.4
   },
   {
    "n": 11,
@@ -375,7 +378,8 @@
    "viridis": 4.0,
    "cividis": 4.1,
    "batlow": 4.5,
-   "ylgnbu": 5.6
+   "ylgnbu": 5.6,
+   "equipe": 1.6
   },
   {
    "n": 12,
@@ -388,7 +392,8 @@
    "viridis": 3.5,
    "cividis": 3.8,
    "batlow": 4.2,
-   "ylgnbu": 4.9
+   "ylgnbu": 4.9,
+   "equipe": 0.2
   },
   {
    "n": 13,
@@ -401,7 +406,8 @@
    "viridis": 3.4,
    "cividis": 3.9,
    "batlow": 3.7,
-   "ylgnbu": 4.3
+   "ylgnbu": 4.3,
+   "equipe": 0.9
   },
   {
    "n": 14,
@@ -414,7 +420,8 @@
    "viridis": 2.9,
    "cividis": 3.9,
    "batlow": 3.4,
-   "ylgnbu": 3.9
+   "ylgnbu": 3.9,
+   "equipe": 0.9
   },
   {
    "n": 15,
@@ -427,7 +434,8 @@
    "viridis": 2.8,
    "cividis": 3.4,
    "batlow": 3.1,
-   "ylgnbu": 3.5
+   "ylgnbu": 3.5,
+   "equipe": 0.1
   },
   {
    "n": 16,
@@ -440,7 +448,8 @@
    "viridis": 2.5,
    "cividis": 2.8,
    "batlow": 2.9,
-   "ylgnbu": 3.1
+   "ylgnbu": 3.1,
+   "equipe": 0.2
   }
  ],
  "faixa_075": {
