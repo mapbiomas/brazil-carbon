@@ -1,32 +1,18 @@
-"""Como dividir o mapa de carbono (t C/ha, contínuo) em faixas: comparação de métodos de classificação.
+"""Métodos de divisão de um dado contínuo em faixas, com pesos (área).
 
-Base: amostra_g.pkl (8 mil pixels de 30 m por bioma, 2025, mapa oficial V3), com peso pela área de cada bioma,
-de modo que o conjunto representa o Brasil. Zero (sem vegetação) fica fora: é uma classe à parte.
+Funções usadas por analise_histograma.py e figuras_legenda.py. Todas recebem os valores (x),
+os pesos (wt, por exemplo a área de cada valor) e devolvem os limites entre as faixas.
 
-Métodos (k faixas acima de zero):
-  iguais      intervalos de mesmo tamanho, de 0 ao máximo
-  quantil_area   cada faixa com a mesma área
-  quantil_carbono  cada faixa com a mesma quantidade de carbono
-  geometrica  limites em progressão geométrica (mesma razão), de 0,25 ao p99,5
-  jenks       quebras naturais de Fisher-Jenks nos valores (minimiza a variância dentro das faixas)
-  jenks_log   o mesmo, no logaritmo dos valores
-  cabeca_cauda  head/tail breaks (Jiang 2013), para distribuições de cauda longa
-  atual       faixas usadas hoje
+  wquant        quantis ponderados (mesma área ou mesmo carbono por faixa)
+  fisher_jenks  quebras naturais de Fisher (1958) / Jenks (1967), nos valores ou no logaritmo
+  cabeca_cauda  head/tail breaks (Jiang, 2013)
+  gvf           ajuste de variância (Jenks & Caspall, 1971), de 0 a 1
+  efetivo       número efetivo de faixas: exponencial da entropia de Shannon da área por faixa (Hill, 1973)
 
-Medidas:
-  GVF         ajuste de variância (Jenks): 1 = cada faixa homogênea. Calculado nos valores e no log.
-  faixas_efetivas  exp(entropia) da área por faixa, no Brasil: quantas faixas o mapa realmente mostra
-  maior_faixa_area  % da área na faixa mais cheia
-  media_grupo_bioma  média das faixas efetivas em cada grupo (floresta e savana, herbácea, pastagem) × bioma
-  pior_grupo_bioma   o menor desses valores (sem as células com valor único, como herbácea da Caatinga)
+Regra de fechamento das faixas (igual no site e no Code Editor): um valor igual a um limite fica na
+faixa de baixo. Cada faixa vai de mais de a até b, inclusive.
 """
-import numpy as np, pandas as pd, json
-
-AREA_BIOMA = {'Amazônia': 421, 'Cerrado': 200, 'Mata Atlântica': 109, 'Caatinga': 86, 'Pampa': 19.4, 'Pantanal': 15.1}  # Mha (painel, 2025)
-d = pd.read_pickle('amostra_g.pkl')
-d = d[d.c > 0].copy()
-d['w'] = d.bioma.map(AREA_BIOMA) / d.groupby('bioma').c.transform('size')
-v, w = d.c.values.astype(float), d.w.values / d.w.sum()
+import numpy as np
 
 
 def wquant(x, wt, q):
@@ -86,41 +72,3 @@ def efetivo(x, wt, lim):
     return float(np.exp(-(p * np.log(p)).sum())), float(p.max())
 
 
-CEL = [(g, b, s.c.values, np.ones(len(s))) for (g, b), s in d[d.g.isin(['Floresta e savana', 'Herbácea nativa', 'Pastagem e mosaico'])].groupby(['g', 'bioma'])
-       if len(s) >= 150 and s.c.nunique() > 3]
-
-
-def mede(nome, lim):
-    lim = np.unique(np.asarray(lim, float))
-    e, mx = efetivo(v, w, lim)
-    cel = [efetivo(x, ww, lim)[0] for _, _, x, ww in CEL]
-    pc = np.bincount(np.searchsorted(lim, v, side='left'), w * v, len(lim) + 1); pc /= pc.sum()
-    return dict(metodo=nome, faixas=len(lim) + 1, limites=[round(float(x), 2) for x in lim],
-                GVF=round(gvf(v, w, lim), 3), GVF_log=round(gvf(v, w, lim, True), 3),
-                faixas_efetivas=round(e, 1), maior_faixa_area=round(100 * mx), maior_faixa_carbono=round(100 * pc.max()),
-                media_grupo_bioma=round(float(np.mean(cel)), 2), pior_grupo_bioma=round(float(np.min(cel)), 1))
-
-
-def limites(k):
-    p995 = wquant(v, w, [.995])[0]
-    return {
-        'iguais': np.linspace(0, p995, k + 1)[1:-1],
-        'quantil_area': wquant(v, w, np.arange(1, k) / k),
-        'quantil_carbono': wquant(v, w * v, np.arange(1, k) / k),
-        'geometrica': np.geomspace(0.25, p995, k - 1),
-        'jenks': fisher_jenks(v, w, k),
-        'jenks_log': fisher_jenks(v, w, k, log=True),
-        'cabeca_cauda': cabeca_cauda(v, w, k),
-    }
-
-
-if __name__ == '__main__':
-    out = [mede('atual', [0.25, 0.5, 0.75, 1, 2, 5, 10, 25, 50, 100, 150])]
-    for k in (12, 13):
-        for nome, lim in limites(k).items():
-            out.append(mede(f'{nome} ({k})', lim))
-    t = pd.DataFrame(out); pd.set_option('display.width', 250); pd.set_option('display.max_colwidth', 120)
-    print(t.drop(columns='limites').to_string(index=False))
-    for r in out:
-        print(f"{r['metodo']:22s}", r['limites'])
-    t.to_csv('metodos_resultado.csv', index=False)
