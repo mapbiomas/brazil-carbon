@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Faixas e cores do mapa de carbono · Explorador do carbono na biomassa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@500;600&family=Josefin+Sans:wght@300;400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Estudo de faixas e cores (15/12/2026). Gerada por monta_estudo.py (pasta integracao_v1/paleta). */
+:root {
+  color-scheme: light;
+  --page: #f3ede2; --surface: #fbf8f2; --paper-2: #ece4d6;
+  --ink: #2a2119; --ink-2: #5b4a3b; --muted: #7d6b58;
+  --grid: #e6dccb; --axis: #cbbca4; --ring: rgba(70,50,30,0.12);
+  --accent: #1a7f37; --accent-weak: #d9eedd; --on-accent: #fbf8f2;
+  --ok: #1a7f37; --warn: #9a6a00; --warn-bg: #f5e8cc; --bad: #b3261e; --bad-bg: #f8dcd8;
+  --shadow: 0 1px 2px rgba(70,50,30,0.05), 0 8px 24px rgba(70,50,30,0.07);
+  --display: "Fraunces", Georgia, serif;
+  --body: "Source Sans 3", system-ui, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #16120e; --surface: #201b16; --paper-2: #2a231c;
+  --ink: #f2ece2; --ink-2: #cdbfac; --muted: #a8977f;
+  --grid: #2f2821; --axis: #463b30; --ring: rgba(255,240,220,0.10);
+  --accent: #5fcf7c; --accent-weak: #1f3a26; --on-accent: #16120e;
+  --ok: #5fcf7c; --warn: #e2c56a; --warn-bg: #3d3122; --bad: #ff8a7a; --bad-bg: #42201b;
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.25);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.55 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: var(--accent); }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 14px 18px 60px; }
+h1 { font: 600 clamp(1.5rem, 3vw, 2.1rem)/1.15 var(--display); margin: 4px 0 6px; }
+.sobre { font: 600 0.75rem/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.cabeca p.lead { color: var(--ink-2); max-width: 80ch; margin: 0; }
+.indice { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--axis); }
+.indice a { font-size: .85rem; font-weight: 600; color: var(--ink-2); text-decoration: none; padding: 4px 10px; border-radius: 8px; background: var(--paper-2); }
+.indice a[aria-current] { background: var(--ink); color: var(--page); }
+.card { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); padding: 14px 16px; }
+.card h3 { margin: 0 0 2px; font-size: 1.02rem; }
+.sub { margin: 0 0 10px; color: var(--muted); font-size: .86rem; }
+/* layout: coluna de chips + conteúdo */
+.es { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 18px; align-items: start; }
+.ctl { position: sticky; top: 10px; max-height: calc(100vh - 20px); overflow-y: auto; padding: 12px; }
+.grupo + .grupo { margin-top: 12px; }
+.grupo > b { display: block; font: 600 .72rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--axis); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 4px 10px; font-size: .82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--page); border-color: var(--ink); }
+.chip .gr { width: 34px; height: 10px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.chip .bola { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
+.ctl .chip { white-space: normal; text-align: left; }
+.ctl { overflow-x: hidden; }
+.mais { display: none; }
+.inv-l { margin-top: 6px; }
+.link-btn { margin-top: 14px; width: 100%; border: 1px dashed var(--axis); background: transparent; color: var(--ink-2); border-radius: 8px; padding: 6px; cursor: pointer; font-size: .8rem; }
+.conteudo { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.mapa-box { position: relative; border-radius: 10px; overflow: hidden; background: var(--paper-2); }
+#mapa { display: block; width: 100%; touch-action: none; cursor: grab; }
+#mapa.arrasta { cursor: grabbing; }
+.zoom { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 4px; }
+.zoom button { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); font-size: 1.1rem; cursor: pointer; }
+.zoom button.txt { width: auto; height: 26px; font-size: .72rem; padding: 0 6px; }
+.reg-nome { position: absolute; left: 8px; top: 8px; background: color-mix(in srgb, var(--surface) 88%, transparent); border-radius: 6px; padding: 2px 8px; font-size: .78rem; font-weight: 600; }
+.pal-nome { top: auto; bottom: 8px; }
+.let { display: inline-grid; place-items: center; min-width: 18px; height: 18px; border-radius: 5px; background: var(--ink); color: var(--page); font: 700 .72rem/1 var(--mono); padding: 0 3px; }
+.chip[aria-pressed="true"] .let { background: var(--page); color: var(--ink); }
+.legenda { margin-top: 10px; }
+.leg-barra { display: flex; height: 18px; border-radius: 4px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--ring); }
+.leg-barra span { flex: 1; }
+.leg-barra span.z { flex: 0 0 26px; margin-right: 3px; }
+.leg-rot { position: relative; height: 16px; font: 500 .7rem/16px var(--mono); color: var(--ink-2); margin-left: 29px; }
+.leg-rot span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.leg-rot span.z { left: -16px !important; }
+.leg-un { font-size: .75rem; color: var(--muted); margin-top: 2px; }
+.notas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: .76rem; }
+.notas span { padding: 2px 8px; border-radius: 6px; background: var(--paper-2); }
+.notas span.ruim { background: var(--warn-bg); color: var(--warn); font-weight: 600; }
+.minis { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.visoes { grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); }
+.mini { border: 2px solid transparent; border-radius: 10px; padding: 6px; cursor: pointer; background: var(--page); }
+.mini[aria-pressed="true"] { border-color: var(--ink); }
+.mini canvas { display: block; width: 100%; border-radius: 6px; background: var(--paper-2); }
+.mini .nm { display: flex; justify-content: space-between; gap: 6px; font-size: .82rem; font-weight: 600; margin: 4px 2px 3px; }
+.mini .nm small { font: 500 .7rem var(--mono); color: var(--muted); }
+.mini .nm small.ruim { color: var(--warn); }
+.mini .gr { height: 8px; border-radius: 3px; display: flex; overflow: hidden; }
+.mini .gr i { flex: 1; }
+/* roscas */
+.ros-bio { margin-bottom: 10px; }
+.roscas { display: grid; grid-template-columns: minmax(220px, 1.3fr) repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 10px 16px; align-items: center; }
+.rosca { text-align: center; min-width: 0; }
+.rosca.grande { grid-row: span 2; }
+.rosca svg { width: 100%; max-width: 150px; height: auto; display: block; margin: 0 auto; overflow: visible; }
+.rosca.grande svg { max-width: 260px; }
+.rosca path { stroke: var(--surface); stroke-width: 1.2; cursor: pointer; }
+.rosca path.on { stroke: var(--ink); stroke-width: 2; }
+.rosca .t { font-size: .84rem; font-weight: 600; margin-top: 4px; }
+.rosca .m { font: 500 .72rem var(--mono); color: var(--muted); }
+.ros-dica { min-height: 22px; margin-top: 10px; font-size: .84rem; color: var(--ink-2); text-align: center; }
+/* artigo */
+article.card { padding: 18px 22px; }
+article h2 { font: 600 1.35rem/1.2 var(--display); margin: 0 0 8px; }
+article h3 { font-size: 1.05rem; margin: 22px 0 6px; }
+article p { max-width: 78ch; color: var(--ink-2); margin: 0 0 10px; }
+.resumo { background: var(--paper-2); border-radius: 10px; padding: 10px 14px; }
+.resumo p { margin: 0; color: var(--ink); }
+.es-fig { margin: 10px 0 16px; }
+.es-fig img { width: 100%; height: auto; display: block; border-radius: 6px; background: #fff; }
+.es-mapa img { max-width: 600px; margin: 0 auto; }
+figcaption, caption { font-size: .84rem; color: var(--ink-2); margin-top: 6px; text-align: left; caption-side: top; padding-bottom: 6px; max-width: 90ch; }
+.tabela { overflow-x: auto; margin: 10px 0 16px; }
+table { border-collapse: collapse; width: 100%; font-size: .84rem; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--grid); text-align: left; }
+th { font-weight: 600; color: var(--ink-2); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.es-adot td, tr.atual td { font-weight: 700; }
+td.ruim { background: var(--warn-bg); color: var(--warn); font-weight: 600; }
+.dica { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 12px; font-size: .82rem; }
+.dica span { padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+.dica .ok { background: var(--accent-weak); color: var(--ok); }
+.dica .ruim { background: var(--warn-bg); color: var(--warn); }
+.dica small { flex-basis: 100%; color: var(--muted); font-size: .76rem; }
+.mini .nm small.bom { color: var(--ok); }
+.sub-g { margin: 10px 0 5px; padding-top: 8px; border-top: 1px dashed var(--axis); font-size: .74rem; color: var(--muted); }
+.descart .chip { border-style: dashed; color: var(--muted); background: transparent; }
+.descart .chip[aria-pressed="true"] { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }
+.aviso-desc { margin-top: 8px; background: var(--warn-bg); color: var(--warn); border-radius: 8px; padding: 6px 10px; font-size: .82rem; }
+.ee-bt { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.link-btn.ee { display: inline-block !important; width: auto; text-decoration: none; text-align: center; }
+.ee-cod { max-height: 280px; overflow: auto; background: var(--surface-2, rgba(0,0,0,.04)); border-radius: 8px; padding: 10px 12px; font-size: .74rem; line-height: 1.45; white-space: pre; margin: 0; }
+.ee-det summary { cursor: pointer; font-size: .85rem; font-weight: 600; margin: 4px 0 8px; }
+.estrela { font-size: .76rem; color: var(--muted); margin: 10px 0 0; }
+.aviso-fig { font-size: .8rem; color: var(--muted); }
+.autor { font-size: .88rem; color: var(--ink-2); margin: 0 0 12px; }
+ul.lista { padding-left: 18px; margin: 0 0 10px; }
+ul.lista li { margin: 3px 0; color: var(--ink-2); font-size: .9rem; }
+ul.refs li { font-size: .85rem; }
+/* painel de paletas */
+.es.painel { grid-template-columns: 236px minmax(0, 1.15fr) minmax(300px, 0.85fr); }
+.painel .dir { position: sticky; top: 10px; display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - 20px); overflow-y: auto; min-width: 0; }
+.painel .meio { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+#fixos-l { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#fixos-l .mini .nm { font-size: .74rem; align-items: center; }
+.tira { border: 0; background: var(--paper-2); color: var(--ink-2); border-radius: 6px; cursor: pointer; padding: 0 6px; font-size: .9rem; line-height: 1.2; }
+.tpal-box { max-height: 72vh; overflow: auto; margin-top: 8px; }
+#tpal th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+#tpal th.ord { cursor: pointer; white-space: nowrap; }
+#tpal th.ord.on { text-decoration: underline; color: var(--ink); }
+#tpal tbody tr { cursor: pointer; }
+#tpal tbody tr:hover td { background: var(--paper-2); }
+#tpal { font-size: .78rem; }
+#tpal th, #tpal td { padding: 4px 5px; }
+#tpal td { white-space: nowrap; }
+#tpal td:nth-child(2) { white-space: normal; min-width: 150px; line-height: 1.25; }
+#tpal td.ruim { background: transparent; color: var(--warn); font-weight: 500; }
+.tgr { display: inline-flex; width: 64px; height: 10px; border-radius: 3px; overflow: hidden; margin-right: 6px; vertical-align: middle; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
+.tgr i { flex: 1; }
+small.tg { color: var(--muted); font-size: .7rem; }
+.pino { border: 0; background: none; cursor: pointer; opacity: .3; font-size: .9rem; padding: 0; }
+.pino.on { opacity: 1; }
+.ruim-t { color: var(--warn); font-weight: 700; }
+#c-filt { margin-top: 6px; }
+@media (max-width: 1100px) {
+  .es.painel { grid-template-columns: minmax(0, 1fr); }
+  .painel .dir { position: static; max-height: none; overflow: visible; }
+  .painel .meio { order: 3; }
+}
+/* celular */
+@media (max-width: 900px) {
+  .wrap { padding: 10px 12px 50px; }
+  .es { grid-template-columns: minmax(0, 1fr); }
+  .ctl, .grupo, .chips, .card { min-width: 0; }
+  .ctl { position: sticky; top: 0; z-index: 30; max-height: none; overflow: visible; border-radius: 0 0 12px 12px; margin: 0 -12px; padding: 8px 12px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .ctl .chip { white-space: nowrap; }
+  .grupo + .grupo { margin-top: 8px; }
+  .grupo > b { margin-bottom: 4px; }
+  .ctl:not(.aberto) .grupo.oc { display: none; }
+  .mais { display: block; margin-top: 8px; width: 100%; border: 0; background: var(--paper-2); color: var(--ink-2); border-radius: 8px; padding: 6px; font-size: .8rem; font-weight: 600; }
+  .link-btn, .estrela { display: none; }
+  .ctl.aberto .estrela { display: block; }
+  .ctl.aberto .link-btn { display: block; margin-top: 8px; }
+  .leg-rot span:nth-child(2n+3) { display: none; }
+  .roscas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rosca.grande { grid-column: 1 / -1; grid-row: auto; }
+  .rosca.grande svg { max-width: 210px; }
+  .minis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .mini .nm { font-size: .74rem; }
+  article.card { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<script src="../../topo.js?v=24" data-pagina="legenda"></script>
+<main class="wrap" style="max-width:1680px">
+  <div class="cabeca">
+    <p class="sobre">Legenda · estudo em discussão</p>
+    <h1>Painel de paletas</h1>
+    <p class="lead">Todas as paletas numa tabela de notas. Filtre por grupo, ordene por coluna e clique numa linha para ver no mapa. O 📌 fixa a paleta nos mapas da direita, para comparar lado a lado.</p>
+  </div>
+  <nav class="indice"><a href="../">Estudo de faixas e cores</a><a href="./" aria-current="page">Painel de paletas</a><a href="../resumo/">Resumo científico</a><a href="../oficial/">Legenda oficial (em discussão)</a></nav>
+
+  <div class="es painel">
+    <aside class="card ctl" id="ctl">
+      <div class="grupo"><b>Paleta</b><div class="chips" id="c-pal"></div><div class="chips inv-l"><button type="button" class="chip" id="inv" aria-pressed="false">⇄ Inverter as cores</button></div></div>
+      <div class="grupo oc"><b>Visão</b><div class="chips" id="c-vis"></div></div>
+      <div class="grupo oc"><b>Região</b><div class="chips" id="c-reg"></div></div>
+      <div class="grupo oc"><b>Faixas</b><div class="chips" id="c-fx"></div>
+        <p class="sub-g">Faixas descartadas pelo estudo, só para comparar:</p><div class="chips descart" id="c-fx2"></div></div>
+      <div class="grupo oc"><b>Zero (sem vegetação)</b><div class="chips" id="c-zero"></div></div>
+      <button class="mais" id="mais" type="button" aria-expanded="false">Mais ajustes</button>
+      <p class="estrela">★ proposta deste estudo</p>
+      <button class="link-btn" id="link" type="button">Copiar link desta escolha</button>
+    </aside>
+    <div class="meio">
+      <div class="card">
+        <h3>Tabela de paletas</h3>
+        <p class="sub">Grupos: sugestões internas (inspiradas na logo e da equipe), Poke Palettes (davemlz/ee-pokepalettes), GEE Community (gee-community/ee-palettes) e paletas geradas por otimização. Todas foram orientadas do claro (pouco carbono) para o escuro e recalculadas para as faixas escolhidas.</p>
+        <div class="chips" id="c-grp"></div>
+        <div class="chips" id="c-filt"></div>
+        <div class="tabela tpal-box"><table id="tpal"></table></div>
+        <button class="link-btn" id="tpal-mais" type="button"></button>
+      </div>
+      <div class="card">
+        <h3>Como a área se distribui nas faixas</h3>
+        <p class="sub">Parte da área de cada grupo de cobertura em cada faixa, com as faixas e cores escolhidas. Área do mapa inteiro de 2025. Passe o dedo ou o mouse numa fatia para ver os números.</p>
+        <div class="chips ros-bio" id="c-bio"></div>
+        <div class="roscas" id="roscas"></div>
+        <div class="ros-dica" id="ros-dica"></div>
+      </div>
+
+      <div class="card">
+        <h3>Como esta paleta aparece para pessoas com daltonismo</h3>
+        <p class="sub">A paleta escolhida, com as mesmas faixas, região e zoom, simulada para cada tipo de visão (Machado et al., 2009). É uma aproximação.</p>
+        <div class="dica"><b>Como ler o número no canto:</b> <span class="ok">✓ 5 ou mais: as faixas vizinhas se distinguem</span> <span class="ruim">⚠ abaixo de 5: faixas vizinhas começam a se confundir</span> <small>É a menor diferença de cor entre duas faixas vizinhas (OKLab × 100), com daltonismo simulado como em Machado et al. (2009).</small></div>
+        <div class="minis visoes" id="visoes"></div>
+      </div>
+
+    </div>
+    <div class="dir">
+      <div class="card">
+        <h3>Mapa de 2025 com a escolha atual</h3>
+        <p class="sub">Arraste para mover. Aproxime com a roda do mouse, com dois dedos ou com os botões.</p>
+        <div class="mapa-box">
+          <canvas id="mapa" aria-label="Mapa de 2025 com a escolha atual"></canvas>
+          <div class="reg-nome" id="reg-nome"></div>
+          <div class="reg-nome pal-nome" id="pal-nome"></div>
+          <div class="zoom">
+            <button type="button" id="z-mais" title="Aproximar" aria-label="Aproximar">+</button>
+            <button type="button" id="z-menos" title="Afastar" aria-label="Afastar">−</button>
+            <button type="button" id="z-tudo" class="txt">Ver tudo</button>
+          </div>
+        </div>
+        <div class="legenda" id="legenda"></div>
+        <div class="notas" id="notas"></div>
+      </div>
+
+      <div class="card" id="fixos">
+        <h3>Mapas fixados</h3>
+        <div id="fixos-l"></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+window.PAL_ANC = {"atual": ["#FFF5B8", "#F3DF7E", "#D6D27A", "#B2C47F", "#98B98D", "#7FA99B", "#5F9590", "#40807F", "#2C6A70", "#2C5A63", "#2F444A", "#3B332E"], "logo_suave": ["#FBF6E2", "#EFE4B5", "#D5D49F", "#B7C599", "#98B598", "#7BA598", "#619493", "#48838D", "#3D7082", "#345D76", "#304B66", "#293955", "#1F2A44"], "logo_grafite": ["#FBF6E2", "#EEE1AA", "#C5CE9A", "#7FA99B", "#4F7F7A", "#3B332E"], "logo_clara": ["#FFF8D6", "#F0E3A0", "#CFD49A", "#A6C49A", "#7FA99B", "#5F9A9A", "#3F8696", "#2E6F8A"], "viridis": ["#FDE725", "#B5DE2B", "#6ECE58", "#35B779", "#1F9E89", "#26828E", "#31688E", "#3E4989", "#482878", "#440154"], "cividis": ["#FFEA46", "#D3C164", "#AFA36F", "#8F8A73", "#737475", "#575D6D", "#3B496C", "#00326F", "#00224E"], "batlow": ["#FACCFA", "#FDB4A0", "#E89E59", "#B58B33", "#7F7A2C", "#4D6A3F", "#295C56", "#134862", "#011959"], "ylgnbu": ["#FFFFD9", "#EDF8B1", "#C7E9B4", "#7FCDBB", "#41B6C4", "#1D91C0", "#225EA8", "#253494", "#081D58"], "equipe": ["#FFF5B8", "#F3DF7E", "#D6D27A", "#B2C47F", "#98B98D", "#78C26A", "#41AB5D", "#238B45", "#006D2C", "#0B6370", "#2A4D8F", "#3D2A7A"], "equipe2": ["#FFFFCC", "#EDF7B9", "#D2EC9C", "#B3DF79", "#90CC62", "#68B654", "#379F46", "#138439", "#09672B", "#014A1E", "#32453F", "#584169", "#7B3294"], "equipe3": ["#FFFFCC", "#EBF7B6", "#CDEA96", "#AADB6F", "#83C55E", "#56AD4F", "#199340", "#0D7331", "#035422", "#004C3D", "#11587C", "#4655A3", "#7B3294"]}; window.ESTUDO_BASE = "../estudo/"; window.FX_EXTRA = [["iguais", "Intervalos iguais (13)", "Equal intervals (13)", "Intervalos iguales (13)", [13.03, 26.06, 39.09, 52.13, 65.16, 78.19, 91.22, 104.25, 117.28, 130.32, 143.35, 156.38]], ["carbono", "Mesmo carbono por faixa (13)", "Equal carbon per class (13)", "Mismo carbono por rango (13)", [34.72, 68.19, 90.23, 103.78, 112.43, 118.19, 124.25, 129.32, 135.27, 140.8, 147.28, 156.38]], ["geom", "Progressão geométrica (13)", "Geometric progression (13)", "Progresión geométrica (13)", [0.25, 0.45, 0.82, 1.48, 2.68, 4.84, 8.75, 15.83, 28.63, 51.79, 93.66, 169.41]], ["jenkslin", "Quebras naturais (Jenks) (13)", "Natural breaks (Jenks) (13)", "Cortes naturales (Jenks) (13)", [6.18, 16.25, 29.36, 43.99, 59.84, 76.16, 92.01, 106.34, 118.84, 130.58, 142.93, 157.1]], ["cauda", "Cabeça e cauda (10)", "Head/tail breaks (10)", "Cabeza y cola (10)", [48.38, 114.0, 135.92, 149.18, 158.95, 167.18, 174.49, 180.61, 186.16]]];
+</script>
+<script src="../estudo/estudo.js?v=17"></script>
+</body>
+</html>

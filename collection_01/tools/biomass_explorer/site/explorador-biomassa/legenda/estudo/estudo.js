@@ -54,13 +54,12 @@
   const GRP = [[-1, L("Toda a área", "All area", "Toda el área")], [1, L("Floresta e savana", "Forest and savanna", "Bosque y sabana")],
     [2, L("Herbácea nativa", "Native herbaceous", "Herbácea nativa")], [3, L("Pastagem e mosaico", "Pasture and mosaic", "Pastura y mosaico")], [4, L("Agricultura", "Agriculture", "Agricultura")]];
 
-  const st = { reg: "brasil_02", fx: "adot", pal: "logo_suave", zero: "cinza", vis: "normal", bio: 0, inv: "0" };
+  const st = { reg: "brasil_02", fx: "adot", pal: "logo_suave", zero: "cinza", vis: "normal", bio: 0, inv: "0", fix: "" };
   const q = new URLSearchParams(location.hash.slice(1));
   for (const k of Object.keys(st)) if (q.has(k)) st[k] = k === "bio" ? +q.get(k) : q.get(k);
-  if (!PALS.includes(st.pal)) st.pal = PALS[0];
   const LET = {}; PALS.forEach((k, i) => (LET[k] = "ABCDEFGHIJKL"[i]));
-  const letra = (k) => '<b class="let">' + LET[k] + "</b>";
-  const nomeP = (k) => PALN[k] + (k === PROPOSTA ? " ★" : "");
+  const letra = (k) => (LET[k] ? '<b class="let">' + LET[k] + "</b>" : "");
+  const nomeP = (k) => (PALN[k] || k) + (k === PROPOSTA ? " ★" : "");
 
   // ------------------------------------------------------------ cor
   const hex2 = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
@@ -228,6 +227,7 @@
       desenha(mapa, tabela(st.pal), 1);
       document.querySelectorAll("#minis .mini canvas").forEach((c) => desenha(c, tabela(c.parentNode.dataset.v), c.width / mapa.width));
       document.querySelectorAll("#visoes .mini canvas").forEach((c) => desenha(c, tabela(st.pal, c.parentNode.dataset.vis), c.width / mapa.width));
+      document.querySelectorAll("#fixos-l .mini canvas").forEach((c) => desenha(c, tabela(c.parentNode.dataset.v), c.width / mapa.width));
     });
   }
 
@@ -245,6 +245,7 @@
   }
   function minis() {
     const el = $("#minis");
+    if (!el) return;
     if (!el.children.length) {
       for (const k of PALS) {
         const m = document.createElement("div"); m.className = "mini"; m.dataset.v = k; m.setAttribute("role", "button"); m.tabIndex = 0;
@@ -327,6 +328,98 @@
     });
   }
 
+
+  // ------------------------------------------------------------ tabela de paletas e mapas fixados
+  const GRUPOS = [["internas", L("Sugestões internas", "Internal suggestions", "Sugerencias internas")], ["poke", "Poke Palettes"], ["gee", "GEE Community"],
+    ["matematica", L("Pela matemática", "By math", "Por las matemáticas")]];
+  const GRUPO = {}; PALS.forEach((k) => (GRUPO[k] = "internas"));
+  const COLS = [["normal", L("Comum", "Normal", "Común")], ["protan", "Prot."], ["deutan", "Deut."], ["tritan", "Trit."], ["cinza", L("Cinza", "Gray", "Gris")], ["zero", L("Zero", "Zero", "Cero")], ["nota", L("Nota", "Score", "Nota")]];
+  const tf = { grp: new Set(GRUPOS.map((g) => g[0])), corte: false, cor: true, ord: "nota", lim: 40 };
+  let NOTAS = {}, chaveN = "";
+  function notas(k) {
+    const ch = st.fx + "|" + st.zero + "|" + st.inv;
+    if (ch !== chaveN) { NOTAS = {}; chaveN = ch; }
+    if (NOTAS[k]) return NOTAS[k];
+    const o = {};
+    for (const [v] of VIS) o[v] = menorDist(k, st.fx, v);
+    let z = 1e9;
+    for (const [v] of VIS) { const c = cores(k, st.fx, v, st.zero).slice(0, 2).map(oklab); z = Math.min(z, 100 * Math.hypot(c[1][0] - c[0][0], c[1][1] - c[0][1], c[1][2] - c[0][2])); }
+    const P = cores(k, st.fx, "normal", st.zero).slice(1).map(oklab), dL = P.slice(1).map((p, i) => p[0] - P[i][0]);
+    o.zero = z; o.desce = dL.every((x) => x < 0) || dL.every((x) => x > 0);
+    o.croma = P.reduce((s, p) => s + Math.hypot(p[1], p[2]), 0) / P.length;
+    o.nota = Math.min(o.normal, o.protan, o.deutan, o.tritan, o.cinza);
+    o.passa = o.desce && o.nota >= 5 && o.zero >= 5;
+    return (NOTAS[k] = o);
+  }
+  const fixados = () => st.fix.split(",").filter((k) => k && PAL_ANC[k]);
+  function fixa(k) {
+    let f = fixados();
+    f = f.includes(k) ? f.filter((x) => x !== k) : [...f, k].slice(-4);
+    st.fix = f.join(","); hash(); tabelaPal(); fixos();
+  }
+  function tabelaPal() {
+    const el = $("#tpal"); if (!el) return;
+    $("#c-grp").innerHTML = "";
+    for (const [g, nm] of GRUPOS) {
+      const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = nm + " (" + Object.keys(GRUPO).filter((k) => GRUPO[k] === g).length + ")";
+      b.setAttribute("aria-pressed", String(tf.grp.has(g)));
+      b.onclick = () => { tf.grp.has(g) ? tf.grp.delete(g) : tf.grp.add(g); tf.lim = 40; tabelaPal(); };
+      $("#c-grp").appendChild(b);
+    }
+    $("#c-filt").innerHTML = "";
+    for (const [k, nm] of [["corte", L("Só as que passam no corte", "Only those that pass the cut", "Solo las que pasan el corte")], ["cor", L("Só coloridas (sem cinzas)", "Only colored (no grays)", "Solo coloreadas (sin grises)")]]) {
+      const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = nm; b.setAttribute("aria-pressed", String(tf[k]));
+      b.onclick = () => { tf[k] = !tf[k]; tf.lim = 40; tabelaPal(); };
+      $("#c-filt").appendChild(b);
+    }
+    let ks = Object.keys(GRUPO).filter((k) => tf.grp.has(GRUPO[k]));
+    if (tf.cor) ks = ks.filter((k) => notas(k).croma >= 0.03);
+    if (tf.corte) ks = ks.filter((k) => notas(k).passa);
+    // as que passam no corte vêm primeiro; depois as de claridade numa só direção; dentro de cada bloco, a coluna escolhida
+    const bloco = (k) => (notas(k).passa ? 2 : notas(k).desce ? 1 : 0);
+    ks.sort(tf.ord === "nome" ? (a, b) => nomeP(a).localeCompare(nomeP(b)) : (a, b) => bloco(b) - bloco(a) || notas(b)[tf.ord] - notas(a)[tf.ord] || notas(b).nota - notas(a).nota);
+    const melhor = {}; for (const [c] of COLS) melhor[c] = Math.max(-1, ...ks.map((k) => Math.round(notas(k)[c] * 10)));
+    const fx = fixados(), gnome = Object.fromEntries(GRUPOS);
+    const th = (c, nm) => '<th class="num ord' + (tf.ord === c ? " on" : "") + '" data-o="' + c + '">' + nm + "</th>";
+    let h = "<caption>" + L(ks.length + " paletas. A nota de cada visão é a menor diferença entre cores vizinhas; ★ marca a maior de cada coluna entre as que aparecem. A nota final é a pior das cinco visões. Passam no corte as que têm nota 5 ou mais, zero 5 ou mais e claridade sempre na mesma direção.",
+      ks.length + " palettes. Each vision score is the smallest difference between neighboring colors; ★ marks the highest in each column among those shown. The final score is the worst of the five visions. Palettes pass the cut with score 5 or more, zero 5 or more and lightness always in the same direction.",
+      ks.length + " paletas. La nota de cada visión es la menor diferencia entre colores vecinos; ★ marca la mayor de cada columna entre las que aparecen. La nota final es la peor de las cinco visiones. Pasan el corte las que tienen nota 5 o más, cero 5 o más y claridad siempre en la misma dirección.") + "</caption><thead><tr><th></th><th class=\"ord" + (tf.ord === "nome" ? " on" : "") + '" data-o="nome">' + L("Paleta", "Palette", "Paleta") + "</th>" +
+      COLS.map(([c, nm]) => th(c, nm)).join("") + '<th title="' + L("claridade sempre na mesma direção", "lightness always in the same direction", "claridad siempre en la misma dirección") + '">' + L("Clar.", "Light.", "Clar.") + "</th></tr></thead><tbody>";
+    for (const k of ks.slice(0, tf.lim)) {
+      const n = notas(k), c = cores(k, st.fx, "normal", st.zero).slice(1).map(css);
+      h += '<tr data-k="' + k + '" class="' + (k === st.pal ? "atual " : "") + (n.passa ? "passa" : "") + '"><td><button type="button" class="pino' + (fx.includes(k) ? " on" : "") + '" data-f="' + k + '" title="' + L("Fixar nos mapas ao lado", "Pin to the side maps", "Fijar en los mapas al lado") + '">📌</button></td><td><span class="tgr">' + c.map((x) => '<i style="background:' + x + '"></i>').join("") + "</span>" + letra(k) + " " + nomeP(k) + '<br><small class="tg">' + gnome[GRUPO[k]] + "</small></td>" +
+        COLS.map(([col]) => { const v = n[col], st_ = Math.round(v * 10) === melhor[col]; return '<td class="num' + (v < 5 ? " ruim" : "") + '">' + (st_ ? "★ " : "") + NF(v, 1) + "</td>"; }).join("") + "<td>" + (n.desce ? "✓" : '<span class="ruim-t">✗</span>') + "</td></tr>";
+    }
+    el.innerHTML = h + "</tbody>";
+    $("#tpal-mais").style.display = ks.length > tf.lim ? "" : "none";
+    $("#tpal-mais").textContent = L("Mostrar mais (", "Show more (", "Mostrar más (") + (ks.length - tf.lim) + L(" restantes)", " left)", " restantes)");
+    el.querySelectorAll("th[data-o]").forEach((t) => (t.onclick = () => { tf.ord = t.dataset.o; tabelaPal(); }));
+    el.querySelectorAll("tbody tr").forEach((tr) => (tr.onclick = (e) => { if (e.target.closest(".pino")) return; st.pal = tr.dataset.k; atualiza("pal"); }));
+    el.querySelectorAll(".pino").forEach((b) => (b.onclick = () => fixa(b.dataset.f)));
+  }
+  function fixos() {
+    const el = $("#fixos-l"); if (!el) return;
+    const f = fixados();
+    el.innerHTML = f.length ? "" : '<p class="sub">' + L("Clique em 📌 numa linha da tabela para fixar a paleta aqui (até 4). Os mapas seguem a mesma região e o mesmo zoom.", "Click 📌 on a table row to pin the palette here (up to 4). The maps follow the same region and zoom.", "Haz clic en 📌 en una fila de la tabla para fijar la paleta aquí (hasta 4). Los mapas siguen la misma región y el mismo zoom.") + "</p>";
+    for (const k of f) {
+      const n = notas(k), m = document.createElement("div"); m.className = "mini"; m.dataset.v = k;
+      m.setAttribute("aria-pressed", String(k === st.pal));
+      m.innerHTML = '<canvas aria-hidden="true"></canvas><div class="nm"><span>' + letra(k) + " " + nomeP(k) + '</span><small class="' + (n.nota < 5 ? "ruim" : "bom") + '">' + (n.nota < 5 ? "⚠ " : "✓ ") + NF(n.nota, 1) + '</small><button type="button" class="tira" title="' + L("Tirar", "Remove", "Quitar") + '">×</button></div><div class="gr">' +
+        cores(k, st.fx, st.vis, st.zero).map((x) => '<i style="background:' + css(x) + '"></i>').join("") + "</div>";
+      m.onclick = (e) => { if (e.target.closest(".tira")) { fixa(k); return; } st.pal = k; atualiza("pal"); };
+      el.appendChild(m);
+    }
+    dimensiona(); redesenha();
+  }
+  const largo = window.matchMedia("(min-width: 1280px)");
+  function posFixos() {
+    const fx = $("#fixos"); if (!fx || !$("#card-mapa")) return;
+    if (largo.matches) { if (fx.parentNode !== $(".es")) $(".es").appendChild(fx); }
+    else if (fx.previousElementSibling !== $("#card-mapa")) $("#card-mapa").after(fx);
+    dimensiona(); redesenha();
+  }
+  largo.addEventListener("change", posFixos);
+
   // ------------------------------------------------------------ estado
   function hash() {
     const p = new URLSearchParams(); for (const k in st) p.set(k, st[k]);
@@ -341,7 +434,7 @@
       $("#reg-nome").textContent = (REG.find((r) => r[0] === st.reg) || REG[0])[1];
       const d = await carrega(st.reg); dAtual = d; dimensiona(); encaixa();
     }
-    if (o !== "bio") { legenda(); visoes(); minis(); dimensiona(); tab2(); redesenha(); }
+    if (o !== "bio") { legenda(); visoes(); minis(); tabelaPal(); fixos(); dimensiona(); tab2(); redesenha(); if ($("#ee-cod")) $("#ee-cod").textContent = codigoEE(); }
     roscas();
   }
 
@@ -378,7 +471,8 @@
   function codigoEE() {
     const q = (s) => JSON.stringify(s);
     const pt = L("pt", "en", "es"), dec = (x) => (pt === "en" ? String(x) : String(x).replace(".", ","));
-    const pal = PALS.map((k) => "    " + q(LET[k] + " " + nomeP(k)) + ": " + q(PAL_ANC[k].map((h) => h.replace("#", "").toUpperCase())));
+    const ext = [st.pal, ...fixados()].filter((k, i, a) => !PALS.includes(k) && a.indexOf(k) === i);
+    const pal = PALS.concat(ext).map((k) => "    " + q((LET[k] ? LET[k] + " " : "") + nomeP(k)) + ": " + q(PAL_ANC[k].map((h) => h.replace("#", "").toUpperCase())));
     const fx = FX.map((f) => "    " + q(f[1] + (DESC[f[0]] ? " · " + L("descartada", "discarded", "descartado") : "")) + ": " + q(f[2]));
     const zr = ZERO.map((z) => "    " + q(z[1]) + ": " + q(z[2].replace("#", "").toUpperCase()));
     return [
@@ -494,5 +588,10 @@
   new MutationObserver(() => { legenda(); redesenha(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
   fetch(BASE + "dados/hist.json").then((r) => r.json()).then((j) => { AM = j; roscas(); });
-  atualiza("init");
+  fetch(BASE + "dados/paletas_tabela.json").then((r) => r.json()).catch(() => []).then((j) => {
+    for (const p of j) { if (!PAL_ANC[p.id]) PAL_ANC[p.id] = p.anc; if (p.nome && !PALN[p.id]) PALN[p.id] = p.nome; if (!GRUPO[p.id]) GRUPO[p.id] = p.grupo; }
+    if (!PAL_ANC[st.pal]) st.pal = PALS[0];
+    $("#tpal-mais") && ($("#tpal-mais").onclick = () => { tf.lim += 40; tabelaPal(); });
+    posFixos(); atualiza("init");
+  });
 })();
