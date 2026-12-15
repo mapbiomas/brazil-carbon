@@ -43,7 +43,7 @@
   const PALN = {
     logo_suave: L("Creme ao marinho", "Cream to navy", "Crema a marino"), atual: L("Atual", "Current", "Actual"),
     logo_grafite: L("Creme ao grafite", "Cream to graphite", "Crema a grafito"), logo_clara: L("Clara", "Light", "Clara"),
-    viridis: "Viridis", cividis: "Cividis", batlow: "Batlow", ylgnbu: L("Amarelo ao azul", "Yellow to blue", "Amarillo a azul"), equipe: L("Amarelo ao roxo", "Yellow to purple", "Amarillo a morado"),
+    viridis: "Viridis", cividis: "Cividis", batlow: "Batlow", ylgnbu: L("Amarelo ao azul", "Yellow to blue", "Amarillo a azul"), equipe: L("Amarelo ao roxo", "Yellow to purple", "Amarillo a morado"), equipe2: L("Verde ao roxo", "Green to purple", "Verde a morado"), equipe3: L("Verde, azul e roxo", "Green, blue and purple", "Verde, azul y morado"),
   };
   const PALS = Object.keys(PALN).filter((k) => window.PAL_ANC && PAL_ANC[k]);
   const ZERO = [["cinza", L("Cinza claro", "Light gray", "Gris claro"), "#D9D9D4"], ["cinza2", L("Cinza médio", "Mid gray", "Gris medio"), "#9A9A96"],
@@ -58,7 +58,7 @@
   const q = new URLSearchParams(location.hash.slice(1));
   for (const k of Object.keys(st)) if (q.has(k)) st[k] = k === "bio" ? +q.get(k) : q.get(k);
   if (!PALS.includes(st.pal)) st.pal = PALS[0];
-  const LET = {}; PALS.forEach((k, i) => (LET[k] = "ABCDEFGHIJ"[i]));
+  const LET = {}; PALS.forEach((k, i) => (LET[k] = "ABCDEFGHIJKL"[i]));
   const letra = (k) => '<b class="let">' + LET[k] + "</b>";
   const nomeP = (k) => PALN[k] + (k === PROPOSTA ? " ★" : "");
 
