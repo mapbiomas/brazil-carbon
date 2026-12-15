@@ -69,6 +69,11 @@
     ".mbt-txt span{display:block;font-size:.8rem;color:var(--mbt-ink2)}",
     ".mbt-nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}",
     ".mbt-nav a,.mbt-tema{border:1px solid var(--mbt-line);background:var(--mbt-bg);color:var(--mbt-ink2);border-radius:999px;padding:6px 12px;font:600 .8rem 'Source Sans 3',system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}",
+    ".mbt-temasel{display:inline-flex;border:1px solid var(--mbt-line);border-radius:999px;overflow:hidden;flex:none}",
+    ".mbt-temasel button{border:0;background:var(--mbt-bg);color:var(--mbt-ink2);font:600 .78rem 'Source Sans 3',system-ui,sans-serif;padding:6px 9px;cursor:pointer;white-space:nowrap}",
+    ".mbt-temasel button+button{border-left:1px solid var(--mbt-line)}",
+    ".mbt-temasel button[aria-pressed=true]{background:var(--mbt-ac);color:var(--mbt-on)}",
+    "@media (max-width:720px){.mbt-temasel button{min-height:44px;font-size:.9rem}}",
     ".mbt-nav a:hover,.mbt-tema:hover{color:var(--mbt-ink);border-color:var(--mbt-ink2)}",
     ".mbt-nav a[aria-current=page]{background:var(--mbt-ac);border-color:var(--mbt-ac);color:var(--mbt-on)}",
     ".mbt :focus-visible{outline:2px solid var(--mbt-ac);outline-offset:2px}",
@@ -84,8 +89,8 @@
   function lerTema() { try { return localStorage.getItem("carboncal:tema") || "light"; } catch (e) { return "light"; } }
   function aplicar(t) {
     raiz.dataset.theme = comTema && t === "dark" ? "dark" : "light";
-    var b = document.getElementById("mbt-tema");
-    if (b) { var esc = raiz.dataset.theme === "dark"; b.setAttribute("aria-pressed", esc); b.textContent = esc ? "◐ Tema claro" : "◐ Tema escuro"; }
+    var esc = raiz.dataset.theme === "dark";
+    document.querySelectorAll(".mbt-temasel button").forEach(function (x) { x.setAttribute("aria-pressed", String((x.getAttribute("data-t") === "dark") === esc)); });
   }
   var pg = PAGINAS.filter(function (p) { return p[0] === atual; })[0] || PAGINAS[0];
   var d = DADOS[atual] || ["", ""];
@@ -93,9 +98,9 @@
     + '<header class="mbt-bar"><div class="mbt-in">'
     + '<a class="mbt-marca" href="' + base + '" title="Explorador do carbono na biomassa">' + LOGO
     + '<span class="mbt-txt"><b>Explorador do carbono na biomassa</b><span>' + pg[3] + "</span></span></a>"
+    + (comTema ? '<span class="mbt-temasel" role="group" aria-label="Tema"><button type="button" data-t="light" title="Tema claro" aria-pressed="true">☀ Claro</button><button type="button" data-t="dark" title="Tema escuro" aria-pressed="false">☾ Escuro</button></span>' : "")
     + '<nav class="mbt-nav" aria-label="Páginas do explorador">'
     + PAGINAS.filter(function (p) { return !p[4]; }).map(function (p) { return '<a href="' + base + p[2] + '"' + (p[0] === atual ? ' aria-current="page"' : "") + ' title="' + p[3] + '">' + p[1] + "</a>"; }).join("")
-    + (comTema ? '<button type="button" class="mbt-tema" id="mbt-tema" aria-pressed="false">◐ Tema escuro</button>' : "")
     + "</nav></div></header>"
     + (d[1] ? '<div class="mbt-dados">' + (d[0] ? "<b>Dados atualizados em " + d[0] + "</b> · " : "<b>Dados:</b> ") + d[1] + '. <a href="' + base + 'integracao/#datas">Data de cada dado</a></div>' : "") + "</div>";
   var alvo = document.getElementById("mb-topo");
@@ -108,15 +113,17 @@
     document.body.appendChild(f);
     if (document.fonts) ["200", "400", "450", "500"].forEach(function (p) { document.fonts.load(p + " 20px Jost", "MAPBIOMAS[]ÇÃ"); });
   });
-  var bt = document.getElementById("mbt-tema");
-  if (bt) bt.onclick = function () {
-    var t = raiz.dataset.theme === "dark" ? "light" : "dark";
-    try { localStorage.setItem("carboncal:tema", t); } catch (e) {}
-    aplicar(t); window.dispatchEvent(new CustomEvent("mb:tema", { detail: t }));
-  };
+  document.querySelectorAll(".mbt-temasel button").forEach(function (bt) {
+    bt.onclick = function () {
+      var t = bt.getAttribute("data-t");
+      if (t === raiz.dataset.theme) return;
+      try { localStorage.setItem("carboncal:tema", t); } catch (e) {}
+      aplicar(t); window.dispatchEvent(new CustomEvent("mb:tema", { detail: t }));
+    };
+  });
   // i18n (edição manual): síncrono, para valer antes dos scripts da página
   // o dicionário é grande e só é baixado em espanhol ou inglês
   var lg = (new URLSearchParams(location.search).get("lang") || "").toLowerCase().slice(0, 2);
   if (!/^(pt|es|en)$/.test(lg)) { try { lg = localStorage.getItem("carboncal:lang"); } catch (e) {} }
-  if (!window.MBI18N) document.write((/^(es|en)$/.test(lg) ? '<script src="' + base + 'i18n-dict.js?v=18"><\/script>' : "") + '<script src="' + base + 'i18n.js?v=12"><\/script>');
+  if (!window.MBI18N) document.write((/^(es|en)$/.test(lg) ? '<script src="' + base + 'i18n-dict.js?v=19"><\/script>' : "") + '<script src="' + base + 'i18n.js?v=12"><\/script>');
 })();
