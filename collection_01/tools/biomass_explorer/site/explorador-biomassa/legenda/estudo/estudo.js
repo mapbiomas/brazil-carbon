@@ -335,24 +335,24 @@
   const GRUPO = {}; PALS.forEach((k) => (GRUPO[k] = "internas"));
   const COLS = [["normal", L("Comum", "Normal", "Común")], ["protan", "Prot."], ["deutan", "Deut."], ["tritan", "Trit."], ["cinza", L("Cinza", "Gray", "Gris")], ["zero", L("Zero", "Zero", "Cero")], ["logo", L("Logo", "Logo", "Logo")], ["conf", L("Confusão", "Confusion", "Confusión")], ["nota", L("Nota", "Score", "Nota")]];
   const LOGO = oklab(hex2("#7FA99B"));
-  const tf = { grp: "todas", corte: false, cor: true, cont: true, logo: false, mat: "todas", vista: "paleta", ord: "nota", lim: 40 };
+  const tf = { vc: new Set(["normal", "protan", "deutan", "tritan", "cinza"]), grp: "todas", corte: false, cor: true, cont: true, logo: false, mat: "todas", vista: "paleta", ord: "nota", lim: 40 };
   let NOTAS = {}, chaveN = "";
   function notas(k) {
-    const ch = st.fx + "|" + st.zero + "|" + st.inv;
+    const ch = st.fx + "|" + st.zero + "|" + st.inv + "|" + [...tf.vc].sort().join(",");
     if (ch !== chaveN) { NOTAS = {}; chaveN = ch; }
     if (NOTAS[k]) return NOTAS[k];
     const o = {};
-    // confusão: % dos pares de cores vizinhas, somando as cinco visões, com diferença abaixo de 5
+    // confusão: % dos pares de cores vizinhas, somando as visões marcadas, com diferença abaixo de 5
     let par = 0, ruins = 0;
     for (const [v] of VIS) {
       const c = cores(k, st.fx, v, st.zero).slice(1).map(oklab);
       let m = 1e9;
-      for (let i = 1; i < c.length; i++) { const d = 100 * Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1], c[i][2] - c[i - 1][2]); m = Math.min(m, d); par++; if (d < 5) ruins++; }
+      for (let i = 1; i < c.length; i++) { const d = 100 * Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1], c[i][2] - c[i - 1][2]); m = Math.min(m, d); if (tf.vc.has(v)) { par++; if (d < 5) ruins++; } }
       o[v] = m;
     }
-    o.conf = (100 * ruins) / par;
+    o.conf = par ? (100 * ruins) / par : 0;
     let z = 1e9;
-    for (const [v] of VIS) { const c = cores(k, st.fx, v, st.zero).slice(0, 2).map(oklab); z = Math.min(z, 100 * Math.hypot(c[1][0] - c[0][0], c[1][1] - c[0][1], c[1][2] - c[0][2])); }
+    for (const [v] of VIS) { if (!tf.vc.has(v)) continue; const c = cores(k, st.fx, v, st.zero).slice(0, 2).map(oklab); z = Math.min(z, 100 * Math.hypot(c[1][0] - c[0][0], c[1][1] - c[0][1], c[1][2] - c[0][2])); }
     const P = cores(k, st.fx, "normal", st.zero).slice(1).map(oklab), dL = P.slice(1).map((p, i) => p[0] - P[i][0]);
     o.zero = z; o.desce = dL.every((x) => x < 0) || dL.every((x) => x > 0);
     o.croma = Math.max(...P.map((p) => Math.hypot(p[1], p[2])));
@@ -370,7 +370,7 @@
     o.logo = Math.max(0, 10 - o.dlogo / 2);
     // matizes: quantas faixas de 45° do círculo de cores a paleta usa (só cores com croma de 0,04 ou mais)
     o.mat = new Set(P.filter((p) => Math.hypot(p[1], p[2]) >= 0.04).map((p) => Math.floor((((Math.atan2(p[2], p[1]) * 180) / Math.PI + 360) % 360) / 45))).size;
-    o.nota = Math.min(o.normal, o.protan, o.deutan, o.tritan, o.cinza);
+    o.nota = Math.min(...[...tf.vc].map((v) => o[v]));
     o.passa = o.desce && o.nota >= 5 && o.zero >= 5;
     return (NOTAS[k] = o);
   }
@@ -395,6 +395,8 @@
     for (const [k, nm] of [["cont", L("Sem saltos de cor", "No color jumps", "Sin saltos de color")], ["cor", L("Só coloridas (sem cinzas)", "Only colored (no grays)", "Solo coloreadas (sin grises)")],
       ["logo", L("Lembram a logo", "Resemble the logo", "Recuerdan el logo")], ["corte", L("Só as que passam no corte", "Only those that pass the cut", "Solo las que pasan el corte")]])
       chipF($("#c-filt"), nm, tf[k], () => (tf[k] = !tf[k]));
+    $("#c-vc").innerHTML = '<span class="rot">' + L("Visões que entram na nota:", "Visions counted in the score:", "Visiones que cuentan en la nota:") + "</span>";
+    for (const [v, nm] of VIS) chipF($("#c-vc"), nm, tf.vc.has(v), () => { if (tf.vc.has(v)) { if (tf.vc.size > 1) tf.vc.delete(v); } else tf.vc.add(v); });
     $("#c-mat").innerHTML = '<span class="rot">' + L("Matizes:", "Hues:", "Matices:") + "</span>";
     for (const [k, nm] of [["todas", L("Todas", "All", "Todas")], ["1", "1"], ["2", "2"], ["3", "3"], ["4", L("4 ou mais", "4 or more", "4 o más")]])
       chipF($("#c-mat"), nm, tf.mat === k, () => (tf.mat = k));
@@ -418,9 +420,9 @@
     const fx = fixados(), gnome = Object.fromEntries(GRUPOS);
     const th = (c, nm) => '<th class="num ord' + (tf.ord === c ? " on" : "") + '" data-o="' + c + '">' + nm + "</th>";
     $("#tpal-n").innerHTML = "<b>" + ks.length + "</b> " + L("paletas aparecem com estes filtros", "palettes shown with these filters", "paletas aparecen con estos filtros") + " · " + ks.filter((k) => notas(k).passa).length + L(" passam no corte", " pass the cut", " pasan el corte");
-    let h = "<caption>" + L("A nota de cada visão é a menor diferença entre cores vizinhas; ★ marca a maior de cada coluna entre as que aparecem. A nota final é a pior das cinco visões. Passam no corte as que têm nota 5 ou mais, zero 5 ou mais e claridade sempre na mesma direção. Logo: 10 quando a paleta passa pelo verde da logo, caindo até 0. Confusão: em quantos pares de cores vizinhas, somando as cinco visões, a diferença fica abaixo de 5 (0% é o ideal; a ★ marca a menor). “Sem saltos” e “Só coloridas” valem só para Poke Palettes e GEE Community: sem saltos quer dizer nenhuma mudança de direção da cor maior que 45° entre dois passos seguidos.",
-      "Each vision score is the smallest difference between neighboring colors; ★ marks the highest in each column among those shown. The final score is the worst of the five visions. Palettes pass the cut with score 5 or more, zero 5 or more and lightness always in the same direction. Logo: 10 when the palette goes through the logo green, falling to 0. Confusion: share of neighboring color pairs, over the five visions, with a difference below 5 (0% is ideal; ★ marks the lowest). “No jumps” and “Only colored” apply only to Poke Palettes and GEE Community: no jumps means no change of color direction above 45° between two consecutive steps.",
-      "La nota de cada visión es la menor diferencia entre colores vecinos; ★ marca la mayor de cada columna entre las que aparecen. La nota final es la peor de las cinco visiones. Pasan el corte las que tienen nota 5 o más, cero 5 o más y claridad siempre en la misma dirección. Logo: 10 cuando la paleta pasa por el verde del logo, bajando hasta 0. Confusión: en cuántos pares de colores vecinos, sumando las cinco visiones, la diferencia queda por debajo de 5 (0% es lo ideal; la ★ marca la menor). “Sin saltos” y “Solo coloreadas” valen solo para Poke Palettes y GEE Community: sin saltos significa ningún cambio de dirección del color mayor que 45° entre dos pasos seguidos.") +
+    let h = "<caption>" + L("A nota de cada visão é a menor diferença entre cores vizinhas; ★ marca a maior de cada coluna entre as que aparecem. A nota final é a pior das visões marcadas em “Visões que entram na nota”. Passam no corte as que têm nota 5 ou mais, zero 5 ou mais e claridade sempre na mesma direção. Logo: 10 quando a paleta passa pelo verde da logo, caindo até 0. Confusão: em quantos pares de cores vizinhas, somando as visões marcadas, a diferença fica abaixo de 5 (0% é o ideal; a ★ marca a menor). “Sem saltos” e “Só coloridas” valem só para Poke Palettes e GEE Community: sem saltos quer dizer nenhuma mudança de direção da cor maior que 45° entre dois passos seguidos.",
+      "Each vision score is the smallest difference between neighboring colors; ★ marks the highest in each column among those shown. The final score is the worst of the visions checked in “Visions counted in the score”. Palettes pass the cut with score 5 or more, zero 5 or more and lightness always in the same direction. Logo: 10 when the palette goes through the logo green, falling to 0. Confusion: share of neighboring color pairs, over the checked visions, with a difference below 5 (0% is ideal; ★ marks the lowest). “No jumps” and “Only colored” apply only to Poke Palettes and GEE Community: no jumps means no change of color direction above 45° between two consecutive steps.",
+      "La nota de cada visión es la menor diferencia entre colores vecinos; ★ marca la mayor de cada columna entre las que aparecen. La nota final es la peor de las visiones marcadas en “Visiones que cuentan en la nota”. Pasan el corte las que tienen nota 5 o más, cero 5 o más y claridad siempre en la misma dirección. Logo: 10 cuando la paleta pasa por el verde del logo, bajando hasta 0. Confusión: en cuántos pares de colores vecinos, sumando las visiones marcadas, la diferencia queda por debajo de 5 (0% es lo ideal; la ★ marca la menor). “Sin saltos” y “Solo coloreadas” valen solo para Poke Palettes y GEE Community: sin saltos significa ningún cambio de dirección del color mayor que 45° entre dos pasos seguidos.") +
       '</caption><thead><tr><th></th><th class="ord' + (tf.ord === "nome" ? " on" : "") + '" data-o="nome">' + L("Paleta", "Palette", "Paleta") + "</th>" +
       cols.map(([c, nm]) => th(c, nm)).join("") + '<th title="' + L("claridade sempre na mesma direção", "lightness always in the same direction", "claridad siempre en la misma dirección") + '">' + L("Clar.", "Light.", "Clar.") + '</th><th title="' + L("sem saltos de cor", "no color jumps", "sin saltos de color") + '">' + L("Contín.", "Smooth", "Contin.") + "</th></tr></thead><tbody>";
     for (const k of ks.slice(0, tf.lim)) {
