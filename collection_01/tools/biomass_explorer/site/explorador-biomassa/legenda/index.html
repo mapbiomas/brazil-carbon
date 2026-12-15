@@ -119,6 +119,12 @@ th { font-weight: 600; color: var(--ink-2); }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 tr.es-adot td, tr.atual td { font-weight: 700; }
 td.ruim { background: var(--warn-bg); color: var(--warn); font-weight: 600; }
+.dica { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 12px; font-size: .82rem; }
+.dica span { padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+.dica .ok { background: var(--accent-weak); color: var(--ok); }
+.dica .ruim { background: var(--warn-bg); color: var(--warn); }
+.dica small { flex-basis: 100%; color: var(--muted); font-size: .76rem; }
+.mini .nm small.bom { color: var(--ok); }
 .estrela { font-size: .76rem; color: var(--muted); margin: 10px 0 0; }
 .aviso-fig { font-size: .8rem; color: var(--muted); }
 ul.lista { padding-left: 18px; margin: 0 0 10px; }
@@ -151,7 +157,7 @@ ul.refs li { font-size: .85rem; }
 </style>
 </head>
 <body>
-<script src="../topo.js?v=22" data-pagina="legenda"></script>
+<script src="../topo.js?v=23" data-pagina="legenda"></script>
 <main class="wrap">
   <div class="cabeca">
     <p class="sobre">Legenda · estudo em discussão</p>
@@ -201,12 +207,14 @@ ul.refs li { font-size: .85rem; }
       <div class="card">
         <h3>Como esta paleta aparece para pessoas com daltonismo</h3>
         <p class="sub">A paleta escolhida, com as mesmas faixas, região e zoom, simulada para cada tipo de visão (Machado et al., 2009). É uma aproximação.</p>
+        <div class="dica"><b>Como ler o número no canto:</b> <span class="ok">✓ 5 ou mais: as faixas vizinhas se distinguem</span> <span class="ruim">⚠ abaixo de 5: faixas vizinhas começam a se confundir</span> <small>É a menor diferença de cor entre duas faixas vizinhas (OKLab × 100), com daltonismo simulado como em Machado et al. (2009).</small></div>
         <div class="minis visoes" id="visoes"></div>
       </div>
 
       <div class="card">
         <h3>Todas as paletas na mesma vista</h3>
         <p class="sub">Mesmas faixas, região, zoom e visão do mapa acima. Toque numa paleta para escolhê-la. Para dizer qual prefere, basta citar a letra.</p>
+        <div class="dica"><b>Como ler o número no canto:</b> <span class="ok">✓ 5 ou mais: as faixas vizinhas se distinguem</span> <span class="ruim">⚠ abaixo de 5: faixas vizinhas começam a se confundir</span> <small>É a menor diferença de cor entre duas faixas vizinhas (OKLab × 100), com daltonismo simulado como em Machado et al. (2009).</small></div>
         <div class="minis" id="minis"></div>
       </div>
 
@@ -216,6 +224,6 @@ ul.refs li { font-size: .85rem; }
 <script>
 window.PAL_ANC = {"atual": ["#FFF5B8", "#F3DF7E", "#D6D27A", "#B2C47F", "#98B98D", "#7FA99B", "#5F9590", "#40807F", "#2C6A70", "#2C5A63", "#2F444A", "#3B332E"], "logo_suave": ["#FBF6E2", "#F1E6B7", "#D8D7A1", "#BAC89B", "#9CB89B", "#7FA99B", "#659896", "#4B8690", "#3F7384", "#365F78", "#314C67", "#2A3A56", "#1F2A44"], "logo_grafite": ["#FBF6E2", "#EEE1AA", "#C5CE9A", "#7FA99B", "#4F7F7A", "#3B332E"], "logo_clara": ["#FFF8D6", "#F0E3A0", "#CFD49A", "#A6C49A", "#7FA99B", "#5F9A9A", "#3F8696", "#2E6F8A"], "viridis": ["#FDE725", "#B5DE2B", "#6ECE58", "#35B779", "#1F9E89", "#26828E", "#31688E", "#3E4989", "#482878", "#440154"], "cividis": ["#FFEA46", "#D3C164", "#AFA36F", "#8F8A73", "#737475", "#575D6D", "#3B496C", "#00326F", "#00224E"], "batlow": ["#FACCFA", "#FDB4A0", "#E89E59", "#B58B33", "#7F7A2C", "#4D6A3F", "#295C56", "#134862", "#011959"], "ylgnbu": ["#FFFFD9", "#EDF8B1", "#C7E9B4", "#7FCDBB", "#41B6C4", "#1D91C0", "#225EA8", "#253494", "#081D58"]}; window.ESTUDO_BASE = "estudo/"; window.FX_EXTRA = [["iguais", "Intervalos iguais (13)", "Equal intervals (13)", "Intervalos iguales (13)", [12.99, 25.97, 38.96, 51.94, 64.93, 77.92, 90.9, 103.89, 116.87, 129.86, 142.85, 155.83]], ["carbono", "Mesmo carbono por faixa (13)", "Equal carbon per class (13)", "Mismo carbono por rango (13)", [35.86, 69.6, 91.93, 104.96, 112.85, 118.82, 124.51, 130.08, 135.67, 141.11, 147.62, 156.41]], ["geom", "Progressão geométrica (13)", "Geometric progression (13)", "Progresión geométrica (13)", [0.25, 0.45, 0.82, 1.48, 2.67, 4.83, 8.74, 15.79, 28.56, 51.64, 93.37, 168.82]], ["jenkslin", "Quebras naturais (Jenks) (13)", "Natural breaks (Jenks) (13)", "Cortes naturales (Jenks) (13)", [6.38, 16.55, 29.82, 45.08, 61.32, 77.32, 92.83, 107.09, 119.74, 131.77, 144.17, 158.56]], ["cauda", "Cabeça e cauda (9)", "Head/tail breaks (9)", "Cabeza y cola (9)", [49.15, 114.51, 136.3, 149.51, 159.33, 167.2, 174.54, 181.17]]];
 </script>
-<script src="estudo/estudo.js?v=6"></script>
+<script src="estudo/estudo.js?v=7"></script>
 </body>
 </html>

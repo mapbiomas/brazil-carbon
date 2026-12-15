@@ -61,6 +61,12 @@ PALNOMES = {'logo_suave': t('Creme ao marinho', 'Cream to navy', 'Crema a marino
             'viridis': 'Viridis', 'cividis': 'Cividis', 'batlow': 'Batlow', 'ylgnbu': t('Amarelo ao azul', 'Yellow to blue', 'Amarillo a azul')}
 VIS_N = [('normal', t('Comum', 'Normal', 'Común')), ('protan', t('Protanopia', 'Protanopia', 'Protanopía')), ('deutan', t('Deuteranopia', 'Deuteranopia', 'Deuteranopía')),
          ('tritan', t('Tritanopia', 'Tritanopia', 'Tritanopía')), ('cinza', t('Tons de cinza', 'Grayscale', 'Tonos de gris'))]
+DICA_N = t('Como ler o número no canto:', 'How to read the number in the corner:', 'Cómo leer el número en la esquina:')
+DICA_OK = t('✓ 5 ou mais: as faixas vizinhas se distinguem', '✓ 5 or more: neighboring classes can be told apart', '✓ 5 o más: los rangos vecinos se distinguen')
+DICA_RU = t('⚠ abaixo de 5: faixas vizinhas começam a se confundir', '⚠ below 5: neighboring classes start to look alike', '⚠ por debajo de 5: los rangos vecinos empiezan a confundirse')
+DICA_F = t('É a menor diferença de cor entre duas faixas vizinhas (OKLab × 100), com daltonismo simulado como em Machado et al. (2009).',
+           'It is the smallest color difference between two neighboring classes (OKLab × 100), with color blindness simulated as in Machado et al. (2009).',
+           'Es la menor diferencia de color entre dos rangos vecinos (OKLab × 100), con daltonismo simulado como en Machado et al. (2009).')
 COMPART = t('Copiar link desta escolha', 'Copy link to this choice', 'Copiar enlace de esta elección')
 
 A_H = t('Estudo', 'Study', 'Estudio')
@@ -322,6 +328,12 @@ th {{ font-weight: 600; color: var(--ink-2); }}
 .num {{ text-align: right; font-variant-numeric: tabular-nums; }}
 tr.es-adot td, tr.atual td {{ font-weight: 700; }}
 td.ruim {{ background: var(--warn-bg); color: var(--warn); font-weight: 600; }}
+.dica {{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 12px; font-size: .82rem; }}
+.dica span {{ padding: 2px 8px; border-radius: 6px; font-weight: 600; }}
+.dica .ok {{ background: var(--accent-weak); color: var(--ok); }}
+.dica .ruim {{ background: var(--warn-bg); color: var(--warn); }}
+.dica small {{ flex-basis: 100%; color: var(--muted); font-size: .76rem; }}
+.mini .nm small.bom {{ color: var(--ok); }}
 .estrela {{ font-size: .76rem; color: var(--muted); margin: 10px 0 0; }}
 .aviso-fig {{ font-size: .8rem; color: var(--muted); }}
 ul.lista {{ padding-left: 18px; margin: 0 0 10px; }}
@@ -404,12 +416,14 @@ ul.refs li {{ font-size: .85rem; }}
       <div class="card">
         <h3>{H_VIS}</h3>
         <p class="sub">{S_VIS}</p>
+        <div class="dica"><b>{DICA_N}</b> <span class="ok">{DICA_OK}</span> <span class="ruim">{DICA_RU}</span> <small>{DICA_F}</small></div>
         <div class="minis visoes" id="visoes"></div>
       </div>
 
       <div class="card">
         <h3>{H_TODAS}</h3>
         <p class="sub">{S_TODAS}</p>
+        <div class="dica"><b>{DICA_N}</b> <span class="ok">{DICA_OK}</span> <span class="ruim">{DICA_RU}</span> <small>{DICA_F}</small></div>
         <div class="minis" id="minis"></div>
       </div>
 
@@ -419,7 +433,7 @@ ul.refs li {{ font-size: .85rem; }}
 <script>
 window.PAL_ANC = {json.dumps(PAL)}; window.ESTUDO_BASE = "estudo/"; window.FX_EXTRA = {json.dumps(FXE, ensure_ascii=False)};
 </script>
-<script src="estudo/estudo.js?v=6"></script>
+<script src="estudo/estudo.js?v=7"></script>
 </body>
 </html>
 '''
