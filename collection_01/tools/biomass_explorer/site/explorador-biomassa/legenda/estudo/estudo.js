@@ -1,5 +1,5 @@
 /* Estudo de faixas e cores do mapa de carbono (legenda/estudo/). Tudo roda no navegador.
-   Dados: dados/<região>.png (R*256+G = t C/ha × 100; B = 255 sem dado, 128 limite de bioma) e dados/amostra.json.
+   Dados: dados/<região>.png (R*256+G = t C/ha × 100; B = 255 sem dado, 128 limite de bioma) e dados/hist.json (área por valor, grupo e bioma, mapa inteiro de 2025).
    Cores: paletas interpoladas em passos iguais no OKLab; daltonismo simulado com Machado et al. (2009), severidade 1. */
 (function () {
   "use strict";
@@ -303,7 +303,7 @@
       for (let i = 0; i < AM.v.length; i++) {
         if (st.bio && AM.b[i] !== st.bio) continue;
         if (g > 0 && AM.g[i] !== g) continue;
-        cont[AM.v[i] ? t[AM.v[i]] : 0]++; tot++;
+        cont[AM.v[i] ? t[AM.v[i]] : 0] += AM.a[i]; tot += AM.a[i];
       }
       let ent = 0, mx = 0, a = 0, path = "";
       for (let i = 0; i <= n; i++) { if (!cont[i]) continue; const p = cont[i] / tot; ent -= p * Math.log(p); mx = Math.max(mx, p); }
@@ -316,7 +316,7 @@
       const centro = tot ? '<text x="60" y="57" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">' + NF(Math.exp(ent), 1) + '</text><text x="60" y="71" text-anchor="middle" font-size="7.5" fill="currentColor" opacity=".7">' + L("faixas efetivas", "effective classes", "rangos efectivos") + "</text>"
         : '<text x="60" y="63" text-anchor="middle" font-size="9" fill="currentColor" opacity=".6">' + L("sem pixels", "no pixels", "sin píxeles") + "</text>";
       html += '<div class="rosca' + (gi ? "" : " grande") + '"><svg viewBox="0 0 120 120" role="img" aria-label="' + nome + '">' + path + centro + '</svg><div class="t">' + nome + '</div><div class="m">' +
-        (tot ? L("maior faixa: ", "fullest class: ", "rango más lleno: ") + NF(100 * mx, 0) + "% · " + tot.toLocaleString("pt-BR") + " px" : "") + "</div></div>";
+        (tot ? L("maior faixa: ", "fullest class: ", "rango más lleno: ") + NF(100 * mx, 0) + "% · " + NF(tot / 1e6, tot < 1e7 ? 2 : 1) + L(" milhões de ha", " million ha", " millones de ha") : "") + "</div></div>";
     });
     $("#roscas").innerHTML = html;
     $("#ros-dica").textContent = L("“Faixas efetivas” é a exponencial da entropia da área por faixa: quantas faixas, de tamanho igual, dariam a mesma diversidade.", "“Effective classes” is the exponential of the entropy of the area per class: how many equal-sized classes would give the same diversity.", "“Rangos efectivos” es la exponencial de la entropía del área por rango: cuántos rangos de igual tamaño darían la misma diversidad.");
@@ -486,6 +486,6 @@
   window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (!dAtual) return; const s0 = view.s / mapa.width; dimensiona(); view.s = s0 * mapa.width; redesenha(); }, 150); });
   new MutationObserver(() => { legenda(); redesenha(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
-  fetch(BASE + "dados/amostra.json").then((r) => r.json()).then((j) => { AM = j; roscas(); });
+  fetch(BASE + "dados/hist.json").then((r) => r.json()).then((j) => { AM = j; roscas(); });
   atualiza("init");
 })();

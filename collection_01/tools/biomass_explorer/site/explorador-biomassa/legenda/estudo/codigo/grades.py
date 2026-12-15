@@ -1,4 +1,4 @@
-"""Baixa (só leitura, computePixels) grades do mapa oficial V3 de 2025 para desenhar as paletas.
+"""Baixa (só leitura, computePixels) grades do mapa de carbono da Coleção 1, ano de 2025 para desenhar as paletas.
 
 brasil: ~5 km; recortes de detalhe a 60 m na Mata Atlântica, na Amazônia e no Cerrado. Salva em grades/*.npy.
 """

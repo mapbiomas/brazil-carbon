@@ -1,4 +1,4 @@
-"""Converte os recortes (grades/*.npy, t C/ha, mapa oficial V3 2025) em PNG para a página de estudo.
+"""Converte os recortes (grades/*.npy, t C/ha, mapa de carbono da Coleção 1, 2025) em PNG para a página de estudo.
 Cada pixel: R*256+G = round(t C/ha * 100); B = 255 sem dado, 128 limite de bioma (só no Brasil), 0 dado."""
 import numpy as np, os, json
 from PIL import Image

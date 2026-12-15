@@ -1,7 +1,16 @@
 {
- "n_pontos": 39983,
- "n_com_carbono": 38800,
- "abaixo_de_1": 3.7,
+ "area_total_mha": 851.4,
+ "area_carbono_mha": 825.6,
+ "area_zero_mha": 25.8,
+ "linhas_histograma": 14038,
+ "p05": 0.39,
+ "p50": 13.91,
+ "p995": 169.41,
+ "minimo": 0.01,
+ "maximo": 239.2,
+ "abaixo_de_1": 3.5,
+ "entre_1_e_3": 27.7,
+ "acima_de_80": 31.6,
  "metodos": [
   {
    "metodo": "Faixas anteriores",
@@ -23,76 +32,84 @@
    "GVF_log": 0.987,
    "efetivas": 7.8,
    "maior": 23,
-   "grupos": 2.77
+   "grupo_bioma_pond": 3.09,
+   "pior": 1.0,
+   "grupos": 2.69
   },
   {
    "metodo": "Intervalos iguais",
    "limites": [
-    12.99,
-    25.97,
-    38.96,
-    51.94,
-    64.93,
-    77.92,
-    90.9,
-    103.89,
-    116.87,
-    129.86,
-    142.85,
-    155.83
+    13.03,
+    26.06,
+    39.09,
+    52.13,
+    65.16,
+    78.19,
+    91.22,
+    104.25,
+    117.28,
+    130.32,
+    143.35,
+    156.38
    ],
    "faixas": 13,
    "GVF": 0.996,
-   "GVF_log": 0.917,
+   "GVF_log": 0.915,
    "efetivas": 6.8,
-   "maior": 49,
-   "grupos": 2.56
+   "maior": 50,
+   "grupo_bioma_pond": 5.74,
+   "pior": 1.0,
+   "grupos": 2.45
   },
   {
    "metodo": "Mesma área por faixa",
    "limites": [
-    1.25,
+    1.24,
     1.59,
     2.01,
-    2.89,
+    2.86,
     4.7,
-    9.06,
-    22.73,
-    49.2,
-    87.03,
-    111.26,
-    125.58,
-    140.54
+    8.69,
+    21.59,
+    45.94,
+    83.7,
+    110.2,
+    124.87,
+    140.09
    ],
    "faixas": 13,
-   "GVF": 0.991,
+   "GVF": 0.99,
    "GVF_log": 0.99,
    "efetivas": 12.9,
    "maior": 10,
-   "grupos": 3.49
+   "grupo_bioma_pond": 4.97,
+   "pior": 1.0,
+   "grupos": 3.39
   },
   {
    "metodo": "Mesmo carbono por faixa",
    "limites": [
-    35.86,
-    69.6,
-    91.93,
-    104.96,
-    112.85,
-    118.82,
-    124.51,
-    130.08,
-    135.67,
-    141.11,
-    147.62,
-    156.41
+    34.72,
+    68.19,
+    90.23,
+    103.78,
+    112.43,
+    118.19,
+    124.25,
+    129.32,
+    135.27,
+    140.8,
+    147.28,
+    156.38
    ],
    "faixas": 13,
    "GVF": 0.984,
-   "GVF_log": 0.806,
+   "GVF_log": 0.807,
    "efetivas": 5.4,
-   "maior": 58,
-   "grupos": 1.96
+   "maior": 59,
+   "grupo_bioma_pond": 6.3,
+   "pior": 1.0,
+   "grupos": 1.91
   },
   {
    "metodo": "Progressão geométrica",
@@ -101,86 +118,95 @@
     0.45,
     0.82,
     1.48,
-    2.67,
-    4.83,
-    8.74,
-    15.79,
-    28.56,
-    51.64,
-    93.37,
-    168.82
+    2.68,
+    4.84,
+    8.75,
+    15.83,
+    28.63,
+    51.79,
+    93.66,
+    169.41
    ],
    "faixas": 13,
-   "GVF": 0.964,
+   "GVF": 0.965,
    "GVF_log": 0.992,
-   "efetivas": 8.2,
-   "maior": 29,
-   "grupos": 3.1
+   "efetivas": 8.3,
+   "maior": 28,
+   "grupo_bioma_pond": 3.12,
+   "pior": 1.0,
+   "grupos": 3.04
   },
   {
    "metodo": "Quebras naturais (Jenks)",
    "limites": [
-    6.38,
-    16.55,
-    29.82,
-    45.08,
-    61.32,
-    77.32,
-    92.83,
-    107.09,
-    119.74,
-    131.77,
-    144.17,
-    158.56
+    6.18,
+    16.25,
+    29.36,
+    43.99,
+    59.84,
+    76.16,
+    92.01,
+    106.34,
+    118.84,
+    130.58,
+    142.93,
+    157.1
    ],
    "faixas": 13,
    "GVF": 0.997,
    "GVF_log": 0.95,
    "efetivas": 7.9,
    "maior": 43,
-   "grupos": 2.55
+   "grupo_bioma_pond": 5.76,
+   "pior": 1.0,
+   "grupos": 2.49
   },
   {
    "metodo": "Quebras naturais em log (Jenks)",
    "limites": [
-    0.3,
-    0.79,
-    1.4,
-    2.05,
-    3.39,
-    6.06,
-    10.34,
-    17.62,
-    30.05,
-    50.99,
-    83.61,
-    121.29
+    0.56,
+    1.06,
+    1.54,
+    2.18,
+    3.48,
+    6.02,
+    10.22,
+    17.69,
+    30.61,
+    52.64,
+    85.8,
+    122.32
    ],
    "faixas": 13,
-   "GVF": 0.982,
+   "GVF": 0.983,
    "GVF_log": 0.995,
-   "efetivas": 10.5,
-   "maior": 18,
-   "grupos": 3.41
+   "efetivas": 11.2,
+   "maior": 17,
+   "grupo_bioma_pond": 4.08,
+   "pior": 1.0,
+   "grupos": 3.56
   },
   {
    "metodo": "Cabeça e cauda",
    "limites": [
-    49.15,
-    114.51,
-    136.3,
-    149.51,
-    159.33,
-    167.2,
-    174.54,
-    181.17
+    48.38,
+    114.0,
+    135.92,
+    149.18,
+    158.95,
+    167.18,
+    174.49,
+    180.61,
+    186.16
    ],
-   "faixas": 9,
+   "faixas": 10,
    "GVF": 0.952,
-   "GVF_log": 0.752,
+   "GVF_log": 0.749,
    "efetivas": 3.3,
    "maior": 62,
-   "grupos": 1.33
+   "grupo_bioma_pond": 2.76,
+   "pior": 1.0,
+   "grupos": 1.31
   },
   {
    "metodo": "Faixas adotadas",
@@ -201,134 +227,282 @@
    "faixas": 13,
    "GVF": 0.981,
    "GVF_log": 0.99,
-   "efetivas": 9.7,
+   "efetivas": 9.8,
    "maior": 18,
-   "grupos": 3.57
+   "grupo_bioma_pond": 3.79,
+   "pior": 1.0,
+   "grupos": 3.45
   }
  ],
+ "sem_um_limite": [
+  {
+   "limite": 0.25,
+   "grupos": 3.36,
+   "GVF_log": 0.99,
+   "maior": 18
+  },
+  {
+   "limite": 0.5,
+   "grupos": 3.26,
+   "GVF_log": 0.989,
+   "maior": 18
+  },
+  {
+   "limite": 1,
+   "grupos": 3.11,
+   "GVF_log": 0.989,
+   "maior": 18
+  },
+  {
+   "limite": 1.5,
+   "grupos": 2.93,
+   "GVF_log": 0.989,
+   "maior": 20
+  },
+  {
+   "limite": 2,
+   "grupos": 3.09,
+   "GVF_log": 0.983,
+   "maior": 28
+  },
+  {
+   "limite": 5,
+   "grupos": 3.26,
+   "GVF_log": 0.982,
+   "maior": 24
+  },
+  {
+   "limite": 10,
+   "grupos": 3.22,
+   "GVF_log": 0.987,
+   "maior": 18
+  },
+  {
+   "limite": 20,
+   "grupos": 3.17,
+   "GVF_log": 0.988,
+   "maior": 18
+  },
+  {
+   "limite": 30,
+   "grupos": 3.15,
+   "GVF_log": 0.989,
+   "maior": 18
+  },
+  {
+   "limite": 50,
+   "grupos": 3.23,
+   "GVF_log": 0.988,
+   "maior": 18
+  },
+  {
+   "limite": 80,
+   "grupos": 3.34,
+   "GVF_log": 0.988,
+   "maior": 20
+  },
+  {
+   "limite": 120,
+   "grupos": 3.36,
+   "GVF_log": 0.988,
+   "maior": 32
+  }
+ ],
+ "troca": {
+  "adotadas": {
+   "GVF_log": 0.99,
+   "efetivas": 9.8,
+   "herb_pampa_ma": 2.61,
+   "pastagens": 2.86,
+   "florestas": 4.34
+  },
+  "troca_025_por_3": {
+   "GVF_log": 0.995,
+   "efetivas": 11.0,
+   "herb_pampa_ma": 1.93,
+   "pastagens": 2.89,
+   "florestas": 4.68
+  }
+ },
  "curva": [
-  {
-   "n": 6,
-   "GVF_log": 0.98,
-   "grupos": 2.11,
-   "cor": 13.5,
-   "cor_daltonismo": 12.7
-  },
-  {
-   "n": 7,
-   "GVF_log": 0.984,
-   "grupos": 2.27,
-   "cor": 11.4,
-   "cor_daltonismo": 10.4
-  },
   {
    "n": 8,
    "GVF_log": 0.989,
-   "grupos": 2.39,
-   "cor": 9.9,
-   "cor_daltonismo": 8.8
+   "grupos": 2.32,
+   "logo_suave": 8.8,
+   "atual": 8.0,
+   "logo_grafite": 8.0,
+   "logo_clara": 5.2,
+   "viridis": 5.8,
+   "cividis": 8.0,
+   "batlow": 6.5,
+   "ylgnbu": 7.5
   },
   {
    "n": 9,
    "GVF_log": 0.991,
-   "grupos": 2.54,
-   "cor": 8.8,
-   "cor_daltonismo": 7.5
+   "grupos": 2.48,
+   "logo_suave": 7.7,
+   "atual": 6.8,
+   "logo_grafite": 7.0,
+   "logo_clara": 5.1,
+   "viridis": 5.0,
+   "cividis": 6.3,
+   "batlow": 5.0,
+   "ylgnbu": 3.2
   },
   {
    "n": 10,
    "GVF_log": 0.992,
-   "grupos": 2.94,
-   "cor": 7.9,
-   "cor_daltonismo": 6.7
+   "grupos": 2.85,
+   "logo_suave": 6.9,
+   "atual": 6.1,
+   "logo_grafite": 6.1,
+   "logo_clara": 4.5,
+   "viridis": 5.0,
+   "cividis": 5.0,
+   "batlow": 5.0,
+   "ylgnbu": 6.0
   },
   {
    "n": 11,
    "GVF_log": 0.994,
-   "grupos": 3.1,
-   "cor": 7.1,
-   "cor_daltonismo": 6.1
+   "grupos": 2.99,
+   "logo_suave": 6.2,
+   "atual": 5.4,
+   "logo_grafite": 5.5,
+   "logo_clara": 4.1,
+   "viridis": 4.0,
+   "cividis": 4.1,
+   "batlow": 4.5,
+   "ylgnbu": 5.6
   },
   {
    "n": 12,
    "GVF_log": 0.995,
-   "grupos": 3.32,
-   "cor": 6.2,
-   "cor_daltonismo": 5.5
+   "grupos": 3.2,
+   "logo_suave": 5.5,
+   "atual": 4.0,
+   "logo_grafite": 4.9,
+   "logo_clara": 3.7,
+   "viridis": 3.5,
+   "cividis": 3.8,
+   "batlow": 4.2,
+   "ylgnbu": 4.9
   },
   {
    "n": 13,
    "GVF_log": 0.995,
-   "grupos": 3.41,
-   "cor": 5.7,
-   "cor_daltonismo": 5.1
+   "grupos": 3.56,
+   "logo_suave": 5.1,
+   "atual": 4.5,
+   "logo_grafite": 4.6,
+   "logo_clara": 3.3,
+   "viridis": 3.4,
+   "cividis": 3.9,
+   "batlow": 3.7,
+   "ylgnbu": 4.3
   },
   {
    "n": 14,
    "GVF_log": 0.996,
-   "grupos": 3.59,
-   "cor": 5.3,
-   "cor_daltonismo": 4.5
+   "grupos": 3.74,
+   "logo_suave": 4.6,
+   "atual": 4.1,
+   "logo_grafite": 4.3,
+   "logo_clara": 3.0,
+   "viridis": 2.9,
+   "cividis": 3.9,
+   "batlow": 3.4,
+   "ylgnbu": 3.9
   },
   {
    "n": 15,
    "GVF_log": 0.996,
-   "grupos": 4.04,
-   "cor": 4.8,
-   "cor_daltonismo": 4.2
+   "grupos": 3.92,
+   "logo_suave": 4.3,
+   "atual": 3.9,
+   "logo_grafite": 4.0,
+   "logo_clara": 2.8,
+   "viridis": 2.8,
+   "cividis": 3.4,
+   "batlow": 3.1,
+   "ylgnbu": 3.5
   },
   {
    "n": 16,
    "GVF_log": 0.997,
-   "grupos": 4.22,
-   "cor": 4.5,
-   "cor_daltonismo": 4.1
+   "grupos": 4.08,
+   "logo_suave": 4.0,
+   "atual": 3.5,
+   "logo_grafite": 3.7,
+   "logo_clara": 2.6,
+   "viridis": 2.5,
+   "cividis": 2.8,
+   "batlow": 2.9,
+   "ylgnbu": 3.1
   }
  ],
  "faixa_075": {
-  "parte_area": 1.7,
-  "pastagem_mosaico": 82,
+  "parte_area": 1.6,
+  "mha": 13.0,
+  "pastagem_mosaico": 81,
   "por_bioma": {
-   "Caatinga": 278,
-   "Cerrado": 209,
-   "Amazônia": 88,
-   "Mata Atlântica": 59,
-   "Pantanal": 30,
-   "Pampa": 7
+   "Caatinga": 5.55,
+   "Cerrado": 3.9,
+   "Amazônia": 1.54,
+   "Mata Atlântica": 1.15,
+   "Pantanal": 0.63,
+   "Pampa": 0.22
   },
-  "n": 671,
-  "n_total": 38800
+  "pampa_parte": 1.3
  },
  "grupos": {
   "Agricultura": [
    4.7,
    4.7,
-   7.02
+   7.04
   ],
   "Floresta e savana": [
-   5.52,
-   87.23,
-   144.01
+   5.51,
+   84.12,
+   143.64
   ],
   "Herbácea nativa": [
-   0.43,
+   0.41,
    1.39,
-   2.93
+   2.85
   ],
   "Outros": [
-   0.26,
-   0.52,
-   17.16
+   0.3,
+   0.5,
+   15.67
   ],
   "Pastagem e mosaico": [
    1.07,
-   1.59,
+   1.6,
    2.29
   ],
   "Silvicultura": [
-   21.09,
+   21.06,
    21.16,
-   57.92
+   58.11
   ]
- }
+ },
+ "paleta_A": [
+  "#FBF6E2",
+  "#EFE4B5",
+  "#D5D49F",
+  "#B7C599",
+  "#98B598",
+  "#7BA598",
+  "#619493",
+  "#48838D",
+  "#3D7082",
+  "#345D76",
+  "#304B66",
+  "#293955",
+  "#1F2A44"
+ ],
+ "celulas": 18
 }
