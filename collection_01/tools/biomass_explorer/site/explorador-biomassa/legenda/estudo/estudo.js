@@ -333,7 +333,7 @@
   const GRUPOS = [["internas", L("Sugestões internas", "Internal suggestions", "Sugerencias internas")], ["poke", "Poke Palettes"], ["gee", "GEE Community"],
     ["matematica", L("Pela matemática", "By math", "Por las matemáticas")]];
   const GRUPO = {}; PALS.forEach((k) => (GRUPO[k] = "internas"));
-  const COLS = [["normal", L("Comum", "Normal", "Común")], ["protan", "Prot."], ["deutan", "Deut."], ["tritan", "Trit."], ["cinza", L("Cinza", "Gray", "Gris")], ["zero", L("Zero", "Zero", "Cero")], ["logo", L("Logo", "Logo", "Logo")], ["nota", L("Nota", "Score", "Nota")]];
+  const COLS = [["normal", L("Comum", "Normal", "Común")], ["protan", "Prot."], ["deutan", "Deut."], ["tritan", "Trit."], ["cinza", L("Cinza", "Gray", "Gris")], ["zero", L("Zero", "Zero", "Cero")], ["logo", L("Logo", "Logo", "Logo")], ["conf", L("Confusão", "Confusion", "Confusión")], ["nota", L("Nota", "Score", "Nota")]];
   const LOGO = oklab(hex2("#7FA99B"));
   const tf = { grp: "todas", corte: false, cor: true, cont: true, logo: false, mat: "todas", vista: "paleta", ord: "nota", lim: 40 };
   let NOTAS = {}, chaveN = "";
@@ -342,7 +342,15 @@
     if (ch !== chaveN) { NOTAS = {}; chaveN = ch; }
     if (NOTAS[k]) return NOTAS[k];
     const o = {};
-    for (const [v] of VIS) o[v] = menorDist(k, st.fx, v);
+    // confusão: % dos pares de cores vizinhas, somando as cinco visões, com diferença abaixo de 5
+    let par = 0, ruins = 0;
+    for (const [v] of VIS) {
+      const c = cores(k, st.fx, v, st.zero).slice(1).map(oklab);
+      let m = 1e9;
+      for (let i = 1; i < c.length; i++) { const d = 100 * Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1], c[i][2] - c[i - 1][2]); m = Math.min(m, d); par++; if (d < 5) ruins++; }
+      o[v] = m;
+    }
+    o.conf = (100 * ruins) / par;
     let z = 1e9;
     for (const [v] of VIS) { const c = cores(k, st.fx, v, st.zero).slice(0, 2).map(oklab); z = Math.min(z, 100 * Math.hypot(c[1][0] - c[0][0], c[1][1] - c[0][1], c[1][2] - c[0][2])); }
     const P = cores(k, st.fx, "normal", st.zero).slice(1).map(oklab), dL = P.slice(1).map((p, i) => p[0] - P[i][0]);
@@ -403,15 +411,16 @@
     if (tf.corte) ks = ks.filter((k) => notas(k).passa);
     // as que passam no corte vêm primeiro; depois as sem saltos; dentro de cada bloco, a coluna escolhida
     const bloco = (k) => (notas(k).passa ? 2 : 0) + (notas(k).cont ? 1 : 0);
-    ks.sort(tf.ord === "nome" ? (a, b) => nomeP(a).localeCompare(nomeP(b)) : (a, b) => bloco(b) - bloco(a) || notas(b)[tf.ord] - notas(a)[tf.ord] || notas(b).nota - notas(a).nota);
-    const cols = tf.vista === "notas" ? COLS : COLS.filter(([c]) => c === "nota" || c === "logo");
-    const melhor = {}; for (const [c] of cols) melhor[c] = Math.max(-1, ...ks.map((k) => Math.round(notas(k)[c] * 10)));
+    const sg = tf.ord === "conf" ? -1 : 1;
+    ks.sort(tf.ord === "nome" ? (a, b) => nomeP(a).localeCompare(nomeP(b)) : (a, b) => bloco(b) - bloco(a) || sg * (notas(b)[tf.ord] - notas(a)[tf.ord]) || notas(b).nota - notas(a).nota);
+    const cols = tf.vista === "notas" ? COLS : COLS.filter(([c]) => c === "nota" || c === "logo" || c === "conf");
+    const melhor = {}; for (const [c] of cols) melhor[c] = c === "conf" ? Math.min(1e9, ...ks.map((k) => Math.round(notas(k)[c] * 10))) : Math.max(-1, ...ks.map((k) => Math.round(notas(k)[c] * 10)));
     const fx = fixados(), gnome = Object.fromEntries(GRUPOS);
     const th = (c, nm) => '<th class="num ord' + (tf.ord === c ? " on" : "") + '" data-o="' + c + '">' + nm + "</th>";
     $("#tpal-n").innerHTML = "<b>" + ks.length + "</b> " + L("paletas aparecem com estes filtros", "palettes shown with these filters", "paletas aparecen con estos filtros") + " · " + ks.filter((k) => notas(k).passa).length + L(" passam no corte", " pass the cut", " pasan el corte");
-    let h = "<caption>" + L("A nota de cada visão é a menor diferença entre cores vizinhas; ★ marca a maior de cada coluna entre as que aparecem. A nota final é a pior das cinco visões. Passam no corte as que têm nota 5 ou mais, zero 5 ou mais e claridade sempre na mesma direção. Logo: 10 quando a paleta passa pelo verde da logo, caindo até 0. “Sem saltos” e “Só coloridas” valem só para Poke Palettes e GEE Community: sem saltos quer dizer nenhuma mudança de direção da cor maior que 45° entre dois passos seguidos.",
-      "Each vision score is the smallest difference between neighboring colors; ★ marks the highest in each column among those shown. The final score is the worst of the five visions. Palettes pass the cut with score 5 or more, zero 5 or more and lightness always in the same direction. Logo: 10 when the palette goes through the logo green, falling to 0. “No jumps” and “Only colored” apply only to Poke Palettes and GEE Community: no jumps means no change of color direction above 45° between two consecutive steps.",
-      "La nota de cada visión es la menor diferencia entre colores vecinos; ★ marca la mayor de cada columna entre las que aparecen. La nota final es la peor de las cinco visiones. Pasan el corte las que tienen nota 5 o más, cero 5 o más y claridad siempre en la misma dirección. Logo: 10 cuando la paleta pasa por el verde del logo, bajando hasta 0. “Sin saltos” y “Solo coloreadas” valen solo para Poke Palettes y GEE Community: sin saltos significa ningún cambio de dirección del color mayor que 45° entre dos pasos seguidos.") +
+    let h = "<caption>" + L("A nota de cada visão é a menor diferença entre cores vizinhas; ★ marca a maior de cada coluna entre as que aparecem. A nota final é a pior das cinco visões. Passam no corte as que têm nota 5 ou mais, zero 5 ou mais e claridade sempre na mesma direção. Logo: 10 quando a paleta passa pelo verde da logo, caindo até 0. Confusão: em quantos pares de cores vizinhas, somando as cinco visões, a diferença fica abaixo de 5 (0% é o ideal; a ★ marca a menor). “Sem saltos” e “Só coloridas” valem só para Poke Palettes e GEE Community: sem saltos quer dizer nenhuma mudança de direção da cor maior que 45° entre dois passos seguidos.",
+      "Each vision score is the smallest difference between neighboring colors; ★ marks the highest in each column among those shown. The final score is the worst of the five visions. Palettes pass the cut with score 5 or more, zero 5 or more and lightness always in the same direction. Logo: 10 when the palette goes through the logo green, falling to 0. Confusion: share of neighboring color pairs, over the five visions, with a difference below 5 (0% is ideal; ★ marks the lowest). “No jumps” and “Only colored” apply only to Poke Palettes and GEE Community: no jumps means no change of color direction above 45° between two consecutive steps.",
+      "La nota de cada visión es la menor diferencia entre colores vecinos; ★ marca la mayor de cada columna entre las que aparecen. La nota final es la peor de las cinco visiones. Pasan el corte las que tienen nota 5 o más, cero 5 o más y claridad siempre en la misma dirección. Logo: 10 cuando la paleta pasa por el verde del logo, bajando hasta 0. Confusión: en cuántos pares de colores vecinos, sumando las cinco visiones, la diferencia queda por debajo de 5 (0% es lo ideal; la ★ marca la menor). “Sin saltos” y “Solo coloreadas” valen solo para Poke Palettes y GEE Community: sin saltos significa ningún cambio de dirección del color mayor que 45° entre dos pasos seguidos.") +
       '</caption><thead><tr><th></th><th class="ord' + (tf.ord === "nome" ? " on" : "") + '" data-o="nome">' + L("Paleta", "Palette", "Paleta") + "</th>" +
       cols.map(([c, nm]) => th(c, nm)).join("") + '<th title="' + L("claridade sempre na mesma direção", "lightness always in the same direction", "claridad siempre en la misma dirección") + '">' + L("Clar.", "Light.", "Clar.") + '</th><th title="' + L("sem saltos de cor", "no color jumps", "sin saltos de color") + '">' + L("Contín.", "Smooth", "Contin.") + "</th></tr></thead><tbody>";
     for (const k of ks.slice(0, tf.lim)) {
@@ -420,7 +429,7 @@
       const nome = letra(k) + " " + nomeP(k) + ' <small class="tg">' + gnome[GRUPO[k]] + " · " + n.mat + L(" matiz", " hue", " matiz") + (n.mat === 1 ? "" : L("es", "s", "es")) + "</small>";
       h += '<tr data-k="' + k + '" class="' + (k === st.pal ? "atual " : "") + (n.passa ? "passa" : "") + '"><td><button type="button" class="pino' + (fx.includes(k) ? " on" : "") + '" data-f="' + k + '" title="' + L("Fixar nos mapas ao lado", "Pin to the side maps", "Fijar en los mapas al lado") + '">📌</button></td><td class="' + (tf.vista === "paleta" ? "larga" : "") + '">' +
         (tf.vista === "paleta" ? barra + "<br>" + nome : barra + nome) + "</td>" +
-        cols.map(([col]) => { const v = n[col], st_ = Math.round(v * 10) === melhor[col]; return '<td class="num' + (v < 5 && col !== "logo" ? " ruim" : "") + '">' + (st_ ? "★ " : "") + NF(v, 1) + "</td>"; }).join("") + "<td>" + (n.desce ? "✓" : '<span class="ruim-t">✗</span>') + '</td><td title="' + NF(n.ang, 0) + '°">' + (n.cont ? "✓" : '<span class="ruim-t">✗</span>') + "</td></tr>";
+        cols.map(([col]) => { const v = n[col], st_ = Math.round(v * 10) === melhor[col]; const ruim = col === "conf" ? v > 0 : v < 5 && col !== "logo"; return '<td class="num' + (ruim ? " ruim" : "") + '">' + (st_ ? "★ " : "") + (col === "conf" ? NF(v, 0) + "%" : NF(v, 1)) + "</td>"; }).join("") + "<td>" + (n.desce ? "✓" : '<span class="ruim-t">✗</span>') + '</td><td title="' + NF(n.ang, 0) + '°">' + (n.cont ? "✓" : '<span class="ruim-t">✗</span>') + "</td></tr>";
     }
     el.innerHTML = h + "</tbody>";
     $("#tpal-mais").style.display = ks.length > tf.lim ? "" : "none";
