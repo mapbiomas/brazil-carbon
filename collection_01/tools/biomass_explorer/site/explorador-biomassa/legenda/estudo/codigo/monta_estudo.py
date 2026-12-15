@@ -68,10 +68,10 @@ DICA_F = t('É a menor diferença de cor entre duas faixas vizinhas (OKLab × 10
            'It is the smallest color difference between two neighboring classes (OKLab × 100), with color blindness simulated as in Machado et al. (2009).',
            'Es la menor diferencia de color entre dos rangos vecinos (OKLab × 100), con daltonismo simulado como en Machado et al. (2009).')
 G_DESC = t('Descartadas pelo estudo, só para comparar:', 'Discarded by the study, for comparison only:', 'Descartados por el estudio, solo para comparar:')
-H_EE = t('Ver no Code Editor do Earth Engine', 'See it in the Earth Engine Code Editor', 'Verlo en el Code Editor de Earth Engine')
-S_EE = t('Um código só, com as mesmas paletas, faixas e cores do zero desta página. Cole no Code Editor e clique em Run: um painel à esquerda deixa escolher ano, paleta, faixas e zero. Para criar uma paleta ou um conjunto de faixas, acrescente uma linha no objeto options, no topo do código.',
-         'A single script with the same palettes, classes and zero colors as this page. Paste it into the Code Editor and click Run: a panel on the left lets you choose year, palette, classes and zero. To create a palette or a set of classes, add a line to the options object at the top of the script.',
-         'Un solo código, con las mismas paletas, rangos y colores del cero de esta página. Péguelo en el Code Editor y haga clic en Run: un panel a la izquierda permite elegir año, paleta, rangos y cero. Para crear una paleta o un conjunto de rangos, agregue una línea al objeto options, al inicio del código.')
+H_EE = t('Crie a sua paleta no Earth Engine', 'Make your own palette in Earth Engine', 'Cree su propia paleta en Earth Engine')
+S_EE = t('Copie o código, cole no Code Editor e clique em Run. Escolha ano, paleta e faixas no painel. Para criar a sua, copie uma linha de options, no topo do código, e troque o nome e as cores.',
+         'Copy the code, paste it into the Code Editor and click Run. Pick year, palette and classes in the panel. To make your own, copy a line in options, at the top of the code, and change the name and colors.',
+         'Copie el código, péguelo en el Code Editor y haga clic en Run. Elija año, paleta y rangos en el panel. Para crear la suya, copie una línea de options, al inicio del código, y cambie el nombre y los colores.')
 EE_COP = t('Copiar código', 'Copy code', 'Copiar código')
 EE_VER = t('Ver o código', 'Show the code', 'Ver el código')
 EE_ABRE = t('Abrir o Code Editor', 'Open the Code Editor', 'Abrir el Code Editor')
@@ -457,7 +457,7 @@ ul.refs li {{ font-size: .85rem; }}
 <script>
 window.PAL_ANC = {json.dumps(PAL)}; window.ESTUDO_BASE = "estudo/"; window.FX_EXTRA = {json.dumps(FXE, ensure_ascii=False)};
 </script>
-<script src="estudo/estudo.js?v=10"></script>
+<script src="estudo/estudo.js?v=11"></script>
 </body>
 </html>
 '''
