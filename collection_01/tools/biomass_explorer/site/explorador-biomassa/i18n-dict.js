@@ -9208,6 +9208,14 @@ Object.assign(window.MBI18N_DICT, {
 "<b>Pampa:</b> o integrado erra {0}× e erra mais que a média do bioma ({1}×). Fica {2}% acima do GEDI. Melhor referência: Avitabile {3}, {4}×. O erro é {5}% de quantidade e {6}% de alocação.": ["<b>Pampa:</b> the error of the integrated map is {0}×; it has a larger error than the biome mean ({1}×). It is {2}% above GEDI. Best reference: Avitabile {3}, {4}×. The error is {5}% quantity and {6}% allocation.", "<b>Pampa:</b> el error del integrado es de {0}×; tiene más error que la media del bioma ({1}×). Queda {2}% por encima del GEDI. Mejor referencia: Avitabile {3}, {4}×. El error es {5}% de cantidad y {6}% de asignación."],
 "<b>Pantanal:</b> o integrado erra {0}× e erra mais que a média do bioma ({1}×). Fica {2}% acima do GEDI. Melhor referência: Avitabile {3}, {4}×. O erro é {5}% de quantidade e {6}% de alocação.": ["<b>Pantanal:</b> the error of the integrated map is {0}×; it has a larger error than the biome mean ({1}×). It is {2}% above GEDI. Best reference: Avitabile {3}, {4}×. The error is {5}% quantity and {6}% allocation.", "<b>Pantanal:</b> el error del integrado es de {0}×; tiene más error que la media del bioma ({1}×). Queda {2}% por encima del GEDI. Mejor referencia: Avitabile {3}, {4}×. El error es {5}% de cantidad y {6}% de asignación."]
 });
+/* ---- topo: tema ---- */
+Object.assign(window.MBI18N_DICT, {
+"☀ Claro": ["☀ Light", "☀ Claro"],
+"☾ Escuro": ["☾ Dark", "☾ Oscuro"],
+"Tema claro": ["Light theme", "Tema claro"],
+"Tema escuro": ["Dark theme", "Tema oscuro"],
+"Tema": ["Theme", "Tema"]
+});
 /* ---- legenda: estudo ---- */
 Object.assign(window.MBI18N_DICT, {
 "Faixas e cores do mapa de carbono": ["Classes and colors of the carbon map", "Rangos y colores del mapa de carbono"],
@@ -9230,6 +9238,24 @@ Object.assign(window.MBI18N_DICT, {
 "Mesmas faixas, região, zoom e visão do mapa acima. Toque numa paleta para escolhê-la. Para dizer qual prefere, basta citar a letra.": ["Same classes, region, zoom and vision as the map above. Tap a palette to choose it. To say which one you prefer, just give its letter.", "Mismos rangos, región, zoom y visión del mapa de arriba. Toque una paleta para elegirla. Para decir cuál prefiere, basta con citar la letra."],
 "Como a área se distribui nas faixas": ["How the area is spread across the classes", "Cómo se distribuye el área en los rangos"],
 "Parte da área de cada grupo de cobertura em cada faixa, com as faixas e cores escolhidas. Amostra de pixels de 2025. Passe o dedo ou o mouse numa fatia para ver os números.": ["Share of the area of each land cover group in each class, with the chosen classes and colors. Pixel sample from 2025. Hover or tap a slice to see the numbers.", "Parte del área de cada grupo de cobertura en cada rango, con los rangos y colores elegidos. Muestra de píxeles de 2025. Pase el dedo o el mouse por una porción para ver los números."],
+"Resumo científico": ["Scientific summary", "Resumen científico"],
+"Legenda oficial (em discussão)": ["Official legend (under discussion)", "Leyenda oficial (en discusión)"],
+"Como esta paleta aparece para pessoas com daltonismo": ["How this palette looks to people with color blindness", "Cómo se ve esta paleta para personas con daltonismo"],
+"A paleta escolhida, com as mesmas faixas, região e zoom, simulada para cada tipo de visão (Machado et al., 2009). É uma aproximação.": ["The chosen palette, with the same classes, region and zoom, simulated for each vision type (Machado et al., 2009). It is an approximation.", "La paleta elegida, con los mismos rangos, región y zoom, simulada para cada tipo de visión (Machado et al., 2009). Es una aproximación."],
+"★ proposta deste estudo": ["★ this study’s proposal", "★ propuesta de este estudio"],
+"Em discussão.": ["Under discussion.", "En discusión."],
+"As faixas e as cores desta legenda estão sendo revistas e podem mudar.": ["The classes and colors of this legend are being reviewed and may change.", "Los rangos y los colores de esta leyenda se están revisando y pueden cambiar."],
+"Ver o estudo de faixas e cores": ["See the study of classes and colors", "Ver el estudio de rangos y colores"],
+"Creme ao marinho": ["Cream to navy", "Crema a marino"],
+"Atual": ["Current", "Actual"],
+"Creme ao grafite": ["Cream to graphite", "Crema a grafito"],
+"Clara": ["Light", "Clara"],
+"Amarelo ao azul": ["Yellow to blue", "Amarillo a azul"],
+"Comum": ["Normal", "Común"],
+"Protanopia": ["Protanopia", "Protanopía"],
+"Deuteranopia": ["Deuteranopia", "Deuteranopía"],
+"Tritanopia": ["Tritanopia", "Tritanopía"],
+"Tons de cinza": ["Grayscale", "Tonos de gris"],
 "Copiar link desta escolha": ["Copy link to this choice", "Copiar enlace de esta elección"],
 "Estudo": ["Study", "Estudio"],
 "Resumo": ["Summary", "Resumen"],
@@ -9253,14 +9279,22 @@ Object.assign(window.MBI18N_DICT, {
 "O 0,75 saiu depois de verificarmos onde estão os valores entre 0,75 e 1 t C/ha (Figura 4). Eles ocupam 1,7% da área com carbono, e 82% disso é pastagem ou mosaico de usos, sobretudo na Caatinga, no Cerrado e no Mato Grosso do Sul. A vegetação nativa nessa faixa está principalmente nos campos de Roraima. No Pampa, onde o limite foi pensado para os campos, quase nenhum pixel cai entre 0,75 e 1: a maior parte dos campos fica entre 0,25 e 0,75 t C/ha e continua separada pelos limites de 0,25 e 0,5.": ["The 0.75 limit was removed after we checked where values between 0.75 and 1 t C/ha are (Figure 4). They cover 1.7% of the area with carbon, and 82% of that is pasture or land use mosaic, mostly in the Caatinga, the Cerrado and Mato Grosso do Sul. The native vegetation in this class is mainly in the grasslands of Roraima. In the Pampa, where the limit was meant for grasslands, almost no pixel falls between 0.75 and 1: most grasslands lie between 0.25 and 0.75 t C/ha and are still separated by the 0.25 and 0.5 limits.", "El 0,75 salió después de verificar dónde están los valores entre 0,75 y 1 t C/ha (Figura 4). Ocupan el 1,7% del área con carbono, y el 82% de eso es pastura o mosaico de usos, sobre todo en la Caatinga, el Cerrado y Mato Grosso do Sul. La vegetación nativa en ese rango está principalmente en los campos de Roraima. En el Pampa, donde el límite se pensó para los campos, casi ningún píxel cae entre 0,75 y 1: la mayor parte de los campos está entre 0,25 y 0,75 t C/ha y sigue separada por los límites de 0,25 y 0,5."],
 "Pixels sorteados com 0,75 a 1 t C/ha em 2025 (671 de 38.800), por tipo de cobertura.": ["Sampled pixels with 0.75 to 1 t C/ha in 2025 (671 of 38,800), by land cover type.", "Píxeles sorteados con 0,75 a 1 t C/ha en 2025 (671 de 38.800), por tipo de cobertura."],
 "5. Paletas": ["5. Palettes", "5. Paletas"],
-"Cada paleta parte de algumas cores-âncora e é interpolada em passos iguais no espaço OKLab, para que a diferença entre faixas vizinhas seja parecida ao longo da escala. A Tabela 2 é calculada nesta página com as faixas escolhidas nos chips. Creme ao marinho, Creme ao grafite e Clara passam pelo verde #7FA99B da logo do MapBiomas Carbono, e Creme ao grafite termina no grafite #3B332E da logo. Atual é a paleta usada hoje no site. Viridis, Cividis (Nuñez et al., 2018) e Batlow (Crameri et al., 2020) são paletas científicas desenhadas para leitura por pessoas com daltonismo; Amarelo ao azul é a YlGnBu do ColorBrewer.": ["Each palette starts from a few anchor colors and is interpolated in equal steps in the OKLab space, so that the difference between neighboring classes is similar along the scale. Table 2 is computed on this page with the classes chosen in the chips. Cream to navy, Cream to graphite and Light pass through the green #7FA99B of the MapBiomas Carbono logo, and Cream to graphite ends at the logo graphite #3B332E. Current is the palette used on the site today. Viridis, Cividis (Nuñez et al., 2018) and Batlow (Crameri et al., 2020) are scientific palettes designed to be read by people with color blindness; Yellow to blue is ColorBrewer’s YlGnBu.", "Cada paleta parte de algunos colores ancla y se interpola en pasos iguales en el espacio OKLab, para que la diferencia entre rangos vecinos sea parecida a lo largo de la escala. La Tabla 2 se calcula en esta página con los rangos elegidos en los chips. Crema a marino, Crema a grafito y Clara pasan por el verde #7FA99B del logo de MapBiomas Carbono, y Crema a grafito termina en el grafito #3B332E del logo. Actual es la paleta usada hoy en el sitio. Viridis, Cividis (Nuñez et al., 2018) y Batlow (Crameri et al., 2020) son paletas científicas diseñadas para ser leídas por personas con daltonismo; Amarillo a azul es la YlGnBu de ColorBrewer."],
-"Menor diferença entre cores vizinhas (OKLab × 100), por paleta e tipo de visão, com as faixas escolhidas. Em laranja, abaixo de 5: duas faixas vizinhas começam a se confundir.": ["Smallest difference between neighboring colors (OKLab × 100), by palette and vision type, with the chosen classes. In orange, below 5: two neighboring classes start to look alike.", "Menor diferencia entre colores vecinos (OKLab × 100), por paleta y tipo de visión, con los rangos elegidos. En naranja, por debajo de 5: dos rangos vecinos empiezan a confundirse."],
+"Cada paleta parte de algumas cores-âncora e é interpolada em passos iguais no espaço OKLab, para que a diferença entre faixas vizinhas seja parecida ao longo da escala. A Tabela 2 usa as 13 faixas adotadas; na aba do estudo, a nota abaixo do mapa refaz a conta para qualquer combinação de faixas e paleta. Creme ao marinho, Creme ao grafite e Clara passam pelo verde #7FA99B da logo do MapBiomas Carbono, e Creme ao grafite termina no grafite #3B332E da logo. Atual é a paleta usada hoje no site. Viridis, Cividis (Nuñez et al., 2018) e Batlow (Crameri et al., 2020) são paletas científicas desenhadas para leitura por pessoas com daltonismo; Amarelo ao azul é a YlGnBu do ColorBrewer.": ["Each palette starts from a few anchor colors and is interpolated in equal steps in the OKLab space, so that the difference between neighboring classes is similar along the scale. Table 2 uses the 13 adopted classes; on the study tab, the note below the map redoes the calculation for any combination of classes and palette. Cream to navy, Cream to graphite and Light pass through the green #7FA99B of the MapBiomas Carbono logo, and Cream to graphite ends at the logo graphite #3B332E. Current is the palette used on the site today. Viridis, Cividis (Nuñez et al., 2018) and Batlow (Crameri et al., 2020) are scientific palettes designed to be read by people with color blindness; Yellow to blue is ColorBrewer’s YlGnBu.", "Cada paleta parte de algunos colores ancla y se interpola en pasos iguales en el espacio OKLab, para que la diferencia entre rangos vecinos sea parecida a lo largo de la escala. La Tabla 2 usa los 13 rangos adoptados; en la pestaña del estudio, la nota debajo del mapa rehace el cálculo para cualquier combinación de rangos y paleta. Crema a marino, Crema a grafito y Clara pasan por el verde #7FA99B del logo de MapBiomas Carbono, y Crema a grafito termina en el grafito #3B332E del logo. Actual es la paleta usada hoy en el sitio. Viridis, Cividis (Nuñez et al., 2018) y Batlow (Crameri et al., 2020) son paletas científicas diseñadas para ser leídas por personas con daltonismo; Amarillo a azul es la YlGnBu de ColorBrewer."],
+"Menor diferença entre cores vizinhas (OKLab × 100), por paleta e tipo de visão, com as 13 faixas adotadas. A estrela marca a proposta deste estudo. Em laranja, abaixo de 5: duas faixas vizinhas começam a se confundir.": ["Smallest difference between neighboring colors (OKLab × 100), by palette and vision type, with the 13 adopted classes. The star marks this study’s proposal. In orange, below 5: two neighboring classes start to look alike.", "Menor diferencia entre colores vecinos (OKLab × 100), por paleta y tipo de visión, con los 13 rangos adoptados. La estrella marca la propuesta de este estudio. En naranja, por debajo de 5: dos rangos vecinos empiezan a confundirse."],
 "6. Limitações": ["6. Limitations", "6. Limitaciones"],
 "A amostra é de 2025; não testamos se a distribuição muda ao longo da série de 2013 a 2025. A simulação de daltonismo é uma aproximação e não substitui a opinião de pessoas daltônicas. Os mapas desta página têm pixels de cerca de 60 m nas regiões e de 2 km no Brasil, mais grossos que os 30 m do mapa original.": ["The sample is from 2025; we did not test whether the distribution changes over the 2013 to 2025 series. The color blindness simulation is an approximation and does not replace the opinion of color-blind people. The maps on this page have pixels of about 60 m in the regions and 2 km for Brazil, coarser than the 30 m of the original map.", "La muestra es de 2025; no probamos si la distribución cambia a lo largo de la serie de 2013 a 2025. La simulación de daltonismo es una aproximación y no sustituye la opinión de personas daltónicas. Los mapas de esta página tienen píxeles de cerca de 60 m en las regiones y de 2 km en Brasil, más gruesos que los 30 m del mapa original."],
 "Código e dados": ["Code and data", "Código y datos"],
 "Referências": ["References", "Referencias"],
 "Figura": ["Figure", "Figura"],
 "Tabela": ["Table", "Tabla"],
+"Figura 1.": ["Figure 1.", "Figura 1."],
+"Tabela 1.": ["Table 1.", "Tabla 1."],
+"Figura 2.": ["Figure 2.", "Figura 2."],
+"Tabela 2.": ["Table 2.", "Tabla 2."],
+"Figura 3.": ["Figure 3.", "Figura 3."],
+"Tabela 3.": ["Table 3.", "Tabla 3."],
+"Figura 4.": ["Figure 4.", "Figura 4."],
+"Tabela 4.": ["Table 4.", "Tabla 4."],
 "Método": ["Method", "Método"],
 "GVF": ["=", "="],
 "GVF no log": ["GVF on log", "GVF en log"],
@@ -9292,14 +9326,6 @@ Object.assign(window.MBI18N_DICT, {
 "números das tabelas e figuras": ["numbers in the tables and figures", "números de las tablas y figuras"],
 "amostra de pixels: posição, t C/ha e classe da Coleção 11": ["pixel sample: position, t C/ha and Collection 11 class", "muestra de píxeles: posición, t C/ha y clase de la Colección 11"],
 "cores-âncora das paletas": ["palette anchor colors", "colores ancla de las paletas"]
-});
-/* ---- topo: tema ---- */
-Object.assign(window.MBI18N_DICT, {
-"☀ Claro": ["☀ Light", "☀ Claro"],
-"☾ Escuro": ["☾ Dark", "☾ Oscuro"],
-"Tema claro": ["Light theme", "Tema claro"],
-"Tema escuro": ["Dark theme", "Tema oscuro"],
-"Tema": ["Theme", "Tema"]
 });
 // cabeçalhos dos CSV: { código: [english, español] }
 window.MBI18N_COLS = {

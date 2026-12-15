@@ -22,12 +22,14 @@
     ["pampa_campanha", L("Pampa, Campanha (RS)", "Pampa, Campanha (RS)", "Pampa, Campanha (RS)")],
   ];
   const FX = [
-    ["adot", L("Adotadas (13)", "Adopted (13)", "Adoptados (13)"), [0.25, 0.5, 1, 1.5, 2, 5, 10, 20, 30, 50, 80, 120]],
+    ["adot", "★ " + L("Adotadas (13)", "Adopted (13)", "Adoptados (13)"), [0.25, 0.5, 1, 1.5, 2, 5, 10, 20, 30, 50, 80, 120]],
     ["ant", L("Anteriores (12)", "Previous (12)", "Anteriores (12)"), [0.25, 0.5, 0.75, 1, 2, 5, 10, 25, 50, 100, 150]],
     ["c075", L("Adotadas + 0,75 (14)", "Adopted + 0.75 (14)", "Adoptados + 0,75 (14)"), [0.25, 0.5, 0.75, 1, 1.5, 2, 5, 10, 20, 30, 50, 80, 120]],
     ["jenks", L("Jenks em log, sem arredondar (13)", "Jenks on log, not rounded (13)", "Jenks en log, sin redondear (13)"), [0.3, 0.79, 1.4, 2.05, 3.39, 6.06, 10.34, 17.62, 30.05, 50.99, 83.61, 121.29]],
     ["area", L("Mesma área por faixa (13)", "Equal area per class (13)", "Misma área por rango (13)"), [1.25, 1.59, 2.01, 2.89, 4.7, 9.06, 22.73, 49.2, 87.03, 111.26, 125.58, 140.54]],
   ];
+  (window.FX_EXTRA || []).forEach((x) => FX.push([x[0], L(x[1], x[2], x[3]), x[4]]));
+  const PROPOSTA = "logo_suave";
   const PALN = {
     logo_suave: L("Creme ao marinho", "Cream to navy", "Crema a marino"), atual: L("Atual", "Current", "Actual"),
     logo_grafite: L("Creme ao grafite", "Cream to graphite", "Crema a grafito"), logo_clara: L("Clara", "Light", "Clara"),
@@ -48,6 +50,7 @@
   if (!PALS.includes(st.pal)) st.pal = PALS[0];
   const LET = {}; PALS.forEach((k, i) => (LET[k] = "ABCDEFGHIJ"[i]));
   const letra = (k) => '<b class="let">' + LET[k] + "</b>";
+  const nomeP = (k) => PALN[k] + (k === PROPOSTA ? " ★" : "");
 
   // ------------------------------------------------------------ cor
   const hex2 = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
@@ -120,14 +123,14 @@
   function marca() {
     for (const [id, k] of [["#c-reg", "reg"], ["#c-fx", "fx"], ["#c-pal", "pal"], ["#c-zero", "zero"], ["#c-vis", "vis"], ["#c-bio", "bio"]])
       $(id).querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v == st[k])));
-    document.querySelectorAll(".mini").forEach((m) => m.setAttribute("aria-pressed", String(m.dataset.v === st.pal)));
+    document.querySelectorAll("#minis .mini").forEach((m) => m.setAttribute("aria-pressed", String(m.dataset.v === st.pal)));
   }
   function grad(pal) {
     const c = cores(pal, st.fx, st.vis, st.zero).slice(1).map(css);
     return "linear-gradient(90deg," + c.map((x, i) => x + " " + (100 * i / c.length).toFixed(1) + "% " + (100 * (i + 1) / c.length).toFixed(1) + "%").join(",") + ")";
   }
   function montaChips() {
-    chips($("#c-pal"), PALS.map((k) => [k, PALN[k]]), "pal", (it) => { const f = document.createElement("span"); f.style.display = "contents"; f.innerHTML = letra(it[0]) + '<span class="gr" style="background:' + grad(it[0]) + '"></span>'; return f; });
+    chips($("#c-pal"), PALS.map((k) => [k, nomeP(k)]), "pal", (it) => { const f = document.createElement("span"); f.style.display = "contents"; f.innerHTML = letra(it[0]) + '<span class="gr" style="background:' + grad(it[0]) + '"></span>'; return f; });
     chips($("#c-reg"), REG, "reg");
     chips($("#c-fx"), FX, "fx");
     chips($("#c-zero"), ZERO, "zero", (it) => { const s = document.createElement("span"); s.className = "bola"; s.style.background = css(simula(hex2(it[2]), st.vis)); return s; });
@@ -165,11 +168,12 @@
 
   // ------------------------------------------------------------ desenho
   const fundo = () => hex2(getComputedStyle(document.documentElement).getPropertyValue("--paper-2").trim() || "#ece4d6");
-  function tabela(pal) {
-    const c = cores(pal, st.fx, st.vis, st.zero), t = new Uint32Array(256);
+  function tabela(pal, vis) {
+    vis = vis || st.vis;
+    const c = cores(pal, st.fx, vis, st.zero), t = new Uint32Array(256);
     t.fill(u32(fundo()));
     c.forEach((x, i) => (t[i] = u32(x)));
-    t[254] = u32(simula(hex2("#2a2119"), st.vis));
+    t[254] = u32(simula(hex2("#2a2119"), vis));
     return t;
   }
   const view = { cx: 0, cy: 0, s: 1, W: 1, ok: false };
@@ -210,7 +214,8 @@
     pedido = requestAnimationFrame(() => {
       pedido = 0; limita();
       desenha(mapa, tabela(st.pal), 1);
-      document.querySelectorAll(".mini canvas").forEach((c) => desenha(c, tabela(c.parentNode.dataset.v), c.width / mapa.width));
+      document.querySelectorAll("#minis .mini canvas").forEach((c) => desenha(c, tabela(c.parentNode.dataset.v), c.width / mapa.width));
+      document.querySelectorAll("#visoes .mini canvas").forEach((c) => desenha(c, tabela(st.pal, c.parentNode.dataset.vis), c.width / mapa.width));
     });
   }
 
@@ -230,7 +235,7 @@
     if (!el.children.length) {
       for (const k of PALS) {
         const m = document.createElement("div"); m.className = "mini"; m.dataset.v = k; m.setAttribute("role", "button"); m.tabIndex = 0;
-        m.innerHTML = '<canvas aria-hidden="true"></canvas><div class="nm"><span>' + letra(k) + " " + PALN[k] + '</span><small></small></div><div class="gr"></div>';
+        m.innerHTML = '<canvas aria-hidden="true"></canvas><div class="nm"><span>' + letra(k) + " " + nomeP(k) + '</span><small></small></div><div class="gr"></div>';
         m.onclick = () => { st.pal = k; atualiza("pal"); window.scrollTo({ top: mapa.getBoundingClientRect().top + scrollY - 120, behavior: "smooth" }); };
         m.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); m.onclick(); } };
         el.appendChild(m);
@@ -243,7 +248,27 @@
       sm.title = L("menor diferença entre cores vizinhas nesta visão", "smallest difference between neighboring colors in this vision", "menor diferencia entre colores vecinos en esta visión");
     });
   }
+  function visoes() {
+    const el = $("#visoes");
+    if (!el) return;
+    if (!el.children.length) {
+      for (const [v, nm] of VIS) {
+        const m = document.createElement("div"); m.className = "mini"; m.dataset.vis = v; m.setAttribute("role", "button"); m.tabIndex = 0;
+        m.innerHTML = '<canvas aria-hidden="true"></canvas><div class="nm"><span>' + nm + '</span><small></small></div><div class="gr"></div>';
+        m.onclick = () => { st.vis = v; atualiza("vis"); };
+        m.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); m.onclick(); } };
+        el.appendChild(m);
+      }
+    }
+    el.querySelectorAll(".mini").forEach((m) => {
+      const v = m.dataset.vis, c = cores(st.pal, st.fx, v, st.zero), md = menorDist(st.pal, st.fx, v);
+      m.setAttribute("aria-pressed", String(v === st.vis));
+      m.querySelector(".gr").innerHTML = c.map((x) => '<i style="background:' + css(x) + '"></i>').join("");
+      const sm = m.querySelector("small"); sm.textContent = NF(md, 1); sm.className = md < 5 ? "ruim" : "";
+    });
+  }
   function tab2() {
+    if (!$("#tab2")) return;
     let h = $("#tab2 caption").outerHTML + "<thead><tr><th>" + L("Paleta", "Palette", "Paleta") + "</th>" + VIS.map((v) => '<th class="num">' + v[1] + "</th>").join("") + "</tr></thead><tbody>";
     for (const k of PALS) h += '<tr class="' + (k === st.pal ? "atual" : "") + '"><td>' + letra(k) + " " + PALN[k] + "</td>" + VIS.map(([v]) => { const m = menorDist(k, st.fx, v); return '<td class="num' + (m < 5 ? " ruim" : "") + '">' + NF(m, 1) + "</td>"; }).join("") + "</tr>";
     $("#tab2").innerHTML = h + "</tbody>";
@@ -296,13 +321,13 @@
   }
   async function atualiza(o) {
     marca(); hash();
-    $("#pal-nome").innerHTML = letra(st.pal) + " " + PALN[st.pal];
+    $("#pal-nome").innerHTML = letra(st.pal) + " " + nomeP(st.pal);
     if (o === "vis" || o === "fx" || o === "zero" || o === "init") montaChips();
     if (o === "reg" || o === "init") {
       $("#reg-nome").textContent = (REG.find((r) => r[0] === st.reg) || REG[0])[1];
       const d = await carrega(st.reg); dAtual = d; dimensiona(); encaixa();
     }
-    if (o !== "bio") { legenda(); minis(); dimensiona(); tab2(); redesenha(); }
+    if (o !== "bio") { legenda(); visoes(); minis(); dimensiona(); tab2(); redesenha(); }
     roscas();
   }
 
