@@ -46,6 +46,21 @@ H_ROS = t('Como a área se distribui nas faixas', 'How the area is spread across
 S_ROS = t('Parte da área de cada grupo de cobertura em cada faixa, com as faixas e cores escolhidas. Amostra de pixels de 2025. Passe o dedo ou o mouse numa fatia para ver os números.',
           'Share of the area of each land cover group in each class, with the chosen classes and colors. Pixel sample from 2025. Hover or tap a slice to see the numbers.',
           'Parte del área de cada grupo de cobertura en cada rango, con los rangos y colores elegidos. Muestra de píxeles de 2025. Pase el dedo o el mouse por una porción para ver los números.')
+NAV3 = t('Resumo científico', 'Scientific summary', 'Resumen científico')
+NAV1D = t('Legenda oficial (em discussão)', 'Official legend (under discussion)', 'Leyenda oficial (en discusión)')
+H_VIS = t('Como esta paleta aparece para pessoas com daltonismo', 'How this palette looks to people with color blindness', 'Cómo se ve esta paleta para personas con daltonismo')
+S_VIS = t('A paleta escolhida, com as mesmas faixas, região e zoom, simulada para cada tipo de visão (Machado et al., 2009). É uma aproximação.',
+          'The chosen palette, with the same classes, region and zoom, simulated for each vision type (Machado et al., 2009). It is an approximation.',
+          'La paleta elegida, con los mismos rangos, región y zoom, simulada para cada tipo de visión (Machado et al., 2009). Es una aproximación.')
+ESTRELA = t('★ proposta deste estudo', '★ this study’s proposal', '★ propuesta de este estudio')
+DISC_B = t('Em discussão.', 'Under discussion.', 'En discusión.')
+DISC_T = t('As faixas e as cores desta legenda estão sendo revistas e podem mudar.', 'The classes and colors of this legend are being reviewed and may change.', 'Los rangos y los colores de esta leyenda se están revisando y pueden cambiar.')
+DISC_A = t('Ver o estudo de faixas e cores', 'See the study of classes and colors', 'Ver el estudio de rangos y colores')
+PALNOMES = {'logo_suave': t('Creme ao marinho', 'Cream to navy', 'Crema a marino'), 'atual': t('Atual', 'Current', 'Actual'),
+            'logo_grafite': t('Creme ao grafite', 'Cream to graphite', 'Crema a grafito'), 'logo_clara': t('Clara', 'Light', 'Clara'),
+            'viridis': 'Viridis', 'cividis': 'Cividis', 'batlow': 'Batlow', 'ylgnbu': t('Amarelo ao azul', 'Yellow to blue', 'Amarillo a azul')}
+VIS_N = [('normal', t('Comum', 'Normal', 'Común')), ('protan', t('Protanopia', 'Protanopia', 'Protanopía')), ('deutan', t('Deuteranopia', 'Deuteranopia', 'Deuteranopía')),
+         ('tritan', t('Tritanopia', 'Tritanopia', 'Tritanopía')), ('cinza', t('Tons de cinza', 'Grayscale', 'Tonos de gris'))]
 COMPART = t('Copiar link desta escolha', 'Copy link to this choice', 'Copiar enlace de esta elección')
 
 A_H = t('Estudo', 'Study', 'Estudio')
@@ -98,12 +113,12 @@ F4 = t(f'Pixels sorteados com 0,75 a 1 t C/ha em 2025 ({f075["n"]} de {milhar(f0
        f'Sampled pixels with 0.75 to 1 t C/ha in 2025 ({f075["n"]} of {f075["n_total"]:,}), by land cover type.',
        f'Píxeles sorteados con 0,75 a 1 t C/ha en 2025 ({f075["n"]} de {milhar(f075["n_total"])}), por tipo de cobertura.')
 S5 = t('5. Paletas', '5. Palettes', '5. Paletas')
-P5 = t('Cada paleta parte de algumas cores-âncora e é interpolada em passos iguais no espaço OKLab, para que a diferença entre faixas vizinhas seja parecida ao longo da escala. A Tabela 2 é calculada nesta página com as faixas escolhidas nos chips. Creme ao marinho, Creme ao grafite e Clara passam pelo verde #7FA99B da logo do MapBiomas Carbono, e Creme ao grafite termina no grafite #3B332E da logo. Atual é a paleta usada hoje no site. Viridis, Cividis (Nuñez et al., 2018) e Batlow (Crameri et al., 2020) são paletas científicas desenhadas para leitura por pessoas com daltonismo; Amarelo ao azul é a YlGnBu do ColorBrewer.',
-       'Each palette starts from a few anchor colors and is interpolated in equal steps in the OKLab space, so that the difference between neighboring classes is similar along the scale. Table 2 is computed on this page with the classes chosen in the chips. Cream to navy, Cream to graphite and Light pass through the green #7FA99B of the MapBiomas Carbono logo, and Cream to graphite ends at the logo graphite #3B332E. Current is the palette used on the site today. Viridis, Cividis (Nuñez et al., 2018) and Batlow (Crameri et al., 2020) are scientific palettes designed to be read by people with color blindness; Yellow to blue is ColorBrewer’s YlGnBu.',
-       'Cada paleta parte de algunos colores ancla y se interpola en pasos iguales en el espacio OKLab, para que la diferencia entre rangos vecinos sea parecida a lo largo de la escala. La Tabla 2 se calcula en esta página con los rangos elegidos en los chips. Crema a marino, Crema a grafito y Clara pasan por el verde #7FA99B del logo de MapBiomas Carbono, y Crema a grafito termina en el grafito #3B332E del logo. Actual es la paleta usada hoy en el sitio. Viridis, Cividis (Nuñez et al., 2018) y Batlow (Crameri et al., 2020) son paletas científicas diseñadas para ser leídas por personas con daltonismo; Amarillo a azul es la YlGnBu de ColorBrewer.')
-TB2 = t('Menor diferença entre cores vizinhas (OKLab × 100), por paleta e tipo de visão, com as faixas escolhidas. Em laranja, abaixo de 5: duas faixas vizinhas começam a se confundir.',
-        'Smallest difference between neighboring colors (OKLab × 100), by palette and vision type, with the chosen classes. In orange, below 5: two neighboring classes start to look alike.',
-        'Menor diferencia entre colores vecinos (OKLab × 100), por paleta y tipo de visión, con los rangos elegidos. En naranja, por debajo de 5: dos rangos vecinos empiezan a confundirse.')
+P5 = t('Cada paleta parte de algumas cores-âncora e é interpolada em passos iguais no espaço OKLab, para que a diferença entre faixas vizinhas seja parecida ao longo da escala. A Tabela 2 usa as 13 faixas adotadas; na aba do estudo, a nota abaixo do mapa refaz a conta para qualquer combinação de faixas e paleta. Creme ao marinho, Creme ao grafite e Clara passam pelo verde #7FA99B da logo do MapBiomas Carbono, e Creme ao grafite termina no grafite #3B332E da logo. Atual é a paleta usada hoje no site. Viridis, Cividis (Nuñez et al., 2018) e Batlow (Crameri et al., 2020) são paletas científicas desenhadas para leitura por pessoas com daltonismo; Amarelo ao azul é a YlGnBu do ColorBrewer.',
+       'Each palette starts from a few anchor colors and is interpolated in equal steps in the OKLab space, so that the difference between neighboring classes is similar along the scale. Table 2 uses the 13 adopted classes; on the study tab, the note below the map redoes the calculation for any combination of classes and palette. Cream to navy, Cream to graphite and Light pass through the green #7FA99B of the MapBiomas Carbono logo, and Cream to graphite ends at the logo graphite #3B332E. Current is the palette used on the site today. Viridis, Cividis (Nuñez et al., 2018) and Batlow (Crameri et al., 2020) are scientific palettes designed to be read by people with color blindness; Yellow to blue is ColorBrewer’s YlGnBu.',
+       'Cada paleta parte de algunos colores ancla y se interpola en pasos iguales en el espacio OKLab, para que la diferencia entre rangos vecinos sea parecida a lo largo de la escala. La Tabla 2 usa los 13 rangos adoptados; en la pestaña del estudio, la nota debajo del mapa rehace el cálculo para cualquier combinación de rangos y paleta. Crema a marino, Crema a grafito y Clara pasan por el verde #7FA99B del logo de MapBiomas Carbono, y Crema a grafito termina en el grafito #3B332E del logo. Actual es la paleta usada hoy en el sitio. Viridis, Cividis (Nuñez et al., 2018) y Batlow (Crameri et al., 2020) son paletas científicas diseñadas para ser leídas por personas con daltonismo; Amarillo a azul es la YlGnBu de ColorBrewer.')
+TB2 = t('Menor diferença entre cores vizinhas (OKLab × 100), por paleta e tipo de visão, com as 13 faixas adotadas. A estrela marca a proposta deste estudo. Em laranja, abaixo de 5: duas faixas vizinhas começam a se confundir.',
+        'Smallest difference between neighboring colors (OKLab × 100), by palette and vision type, with the 13 adopted classes. The star marks this study’s proposal. In orange, below 5: two neighboring classes start to look alike.',
+        'Menor diferencia entre colores vecinos (OKLab × 100), por paleta y tipo de visión, con los 13 rangos adoptados. La estrella marca la propuesta de este estudio. En naranja, por debajo de 5: dos rangos vecinos empiezan a confundirse.')
 S6 = t('6. Limitações', '6. Limitations', '6. Limitaciones')
 P6 = t('A amostra é de 2025; não testamos se a distribuição muda ao longo da série de 2013 a 2025. A simulação de daltonismo é uma aproximação e não substitui a opinião de pessoas daltônicas. Os mapas desta página têm pixels de cerca de 60 m nas regiões e de 2 km no Brasil, mais grossos que os 30 m do mapa original.',
        'The sample is from 2025; we did not test whether the distribution changes over the 2013 to 2025 series. The color blindness simulation is an approximation and does not replace the opinion of color-blind people. The maps on this page have pixels of about 60 m in the regions and 2 km for Brazil, coarser than the 30 m of the original map.',
@@ -111,6 +126,8 @@ P6 = t('A amostra é de 2025; não testamos se a distribuição muda ao longo da
 S7 = t('Código e dados', 'Code and data', 'Código y datos')
 S8 = t('Referências', 'References', 'Referencias')
 FIG = t('Figura', 'Figure', 'Figura'); TAB = t('Tabela', 'Table', 'Tabla')
+for _n in range(1, 5):
+    t(f'Figura {_n}.', f'Figure {_n}.', f'Figura {_n}.'); t(f'Tabela {_n}.', f'Table {_n}.', f'Tabla {_n}.')
 COLS = [t('Método', 'Method', 'Método'), t('Faixas', 'Classes', 'Rangos'), t('GVF', '=', '='), t('GVF no log', 'GVF on log', 'GVF en log'),
         t('Faixas que o mapa mostra', 'Classes the map shows', 'Rangos que muestra el mapa'), t('Maior faixa (% da área)', 'Fullest class (% of area)', 'Rango más lleno (% del área)'),
         t('Faixas por grupo e bioma', 'Classes per group and biome', 'Rangos por grupo y bioma')]
@@ -156,6 +173,26 @@ for r in N['metodos']:
                   f'<td class="num">{f(r["efetivas"])}</td><td class="num">{r["maior"]}</td><td class="num">{f(r["grupos"], 2)}</td></tr>')
 tab1 = ('<div class="tabela"><table><caption><b>' + TAB + ' 1.</b> <span>' + TB1 + '</span></caption><thead><tr>'
         + ''.join(f'<th{" class=num" if i else ""}>{c}</th>' for i, c in enumerate(COLS)) + '</tr></thead><tbody>' + ''.join(linhas) + '</tbody></table></div>')
+import sys as _s; _s.path.insert(0, str(AQUI))
+from cores import rampa_uniforme as _ru, avalia as _av
+_n = 13
+_lin = []
+for _i, _k in enumerate(['logo_suave', 'atual', 'logo_grafite', 'logo_clara', 'viridis', 'cividis', 'batlow', 'ylgnbu']):
+    _anc = PAL[_k]
+    _c = _anc if len(_anc) == _n else _ru(_anc, _n)
+    _a = _av(_c)
+    _est = ' ★' if _k == 'logo_suave' else ''
+    _lin.append('<tr' + (' class="es-adot"' if _est else '') + '><td><b class="let">' + 'ABCDEFGH'[_i] + '</b> ' + '<span>' + PALNOMES.get(_k, _k) + '</span>' + _est + '</td>'
+                + ''.join('<td class="num' + (' ruim' if _a[v]['min_viz'] < 5 else '') + '">' + f(_a[v]['min_viz']) + '</td>' for v, _ in VIS_N) + '</tr>')
+tab2 = ('<div class="tabela"><table><caption><b>' + TAB + ' 2.</b> <span>' + TB2 + '</span></caption><thead><tr><th>' + G_PAL + '</th>'
+        + ''.join('<th class="num">' + nm + '</th>' for _, nm in VIS_N) + '</tr></thead><tbody>' + ''.join(_lin) + '</tbody></table></div>')
+FXE = []
+_mk = {'Intervalos iguais': 'iguais', 'Mesmo carbono por faixa': 'carbono', 'Progressão geométrica': 'geom', 'Quebras naturais (Jenks)': 'jenkslin', 'Cabeça e cauda': 'cauda'}
+for _r in N['metodos']:
+    if _r['metodo'] in _mk:
+        _en, _es = NOMES[_r['metodo']]
+        _q = len(_r['limites']) + 1
+        FXE.append([_mk[_r['metodo']], f"{_r['metodo']} ({_q})", f"{_en} ({_q})", f"{_es} ({_q})", _r['limites']])
 cod = ''.join(f'<li><a href="estudo/codigo/{a}"><code>{a}</code></a> <span>{d}</span></li>' for a, d in CODIGO)
 dad = ''.join(f'<li><a href="estudo/codigo/{a}"><code>{a}</code></a> <span>{d}</span></li>' for a, d in DADOS)
 refs = ''.join(f'<li><span>{r}</span>{" <a href=" + chr(34) + u + chr(34) + ">" + u.replace("https://", "") + "</a>" if u else ""}</li>' for r, u in REFS)
@@ -164,6 +201,28 @@ leg = (LEG / 'index.html').read_text(encoding='utf8')
 head_css = re.search(r':root \{.*?\n\}\n:root\[data-theme="dark"\] \{.*?\n\}\n', leg, re.S).group(0)
 FONTES = re.search(r'<link rel="preconnect".*?rel="stylesheet">', leg, re.S).group(0)
 
+ARTIGO = f'''      <article class="card">
+        <h2>{A_H}</h2>
+        <div class="resumo"><h3 style="margin-top:0">{RES_H}</h3><p>{RES}</p></div>
+        <h3>{S1}</h3><p>{P1}</p>
+        <h3>{S2}</h3><p>{P2a}</p><p>{P2b}</p><p>{P2c}</p>
+        <h3>{S3}</h3><p>{P3a}</p>
+        {fig(1, 'distribuicao', F1)}
+        <p>{P3b}</p>
+        {tab1}
+        {fig(2, 'metodos', F2)}
+        <p>{P3c}</p>
+        {fig(3, 'numero_faixas', F3)}
+        <h3>{S4}</h3><p>{P4a}</p><p>{P4b}</p>
+        {fig(4, 'faixa_075', F4, True)}
+        <h3>{S5}</h3><p>{P5}</p>
+        {tab2}
+        <h3>{S6}</h3><p>{P6}</p>
+        <p class="aviso-fig">{AVISO_FIG}</p>
+        <h3>{S7}</h3><ul class="lista">{cod}{dad}</ul>
+        <h3>{S8}</h3><ul class="lista refs">{refs}</ul>
+      </article>
+'''
 HTML = f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -224,6 +283,7 @@ h1 {{ font: 600 clamp(1.5rem, 3vw, 2.1rem)/1.15 var(--display); margin: 4px 0 6p
 .notas span {{ padding: 2px 8px; border-radius: 6px; background: var(--paper-2); }}
 .notas span.ruim {{ background: var(--warn-bg); color: var(--warn); font-weight: 600; }}
 .minis {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }}
+.visoes {{ grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); }}
 .mini {{ border: 2px solid transparent; border-radius: 10px; padding: 6px; cursor: pointer; background: var(--page); }}
 .mini[aria-pressed="true"] {{ border-color: var(--ink); }}
 .mini canvas {{ display: block; width: 100%; border-radius: 6px; background: var(--paper-2); }}
@@ -262,6 +322,7 @@ th {{ font-weight: 600; color: var(--ink-2); }}
 .num {{ text-align: right; font-variant-numeric: tabular-nums; }}
 tr.es-adot td, tr.atual td {{ font-weight: 700; }}
 td.ruim {{ background: var(--warn-bg); color: var(--warn); font-weight: 600; }}
+.estrela {{ font-size: .76rem; color: var(--muted); margin: 10px 0 0; }}
 .aviso-fig {{ font-size: .8rem; color: var(--muted); }}
 ul.lista {{ padding-left: 18px; margin: 0 0 10px; }}
 ul.lista li {{ margin: 3px 0; color: var(--ink-2); font-size: .9rem; }}
@@ -279,7 +340,8 @@ ul.refs li {{ font-size: .85rem; }}
   .grupo > b {{ margin-bottom: 4px; }}
   .ctl:not(.aberto) .grupo.oc {{ display: none; }}
   .mais {{ display: block; margin-top: 8px; width: 100%; border: 0; background: var(--paper-2); color: var(--ink-2); border-radius: 8px; padding: 6px; font-size: .8rem; font-weight: 600; }}
-  .link-btn {{ display: none; }}
+  .link-btn, .estrela {{ display: none; }}
+  .ctl.aberto .estrela {{ display: block; }}
   .ctl.aberto .link-btn {{ display: block; margin-top: 8px; }}
   .leg-rot span:nth-child(2n+3) {{ display: none; }}
   .roscas {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
@@ -292,14 +354,14 @@ ul.refs li {{ font-size: .85rem; }}
 </style>
 </head>
 <body>
-<script src="../topo.js?v=20" data-pagina="legenda"></script>
+<script src="../topo.js?v=21" data-pagina="legenda"></script>
 <main class="wrap">
   <div class="cabeca">
     <p class="sobre">{SOBRE}</p>
     <h1>{TIT}</h1>
     <p class="lead">{LEAD}</p>
   </div>
-  <nav class="indice"><a href="./" aria-current="page">{NAV2}</a><a href="oficial/">{NAV1}</a></nav>
+  <nav class="indice"><a href="./" aria-current="page">{NAV2}</a><a href="resumo/">{NAV3}</a><a href="oficial/">{NAV1D}</a></nav>
 
   <div class="es">
     <aside class="card ctl" id="ctl">
@@ -309,6 +371,7 @@ ul.refs li {{ font-size: .85rem; }}
       <div class="grupo oc"><b>{G_FX}</b><div class="chips" id="c-fx"></div></div>
       <div class="grupo oc"><b>{G_ZERO}</b><div class="chips" id="c-zero"></div></div>
       <button class="mais" id="mais" type="button" aria-expanded="false">{MAIS}</button>
+      <p class="estrela">{ESTRELA}</p>
       <button class="link-btn" id="link" type="button">{COMPART}</button>
     </aside>
 
@@ -339,43 +402,34 @@ ul.refs li {{ font-size: .85rem; }}
       </div>
 
       <div class="card">
+        <h3>{H_VIS}</h3>
+        <p class="sub">{S_VIS}</p>
+        <div class="minis visoes" id="visoes"></div>
+      </div>
+
+      <div class="card">
         <h3>{H_TODAS}</h3>
         <p class="sub">{S_TODAS}</p>
         <div class="minis" id="minis"></div>
       </div>
 
-      <article class="card">
-        <h2>{A_H}</h2>
-        <div class="resumo"><h3 style="margin-top:0">{RES_H}</h3><p>{RES}</p></div>
-        <h3>{S1}</h3><p>{P1}</p>
-        <h3>{S2}</h3><p>{P2a}</p><p>{P2b}</p><p>{P2c}</p>
-        <h3>{S3}</h3><p>{P3a}</p>
-        {fig(1, 'distribuicao', F1)}
-        <p>{P3b}</p>
-        {tab1}
-        {fig(2, 'metodos', F2)}
-        <p>{P3c}</p>
-        {fig(3, 'numero_faixas', F3)}
-        <h3>{S4}</h3><p>{P4a}</p><p>{P4b}</p>
-        {fig(4, 'faixa_075', F4, True)}
-        <h3>{S5}</h3><p>{P5}</p>
-        <div class="tabela"><table id="tab2"><caption><b>{TAB} 2.</b> <span>{TB2}</span></caption></table></div>
-        <h3>{S6}</h3><p>{P6}</p>
-        <p class="aviso-fig">{AVISO_FIG}</p>
-        <h3>{S7}</h3><ul class="lista">{cod}{dad}</ul>
-        <h3>{S8}</h3><ul class="lista refs">{refs}</ul>
-      </article>
     </div>
   </div>
 </main>
 <script>
-window.PAL_ANC = {json.dumps(PAL)}; window.ESTUDO_BASE = "estudo/";
+window.PAL_ANC = {json.dumps(PAL)}; window.ESTUDO_BASE = "estudo/"; window.FX_EXTRA = {json.dumps(FXE, ensure_ascii=False)};
 </script>
-<script src="estudo/estudo.js?v=5"></script>
+<script src="estudo/estudo.js?v=6"></script>
 </body>
 </html>
 '''
 import subprocess
+_head = HTML[:HTML.index('<body>')]
+RESUMO = (_head + '<body>\n<script src="../../topo.js?v=21" data-pagina="legenda"></script>\n<main class="wrap" style="max-width:980px">\n'
+          + f'  <div class="cabeca"><p class="sobre">{SOBRE}</p><h1>{NAV3}</h1><p class="lead">{TIT}</p></div>\n'
+          + f'  <nav class="indice"><a href="../">{NAV2}</a><a href="./" aria-current="page">{NAV3}</a><a href="../oficial/">{NAV1D}</a></nav>\n'
+          + ARTIGO.replace('src="estudo/img/', 'src="../estudo/img/').replace('href="estudo/codigo/', 'href="../estudo/codigo/')
+          + '</main>\n</body>\n</html>\n')
 EST.mkdir(exist_ok=True)
 if (EST / 'index.html').exists():
     (EST / 'index.html').unlink()
@@ -393,12 +447,16 @@ if (LEG / 'faixas').exists():
 
 # legenda atual (versão publicada no main) vai para legenda/oficial/, com o link para o estudo
 rel = (LEG / 'index.html').relative_to(SITE.parents[4]).as_posix()
-orig = subprocess.run(['git', '-C', str(SITE.parents[4]), 'show', 'origin/main:' + rel], capture_output=True, text=True, encoding='utf8', check=True).stdout
-orig = re.sub(r'src="\.\./topo\.js\?v=\d+"', 'src="../../topo.js?v=20"', orig)
-orig = orig.replace('<nav class="indice" aria-label="Seções da página">', f'<nav class="indice" aria-label="Seções da página">\n    <a href="../">{NAV2}</a>', 1)
+orig = subprocess.run(['git', '-C', str(SITE.parents[4]), 'show', '4d6c443:' + rel], capture_output=True, text=True, encoding='utf8', check=True).stdout
+orig = re.sub(r'src="\.\./topo\.js\?v=\d+"', 'src="../../topo.js?v=21"', orig)
+orig = orig.replace('<nav class="indice" aria-label="Seções da página">', f'<nav class="indice" aria-label="Seções da página">\n    <a href="../">{NAV2}</a>\n    <a href="../resumo/">{NAV3}</a>', 1)
+orig = orig.replace('<a href="#oficial">Legenda oficial</a>', f'<a href="#oficial" aria-current="page">{NAV1D}</a>', 1)
+orig = orig.replace('  <div id="recebida"', f'  <div class="em-disc" style="background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:.92rem"><b>{DISC_B}</b> <span>{DISC_T}</span> <a href="../" style="color:inherit;font-weight:600">{DISC_A}</a></div>\n  <div id="recebida"', 1)
 (LEG / 'oficial').mkdir(exist_ok=True)
 (LEG / 'oficial' / 'index.html').write_text(orig, encoding='utf8')
 (LEG / 'index.html').write_text(HTML, encoding='utf8')
+(LEG / 'resumo').mkdir(exist_ok=True)
+(LEG / 'resumo' / 'index.html').write_text(RESUMO, encoding='utf8')
 
 dic = (SITE / 'i18n-dict.js').read_text(encoding='utf8')
 dic = re.sub(r'/\* ---- legenda: faixas ---- \*/\nObject\.assign\(window\.MBI18N_DICT, \{.*?\n\}\);\n', '', dic, flags=re.S)

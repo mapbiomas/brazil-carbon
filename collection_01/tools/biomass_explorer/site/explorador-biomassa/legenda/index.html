@@ -80,6 +80,7 @@ h1 { font: 600 clamp(1.5rem, 3vw, 2.1rem)/1.15 var(--display); margin: 4px 0 6px
 .notas span { padding: 2px 8px; border-radius: 6px; background: var(--paper-2); }
 .notas span.ruim { background: var(--warn-bg); color: var(--warn); font-weight: 600; }
 .minis { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.visoes { grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); }
 .mini { border: 2px solid transparent; border-radius: 10px; padding: 6px; cursor: pointer; background: var(--page); }
 .mini[aria-pressed="true"] { border-color: var(--ink); }
 .mini canvas { display: block; width: 100%; border-radius: 6px; background: var(--paper-2); }
@@ -118,6 +119,7 @@ th { font-weight: 600; color: var(--ink-2); }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 tr.es-adot td, tr.atual td { font-weight: 700; }
 td.ruim { background: var(--warn-bg); color: var(--warn); font-weight: 600; }
+.estrela { font-size: .76rem; color: var(--muted); margin: 10px 0 0; }
 .aviso-fig { font-size: .8rem; color: var(--muted); }
 ul.lista { padding-left: 18px; margin: 0 0 10px; }
 ul.lista li { margin: 3px 0; color: var(--ink-2); font-size: .9rem; }
@@ -135,7 +137,8 @@ ul.refs li { font-size: .85rem; }
   .grupo > b { margin-bottom: 4px; }
   .ctl:not(.aberto) .grupo.oc { display: none; }
   .mais { display: block; margin-top: 8px; width: 100%; border: 0; background: var(--paper-2); color: var(--ink-2); border-radius: 8px; padding: 6px; font-size: .8rem; font-weight: 600; }
-  .link-btn { display: none; }
+  .link-btn, .estrela { display: none; }
+  .ctl.aberto .estrela { display: block; }
   .ctl.aberto .link-btn { display: block; margin-top: 8px; }
   .leg-rot span:nth-child(2n+3) { display: none; }
   .roscas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -148,14 +151,14 @@ ul.refs li { font-size: .85rem; }
 </style>
 </head>
 <body>
-<script src="../topo.js?v=21" data-pagina="legenda"></script>
+<script src="../topo.js?v=22" data-pagina="legenda"></script>
 <main class="wrap">
   <div class="cabeca">
     <p class="sobre">Legenda · estudo em discussão</p>
     <h1>Faixas e cores do mapa de carbono</h1>
     <p class="lead">Proposta de novas faixas para o mapa de carbono na biomassa viva acima do solo e comparação de paletas de cores. Nada mudou ainda nos mapas do site.</p>
   </div>
-  <nav class="indice"><a href="./" aria-current="page">Estudo de faixas e cores</a><a href="oficial/">Legenda oficial</a></nav>
+  <nav class="indice"><a href="./" aria-current="page">Estudo de faixas e cores</a><a href="resumo/">Resumo científico</a><a href="oficial/">Legenda oficial (em discussão)</a></nav>
 
   <div class="es">
     <aside class="card ctl" id="ctl">
@@ -165,6 +168,7 @@ ul.refs li { font-size: .85rem; }
       <div class="grupo oc"><b>Faixas</b><div class="chips" id="c-fx"></div></div>
       <div class="grupo oc"><b>Zero (sem vegetação)</b><div class="chips" id="c-zero"></div></div>
       <button class="mais" id="mais" type="button" aria-expanded="false">Mais ajustes</button>
+      <p class="estrela">★ proposta deste estudo</p>
       <button class="link-btn" id="link" type="button">Copiar link desta escolha</button>
     </aside>
 
@@ -195,38 +199,23 @@ ul.refs li { font-size: .85rem; }
       </div>
 
       <div class="card">
+        <h3>Como esta paleta aparece para pessoas com daltonismo</h3>
+        <p class="sub">A paleta escolhida, com as mesmas faixas, região e zoom, simulada para cada tipo de visão (Machado et al., 2009). É uma aproximação.</p>
+        <div class="minis visoes" id="visoes"></div>
+      </div>
+
+      <div class="card">
         <h3>Todas as paletas na mesma vista</h3>
         <p class="sub">Mesmas faixas, região, zoom e visão do mapa acima. Toque numa paleta para escolhê-la. Para dizer qual prefere, basta citar a letra.</p>
         <div class="minis" id="minis"></div>
       </div>
 
-      <article class="card">
-        <h2>Estudo</h2>
-        <div class="resumo"><h3 style="margin-top:0">Resumo</h3><p>Comparamos sete métodos de divisão em classes numa amostra do mapa de 2025. As quebras naturais calculadas no logaritmo dos valores (Fisher-Jenks) deram o melhor equilíbrio entre florestas, pastagens e vegetação herbácea. Arredondadas, resultaram em 13 faixas acima de zero: 0 | 0,25 | 0,5 | 1 | 1,5 | 2 | 5 | 10 | 20 | 30 | 50 | 80 | 120 t C/ha. Treze é o maior número de faixas em que cores vizinhas ainda se distinguem para pessoas com daltonismo. A paleta ainda está em discussão.</p></div>
-        <h3>1. Dados</h3><p>Sorteamos 39.983 pixels de 30 m em todo o Brasil, com a mesma chance para cada pixel, no mapa de carbono na biomassa viva acima do solo (versão 3, ano de 2025). Destes, 38.800 têm carbono acima de zero. O zero, em áreas sem vegetação, é uma classe à parte. Cada pixel recebeu a classe de cobertura da Coleção 11 do MapBiomas, agrupada em floresta e savana, vegetação herbácea nativa, pastagem e mosaico de usos, agricultura, silvicultura e outros.</p>
-        <h3>2. Métodos</h3><p>Testamos sete métodos, todos com 13 faixas: intervalos iguais, mesma área por faixa (quantis), mesmo carbono por faixa, progressão geométrica, cabeça e cauda (Jiang, 2013) e quebras naturais de Fisher-Jenks (Jenks, 1967), calculadas nos valores e no logaritmo deles.</p><p>Para cada método medimos o ajuste de variância (GVF, de 0 a 1), o número de faixas que o mapa realmente mostra (exponencial da entropia de Shannon da área por faixa), a área da faixa mais cheia e o número médio de faixas que cada grupo de cobertura usa dentro de cada bioma.</p><p>Para as cores, medimos a distância entre faixas vizinhas no espaço de cor OKLab (Ottosson, 2020), em visão comum, com simulação de protanopia, deuteranopia e tritanopia (Machado et al., 2009) e em tons de cinza. Abaixo de 5 (OKLab × 100), duas cores vizinhas começam a se confundir.</p>
-        <h3>3. Resultados</h3><p>A área tem dois picos (Figura 1). Um fica entre 1 e 3 t C/ha, com pastagens, mosaicos de usos e vegetação herbácea nativa. O outro fica entre 100 e 150 t C/ha, nas florestas da Amazônia. A agricultura temporária se concentra em 4,7 t C/ha, o valor usado para essas lavouras. Os valores vão de cerca de 0,2 a 170 t C/ha, quase três ordens de grandeza, por isso as faixas seguem uma escala logarítmica.</p>
-        <figure class="es-fig"><img src="estudo/img/distribuicao.webp" alt="Histograma da área com carbono por valor, colorido por grupo de cobertura" loading="lazy"><figcaption><b>Figura 1.</b> <span>Distribuição da área com carbono por valor, em escala logarítmica, por grupo de cobertura. As linhas tracejadas são os limites das faixas adotadas.</span></figcaption></figure>
-        <p>Os métodos lineares (intervalos iguais, quebras naturais nos valores e mesmo carbono por faixa) gastam quase todos os limites nas florestas e deixam quase metade da área do país numa só faixa (Tabela 1, Figura 2). A divisão por área é a mais equilibrada no país, mas põe toda a vegetação herbácea abaixo de 1 t C/ha numa faixa só. As quebras naturais no logaritmo tiveram o maior ajuste na escala logarítmica e boa separação entre os grupos.</p>
-        <div class="tabela"><table><caption><b>Tabela 1.</b> <span>Comparação dos métodos. GVF: ajuste de variância, de 0 a 1. Faixas que o mapa mostra: exponencial da entropia da área por faixa. Faixas por grupo e bioma: média entre os grupos de cobertura de cada bioma. O método cabeça e cauda parou em 9 faixas, porque a cauda da distribuição acaba antes de 13.</span></caption><thead><tr><th>Método</th><th class=num>Faixas</th><th class=num>GVF</th><th class=num>GVF no log</th><th class=num>Faixas que o mapa mostra</th><th class=num>Maior faixa (% da área)</th><th class=num>Faixas por grupo e bioma</th></tr></thead><tbody><tr><td>Faixas anteriores</td><td class="num">12</td><td class="num">0,976</td><td class="num">0,987</td><td class="num">7,8</td><td class="num">23</td><td class="num">2,77</td></tr><tr><td>Intervalos iguais</td><td class="num">13</td><td class="num">0,996</td><td class="num">0,917</td><td class="num">6,8</td><td class="num">49</td><td class="num">2,56</td></tr><tr><td>Mesma área por faixa</td><td class="num">13</td><td class="num">0,991</td><td class="num">0,990</td><td class="num">12,9</td><td class="num">10</td><td class="num">3,49</td></tr><tr><td>Mesmo carbono por faixa</td><td class="num">13</td><td class="num">0,984</td><td class="num">0,806</td><td class="num">5,4</td><td class="num">58</td><td class="num">1,96</td></tr><tr><td>Progressão geométrica</td><td class="num">13</td><td class="num">0,964</td><td class="num">0,992</td><td class="num">8,2</td><td class="num">29</td><td class="num">3,10</td></tr><tr><td>Quebras naturais (Jenks)</td><td class="num">13</td><td class="num">0,997</td><td class="num">0,950</td><td class="num">7,9</td><td class="num">43</td><td class="num">2,55</td></tr><tr><td>Quebras naturais em log (Jenks)</td><td class="num">13</td><td class="num">0,982</td><td class="num">0,995</td><td class="num">10,5</td><td class="num">18</td><td class="num">3,41</td></tr><tr><td>Cabeça e cauda</td><td class="num">9</td><td class="num">0,952</td><td class="num">0,752</td><td class="num">3,3</td><td class="num">62</td><td class="num">1,33</td></tr><tr class="es-adot"><td>Faixas adotadas</td><td class="num">13</td><td class="num">0,981</td><td class="num">0,990</td><td class="num">9,7</td><td class="num">18</td><td class="num">3,57</td></tr></tbody></table></div>
-        <figure class="es-fig"><img src="estudo/img/metodos.webp" alt="Limites das faixas em cada método" loading="lazy"><figcaption><b>Figura 2.</b> <span>Limites das faixas em cada método, na mesma escala logarítmica.</span></figcaption></figure>
-        <p>Mais faixas mostram mais detalhe dentro de cada grupo de cobertura, mas deixam as cores vizinhas mais parecidas (Figura 3). Com 13 faixas, as cores vizinhas ainda ficam acima do limite de conforto para todos os tipos de visão testados. Com 14, ficam abaixo para quem tem daltonismo.</p>
-        <figure class="es-fig"><img src="estudo/img/numero_faixas.webp" alt="Dois gráficos em função do número de faixas" loading="lazy"><figcaption><b>Figura 3.</b> <span>Detalhe dos grupos de cobertura (à esquerda) e menor diferença entre cores vizinhas numa rampa de teste (à direita), conforme o número de faixas. A linha vermelha marca 13 faixas; a pontilhada, o limite de conforto.</span></figcaption></figure>
-        <h3>4. Faixas adotadas</h3><p>Partimos das quebras naturais no logaritmo e arredondamos os limites para a legenda ser fácil de ler. Em relação às faixas anteriores, entraram 1,5, 20, 30 e 80 t C/ha. O 1,5 separa pastagens mais e menos produtivas, que antes ficavam quase todas na mesma faixa. O 20, o 30 e o 80 dividem as florestas da Mata Atlântica, do Pampa e do Pantanal, que antes caíam em duas ou três faixas largas. Saíram 0,75, 25, 100 e 150 t C/ha.</p><p>O 0,75 saiu depois de verificarmos onde estão os valores entre 0,75 e 1 t C/ha (Figura 4). Eles ocupam 1,7% da área com carbono, e 82% disso é pastagem ou mosaico de usos, sobretudo na Caatinga, no Cerrado e no Mato Grosso do Sul. A vegetação nativa nessa faixa está principalmente nos campos de Roraima. No Pampa, onde o limite foi pensado para os campos, quase nenhum pixel cai entre 0,75 e 1: a maior parte dos campos fica entre 0,25 e 0,75 t C/ha e continua separada pelos limites de 0,25 e 0,5.</p>
-        <figure class="es-fig es-mapa"><img src="estudo/img/faixa_075.webp" alt="Mapa do Brasil com os pixels entre 0,75 e 1 t C/ha" loading="lazy"><figcaption><b>Figura 4.</b> <span>Pixels sorteados com 0,75 a 1 t C/ha em 2025 (671 de 38.800), por tipo de cobertura.</span></figcaption></figure>
-        <h3>5. Paletas</h3><p>Cada paleta parte de algumas cores-âncora e é interpolada em passos iguais no espaço OKLab, para que a diferença entre faixas vizinhas seja parecida ao longo da escala. A Tabela 2 é calculada nesta página com as faixas escolhidas nos chips. Creme ao marinho, Creme ao grafite e Clara passam pelo verde #7FA99B da logo do MapBiomas Carbono, e Creme ao grafite termina no grafite #3B332E da logo. Atual é a paleta usada hoje no site. Viridis, Cividis (Nuñez et al., 2018) e Batlow (Crameri et al., 2020) são paletas científicas desenhadas para leitura por pessoas com daltonismo; Amarelo ao azul é a YlGnBu do ColorBrewer.</p>
-        <div class="tabela"><table id="tab2"><caption><b>Tabela 2.</b> <span>Menor diferença entre cores vizinhas (OKLab × 100), por paleta e tipo de visão, com as faixas escolhidas. Em laranja, abaixo de 5: duas faixas vizinhas começam a se confundir.</span></caption></table></div>
-        <h3>6. Limitações</h3><p>A amostra é de 2025; não testamos se a distribuição muda ao longo da série de 2013 a 2025. A simulação de daltonismo é uma aproximação e não substitui a opinião de pessoas daltônicas. Os mapas desta página têm pixels de cerca de 60 m nas regiões e de 2 km no Brasil, mais grossos que os 30 m do mapa original.</p>
-        <p class="aviso-fig">O texto dentro das figuras está em português.</p>
-        <h3>Código e dados</h3><ul class="lista"><li><a href="estudo/codigo/cores.py"><code>cores.py</code></a> <span>cores: OKLab, simulação de daltonismo e distâncias</span></li><li><a href="estudo/codigo/amostra_pontos.py"><code>amostra_pontos.py</code></a> <span>sorteio dos pixels no Earth Engine</span></li><li><a href="estudo/codigo/metodos.py"><code>metodos.py</code></a> <span>métodos de divisão e métricas</span></li><li><a href="estudo/codigo/figuras_legenda.py"><code>figuras_legenda.py</code></a> <span>números e figuras deste estudo</span></li><li><a href="estudo/codigo/grades.py"><code>grades.py</code></a> <span>recortes do mapa para esta página (1)</span></li><li><a href="estudo/codigo/grades2.py"><code>grades2.py</code></a> <span>recortes do mapa para esta página (2)</span></li><li><a href="estudo/codigo/dados_estudo.py"><code>dados_estudo.py</code></a> <span>conversão dos recortes em PNG</span></li><li><a href="estudo/codigo/monta_estudo.py"><code>monta_estudo.py</code></a> <span>montagem desta página</span></li><li><a href="estudo/codigo/numeros_legenda.json"><code>numeros_legenda.json</code></a> <span>números das tabelas e figuras</span></li><li><a href="estudo/codigo/amostra_pontos_2025.csv"><code>amostra_pontos_2025.csv</code></a> <span>amostra de pixels: posição, t C/ha e classe da Coleção 11</span></li><li><a href="estudo/codigo/paletas_candidatas.json"><code>paletas_candidatas.json</code></a> <span>cores-âncora das paletas</span></li></ul>
-        <h3>Referências</h3><ul class="lista refs"><li><span>Crameri, F., Shephard, G. E. & Heron, P. J. (2020). The misuse of colour in science communication. Nature Communications, 11, 5444.</span> <a href="https://doi.org/10.1038/s41467-020-19160-7">doi.org/10.1038/s41467-020-19160-7</a></li><li><span>Jenks, G. F. (1967). The data model concept in statistical mapping. International Yearbook of Cartography, 7, 186–190.</span></li><li><span>Jiang, B. (2013). Head/tail breaks: a new classification scheme for data with a heavy-tailed distribution. The Professional Geographer, 65(3), 482–494.</span> <a href="https://doi.org/10.1080/00330124.2012.700499">doi.org/10.1080/00330124.2012.700499</a></li><li><span>Machado, G. M., Oliveira, M. M. & Fernandes, L. A. F. (2009). A physiologically-based model for simulation of color vision deficiency. IEEE Transactions on Visualization and Computer Graphics, 15(6), 1291–1298.</span> <a href="https://doi.org/10.1109/TVCG.2009.113">doi.org/10.1109/TVCG.2009.113</a></li><li><span>Nuñez, J. R., Anderton, C. R. & Renslow, R. S. (2018). Optimizing colormaps with consideration for color vision deficiency to enable accurate interpretation of scientific data. PLOS ONE, 13(7), e0199239.</span> <a href="https://doi.org/10.1371/journal.pone.0199239">doi.org/10.1371/journal.pone.0199239</a></li><li><span>Ottosson, B. (2020). A perceptual color space for image processing.</span> <a href="https://bottosson.github.io/posts/oklab/">bottosson.github.io/posts/oklab/</a></li></ul>
-      </article>
     </div>
   </div>
 </main>
 <script>
-window.PAL_ANC = {"atual": ["#FFF5B8", "#F3DF7E", "#D6D27A", "#B2C47F", "#98B98D", "#7FA99B", "#5F9590", "#40807F", "#2C6A70", "#2C5A63", "#2F444A", "#3B332E"], "logo_suave": ["#FBF6E2", "#F1E6B7", "#D8D7A1", "#BAC89B", "#9CB89B", "#7FA99B", "#659896", "#4B8690", "#3F7384", "#365F78", "#314C67", "#2A3A56", "#1F2A44"], "logo_grafite": ["#FBF6E2", "#EEE1AA", "#C5CE9A", "#7FA99B", "#4F7F7A", "#3B332E"], "logo_clara": ["#FFF8D6", "#F0E3A0", "#CFD49A", "#A6C49A", "#7FA99B", "#5F9A9A", "#3F8696", "#2E6F8A"], "viridis": ["#FDE725", "#B5DE2B", "#6ECE58", "#35B779", "#1F9E89", "#26828E", "#31688E", "#3E4989", "#482878", "#440154"], "cividis": ["#FFEA46", "#D3C164", "#AFA36F", "#8F8A73", "#737475", "#575D6D", "#3B496C", "#00326F", "#00224E"], "batlow": ["#FACCFA", "#FDB4A0", "#E89E59", "#B58B33", "#7F7A2C", "#4D6A3F", "#295C56", "#134862", "#011959"], "ylgnbu": ["#FFFFD9", "#EDF8B1", "#C7E9B4", "#7FCDBB", "#41B6C4", "#1D91C0", "#225EA8", "#253494", "#081D58"]}; window.ESTUDO_BASE = "estudo/";
+window.PAL_ANC = {"atual": ["#FFF5B8", "#F3DF7E", "#D6D27A", "#B2C47F", "#98B98D", "#7FA99B", "#5F9590", "#40807F", "#2C6A70", "#2C5A63", "#2F444A", "#3B332E"], "logo_suave": ["#FBF6E2", "#F1E6B7", "#D8D7A1", "#BAC89B", "#9CB89B", "#7FA99B", "#659896", "#4B8690", "#3F7384", "#365F78", "#314C67", "#2A3A56", "#1F2A44"], "logo_grafite": ["#FBF6E2", "#EEE1AA", "#C5CE9A", "#7FA99B", "#4F7F7A", "#3B332E"], "logo_clara": ["#FFF8D6", "#F0E3A0", "#CFD49A", "#A6C49A", "#7FA99B", "#5F9A9A", "#3F8696", "#2E6F8A"], "viridis": ["#FDE725", "#B5DE2B", "#6ECE58", "#35B779", "#1F9E89", "#26828E", "#31688E", "#3E4989", "#482878", "#440154"], "cividis": ["#FFEA46", "#D3C164", "#AFA36F", "#8F8A73", "#737475", "#575D6D", "#3B496C", "#00326F", "#00224E"], "batlow": ["#FACCFA", "#FDB4A0", "#E89E59", "#B58B33", "#7F7A2C", "#4D6A3F", "#295C56", "#134862", "#011959"], "ylgnbu": ["#FFFFD9", "#EDF8B1", "#C7E9B4", "#7FCDBB", "#41B6C4", "#1D91C0", "#225EA8", "#253494", "#081D58"]}; window.ESTUDO_BASE = "estudo/"; window.FX_EXTRA = [["iguais", "Intervalos iguais (13)", "Equal intervals (13)", "Intervalos iguales (13)", [12.99, 25.97, 38.96, 51.94, 64.93, 77.92, 90.9, 103.89, 116.87, 129.86, 142.85, 155.83]], ["carbono", "Mesmo carbono por faixa (13)", "Equal carbon per class (13)", "Mismo carbono por rango (13)", [35.86, 69.6, 91.93, 104.96, 112.85, 118.82, 124.51, 130.08, 135.67, 141.11, 147.62, 156.41]], ["geom", "Progressão geométrica (13)", "Geometric progression (13)", "Progresión geométrica (13)", [0.25, 0.45, 0.82, 1.48, 2.67, 4.83, 8.74, 15.79, 28.56, 51.64, 93.37, 168.82]], ["jenkslin", "Quebras naturais (Jenks) (13)", "Natural breaks (Jenks) (13)", "Cortes naturales (Jenks) (13)", [6.38, 16.55, 29.82, 45.08, 61.32, 77.32, 92.83, 107.09, 119.74, 131.77, 144.17, 158.56]], ["cauda", "Cabeça e cauda (9)", "Head/tail breaks (9)", "Cabeza y cola (9)", [49.15, 114.51, 136.3, 149.51, 159.33, 167.2, 174.54, 181.17]]];
 </script>
-<script src="estudo/estudo.js?v=5"></script>
+<script src="estudo/estudo.js?v=6"></script>
 </body>
 </html>
