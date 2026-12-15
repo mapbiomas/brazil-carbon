@@ -73,6 +73,7 @@ S_EE = t('Um código só, com as mesmas paletas, faixas e cores do zero desta p�
          'A single script with the same palettes, classes and zero colors as this page. Paste it into the Code Editor and click Run: a panel on the left lets you choose year, palette, classes and zero. To create a palette or a set of classes, add a line to the options object at the top of the script.',
          'Un solo código, con las mismas paletas, rangos y colores del cero de esta página. Péguelo en el Code Editor y haga clic en Run: un panel a la izquierda permite elegir año, paleta, rangos y cero. Para crear una paleta o un conjunto de rangos, agregue una línea al objeto options, al inicio del código.')
 EE_COP = t('Copiar código', 'Copy code', 'Copiar código')
+EE_VER = t('Ver o código', 'Show the code', 'Ver el código')
 EE_ABRE = t('Abrir o Code Editor', 'Open the Code Editor', 'Abrir el Code Editor')
 COMPART = t('Copiar link desta escolha', 'Copy link to this choice', 'Copiar enlace de esta elección')
 
@@ -348,6 +349,7 @@ td.ruim {{ background: var(--warn-bg); color: var(--warn); font-weight: 600; }}
 .ee-bt {{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }}
 .link-btn.ee {{ display: inline-block !important; width: auto; text-decoration: none; text-align: center; }}
 .ee-cod {{ max-height: 280px; overflow: auto; background: var(--surface-2, rgba(0,0,0,.04)); border-radius: 8px; padding: 10px 12px; font-size: .74rem; line-height: 1.45; white-space: pre; margin: 0; }}
+.ee-det summary {{ cursor: pointer; font-size: .85rem; font-weight: 600; margin: 4px 0 8px; }}
 .estrela {{ font-size: .76rem; color: var(--muted); margin: 10px 0 0; }}
 .aviso-fig {{ font-size: .8rem; color: var(--muted); }}
 ul.lista {{ padding-left: 18px; margin: 0 0 10px; }}
@@ -429,13 +431,6 @@ ul.refs li {{ font-size: .85rem; }}
       </div>
 
       <div class="card">
-        <h3>{H_EE}</h3>
-        <p class="sub">{S_EE}</p>
-        <div class="ee-bt"><button class="link-btn ee" id="ee-copia" type="button">{EE_COP}</button><a class="link-btn ee" href="https://code.earthengine.google.com/" target="_blank" rel="noopener">{EE_ABRE}</a></div>
-        <pre class="ee-cod" id="ee-cod"></pre>
-      </div>
-
-      <div class="card">
         <h3>{H_VIS}</h3>
         <p class="sub">{S_VIS}</p>
         <div class="dica"><b>{DICA_N}</b> <span class="ok">{DICA_OK}</span> <span class="ruim">{DICA_RU}</span> <small>{DICA_F}</small></div>
@@ -449,13 +444,20 @@ ul.refs li {{ font-size: .85rem; }}
         <div class="minis" id="minis"></div>
       </div>
 
+      <div class="card">
+        <h3>{H_EE}</h3>
+        <p class="sub">{S_EE}</p>
+        <div class="ee-bt"><button class="link-btn ee" id="ee-copia" type="button">{EE_COP}</button><a class="link-btn ee" href="https://code.earthengine.google.com/" target="_blank" rel="noopener">{EE_ABRE}</a></div>
+        <details class="ee-det"><summary>{EE_VER}</summary><pre class="ee-cod" id="ee-cod"></pre></details>
+      </div>
+
     </div>
   </div>
 </main>
 <script>
 window.PAL_ANC = {json.dumps(PAL)}; window.ESTUDO_BASE = "estudo/"; window.FX_EXTRA = {json.dumps(FXE, ensure_ascii=False)};
 </script>
-<script src="estudo/estudo.js?v=9"></script>
+<script src="estudo/estudo.js?v=10"></script>
 </body>
 </html>
 '''
