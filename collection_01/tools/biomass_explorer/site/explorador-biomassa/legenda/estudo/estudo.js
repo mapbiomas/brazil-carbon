@@ -333,8 +333,9 @@
   const GRUPOS = [["internas", L("Sugestões internas", "Internal suggestions", "Sugerencias internas")], ["poke", "Poke Palettes"], ["gee", "GEE Community"],
     ["matematica", L("Pela matemática", "By math", "Por las matemáticas")]];
   const GRUPO = {}; PALS.forEach((k) => (GRUPO[k] = "internas"));
-  const COLS = [["normal", L("Comum", "Normal", "Común")], ["protan", "Prot."], ["deutan", "Deut."], ["tritan", "Trit."], ["cinza", L("Cinza", "Gray", "Gris")], ["zero", L("Zero", "Zero", "Cero")], ["nota", L("Nota", "Score", "Nota")]];
-  const tf = { grp: "todas", corte: false, cor: true, cont: true, ord: "nota", lim: 40 };
+  const COLS = [["normal", L("Comum", "Normal", "Común")], ["protan", "Prot."], ["deutan", "Deut."], ["tritan", "Trit."], ["cinza", L("Cinza", "Gray", "Gris")], ["zero", L("Zero", "Zero", "Cero")], ["logo", L("Logo", "Logo", "Logo")], ["nota", L("Nota", "Score", "Nota")]];
+  const LOGO = oklab(hex2("#7FA99B"));
+  const tf = { grp: "todas", corte: false, cor: true, cont: true, logo: false, mat: "todas", vista: "paleta", ord: "nota", lim: 40 };
   let NOTAS = {}, chaveN = "";
   function notas(k) {
     const ch = st.fx + "|" + st.zero + "|" + st.inv;
@@ -356,6 +357,11 @@
       o.ang = Math.max(o.ang, Math.acos(Math.max(-1, Math.min(1, (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / na / nb))) * 180 / Math.PI);
     }
     o.cont = o.ang <= 45;
+    // lembra a logo: quão perto a paleta passa do verde da logo (#7FA99B); 10 = passa em cima, 0 = 20 ou mais de distância
+    o.dlogo = Math.min(...P.map((p) => 100 * Math.hypot(p[0] - LOGO[0], p[1] - LOGO[1], p[2] - LOGO[2])));
+    o.logo = Math.max(0, 10 - o.dlogo / 2);
+    // matizes: quantas faixas de 45° do círculo de cores a paleta usa (só cores com croma de 0,04 ou mais)
+    o.mat = new Set(P.filter((p) => Math.hypot(p[1], p[2]) >= 0.04).map((p) => Math.floor((((Math.atan2(p[2], p[1]) * 180) / Math.PI + 360) % 360) / 45))).size;
     o.nota = Math.min(o.normal, o.protan, o.deutan, o.tritan, o.cinza);
     o.passa = o.desce && o.nota >= 5 && o.zero >= 5;
     return (NOTAS[k] = o);
@@ -377,30 +383,44 @@
       $("#c-grp").appendChild(b);
     }
     $("#c-filt").innerHTML = "";
-    for (const [k, nm] of [["cont", L("Sem saltos de cor", "No color jumps", "Sin saltos de color")], ["cor", L("Só coloridas (sem cinzas)", "Only colored (no grays)", "Solo coloreadas (sin grises)")], ["corte", L("Só as que passam no corte", "Only those that pass the cut", "Solo las que pasan el corte")]]) {
-      const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = nm; b.setAttribute("aria-pressed", String(tf[k]));
-      b.onclick = () => { tf[k] = !tf[k]; tf.lim = 40; tabelaPal(); };
-      $("#c-filt").appendChild(b);
-    }
+    const chipF = (el, nm, on, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = nm; b.setAttribute("aria-pressed", String(on)); b.onclick = () => { fn(); tf.lim = 40; tabelaPal(); }; el.appendChild(b); };
+    for (const [k, nm] of [["cont", L("Sem saltos de cor", "No color jumps", "Sin saltos de color")], ["cor", L("Só coloridas (sem cinzas)", "Only colored (no grays)", "Solo coloreadas (sin grises)")],
+      ["logo", L("Lembram a logo", "Resemble the logo", "Recuerdan el logo")], ["corte", L("Só as que passam no corte", "Only those that pass the cut", "Solo las que pasan el corte")]])
+      chipF($("#c-filt"), nm, tf[k], () => (tf[k] = !tf[k]));
+    $("#c-mat").innerHTML = '<span class="rot">' + L("Matizes:", "Hues:", "Matices:") + "</span>";
+    for (const [k, nm] of [["todas", L("Todas", "All", "Todas")], ["1", "1"], ["2", "2"], ["3", "3"], ["4", L("4 ou mais", "4 or more", "4 o más")]])
+      chipF($("#c-mat"), nm, tf.mat === k, () => (tf.mat = k));
+    $("#c-vista").innerHTML = '<span class="rot">' + L("Ver:", "View:", "Ver:") + "</span>";
+    for (const [k, nm] of [["paleta", L("Paleta grande", "Large palette", "Paleta grande")], ["notas", L("Todas as notas", "All scores", "Todas las notas")]])
+      chipF($("#c-vista"), nm, tf.vista === k, () => (tf.vista = k));
+    // descarte (só Poke Palettes e GEE Community): saltos de cor e paletas quase cinzas
+    const ext = (k) => GRUPO[k] === "poke" || GRUPO[k] === "gee";
     let ks = Object.keys(GRUPO).filter((k) => tf.grp === "todas" || GRUPO[k] === tf.grp);
-    if (tf.cor) ks = ks.filter((k) => notas(k).croma >= 0.05);
-    if (tf.cont) ks = ks.filter((k) => notas(k).cont);
+    if (tf.cor) ks = ks.filter((k) => !ext(k) || notas(k).croma >= 0.05);
+    if (tf.cont) ks = ks.filter((k) => !ext(k) || notas(k).cont);
+    if (tf.logo) ks = ks.filter((k) => notas(k).dlogo <= 8);
+    if (tf.mat !== "todas") ks = ks.filter((k) => (tf.mat === "4" ? notas(k).mat >= 4 : notas(k).mat === +tf.mat));
     if (tf.corte) ks = ks.filter((k) => notas(k).passa);
-    // as que passam no corte vêm primeiro; depois as de claridade numa só direção; dentro de cada bloco, a coluna escolhida
+    // as que passam no corte vêm primeiro; depois as sem saltos; dentro de cada bloco, a coluna escolhida
     const bloco = (k) => (notas(k).passa ? 2 : 0) + (notas(k).cont ? 1 : 0);
     ks.sort(tf.ord === "nome" ? (a, b) => nomeP(a).localeCompare(nomeP(b)) : (a, b) => bloco(b) - bloco(a) || notas(b)[tf.ord] - notas(a)[tf.ord] || notas(b).nota - notas(a).nota);
-    const melhor = {}; for (const [c] of COLS) melhor[c] = Math.max(-1, ...ks.map((k) => Math.round(notas(k)[c] * 10)));
+    const cols = tf.vista === "notas" ? COLS : COLS.filter(([c]) => c === "nota" || c === "logo");
+    const melhor = {}; for (const [c] of cols) melhor[c] = Math.max(-1, ...ks.map((k) => Math.round(notas(k)[c] * 10)));
     const fx = fixados(), gnome = Object.fromEntries(GRUPOS);
     const th = (c, nm) => '<th class="num ord' + (tf.ord === c ? " on" : "") + '" data-o="' + c + '">' + nm + "</th>";
     $("#tpal-n").innerHTML = "<b>" + ks.length + "</b> " + L("paletas aparecem com estes filtros", "palettes shown with these filters", "paletas aparecen con estos filtros") + " · " + ks.filter((k) => notas(k).passa).length + L(" passam no corte", " pass the cut", " pasan el corte");
-    let h = "<caption>" + L(ks.length + " paletas. A nota de cada visão é a menor diferença entre cores vizinhas; ★ marca a maior de cada coluna entre as que aparecem. A nota final é a pior das cinco visões. Passam no corte as que têm nota 5 ou mais, zero 5 ou mais e claridade sempre na mesma direção. Sem saltos: nenhuma mudança de direção da cor maior que 45° entre dois passos seguidos.",
-      ks.length + " palettes. Each vision score is the smallest difference between neighboring colors; ★ marks the highest in each column among those shown. The final score is the worst of the five visions. Palettes pass the cut with score 5 or more, zero 5 or more and lightness always in the same direction. No jumps: no change of color direction above 45° between two consecutive steps.",
-      ks.length + " paletas. La nota de cada visión es la menor diferencia entre colores vecinos; ★ marca la mayor de cada columna entre las que aparecen. La nota final es la peor de las cinco visiones. Pasan el corte las que tienen nota 5 o más, cero 5 o más y claridad siempre en la misma dirección. Sin saltos: ningún cambio de dirección de color mayor que 45° entre dos pasos seguidos.") + "</caption><thead><tr><th></th><th class=\"ord" + (tf.ord === "nome" ? " on" : "") + '" data-o="nome">' + L("Paleta", "Palette", "Paleta") + "</th>" +
-      COLS.map(([c, nm]) => th(c, nm)).join("") + '<th title="' + L("claridade sempre na mesma direção", "lightness always in the same direction", "claridad siempre en la misma dirección") + '">' + L("Clar.", "Light.", "Clar.") + '</th><th title="' + L("sem saltos de cor", "no color jumps", "sin saltos de color") + '">' + L("Contín.", "Smooth", "Contin.") + "</th></tr></thead><tbody>";
+    let h = "<caption>" + L("A nota de cada visão é a menor diferença entre cores vizinhas; ★ marca a maior de cada coluna entre as que aparecem. A nota final é a pior das cinco visões. Passam no corte as que têm nota 5 ou mais, zero 5 ou mais e claridade sempre na mesma direção. Logo: 10 quando a paleta passa pelo verde da logo, caindo até 0. “Sem saltos” e “Só coloridas” valem só para Poke Palettes e GEE Community: sem saltos quer dizer nenhuma mudança de direção da cor maior que 45° entre dois passos seguidos.",
+      "Each vision score is the smallest difference between neighboring colors; ★ marks the highest in each column among those shown. The final score is the worst of the five visions. Palettes pass the cut with score 5 or more, zero 5 or more and lightness always in the same direction. Logo: 10 when the palette goes through the logo green, falling to 0. “No jumps” and “Only colored” apply only to Poke Palettes and GEE Community: no jumps means no change of color direction above 45° between two consecutive steps.",
+      "La nota de cada visión es la menor diferencia entre colores vecinos; ★ marca la mayor de cada columna entre las que aparecen. La nota final es la peor de las cinco visiones. Pasan el corte las que tienen nota 5 o más, cero 5 o más y claridad siempre en la misma dirección. Logo: 10 cuando la paleta pasa por el verde del logo, bajando hasta 0. “Sin saltos” y “Solo coloreadas” valen solo para Poke Palettes y GEE Community: sin saltos significa ningún cambio de dirección del color mayor que 45° entre dos pasos seguidos.") +
+      '</caption><thead><tr><th></th><th class="ord' + (tf.ord === "nome" ? " on" : "") + '" data-o="nome">' + L("Paleta", "Palette", "Paleta") + "</th>" +
+      cols.map(([c, nm]) => th(c, nm)).join("") + '<th title="' + L("claridade sempre na mesma direção", "lightness always in the same direction", "claridad siempre en la misma dirección") + '">' + L("Clar.", "Light.", "Clar.") + '</th><th title="' + L("sem saltos de cor", "no color jumps", "sin saltos de color") + '">' + L("Contín.", "Smooth", "Contin.") + "</th></tr></thead><tbody>";
     for (const k of ks.slice(0, tf.lim)) {
       const n = notas(k), c = cores(k, st.fx, "normal", st.zero).slice(1).map(css);
-      h += '<tr data-k="' + k + '" class="' + (k === st.pal ? "atual " : "") + (n.passa ? "passa" : "") + '"><td><button type="button" class="pino' + (fx.includes(k) ? " on" : "") + '" data-f="' + k + '" title="' + L("Fixar nos mapas ao lado", "Pin to the side maps", "Fijar en los mapas al lado") + '">📌</button></td><td><span class="tgr">' + c.map((x) => '<i style="background:' + x + '"></i>').join("") + "</span>" + letra(k) + " " + nomeP(k) + '<br><small class="tg">' + gnome[GRUPO[k]] + "</small></td>" +
-        COLS.map(([col]) => { const v = n[col], st_ = Math.round(v * 10) === melhor[col]; return '<td class="num' + (v < 5 ? " ruim" : "") + '">' + (st_ ? "★ " : "") + NF(v, 1) + "</td>"; }).join("") + "<td>" + (n.desce ? "✓" : '<span class="ruim-t">✗</span>') + '</td><td title="' + NF(n.ang, 0) + '°">' + (n.cont ? "✓" : '<span class="ruim-t">✗</span>') + "</td></tr>";
+      const barra = '<span class="tgr' + (tf.vista === "paleta" ? " g" : "") + '">' + c.map((x) => '<i style="background:' + x + '"></i>').join("") + "</span>";
+      const nome = letra(k) + " " + nomeP(k) + ' <small class="tg">' + gnome[GRUPO[k]] + " · " + n.mat + L(" matiz", " hue", " matiz") + (n.mat === 1 ? "" : L("es", "s", "es")) + "</small>";
+      h += '<tr data-k="' + k + '" class="' + (k === st.pal ? "atual " : "") + (n.passa ? "passa" : "") + '"><td><button type="button" class="pino' + (fx.includes(k) ? " on" : "") + '" data-f="' + k + '" title="' + L("Fixar nos mapas ao lado", "Pin to the side maps", "Fijar en los mapas al lado") + '">📌</button></td><td class="' + (tf.vista === "paleta" ? "larga" : "") + '">' +
+        (tf.vista === "paleta" ? barra + "<br>" + nome : barra + nome) + "</td>" +
+        cols.map(([col]) => { const v = n[col], st_ = Math.round(v * 10) === melhor[col]; return '<td class="num' + (v < 5 && col !== "logo" ? " ruim" : "") + '">' + (st_ ? "★ " : "") + NF(v, 1) + "</td>"; }).join("") + "<td>" + (n.desce ? "✓" : '<span class="ruim-t">✗</span>') + '</td><td title="' + NF(n.ang, 0) + '°">' + (n.cont ? "✓" : '<span class="ruim-t">✗</span>') + "</td></tr>";
     }
     el.innerHTML = h + "</tbody>";
     $("#tpal-mais").style.display = ks.length > tf.lim ? "" : "none";
