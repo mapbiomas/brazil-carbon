@@ -67,7 +67,7 @@ DICA_RU = t('⚠ abaixo de 5: faixas vizinhas começam a se confundir', '⚠ bel
 DICA_F = t('É a menor diferença de cor entre duas faixas vizinhas (OKLab × 100), com daltonismo simulado como em Machado et al. (2009).',
            'It is the smallest color difference between two neighboring classes (OKLab × 100), with color blindness simulated as in Machado et al. (2009).',
            'Es la menor diferencia de color entre dos rangos vecinos (OKLab × 100), con daltonismo simulado como en Machado et al. (2009).')
-G_DESC = t('Descartadas pelo estudo, só para comparar:', 'Discarded by the study, for comparison only:', 'Descartados por el estudio, solo para comparar:')
+G_DESC = t('Faixas descartadas pelo estudo, só para comparar:', 'Classes discarded by the study, for comparison only:', 'Rangos descartados por el estudio, solo para comparar:')
 H_EE = t('Crie a sua paleta no Earth Engine', 'Make your own palette in Earth Engine', 'Cree su propia paleta en Earth Engine')
 S_EE = t('Copie o código, cole no Code Editor e clique em Run. Escolha ano, paleta e faixas no painel. Para criar a sua, copie uma linha de options, no topo do código, e troque o nome e as cores.',
          'Copy the code, paste it into the Code Editor and click Run. Pick year, palette and classes in the panel. To make your own, copy a line in options, at the top of the code, and change the name and colors.',
@@ -457,7 +457,7 @@ ul.refs li {{ font-size: .85rem; }}
 <script>
 window.PAL_ANC = {json.dumps(PAL)}; window.ESTUDO_BASE = "estudo/"; window.FX_EXTRA = {json.dumps(FXE, ensure_ascii=False)};
 </script>
-<script src="estudo/estudo.js?v=11"></script>
+<script src="estudo/estudo.js?v=12"></script>
 </body>
 </html>
 '''
