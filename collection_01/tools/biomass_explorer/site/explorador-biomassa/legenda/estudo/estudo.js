@@ -1,0 +1,347 @@
+/* Estudo de faixas e cores do mapa de carbono (legenda/estudo/). Tudo roda no navegador.
+   Dados: dados/<região>.png (R*256+G = t C/ha × 100; B = 255 sem dado, 128 limite de bioma) e dados/amostra.json.
+   Cores: paletas interpoladas em passos iguais no OKLab; daltonismo simulado com Machado et al. (2009), severidade 1. */
+(function () {
+  "use strict";
+  const L = window.L3 || ((pt) => pt);
+  const BASE = window.ESTUDO_BASE || "";
+  const $ = (s) => document.querySelector(s);
+  const NF = (x, c) => x.toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c });
+
+  // ------------------------------------------------------------ opções
+  const REG = [
+    ["brasil_02", L("Brasil", "Brazil", "Brasil")],
+    ["amazonia_central", L("Amazônia central (AM)", "Central Amazônia (AM)", "Amazônia central (AM)")],
+    ["amazonia_arco", L("Amazônia, norte de MT", "Amazônia, northern MT", "Amazônia, norte de MT")],
+    ["roraima_lavrado", L("Campos de Roraima", "Roraima grasslands", "Campos de Roraima")],
+    ["cerrado_chapada", L("Cerrado (GO e TO)", "Cerrado (GO and TO)", "Cerrado (GO y TO)")],
+    ["caatinga_sertao", L("Caatinga, sertão de PE", "Caatinga, inland PE", "Caatinga, sertón de PE")],
+    ["mata_atlantica_serra_do_mar", L("Mata Atlântica, Serra do Mar", "Mata Atlântica, Serra do Mar", "Mata Atlântica, Serra do Mar")],
+    ["mata_atlantica_campos_altitude", L("Campos de altitude e araucária (SC/RS)", "Highland grasslands and araucaria (SC/RS)", "Campos de altura y araucaria (SC/RS)")],
+    ["pantanal_nhecolandia", L("Pantanal, Nhecolândia", "Pantanal, Nhecolândia", "Pantanal, Nhecolândia")],
+    ["pampa_campanha", L("Pampa, Campanha (RS)", "Pampa, Campanha (RS)", "Pampa, Campanha (RS)")],
+  ];
+  const FX = [
+    ["adot", L("Adotadas (13)", "Adopted (13)", "Adoptados (13)"), [0.25, 0.5, 1, 1.5, 2, 5, 10, 20, 30, 50, 80, 120]],
+    ["ant", L("Anteriores (12)", "Previous (12)", "Anteriores (12)"), [0.25, 0.5, 0.75, 1, 2, 5, 10, 25, 50, 100, 150]],
+    ["c075", L("Adotadas + 0,75 (14)", "Adopted + 0.75 (14)", "Adoptados + 0,75 (14)"), [0.25, 0.5, 0.75, 1, 1.5, 2, 5, 10, 20, 30, 50, 80, 120]],
+    ["jenks", L("Jenks em log, sem arredondar (13)", "Jenks on log, not rounded (13)", "Jenks en log, sin redondear (13)"), [0.3, 0.79, 1.4, 2.05, 3.39, 6.06, 10.34, 17.62, 30.05, 50.99, 83.61, 121.29]],
+    ["area", L("Mesma área por faixa (13)", "Equal area per class (13)", "Misma área por rango (13)"), [1.25, 1.59, 2.01, 2.89, 4.7, 9.06, 22.73, 49.2, 87.03, 111.26, 125.58, 140.54]],
+  ];
+  const PALN = {
+    logo_suave: L("Creme ao marinho", "Cream to navy", "Crema a marino"), atual: L("Atual", "Current", "Actual"),
+    logo_grafite: L("Creme ao grafite", "Cream to graphite", "Crema a grafito"), logo_clara: L("Clara", "Light", "Clara"),
+    viridis: "Viridis", cividis: "Cividis", batlow: "Batlow", ylgnbu: L("Amarelo ao azul", "Yellow to blue", "Amarillo a azul"),
+  };
+  const PALS = Object.keys(PALN).filter((k) => window.PAL_ANC && PAL_ANC[k]);
+  const ZERO = [["cinza", L("Cinza claro", "Light gray", "Gris claro"), "#D9D9D4"], ["cinza2", L("Cinza médio", "Mid gray", "Gris medio"), "#9A9A96"],
+    ["grafite", L("Grafite da logo", "Logo graphite", "Grafito del logo"), "#3B332E"], ["preto", L("Preto", "Black", "Negro"), "#111111"]];
+  const VIS = [["normal", L("Comum", "Normal", "Común")], ["protan", L("Protanopia", "Protanopia", "Protanopía")], ["deutan", L("Deuteranopia", "Deuteranopia", "Deuteranopía")],
+    ["tritan", L("Tritanopia", "Tritanopia", "Tritanopía")], ["cinza", L("Tons de cinza", "Grayscale", "Tonos de gris")]];
+  const BIO = [[0, L("Brasil", "Brazil", "Brasil")], [1, "Amazônia"], [2, "Caatinga"], [3, "Cerrado"], [4, "Mata Atlântica"], [5, "Pampa"], [6, "Pantanal"]];
+  const GRP = [[-1, L("Toda a área", "All area", "Toda el área")], [1, L("Floresta e savana", "Forest and savanna", "Bosque y sabana")],
+    [2, L("Herbácea nativa", "Native herbaceous", "Herbácea nativa")], [3, L("Pastagem e mosaico", "Pasture and mosaic", "Pastura y mosaico")], [4, L("Agricultura", "Agriculture", "Agricultura")]];
+
+  const st = { reg: "brasil_02", fx: "adot", pal: "logo_suave", zero: "cinza", vis: "normal", bio: 0 };
+  const q = new URLSearchParams(location.hash.slice(1));
+  for (const k of Object.keys(st)) if (q.has(k)) st[k] = k === "bio" ? +q.get(k) : q.get(k);
+  if (!PALS.includes(st.pal)) st.pal = PALS[0];
+  const LET = {}; PALS.forEach((k, i) => (LET[k] = "ABCDEFGHIJ"[i]));
+  const letra = (k) => '<b class="let">' + LET[k] + "</b>";
+
+  // ------------------------------------------------------------ cor
+  const hex2 = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+  const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  const delin = (c) => { c = Math.min(1, Math.max(0, c)); return c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055; };
+  function oklab(rgb) {
+    const [r, g, b] = rgb.map(lin);
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b),
+      s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
+  }
+  function ok2rgb([L0, a, b]) {
+    const l = (L0 + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L0 - 0.1055613458 * a - 0.0638541728 * b) ** 3, s = (L0 - 0.0894841775 * a - 1.291485548 * b) ** 3;
+    return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s].map(delin);
+  }
+  function rampa(anc, n) {
+    const P = anc.map((h) => oklab(hex2(h)));
+    if (n === anc.length) return anc.map(hex2);
+    const d = [0];
+    for (let i = 1; i < P.length; i++) d.push(d[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1], P[i][2] - P[i - 1][2]));
+    const out = [];
+    for (let k = 0; k < n; k++) {
+      const t = (d[d.length - 1] * k) / (n - 1);
+      let i = 1; while (i < d.length - 1 && d[i] < t) i++;
+      const u = (t - d[i - 1]) / (d[i] - d[i - 1] || 1);
+      out.push(ok2rgb(P[i - 1].map((x, j) => x + (P[i][j] - x) * u)));
+    }
+    return out;
+  }
+  const CVD = {
+    protan: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+    deutan: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]],
+    tritan: [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.3039]],
+  };
+  function simula(rgb, v) {
+    if (v === "normal") return rgb;
+    const c = rgb.map(lin);
+    if (v === "cinza") { const y = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; return [y, y, y].map(delin); }
+    return CVD[v].map((r) => delin(r[0] * c[0] + r[1] * c[1] + r[2] * c[2]));
+  }
+  const css = (c) => "rgb(" + c.map((x) => Math.round(x * 255)).join(",") + ")";
+  const u32 = (c) => (255 << 24 | Math.round(c[2] * 255) << 16 | Math.round(c[1] * 255) << 8 | Math.round(c[0] * 255)) >>> 0;
+  const fxDe = (k) => FX.find((f) => f[0] === k) || FX[0];
+  // cores das classes (0 = zero, 1..n) para paleta, faixas e visão
+  function cores(pal, fx, vis, zero) {
+    const n = fxDe(fx)[2].length + 1;
+    const z = hex2((ZERO.find((x) => x[0] === zero) || ZERO[0])[2]);
+    return [z, ...rampa(PAL_ANC[pal], n)].map((c) => simula(c, vis));
+  }
+  function menorDist(pal, fx, vis) {
+    const c = cores(pal, fx, vis, st.zero).slice(1).map(oklab);
+    let m = 1e9;
+    for (let i = 1; i < c.length; i++) m = Math.min(m, 100 * Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1], c[i][2] - c[i - 1][2]));
+    return m;
+  }
+
+  // ------------------------------------------------------------ chips
+  function chips(el, itens, chave, extra) {
+    el.innerHTML = "";
+    for (const it of itens) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.dataset.v = it[0];
+      if (extra) b.appendChild(extra(it));
+      b.appendChild(document.createTextNode(it[1]));
+      b.setAttribute("aria-pressed", String(st[chave] == it[0]));
+      b.onclick = () => { st[chave] = chave === "bio" ? +it[0] : it[0]; atualiza(chave); };
+      el.appendChild(b);
+    }
+  }
+  function marca() {
+    for (const [id, k] of [["#c-reg", "reg"], ["#c-fx", "fx"], ["#c-pal", "pal"], ["#c-zero", "zero"], ["#c-vis", "vis"], ["#c-bio", "bio"]])
+      $(id).querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v == st[k])));
+    document.querySelectorAll(".mini").forEach((m) => m.setAttribute("aria-pressed", String(m.dataset.v === st.pal)));
+  }
+  function grad(pal) {
+    const c = cores(pal, st.fx, st.vis, st.zero).slice(1).map(css);
+    return "linear-gradient(90deg," + c.map((x, i) => x + " " + (100 * i / c.length).toFixed(1) + "% " + (100 * (i + 1) / c.length).toFixed(1) + "%").join(",") + ")";
+  }
+  function montaChips() {
+    chips($("#c-pal"), PALS.map((k) => [k, PALN[k]]), "pal", (it) => { const f = document.createElement("span"); f.style.display = "contents"; f.innerHTML = letra(it[0]) + '<span class="gr" style="background:' + grad(it[0]) + '"></span>'; return f; });
+    chips($("#c-reg"), REG, "reg");
+    chips($("#c-fx"), FX, "fx");
+    chips($("#c-zero"), ZERO, "zero", (it) => { const s = document.createElement("span"); s.className = "bola"; s.style.background = css(simula(hex2(it[2]), st.vis)); return s; });
+    chips($("#c-vis"), VIS, "vis");
+    chips($("#c-bio"), BIO, "bio");
+  }
+
+  // ------------------------------------------------------------ dados dos mapas
+  const DADOS = {};
+  async function carrega(id) {
+    if (DADOS[id]) return DADOS[id];
+    const blob = await (await fetch(BASE + "dados/" + id + ".png")).blob();
+    let img;
+    try { img = await createImageBitmap(blob, { colorSpaceConversion: "none", premultiplyAlpha: "none" }); }
+    catch (e) { img = await createImageBitmap(blob); }
+    const cv = document.createElement("canvas"); cv.width = img.width; cv.height = img.height;
+    const cx = cv.getContext("2d", { willReadFrequently: true, colorSpace: "srgb" }); cx.drawImage(img, 0, 0);
+    const px = cx.getImageData(0, 0, img.width, img.height).data, n = img.width * img.height;
+    const v = new Uint16Array(n), fl = new Uint8Array(n);
+    for (let i = 0; i < n; i++) { v[i] = px[4 * i] * 256 + px[4 * i + 1]; const b = px[4 * i + 2]; fl[i] = b > 200 ? 255 : b > 60 ? 254 : 0; }
+    return (DADOS[id] = { w: img.width, h: img.height, v, fl, cls: {} });
+  }
+  function lut(fx) {
+    const b = fxDe(fx)[2].map((x) => Math.round(x * 100)), t = new Uint8Array(65536);
+    for (let c = 1, k = 0; c < 65536; c++) { while (k < b.length && c > b[k]) k++; t[c] = k + 1; }
+    return t;
+  }
+  const LUTS = {};
+  function classes(d, fx) {
+    if (d.cls[fx]) return d.cls[fx];
+    const t = LUTS[fx] || (LUTS[fx] = lut(fx)), n = d.v.length, c = new Uint8Array(n);
+    for (let i = 0; i < n; i++) c[i] = d.fl[i] || t[d.v[i]];
+    return (d.cls[fx] = c);
+  }
+
+  // ------------------------------------------------------------ desenho
+  const fundo = () => hex2(getComputedStyle(document.documentElement).getPropertyValue("--paper-2").trim() || "#ece4d6");
+  function tabela(pal) {
+    const c = cores(pal, st.fx, st.vis, st.zero), t = new Uint32Array(256);
+    t.fill(u32(fundo()));
+    c.forEach((x, i) => (t[i] = u32(x)));
+    t[254] = u32(simula(hex2("#2a2119"), st.vis));
+    return t;
+  }
+  const view = { cx: 0, cy: 0, s: 1, W: 1, ok: false };
+  let dAtual = null;
+  function desenha(canvas, t, escala) {
+    const d = dAtual, W = canvas.width, H = canvas.height, cls = classes(d, st.fx);
+    const cx = canvas.getContext("2d"), im = cx.createImageData(W, H), o = new Uint32Array(im.data.buffer);
+    const s = view.s * escala, x0 = view.cx - W / 2 / s, y0 = view.cy - H / 2 / s, vaz = t[255];
+    const col = new Int32Array(W);
+    for (let x = 0; x < W; x++) { const sx = Math.floor(x0 + (x + 0.5) / s); col[x] = sx >= 0 && sx < d.w ? sx : -1; }
+    for (let y = 0; y < H; y++) {
+      const sy = Math.floor(y0 + (y + 0.5) / s), base = sy * d.w, lin0 = y * W;
+      if (sy < 0 || sy >= d.h) { o.fill(vaz, lin0, lin0 + W); continue; }
+      for (let x = 0; x < W; x++) o[lin0 + x] = col[x] < 0 ? vaz : t[cls[base + col[x]]];
+    }
+    cx.putImageData(im, 0, 0);
+  }
+  const mapa = $("#mapa");
+  function dimensiona() {
+    const r = Math.min(2, window.devicePixelRatio || 1), w = Math.round(mapa.clientWidth * r);
+    const asp = dAtual ? dAtual.h / dAtual.w : 0.8;
+    const h = Math.round(Math.min(w * asp, window.innerHeight * 0.62 * r));
+    if (mapa.width !== w || mapa.height !== h) { mapa.width = w; mapa.height = h; }
+    mapa.style.height = h / r + "px";
+    document.querySelectorAll(".mini canvas").forEach((c) => {
+      const cw = Math.round(c.clientWidth || 220); c.width = cw; c.height = Math.round(cw * h / w); c.style.height = c.height + "px";
+    });
+  }
+  function encaixa() { const d = dAtual; view.s = Math.min(mapa.width / d.w, mapa.height / d.h); view.cx = d.w / 2; view.cy = d.h / 2; view.ok = true; }
+  function limita() {
+    const d = dAtual, sMin = Math.min(mapa.width / d.w, mapa.height / d.h) * 0.8;
+    view.s = Math.min(Math.max(view.s, sMin), 14 * (window.devicePixelRatio || 1));
+    view.cx = Math.min(Math.max(view.cx, 0), d.w); view.cy = Math.min(Math.max(view.cy, 0), d.h);
+  }
+  let pedido = 0;
+  function redesenha() {
+    if (pedido || !dAtual) return;
+    pedido = requestAnimationFrame(() => {
+      pedido = 0; limita();
+      desenha(mapa, tabela(st.pal), 1);
+      document.querySelectorAll(".mini canvas").forEach((c) => desenha(c, tabela(c.parentNode.dataset.v), c.width / mapa.width));
+    });
+  }
+
+  // legenda e notas
+  const fmt = (x) => NF(x, x < 1 && Math.round(x * 100) % 10 ? 2 : x < 10 && x % 1 ? (Math.round(x * 100) % 10 ? 2 : 1) : 0);
+  function legenda() {
+    const b = fxDe(st.fx)[2], c = cores(st.pal, st.fx, st.vis, st.zero), n = b.length + 1;
+    let h = '<div class="leg-barra">' + c.map((x, i) => '<span class="' + (i ? "" : "z") + '" style="background:' + css(x) + '" title="' + (i === 0 ? "0" : i === 1 ? "0–" + fmt(b[0]) : i === n ? "> " + fmt(b[n - 2]) : fmt(b[i - 2]) + "–" + fmt(b[i - 1])) + ' t C/ha"></span>').join("") + "</div>";
+    h += '<div class="leg-rot"><span class="z" style="left:0">0</span>' + b.map((x, i) => '<span style="left:' + (100 * (i + 1) / n).toFixed(2) + '%">' + fmt(x) + "</span>").join("") + "</div>";
+    h += '<div class="leg-un">t C/ha · ' + L("cada faixa vai de “maior que o limite da esquerda” até “menor ou igual ao da direita”", "each class goes from “greater than the left limit” to “less than or equal to the right one”", "cada rango va de “mayor que el límite de la izquierda” a “menor o igual que el de la derecha”") + "</div>";
+    $("#legenda").innerHTML = h;
+    const nt = VIS.map(([v, nm]) => { const m = menorDist(st.pal, st.fx, v); return '<span class="' + (m < 5 ? "ruim" : "") + '">' + nm + " " + NF(m, 1) + "</span>"; });
+    $("#notas").innerHTML = '<span style="background:none;padding-left:0">' + L("Menor diferença entre cores vizinhas (OKLab × 100; abaixo de 5 se confundem):", "Smallest difference between neighboring colors (OKLab × 100; below 5 they look alike):", "Menor diferencia entre colores vecinos (OKLab × 100; por debajo de 5 se confunden):") + "</span>" + nt.join("");
+  }
+  function minis() {
+    const el = $("#minis");
+    if (!el.children.length) {
+      for (const k of PALS) {
+        const m = document.createElement("div"); m.className = "mini"; m.dataset.v = k; m.setAttribute("role", "button"); m.tabIndex = 0;
+        m.innerHTML = '<canvas aria-hidden="true"></canvas><div class="nm"><span>' + letra(k) + " " + PALN[k] + '</span><small></small></div><div class="gr"></div>';
+        m.onclick = () => { st.pal = k; atualiza("pal"); window.scrollTo({ top: mapa.getBoundingClientRect().top + scrollY - 120, behavior: "smooth" }); };
+        m.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); m.onclick(); } };
+        el.appendChild(m);
+      }
+    }
+    el.querySelectorAll(".mini").forEach((m) => {
+      const k = m.dataset.v, c = cores(k, st.fx, st.vis, st.zero), md = menorDist(k, st.fx, st.vis);
+      m.querySelector(".gr").innerHTML = c.map((x) => '<i style="background:' + css(x) + '"></i>').join("");
+      const sm = m.querySelector("small"); sm.textContent = NF(md, 1); sm.className = md < 5 ? "ruim" : "";
+      sm.title = L("menor diferença entre cores vizinhas nesta visão", "smallest difference between neighboring colors in this vision", "menor diferencia entre colores vecinos en esta visión");
+    });
+  }
+  function tab2() {
+    let h = $("#tab2 caption").outerHTML + "<thead><tr><th>" + L("Paleta", "Palette", "Paleta") + "</th>" + VIS.map((v) => '<th class="num">' + v[1] + "</th>").join("") + "</tr></thead><tbody>";
+    for (const k of PALS) h += '<tr class="' + (k === st.pal ? "atual" : "") + '"><td>' + letra(k) + " " + PALN[k] + "</td>" + VIS.map(([v]) => { const m = menorDist(k, st.fx, v); return '<td class="num' + (m < 5 ? " ruim" : "") + '">' + NF(m, 1) + "</td>"; }).join("") + "</tr>";
+    $("#tab2").innerHTML = h + "</tbody>";
+  }
+
+  // ------------------------------------------------------------ roscas
+  let AM = null;
+  function arco(cx, cy, r0, r1, a0, a1) {
+    if (a1 - a0 >= 2 * Math.PI - 1e-6) a1 = a0 + 2 * Math.PI - 1e-4;
+    const g = a1 - a0 > Math.PI ? 1 : 0, p = (r, a) => (cx + r * Math.sin(a)).toFixed(2) + " " + (cy - r * Math.cos(a)).toFixed(2);
+    return "M" + p(r1, a0) + "A" + r1 + " " + r1 + " 0 " + g + " 1 " + p(r1, a1) + "L" + p(r0, a1) + "A" + r0 + " " + r0 + " 0 " + g + " 0 " + p(r0, a0) + "Z";
+  }
+  function roscas() {
+    if (!AM) return;
+    const b = fxDe(st.fx)[2], n = b.length + 1, t = LUTS[st.fx] || (LUTS[st.fx] = lut(st.fx)), c = cores(st.pal, st.fx, st.vis, st.zero);
+    const nomeF = (i) => (i === 0 ? "0" : i === 1 ? "0–" + fmt(b[0]) : i === n ? "> " + fmt(b[n - 2]) : fmt(b[i - 2]) + "–" + fmt(b[i - 1])) + " t C/ha";
+    let html = "";
+    GRP.forEach(([g, nome], gi) => {
+      const cont = new Float64Array(n + 1); let tot = 0;
+      for (let i = 0; i < AM.v.length; i++) {
+        if (st.bio && AM.b[i] !== st.bio) continue;
+        if (g > 0 && AM.g[i] !== g) continue;
+        cont[AM.v[i] ? t[AM.v[i]] : 0]++; tot++;
+      }
+      let ent = 0, mx = 0, a = 0, path = "";
+      for (let i = 0; i <= n; i++) { if (!cont[i]) continue; const p = cont[i] / tot; ent -= p * Math.log(p); mx = Math.max(mx, p); }
+      for (let i = 0; i <= n; i++) {
+        if (!cont[i]) continue;
+        const p = cont[i] / tot, a1 = a + p * 2 * Math.PI;
+        path += '<path d="' + arco(60, 60, 34, 58, a, a1) + '" fill="' + css(c[i]) + '" data-d="' + nome + " · " + nomeF(i) + " · " + NF(100 * p, 1) + '%"></path>';
+        a = a1;
+      }
+      const centro = tot ? '<text x="60" y="57" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">' + NF(Math.exp(ent), 1) + '</text><text x="60" y="71" text-anchor="middle" font-size="7.5" fill="currentColor" opacity=".7">' + L("faixas efetivas", "effective classes", "rangos efectivos") + "</text>"
+        : '<text x="60" y="63" text-anchor="middle" font-size="9" fill="currentColor" opacity=".6">' + L("sem pixels", "no pixels", "sin píxeles") + "</text>";
+      html += '<div class="rosca' + (gi ? "" : " grande") + '"><svg viewBox="0 0 120 120" role="img" aria-label="' + nome + '">' + path + centro + '</svg><div class="t">' + nome + '</div><div class="m">' +
+        (tot ? L("maior faixa: ", "fullest class: ", "rango más lleno: ") + NF(100 * mx, 0) + "% · " + tot.toLocaleString("pt-BR") + " px" : "") + "</div></div>";
+    });
+    $("#roscas").innerHTML = html;
+    $("#ros-dica").textContent = L("“Faixas efetivas” é a exponencial da entropia da área por faixa: quantas faixas, de tamanho igual, dariam a mesma diversidade.", "“Effective classes” is the exponential of the entropy of the area per class: how many equal-sized classes would give the same diversity.", "“Rangos efectivos” es la exponencial de la entropía del área por rango: cuántos rangos de igual tamaño darían la misma diversidad.");
+    $("#roscas").querySelectorAll("path").forEach((p) => {
+      const on = () => { $("#roscas").querySelectorAll("path.on").forEach((x) => x.classList.remove("on")); p.classList.add("on"); $("#ros-dica").textContent = p.dataset.d; };
+      p.addEventListener("mouseenter", on); p.addEventListener("click", on);
+    });
+  }
+
+  // ------------------------------------------------------------ estado
+  function hash() {
+    const p = new URLSearchParams(); for (const k in st) p.set(k, st[k]);
+    history.replaceState(null, "", "#" + p.toString());
+  }
+  async function atualiza(o) {
+    marca(); hash();
+    $("#pal-nome").innerHTML = letra(st.pal) + " " + PALN[st.pal];
+    if (o === "vis" || o === "fx" || o === "zero" || o === "init") montaChips();
+    if (o === "reg" || o === "init") {
+      $("#reg-nome").textContent = (REG.find((r) => r[0] === st.reg) || REG[0])[1];
+      const d = await carrega(st.reg); dAtual = d; dimensiona(); encaixa();
+    }
+    if (o !== "bio") { legenda(); minis(); dimensiona(); tab2(); redesenha(); }
+    roscas();
+  }
+
+  // ------------------------------------------------------------ interação no mapa
+  const toques = new Map(); let ult = null;
+  const pos = (e) => { const r = mapa.getBoundingClientRect(), k = mapa.width / r.width; return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; };
+  function zoomEm(f, px, py) {
+    const sx = view.cx + (px - mapa.width / 2) / view.s, sy = view.cy + (py - mapa.height / 2) / view.s;
+    view.s *= f; limita();
+    view.cx = sx - (px - mapa.width / 2) / view.s; view.cy = sy - (py - mapa.height / 2) / view.s; redesenha();
+  }
+  mapa.addEventListener("pointerdown", (e) => { mapa.setPointerCapture(e.pointerId); toques.set(e.pointerId, pos(e)); mapa.classList.add("arrasta"); ult = null; });
+  mapa.addEventListener("pointermove", (e) => {
+    if (!toques.has(e.pointerId)) return;
+    const p = pos(e), a = toques.get(e.pointerId);
+    if (toques.size === 1) { view.cx -= (p[0] - a[0]) / view.s; view.cy -= (p[1] - a[1]) / view.s; redesenha(); }
+    toques.set(e.pointerId, p);
+    if (toques.size === 2) {
+      const [q1, q2] = [...toques.values()], d = Math.hypot(q1[0] - q2[0], q1[1] - q2[1]);
+      if (ult) zoomEm(d / ult, (q1[0] + q2[0]) / 2, (q1[1] + q2[1]) / 2);
+      ult = d;
+    }
+  });
+  const solta = (e) => { toques.delete(e.pointerId); ult = null; if (!toques.size) mapa.classList.remove("arrasta"); };
+  mapa.addEventListener("pointerup", solta); mapa.addEventListener("pointercancel", solta);
+  mapa.addEventListener("wheel", (e) => { e.preventDefault(); const p = pos(e); zoomEm(Math.pow(1.0015, -e.deltaY), p[0], p[1]); }, { passive: false });
+  mapa.addEventListener("dblclick", (e) => { const p = pos(e); zoomEm(2, p[0], p[1]); });
+  $("#z-mais").onclick = () => zoomEm(1.6, mapa.width / 2, mapa.height / 2);
+  $("#z-menos").onclick = () => zoomEm(1 / 1.6, mapa.width / 2, mapa.height / 2);
+  $("#z-tudo").onclick = () => { encaixa(); redesenha(); };
+  $("#mais").onclick = () => { const a = $("#ctl").classList.toggle("aberto"); $("#mais").setAttribute("aria-expanded", String(a)); };
+  $("#link").onclick = async () => {
+    try { await navigator.clipboard.writeText(location.href); $("#link").textContent = L("Link copiado", "Link copied", "Enlace copiado"); }
+    catch (e) { prompt("", location.href); }
+  };
+  let rt = 0;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (!dAtual) return; const s0 = view.s / mapa.width; dimensiona(); view.s = s0 * mapa.width; redesenha(); }, 150); });
+  new MutationObserver(() => { legenda(); redesenha(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  fetch(BASE + "dados/amostra.json").then((r) => r.json()).then((j) => { AM = j; roscas(); });
+  atualiza("init");
+})();

@@ -1,0 +1,334 @@
+{
+ "n_pontos": 39983,
+ "n_com_carbono": 38800,
+ "abaixo_de_1": 3.7,
+ "metodos": [
+  {
+   "metodo": "Faixas anteriores",
+   "limites": [
+    0.25,
+    0.5,
+    0.75,
+    1,
+    2,
+    5,
+    10,
+    25,
+    50,
+    100,
+    150
+   ],
+   "faixas": 12,
+   "GVF": 0.976,
+   "GVF_log": 0.987,
+   "efetivas": 7.8,
+   "maior": 23,
+   "grupos": 2.77
+  },
+  {
+   "metodo": "Intervalos iguais",
+   "limites": [
+    12.99,
+    25.97,
+    38.96,
+    51.94,
+    64.93,
+    77.92,
+    90.9,
+    103.89,
+    116.87,
+    129.86,
+    142.85,
+    155.83
+   ],
+   "faixas": 13,
+   "GVF": 0.996,
+   "GVF_log": 0.917,
+   "efetivas": 6.8,
+   "maior": 49,
+   "grupos": 2.56
+  },
+  {
+   "metodo": "Mesma área por faixa",
+   "limites": [
+    1.25,
+    1.59,
+    2.01,
+    2.89,
+    4.7,
+    9.06,
+    22.73,
+    49.2,
+    87.03,
+    111.26,
+    125.58,
+    140.54
+   ],
+   "faixas": 13,
+   "GVF": 0.991,
+   "GVF_log": 0.99,
+   "efetivas": 12.9,
+   "maior": 10,
+   "grupos": 3.49
+  },
+  {
+   "metodo": "Mesmo carbono por faixa",
+   "limites": [
+    35.86,
+    69.6,
+    91.93,
+    104.96,
+    112.85,
+    118.82,
+    124.51,
+    130.08,
+    135.67,
+    141.11,
+    147.62,
+    156.41
+   ],
+   "faixas": 13,
+   "GVF": 0.984,
+   "GVF_log": 0.806,
+   "efetivas": 5.4,
+   "maior": 58,
+   "grupos": 1.96
+  },
+  {
+   "metodo": "Progressão geométrica",
+   "limites": [
+    0.25,
+    0.45,
+    0.82,
+    1.48,
+    2.67,
+    4.83,
+    8.74,
+    15.79,
+    28.56,
+    51.64,
+    93.37,
+    168.82
+   ],
+   "faixas": 13,
+   "GVF": 0.964,
+   "GVF_log": 0.992,
+   "efetivas": 8.2,
+   "maior": 29,
+   "grupos": 3.1
+  },
+  {
+   "metodo": "Quebras naturais (Jenks)",
+   "limites": [
+    6.38,
+    16.55,
+    29.82,
+    45.08,
+    61.32,
+    77.32,
+    92.83,
+    107.09,
+    119.74,
+    131.77,
+    144.17,
+    158.56
+   ],
+   "faixas": 13,
+   "GVF": 0.997,
+   "GVF_log": 0.95,
+   "efetivas": 7.9,
+   "maior": 43,
+   "grupos": 2.55
+  },
+  {
+   "metodo": "Quebras naturais em log (Jenks)",
+   "limites": [
+    0.3,
+    0.79,
+    1.4,
+    2.05,
+    3.39,
+    6.06,
+    10.34,
+    17.62,
+    30.05,
+    50.99,
+    83.61,
+    121.29
+   ],
+   "faixas": 13,
+   "GVF": 0.982,
+   "GVF_log": 0.995,
+   "efetivas": 10.5,
+   "maior": 18,
+   "grupos": 3.41
+  },
+  {
+   "metodo": "Cabeça e cauda",
+   "limites": [
+    49.15,
+    114.51,
+    136.3,
+    149.51,
+    159.33,
+    167.2,
+    174.54,
+    181.17
+   ],
+   "faixas": 9,
+   "GVF": 0.952,
+   "GVF_log": 0.752,
+   "efetivas": 3.3,
+   "maior": 62,
+   "grupos": 1.33
+  },
+  {
+   "metodo": "Faixas adotadas",
+   "limites": [
+    0.25,
+    0.5,
+    1,
+    1.5,
+    2,
+    5,
+    10,
+    20,
+    30,
+    50,
+    80,
+    120
+   ],
+   "faixas": 13,
+   "GVF": 0.981,
+   "GVF_log": 0.99,
+   "efetivas": 9.7,
+   "maior": 18,
+   "grupos": 3.57
+  }
+ ],
+ "curva": [
+  {
+   "n": 6,
+   "GVF_log": 0.98,
+   "grupos": 2.11,
+   "cor": 13.5,
+   "cor_daltonismo": 12.7
+  },
+  {
+   "n": 7,
+   "GVF_log": 0.984,
+   "grupos": 2.27,
+   "cor": 11.4,
+   "cor_daltonismo": 10.4
+  },
+  {
+   "n": 8,
+   "GVF_log": 0.989,
+   "grupos": 2.39,
+   "cor": 9.9,
+   "cor_daltonismo": 8.8
+  },
+  {
+   "n": 9,
+   "GVF_log": 0.991,
+   "grupos": 2.54,
+   "cor": 8.8,
+   "cor_daltonismo": 7.5
+  },
+  {
+   "n": 10,
+   "GVF_log": 0.992,
+   "grupos": 2.94,
+   "cor": 7.9,
+   "cor_daltonismo": 6.7
+  },
+  {
+   "n": 11,
+   "GVF_log": 0.994,
+   "grupos": 3.1,
+   "cor": 7.1,
+   "cor_daltonismo": 6.1
+  },
+  {
+   "n": 12,
+   "GVF_log": 0.995,
+   "grupos": 3.32,
+   "cor": 6.2,
+   "cor_daltonismo": 5.5
+  },
+  {
+   "n": 13,
+   "GVF_log": 0.995,
+   "grupos": 3.41,
+   "cor": 5.7,
+   "cor_daltonismo": 5.1
+  },
+  {
+   "n": 14,
+   "GVF_log": 0.996,
+   "grupos": 3.59,
+   "cor": 5.3,
+   "cor_daltonismo": 4.5
+  },
+  {
+   "n": 15,
+   "GVF_log": 0.996,
+   "grupos": 4.04,
+   "cor": 4.8,
+   "cor_daltonismo": 4.2
+  },
+  {
+   "n": 16,
+   "GVF_log": 0.997,
+   "grupos": 4.22,
+   "cor": 4.5,
+   "cor_daltonismo": 4.1
+  }
+ ],
+ "faixa_075": {
+  "parte_area": 1.7,
+  "pastagem_mosaico": 82,
+  "por_bioma": {
+   "Caatinga": 278,
+   "Cerrado": 209,
+   "Amazônia": 88,
+   "Mata Atlântica": 59,
+   "Pantanal": 30,
+   "Pampa": 7
+  },
+  "n": 671,
+  "n_total": 38800
+ },
+ "grupos": {
+  "Agricultura": [
+   4.7,
+   4.7,
+   7.02
+  ],
+  "Floresta e savana": [
+   5.52,
+   87.23,
+   144.01
+  ],
+  "Herbácea nativa": [
+   0.43,
+   1.39,
+   2.93
+  ],
+  "Outros": [
+   0.26,
+   0.52,
+   17.16
+  ],
+  "Pastagem e mosaico": [
+   1.07,
+   1.59,
+   2.29
+  ],
+  "Silvicultura": [
+   21.09,
+   21.16,
+   57.92
+  ]
+ }
+}
