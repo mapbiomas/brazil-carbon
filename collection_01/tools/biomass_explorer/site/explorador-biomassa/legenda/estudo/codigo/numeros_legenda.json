@@ -337,7 +337,9 @@
    "cividis": 8.0,
    "batlow": 6.5,
    "ylgnbu": 7.5,
-   "equipe": 3.4
+   "equipe": 3.4,
+   "equipe2": 3.1,
+   "equipe3": 0.7
   },
   {
    "n": 9,
@@ -351,7 +353,9 @@
    "cividis": 6.3,
    "batlow": 5.0,
    "ylgnbu": 3.2,
-   "equipe": 3.4
+   "equipe": 3.4,
+   "equipe2": 3.4,
+   "equipe3": 0.2
   },
   {
    "n": 10,
@@ -365,7 +369,9 @@
    "cividis": 5.0,
    "batlow": 5.0,
    "ylgnbu": 6.0,
-   "equipe": 1.4
+   "equipe": 1.4,
+   "equipe2": 2.8,
+   "equipe3": 2.7
   },
   {
    "n": 11,
@@ -379,7 +385,9 @@
    "cividis": 4.1,
    "batlow": 4.5,
    "ylgnbu": 5.6,
-   "equipe": 1.6
+   "equipe": 1.6,
+   "equipe2": 1.0,
+   "equipe3": 2.4
   },
   {
    "n": 12,
@@ -393,7 +401,9 @@
    "cividis": 3.8,
    "batlow": 4.2,
    "ylgnbu": 4.9,
-   "equipe": 0.2
+   "equipe": 0.2,
+   "equipe2": 1.4,
+   "equipe3": 0.2
   },
   {
    "n": 13,
@@ -407,7 +417,9 @@
    "cividis": 3.9,
    "batlow": 3.7,
    "ylgnbu": 4.3,
-   "equipe": 0.9
+   "equipe": 0.9,
+   "equipe2": 0.7,
+   "equipe3": 1.8
   },
   {
    "n": 14,
@@ -421,7 +433,9 @@
    "cividis": 3.9,
    "batlow": 3.4,
    "ylgnbu": 3.9,
-   "equipe": 0.9
+   "equipe": 0.9,
+   "equipe2": 0.4,
+   "equipe3": 0.5
   },
   {
    "n": 15,
@@ -435,7 +449,9 @@
    "cividis": 3.4,
    "batlow": 3.1,
    "ylgnbu": 3.5,
-   "equipe": 0.1
+   "equipe": 0.1,
+   "equipe2": 0.8,
+   "equipe3": 0.3
   },
   {
    "n": 16,
@@ -449,7 +465,9 @@
    "cividis": 2.8,
    "batlow": 2.9,
    "ylgnbu": 3.1,
-   "equipe": 0.2
+   "equipe": 0.2,
+   "equipe2": 1.2,
+   "equipe3": 0.5
   }
  ],
  "faixa_075": {
