@@ -125,6 +125,13 @@ td.ruim { background: var(--warn-bg); color: var(--warn); font-weight: 600; }
 .dica .ruim { background: var(--warn-bg); color: var(--warn); }
 .dica small { flex-basis: 100%; color: var(--muted); font-size: .76rem; }
 .mini .nm small.bom { color: var(--ok); }
+.sub-g { margin: 10px 0 5px; padding-top: 8px; border-top: 1px dashed var(--axis); font-size: .74rem; color: var(--muted); }
+.descart .chip { border-style: dashed; color: var(--muted); background: transparent; }
+.descart .chip[aria-pressed="true"] { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }
+.aviso-desc { margin-top: 8px; background: var(--warn-bg); color: var(--warn); border-radius: 8px; padding: 6px 10px; font-size: .82rem; }
+.ee-bt { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.link-btn.ee { display: inline-block !important; width: auto; text-decoration: none; text-align: center; }
+.ee-cod { max-height: 280px; overflow: auto; background: var(--surface-2, rgba(0,0,0,.04)); border-radius: 8px; padding: 10px 12px; font-size: .74rem; line-height: 1.45; white-space: pre; margin: 0; }
 .estrela { font-size: .76rem; color: var(--muted); margin: 10px 0 0; }
 .aviso-fig { font-size: .8rem; color: var(--muted); }
 ul.lista { padding-left: 18px; margin: 0 0 10px; }
@@ -157,7 +164,7 @@ ul.refs li { font-size: .85rem; }
 </style>
 </head>
 <body>
-<script src="../../topo.js?v=23" data-pagina="legenda"></script>
+<script src="../../topo.js?v=24" data-pagina="legenda"></script>
 <main class="wrap" style="max-width:980px">
   <div class="cabeca"><p class="sobre">Legenda · estudo em discussão</p><h1>Resumo científico</h1><p class="lead">Faixas e cores do mapa de carbono</p></div>
   <nav class="indice"><a href="../">Estudo de faixas e cores</a><a href="./" aria-current="page">Resumo científico</a><a href="../oficial/">Legenda oficial (em discussão)</a></nav>

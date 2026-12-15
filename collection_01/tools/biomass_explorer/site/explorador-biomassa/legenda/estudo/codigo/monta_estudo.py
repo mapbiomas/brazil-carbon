@@ -67,6 +67,13 @@ DICA_RU = t('⚠ abaixo de 5: faixas vizinhas começam a se confundir', '⚠ bel
 DICA_F = t('É a menor diferença de cor entre duas faixas vizinhas (OKLab × 100), com daltonismo simulado como em Machado et al. (2009).',
            'It is the smallest color difference between two neighboring classes (OKLab × 100), with color blindness simulated as in Machado et al. (2009).',
            'Es la menor diferencia de color entre dos rangos vecinos (OKLab × 100), con daltonismo simulado como en Machado et al. (2009).')
+G_DESC = t('Descartadas pelo estudo, só para comparar:', 'Discarded by the study, for comparison only:', 'Descartados por el estudio, solo para comparar:')
+H_EE = t('Ver no Code Editor do Earth Engine', 'See it in the Earth Engine Code Editor', 'Verlo en el Code Editor de Earth Engine')
+S_EE = t('Um código só, com as mesmas paletas, faixas e cores do zero desta página. Cole no Code Editor e clique em Run: um painel à esquerda deixa escolher ano, paleta, faixas e zero. Para criar uma paleta ou um conjunto de faixas, acrescente uma linha no objeto options, no topo do código.',
+         'A single script with the same palettes, classes and zero colors as this page. Paste it into the Code Editor and click Run: a panel on the left lets you choose year, palette, classes and zero. To create a palette or a set of classes, add a line to the options object at the top of the script.',
+         'Un solo código, con las mismas paletas, rangos y colores del cero de esta página. Péguelo en el Code Editor y haga clic en Run: un panel a la izquierda permite elegir año, paleta, rangos y cero. Para crear una paleta o un conjunto de rangos, agregue una línea al objeto options, al inicio del código.')
+EE_COP = t('Copiar código', 'Copy code', 'Copiar código')
+EE_ABRE = t('Abrir o Code Editor', 'Open the Code Editor', 'Abrir el Code Editor')
 COMPART = t('Copiar link desta escolha', 'Copy link to this choice', 'Copiar enlace de esta elección')
 
 A_H = t('Estudo', 'Study', 'Estudio')
@@ -334,6 +341,13 @@ td.ruim {{ background: var(--warn-bg); color: var(--warn); font-weight: 600; }}
 .dica .ruim {{ background: var(--warn-bg); color: var(--warn); }}
 .dica small {{ flex-basis: 100%; color: var(--muted); font-size: .76rem; }}
 .mini .nm small.bom {{ color: var(--ok); }}
+.sub-g {{ margin: 10px 0 5px; padding-top: 8px; border-top: 1px dashed var(--axis); font-size: .74rem; color: var(--muted); }}
+.descart .chip {{ border-style: dashed; color: var(--muted); background: transparent; }}
+.descart .chip[aria-pressed="true"] {{ background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }}
+.aviso-desc {{ margin-top: 8px; background: var(--warn-bg); color: var(--warn); border-radius: 8px; padding: 6px 10px; font-size: .82rem; }}
+.ee-bt {{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }}
+.link-btn.ee {{ display: inline-block !important; width: auto; text-decoration: none; text-align: center; }}
+.ee-cod {{ max-height: 280px; overflow: auto; background: var(--surface-2, rgba(0,0,0,.04)); border-radius: 8px; padding: 10px 12px; font-size: .74rem; line-height: 1.45; white-space: pre; margin: 0; }}
 .estrela {{ font-size: .76rem; color: var(--muted); margin: 10px 0 0; }}
 .aviso-fig {{ font-size: .8rem; color: var(--muted); }}
 ul.lista {{ padding-left: 18px; margin: 0 0 10px; }}
@@ -366,7 +380,7 @@ ul.refs li {{ font-size: .85rem; }}
 </style>
 </head>
 <body>
-<script src="../topo.js?v=21" data-pagina="legenda"></script>
+<script src="../topo.js?v=24" data-pagina="legenda"></script>
 <main class="wrap">
   <div class="cabeca">
     <p class="sobre">{SOBRE}</p>
@@ -380,7 +394,8 @@ ul.refs li {{ font-size: .85rem; }}
       <div class="grupo"><b>{G_PAL}</b><div class="chips" id="c-pal"></div></div>
       <div class="grupo oc"><b>{G_VIS}</b><div class="chips" id="c-vis"></div></div>
       <div class="grupo oc"><b>{G_REG}</b><div class="chips" id="c-reg"></div></div>
-      <div class="grupo oc"><b>{G_FX}</b><div class="chips" id="c-fx"></div></div>
+      <div class="grupo oc"><b>{G_FX}</b><div class="chips" id="c-fx"></div>
+        <p class="sub-g">{G_DESC}</p><div class="chips descart" id="c-fx2"></div></div>
       <div class="grupo oc"><b>{G_ZERO}</b><div class="chips" id="c-zero"></div></div>
       <button class="mais" id="mais" type="button" aria-expanded="false">{MAIS}</button>
       <p class="estrela">{ESTRELA}</p>
@@ -414,6 +429,13 @@ ul.refs li {{ font-size: .85rem; }}
       </div>
 
       <div class="card">
+        <h3>{H_EE}</h3>
+        <p class="sub">{S_EE}</p>
+        <div class="ee-bt"><button class="link-btn ee" id="ee-copia" type="button">{EE_COP}</button><a class="link-btn ee" href="https://code.earthengine.google.com/" target="_blank" rel="noopener">{EE_ABRE}</a></div>
+        <pre class="ee-cod" id="ee-cod"></pre>
+      </div>
+
+      <div class="card">
         <h3>{H_VIS}</h3>
         <p class="sub">{S_VIS}</p>
         <div class="dica"><b>{DICA_N}</b> <span class="ok">{DICA_OK}</span> <span class="ruim">{DICA_RU}</span> <small>{DICA_F}</small></div>
@@ -433,13 +455,13 @@ ul.refs li {{ font-size: .85rem; }}
 <script>
 window.PAL_ANC = {json.dumps(PAL)}; window.ESTUDO_BASE = "estudo/"; window.FX_EXTRA = {json.dumps(FXE, ensure_ascii=False)};
 </script>
-<script src="estudo/estudo.js?v=7"></script>
+<script src="estudo/estudo.js?v=9"></script>
 </body>
 </html>
 '''
 import subprocess
 _head = HTML[:HTML.index('<body>')]
-RESUMO = (_head + '<body>\n<script src="../../topo.js?v=21" data-pagina="legenda"></script>\n<main class="wrap" style="max-width:980px">\n'
+RESUMO = (_head + '<body>\n<script src="../../topo.js?v=24" data-pagina="legenda"></script>\n<main class="wrap" style="max-width:980px">\n'
           + f'  <div class="cabeca"><p class="sobre">{SOBRE}</p><h1>{NAV3}</h1><p class="lead">{TIT}</p></div>\n'
           + f'  <nav class="indice"><a href="../">{NAV2}</a><a href="./" aria-current="page">{NAV3}</a><a href="../oficial/">{NAV1D}</a></nav>\n'
           + ARTIGO.replace('src="estudo/img/', 'src="../estudo/img/').replace('href="estudo/codigo/', 'href="../estudo/codigo/')
@@ -462,7 +484,7 @@ if (LEG / 'faixas').exists():
 # legenda atual (versão publicada no main) vai para legenda/oficial/, com o link para o estudo
 rel = (LEG / 'index.html').relative_to(SITE.parents[4]).as_posix()
 orig = subprocess.run(['git', '-C', str(SITE.parents[4]), 'show', '4d6c443:' + rel], capture_output=True, text=True, encoding='utf8', check=True).stdout
-orig = re.sub(r'src="\.\./topo\.js\?v=\d+"', 'src="../../topo.js?v=21"', orig)
+orig = re.sub(r'src="\.\./topo\.js\?v=\d+"', 'src="../../topo.js?v=24"', orig)
 orig = orig.replace('<nav class="indice" aria-label="Seções da página">', f'<nav class="indice" aria-label="Seções da página">\n    <a href="../">{NAV2}</a>\n    <a href="../resumo/">{NAV3}</a>', 1)
 orig = orig.replace('<a href="#oficial">Legenda oficial</a>', f'<a href="#oficial" aria-current="page">{NAV1D}</a>', 1)
 orig = orig.replace('  <div id="recebida"', f'  <div class="em-disc" style="background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:.92rem"><b>{DISC_B}</b> <span>{DISC_T}</span> <a href="../" style="color:inherit;font-weight:600">{DISC_A}</a></div>\n  <div id="recebida"', 1)
