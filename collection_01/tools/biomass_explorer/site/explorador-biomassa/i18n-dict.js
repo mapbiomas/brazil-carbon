@@ -9264,6 +9264,7 @@ Object.assign(window.MBI18N_DICT, {
 "Ver no Code Editor do Earth Engine": ["See it in the Earth Engine Code Editor", "Verlo en el Code Editor de Earth Engine"],
 "Um código só, com as mesmas paletas, faixas e cores do zero desta página. Cole no Code Editor e clique em Run: um painel à esquerda deixa escolher ano, paleta, faixas e zero. Para criar uma paleta ou um conjunto de faixas, acrescente uma linha no objeto options, no topo do código.": ["A single script with the same palettes, classes and zero colors as this page. Paste it into the Code Editor and click Run: a panel on the left lets you choose year, palette, classes and zero. To create a palette or a set of classes, add a line to the options object at the top of the script.", "Un solo código, con las mismas paletas, rangos y colores del cero de esta página. Péguelo en el Code Editor y haga clic en Run: un panel a la izquierda permite elegir año, paleta, rangos y cero. Para crear una paleta o un conjunto de rangos, agregue una línea al objeto options, al inicio del código."],
 "Copiar código": ["Copy code", "Copiar código"],
+"Ver o código": ["Show the code", "Ver el código"],
 "Abrir o Code Editor": ["Open the Code Editor", "Abrir el Code Editor"],
 "Copiar link desta escolha": ["Copy link to this choice", "Copiar enlace de esta elección"],
 "Estudo": ["Study", "Estudio"],
