@@ -29,6 +29,15 @@
     ["area", L("Mesma área por faixa (13)", "Equal area per class (13)", "Misma área por rango (13)"), [1.25, 1.59, 2.01, 2.89, 4.7, 9.06, 22.73, 49.2, 87.03, 111.26, 125.58, 140.54]],
   ];
   (window.FX_EXTRA || []).forEach((x) => FX.push([x[0], L(x[1], x[2], x[3]), x[4]]));
+  // faixas descartadas pelo estudo e o motivo (números da Tabela 1 do resumo científico)
+  const DESC = {
+    area: L("junta toda a vegetação herbácea abaixo de 1 t C/ha numa faixa só.", "puts all herbaceous vegetation below 1 t C/ha in a single class.", "junta toda la vegetación herbácea por debajo de 1 t C/ha en un solo rango."),
+    iguais: L("gasta quase todos os limites nas florestas e deixa 49% da área do país numa faixa só.", "spends almost all limits on forests and leaves 49% of the country’s area in a single class.", "gasta casi todos los límites en los bosques y deja el 49% del área del país en un solo rango."),
+    carbono: L("gasta quase todos os limites nas florestas e deixa 58% da área do país numa faixa só.", "spends almost all limits on forests and leaves 58% of the country’s area in a single class.", "gasta casi todos los límites en los bosques y deja el 58% del área del país en un solo rango."),
+    geom: L("mostra menos detalhe dentro dos grupos de cobertura que as adotadas (3,1 contra 3,6 faixas por grupo e bioma), com limites que não são números redondos.", "shows less detail within land cover groups than the adopted classes (3.1 vs 3.6 classes per group and biome), with limits that are not round numbers.", "muestra menos detalle dentro de los grupos de cobertura que los adoptados (3,1 contra 3,6 rangos por grupo y bioma), con límites que no son números redondos."),
+    jenkslin: L("gasta quase todos os limites nas florestas e deixa 43% da área do país numa faixa só.", "spends almost all limits on forests and leaves 43% of the country’s area in a single class.", "gasta casi todos los límites en los bosques y deja el 43% del área del país en un solo rango."),
+    cauda: L("para em 9 faixas e deixa 62% da área do país numa faixa só.", "stops at 9 classes and leaves 62% of the country’s area in a single class.", "se detiene en 9 rangos y deja el 62% del área del país en un solo rango."),
+  };
   const PROPOSTA = "logo_suave";
   const PALN = {
     logo_suave: L("Creme ao marinho", "Cream to navy", "Crema a marino"), atual: L("Atual", "Current", "Actual"),
@@ -121,7 +130,7 @@
     }
   }
   function marca() {
-    for (const [id, k] of [["#c-reg", "reg"], ["#c-fx", "fx"], ["#c-pal", "pal"], ["#c-zero", "zero"], ["#c-vis", "vis"], ["#c-bio", "bio"]])
+    for (const [id, k] of [["#c-reg", "reg"], ["#c-fx", "fx"], ["#c-fx2", "fx"], ["#c-pal", "pal"], ["#c-zero", "zero"], ["#c-vis", "vis"], ["#c-bio", "bio"]])
       $(id).querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v == st[k])));
     document.querySelectorAll("#minis .mini").forEach((m) => m.setAttribute("aria-pressed", String(m.dataset.v === st.pal)));
   }
@@ -132,7 +141,8 @@
   function montaChips() {
     chips($("#c-pal"), PALS.map((k) => [k, nomeP(k)]), "pal", (it) => { const f = document.createElement("span"); f.style.display = "contents"; f.innerHTML = letra(it[0]) + '<span class="gr" style="background:' + grad(it[0]) + '"></span>'; return f; });
     chips($("#c-reg"), REG, "reg");
-    chips($("#c-fx"), FX, "fx");
+    chips($("#c-fx"), FX.filter((f) => !DESC[f[0]]), "fx");
+    chips($("#c-fx2"), FX.filter((f) => DESC[f[0]]), "fx");
     chips($("#c-zero"), ZERO, "zero", (it) => { const s = document.createElement("span"); s.className = "bola"; s.style.background = css(simula(hex2(it[2]), st.vis)); return s; });
     chips($("#c-vis"), VIS, "vis");
     chips($("#c-bio"), BIO, "bio");
@@ -226,6 +236,7 @@
     let h = '<div class="leg-barra">' + c.map((x, i) => '<span class="' + (i ? "" : "z") + '" style="background:' + css(x) + '" title="' + (i === 0 ? "0" : i === 1 ? "0–" + fmt(b[0]) : i === n ? "> " + fmt(b[n - 2]) : fmt(b[i - 2]) + "–" + fmt(b[i - 1])) + ' t C/ha"></span>').join("") + "</div>";
     h += '<div class="leg-rot"><span class="z" style="left:0">0</span>' + b.map((x, i) => '<span style="left:' + (100 * (i + 1) / n).toFixed(2) + '%">' + fmt(x) + "</span>").join("") + "</div>";
     h += '<div class="leg-un">t C/ha · ' + L("cada faixa vai de “maior que o limite da esquerda” até “menor ou igual ao da direita”", "each class goes from “greater than the left limit” to “less than or equal to the right one”", "cada rango va de “mayor que el límite de la izquierda” a “menor o igual que el de la derecha”") + "</div>";
+    if (DESC[st.fx]) h += '<div class="aviso-desc"><b>' + L("Faixas descartadas pelo estudo:", "Classes discarded by the study:", "Rangos descartados por el estudio:") + "</b> " + fxDe(st.fx)[1] + " " + DESC[st.fx] + "</div>";
     $("#legenda").innerHTML = h;
     const nt = VIS.map(([v, nm]) => { const m = menorDist(st.pal, st.fx, v); return '<span class="' + (m < 5 ? "ruim" : "") + '">' + (m < 5 ? "⚠ " : "✓ ") + nm + " " + NF(m, 1) + "</span>"; });
     $("#notas").innerHTML = '<span style="background:none;padding-left:0">' + L("Diferença entre cores vizinhas (✓ 5 ou mais se distinguem; ⚠ abaixo de 5 se confundem):", "Difference between neighboring colors (✓ 5 or more can be told apart; ⚠ below 5 look alike):", "Diferencia entre colores vecinos (✓ 5 o más se distinguen; ⚠ por debajo de 5 se confunden):") + "</span>" + nt.join("");
@@ -359,6 +370,112 @@
   $("#z-menos").onclick = () => zoomEm(1 / 1.6, mapa.width / 2, mapa.height / 2);
   $("#z-tudo").onclick = () => { encaixa(); redesenha(); };
   $("#mais").onclick = () => { const a = $("#ctl").classList.toggle("aberto"); $("#mais").setAttribute("aria-expanded", String(a)); };
+  // ------------------------------------------------------------ código para o Code Editor do Earth Engine
+  function codigoEE() {
+    const q = (s) => JSON.stringify(s);
+    const pt = L("pt", "en", "es"), dec = (x) => (pt === "en" ? String(x) : String(x).replace(".", ","));
+    const pal = PALS.map((k) => "    " + q(LET[k] + " " + nomeP(k)) + ": " + q(PAL_ANC[k].map((h) => h.replace("#", "").toUpperCase())));
+    const fx = FX.map((f) => "    " + q(f[1] + (DESC[f[0]] ? " · " + L("descartada", "discarded", "descartado") : "")) + ": " + q(f[2]));
+    const zr = ZERO.map((z) => "    " + q(z[1]) + ": " + q(z[2].replace("#", "").toUpperCase()));
+    return [
+      "// " + L("Faixas e cores do mapa de carbono na biomassa acima do solo", "Classes and colors of the aboveground biomass carbon map", "Rangos y colores del mapa de carbono en la biomasa aérea") + " (MapBiomas, " + L("Coleção 1 beta", "Collection 1 beta", "Colección 1 beta") + ")",
+      "// " + L("Cole no Code Editor (code.earthengine.google.com) e clique em Run.", "Paste into the Code Editor (code.earthengine.google.com) and click Run.", "Pegue en el Code Editor (code.earthengine.google.com) y haga clic en Run."),
+      "// " + L("Para mudar ou acrescentar paletas e faixas, edite só o objeto options.", "To change or add palettes and classes, edit only the options object.", "Para cambiar o agregar paletas y rangos, edite solo el objeto options."),
+      "",
+      "var options = {",
+      "  asset: 'projects/mapbiomas-brazil/assets/CARBON/MAPPING/public_final_assets/mapbiomas_brazil_collection1_aboveground_biomass_carbon_v1',",
+      "  banda: 'aboveground_biomass_carbon_',   // + " + L("ano", "year", "año") + " (t C/ha)",
+      "  anos: [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],",
+      "  inicio: { ano: 2025, paleta: " + q(LET[PROPOSTA] + " " + nomeP(PROPOSTA)) + ", faixas: " + q(FX[0][1]) + ", zero: " + q(ZERO[0][1]) + " },",
+      "  // " + L("cada paleta: cores-âncora do menor para o maior valor; a interface interpola uma cor por faixa", "each palette: anchor colors from lowest to highest value; the interface interpolates one color per class", "cada paleta: colores ancla del menor al mayor valor; la interfaz interpola un color por rango"),
+      "  paletas: {", pal.join(",\n"), "  },",
+      "  // " + L("cada conjunto: limites superiores das faixas, em t C/ha (a última faixa é maior que o último limite)", "each set: upper limits of the classes, in t C/ha (the last class is greater than the last limit)", "cada conjunto: límites superiores de los rangos, en t C/ha (el último rango es mayor que el último límite)"),
+      "  faixas: {", fx.join(",\n"), "  },",
+      "  // " + L("cor de 0 t C/ha (sem vegetação)", "color of 0 t C/ha (no vegetation)", "color de 0 t C/ha (sin vegetación)"),
+      "  zero: {", zr.join(",\n"), "  }",
+      "};",
+      "",
+      "// ---------- " + L("interface: lê o options; não precisa editar daqui para baixo", "interface: reads options; no need to edit below", "interfaz: lee options; no hace falta editar desde aquí") + " ----------",
+      "var carbono = ee.Image(options.asset);",
+      "",
+      "// " + L("interpolação em passos iguais no espaço OKLab, como na página do estudo", "interpolation in equal steps in OKLab space, as on the study page", "interpolación en pasos iguales en el espacio OKLab, como en la página del estudio"),
+      "function lin(c) { return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }",
+      "function delin(c) { c = Math.min(1, Math.max(0, c)); return c <= 0.0031308 ? c * 12.92 : 1.055 * Math.pow(c, 1 / 2.4) - 0.055; }",
+      "function paraLab(h) {",
+      "  var r = lin(parseInt(h.slice(0, 2), 16) / 255), g = lin(parseInt(h.slice(2, 4), 16) / 255), b = lin(parseInt(h.slice(4, 6), 16) / 255);",
+      "  var l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);",
+      "  return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];",
+      "}",
+      "function deLab(p) {",
+      "  var l = Math.pow(p[0] + 0.3963377774 * p[1] + 0.2158037573 * p[2], 3), m = Math.pow(p[0] - 0.1055613458 * p[1] - 0.0638541728 * p[2], 3), s = Math.pow(p[0] - 0.0894841775 * p[1] - 1.291485548 * p[2], 3);",
+      "  var c = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];",
+      "  return c.map(function (v) { var x = Math.round(delin(v) * 255).toString(16); return x.length < 2 ? '0' + x : x; }).join('').toUpperCase();",
+      "}",
+      "function rampa(ancoras, n) {",
+      "  if (ancoras.length === n) return ancoras;",
+      "  var A = ancoras.map(paraLab), P = [], d = [0], k = 400, i, j;",
+      "  for (i = 0; i <= k; i++) {",
+      "    var t = i / k * (A.length - 1), a = Math.min(Math.floor(t), A.length - 2), f = t - a;",
+      "    P.push([0, 1, 2].map(function (c) { return A[a][c] + (A[a + 1][c] - A[a][c]) * f; }));",
+      "    if (i) d.push(d[i - 1] + Math.sqrt(Math.pow(P[i][0] - P[i - 1][0], 2) + Math.pow(P[i][1] - P[i - 1][1], 2) + Math.pow(P[i][2] - P[i - 1][2], 2)));",
+      "  }",
+      "  var out = [];",
+      "  for (j = 0; j < n; j++) {",
+      "    var alvo = d[k] * j / (n - 1), q = 1;",
+      "    while (q < k && d[q] < alvo) q++;",
+      "    var w = d[q] === d[q - 1] ? 0 : (alvo - d[q - 1]) / (d[q] - d[q - 1]);",
+      "    out.push(deLab([0, 1, 2].map(function (c) { return P[q - 1][c] + (P[q][c] - P[q - 1][c]) * w; })));",
+      "  }",
+      "  return out;",
+      "}",
+      "function num(x) { return " + (pt === "en" ? "String(x)" : "String(x).replace('.', ',')") + "; }",
+      "",
+      "var painel = ui.Panel({ style: { width: '320px', padding: '8px' } });",
+      "ui.root.insert(0, painel);",
+      "painel.add(ui.Label(" + q(L("Carbono na biomassa acima do solo", "Aboveground biomass carbon", "Carbono en la biomasa aérea")) + ", { fontWeight: 'bold', fontSize: '16px' }));",
+      "function seletor(rotulo, itens, valor) {",
+      "  painel.add(ui.Label(rotulo, { fontSize: '12px', margin: '8px 8px 0' }));",
+      "  var s = ui.Select({ items: itens, value: valor, onChange: desenha, style: { stretch: 'horizontal' } });",
+      "  painel.add(s);",
+      "  return s;",
+      "}",
+      "var legenda = ui.Panel();",
+      "var selAno = seletor(" + q(L("Ano", "Year", "Año")) + ", options.anos.map(String), String(options.inicio.ano));",
+      "var selPal = seletor(" + q(L("Paleta", "Palette", "Paleta")) + ", Object.keys(options.paletas), options.inicio.paleta);",
+      "var selFx = seletor(" + q(L("Faixas", "Classes", "Rangos")) + ", Object.keys(options.faixas), options.inicio.faixas);",
+      "var selZero = seletor(" + q(L("Zero (sem vegetação)", "Zero (no vegetation)", "Cero (sin vegetación)")) + ", Object.keys(options.zero), options.inicio.zero);",
+      "painel.add(ui.Label(" + q(L("Legenda (t C/ha)", "Legend (t C/ha)", "Leyenda (t C/ha)")) + ", { fontWeight: 'bold', margin: '12px 8px 4px' }));",
+      "painel.add(legenda);",
+      "",
+      "function desenha() {",
+      "  if (!selZero) return;",
+      "  var lim = options.faixas[selFx.getValue()], n = lim.length + 1;",
+      "  var cores = [options.zero[selZero.getValue()]].concat(rampa(options.paletas[selPal.getValue()], n));",
+      "  var img = carbono.select(options.banda + selAno.getValue());",
+      "  // " + L("classe 0 = 0 t C/ha; classe i = maior que o limite anterior e até o limite i", "class 0 = 0 t C/ha; class i = above the previous limit and up to limit i", "clase 0 = 0 t C/ha; clase i = mayor que el límite anterior y hasta el límite i"),
+      "  var classe = ee.Image(0).where(img.gt(0), 1);",
+      "  lim.forEach(function (l, i) { classe = classe.where(img.gt(l), i + 2); });",
+      "  classe = classe.updateMask(img.mask());",
+      "  Map.layers().reset([ui.Map.Layer(classe, { min: 0, max: n, palette: cores }, " + q(L("Carbono ", "Carbon ", "Carbono ")) + " + selAno.getValue() + ' (t C/ha)')]);",
+      "  legenda.clear();",
+      "  cores.forEach(function (c, i) {",
+      "    var txt = i === 0 ? '0' : i === 1 ? '0 – ' + num(lim[0]) : i === n ? '> ' + num(lim[n - 2]) : num(lim[i - 2]) + ' – ' + num(lim[i - 1]);",
+      "    legenda.add(ui.Panel([ui.Label('', { backgroundColor: '#' + c, padding: '8px', margin: '2px 6px 2px 8px' }), ui.Label(txt, { margin: '4px 0', fontSize: '12px' })], ui.Panel.Layout.flow('horizontal')));",
+      "  });",
+      "}",
+      "Map.setCenter(-53, -14, 4);",
+      "desenha();",
+      "",
+    ].join("\n");
+  }
+  if ($("#ee-cod")) {
+    $("#ee-cod").textContent = codigoEE();
+    $("#ee-copia").onclick = async () => {
+      try { await navigator.clipboard.writeText(codigoEE()); $("#ee-copia").textContent = L("Código copiado", "Code copied", "Código copiado"); }
+      catch (e) { const r = document.createRange(); r.selectNodeContents($("#ee-cod")); getSelection().removeAllRanges(); getSelection().addRange(r); }
+      setTimeout(() => ($("#ee-copia").textContent = L("Copiar código", "Copy code", "Copiar código")), 2500);
+    };
+  }
   $("#link").onclick = async () => {
     try { await navigator.clipboard.writeText(location.href); $("#link").textContent = L("Link copiado", "Link copied", "Enlace copiado"); }
     catch (e) { prompt("", location.href); }
