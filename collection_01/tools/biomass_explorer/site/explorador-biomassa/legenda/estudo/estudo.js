@@ -334,7 +334,7 @@
     ["matematica", L("Pela matemática", "By math", "Por las matemáticas")]];
   const GRUPO = {}; PALS.forEach((k) => (GRUPO[k] = "internas"));
   const COLS = [["normal", L("Comum", "Normal", "Común")], ["protan", "Prot."], ["deutan", "Deut."], ["tritan", "Trit."], ["cinza", L("Cinza", "Gray", "Gris")], ["zero", L("Zero", "Zero", "Cero")], ["nota", L("Nota", "Score", "Nota")]];
-  const tf = { grp: new Set(GRUPOS.map((g) => g[0])), corte: false, cor: true, ord: "nota", lim: 40 };
+  const tf = { grp: "todas", corte: false, cor: true, cont: true, ord: "nota", lim: 40 };
   let NOTAS = {}, chaveN = "";
   function notas(k) {
     const ch = st.fx + "|" + st.zero + "|" + st.inv;
@@ -346,7 +346,16 @@
     for (const [v] of VIS) { const c = cores(k, st.fx, v, st.zero).slice(0, 2).map(oklab); z = Math.min(z, 100 * Math.hypot(c[1][0] - c[0][0], c[1][1] - c[0][1], c[1][2] - c[0][2])); }
     const P = cores(k, st.fx, "normal", st.zero).slice(1).map(oklab), dL = P.slice(1).map((p, i) => p[0] - P[i][0]);
     o.zero = z; o.desce = dL.every((x) => x < 0) || dL.every((x) => x > 0);
-    o.croma = P.reduce((s, p) => s + Math.hypot(p[1], p[2]), 0) / P.length;
+    o.croma = Math.max(...P.map((p) => Math.hypot(p[1], p[2])));
+    // continuidade: maior ângulo entre dois passos seguidos no OKLab; acima de 45° a cor dá um salto
+    const S = P.slice(1).map((p, i) => p.map((x, j) => x - P[i][j]));
+    o.ang = 0;
+    for (let i = 1; i < S.length; i++) {
+      const a = S[i - 1], b = S[i], na = Math.hypot(...a), nb = Math.hypot(...b);
+      if (na < 1e-6 || nb < 1e-6) continue;
+      o.ang = Math.max(o.ang, Math.acos(Math.max(-1, Math.min(1, (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / na / nb))) * 180 / Math.PI);
+    }
+    o.cont = o.ang <= 45;
     o.nota = Math.min(o.normal, o.protan, o.deutan, o.tritan, o.cinza);
     o.passa = o.desce && o.nota >= 5 && o.zero >= 5;
     return (NOTAS[k] = o);
@@ -360,35 +369,38 @@
   function tabelaPal() {
     const el = $("#tpal"); if (!el) return;
     $("#c-grp").innerHTML = "";
-    for (const [g, nm] of GRUPOS) {
-      const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = nm + " (" + Object.keys(GRUPO).filter((k) => GRUPO[k] === g).length + ")";
-      b.setAttribute("aria-pressed", String(tf.grp.has(g)));
-      b.onclick = () => { tf.grp.has(g) ? tf.grp.delete(g) : tf.grp.add(g); tf.lim = 40; tabelaPal(); };
+    for (const [g, nm] of [["todas", L("Todas", "All", "Todas")], ...GRUPOS]) {
+      const b = document.createElement("button"); b.type = "button"; b.className = "chip";
+      b.textContent = nm + " (" + Object.keys(GRUPO).filter((k) => g === "todas" || GRUPO[k] === g).length + ")";
+      b.setAttribute("aria-pressed", String(tf.grp === g));
+      b.onclick = () => { tf.grp = g; tf.lim = 40; tabelaPal(); };
       $("#c-grp").appendChild(b);
     }
     $("#c-filt").innerHTML = "";
-    for (const [k, nm] of [["corte", L("Só as que passam no corte", "Only those that pass the cut", "Solo las que pasan el corte")], ["cor", L("Só coloridas (sem cinzas)", "Only colored (no grays)", "Solo coloreadas (sin grises)")]]) {
+    for (const [k, nm] of [["cont", L("Sem saltos de cor", "No color jumps", "Sin saltos de color")], ["cor", L("Só coloridas (sem cinzas)", "Only colored (no grays)", "Solo coloreadas (sin grises)")], ["corte", L("Só as que passam no corte", "Only those that pass the cut", "Solo las que pasan el corte")]]) {
       const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = nm; b.setAttribute("aria-pressed", String(tf[k]));
       b.onclick = () => { tf[k] = !tf[k]; tf.lim = 40; tabelaPal(); };
       $("#c-filt").appendChild(b);
     }
-    let ks = Object.keys(GRUPO).filter((k) => tf.grp.has(GRUPO[k]));
-    if (tf.cor) ks = ks.filter((k) => notas(k).croma >= 0.03);
+    let ks = Object.keys(GRUPO).filter((k) => tf.grp === "todas" || GRUPO[k] === tf.grp);
+    if (tf.cor) ks = ks.filter((k) => notas(k).croma >= 0.05);
+    if (tf.cont) ks = ks.filter((k) => notas(k).cont);
     if (tf.corte) ks = ks.filter((k) => notas(k).passa);
     // as que passam no corte vêm primeiro; depois as de claridade numa só direção; dentro de cada bloco, a coluna escolhida
-    const bloco = (k) => (notas(k).passa ? 2 : notas(k).desce ? 1 : 0);
+    const bloco = (k) => (notas(k).passa ? 2 : 0) + (notas(k).cont ? 1 : 0);
     ks.sort(tf.ord === "nome" ? (a, b) => nomeP(a).localeCompare(nomeP(b)) : (a, b) => bloco(b) - bloco(a) || notas(b)[tf.ord] - notas(a)[tf.ord] || notas(b).nota - notas(a).nota);
     const melhor = {}; for (const [c] of COLS) melhor[c] = Math.max(-1, ...ks.map((k) => Math.round(notas(k)[c] * 10)));
     const fx = fixados(), gnome = Object.fromEntries(GRUPOS);
     const th = (c, nm) => '<th class="num ord' + (tf.ord === c ? " on" : "") + '" data-o="' + c + '">' + nm + "</th>";
-    let h = "<caption>" + L(ks.length + " paletas. A nota de cada visão é a menor diferença entre cores vizinhas; ★ marca a maior de cada coluna entre as que aparecem. A nota final é a pior das cinco visões. Passam no corte as que têm nota 5 ou mais, zero 5 ou mais e claridade sempre na mesma direção.",
-      ks.length + " palettes. Each vision score is the smallest difference between neighboring colors; ★ marks the highest in each column among those shown. The final score is the worst of the five visions. Palettes pass the cut with score 5 or more, zero 5 or more and lightness always in the same direction.",
-      ks.length + " paletas. La nota de cada visión es la menor diferencia entre colores vecinos; ★ marca la mayor de cada columna entre las que aparecen. La nota final es la peor de las cinco visiones. Pasan el corte las que tienen nota 5 o más, cero 5 o más y claridad siempre en la misma dirección.") + "</caption><thead><tr><th></th><th class=\"ord" + (tf.ord === "nome" ? " on" : "") + '" data-o="nome">' + L("Paleta", "Palette", "Paleta") + "</th>" +
-      COLS.map(([c, nm]) => th(c, nm)).join("") + '<th title="' + L("claridade sempre na mesma direção", "lightness always in the same direction", "claridad siempre en la misma dirección") + '">' + L("Clar.", "Light.", "Clar.") + "</th></tr></thead><tbody>";
+    $("#tpal-n").innerHTML = "<b>" + ks.length + "</b> " + L("paletas aparecem com estes filtros", "palettes shown with these filters", "paletas aparecen con estos filtros") + " · " + ks.filter((k) => notas(k).passa).length + L(" passam no corte", " pass the cut", " pasan el corte");
+    let h = "<caption>" + L(ks.length + " paletas. A nota de cada visão é a menor diferença entre cores vizinhas; ★ marca a maior de cada coluna entre as que aparecem. A nota final é a pior das cinco visões. Passam no corte as que têm nota 5 ou mais, zero 5 ou mais e claridade sempre na mesma direção. Sem saltos: nenhuma mudança de direção da cor maior que 45° entre dois passos seguidos.",
+      ks.length + " palettes. Each vision score is the smallest difference between neighboring colors; ★ marks the highest in each column among those shown. The final score is the worst of the five visions. Palettes pass the cut with score 5 or more, zero 5 or more and lightness always in the same direction. No jumps: no change of color direction above 45° between two consecutive steps.",
+      ks.length + " paletas. La nota de cada visión es la menor diferencia entre colores vecinos; ★ marca la mayor de cada columna entre las que aparecen. La nota final es la peor de las cinco visiones. Pasan el corte las que tienen nota 5 o más, cero 5 o más y claridad siempre en la misma dirección. Sin saltos: ningún cambio de dirección de color mayor que 45° entre dos pasos seguidos.") + "</caption><thead><tr><th></th><th class=\"ord" + (tf.ord === "nome" ? " on" : "") + '" data-o="nome">' + L("Paleta", "Palette", "Paleta") + "</th>" +
+      COLS.map(([c, nm]) => th(c, nm)).join("") + '<th title="' + L("claridade sempre na mesma direção", "lightness always in the same direction", "claridad siempre en la misma dirección") + '">' + L("Clar.", "Light.", "Clar.") + '</th><th title="' + L("sem saltos de cor", "no color jumps", "sin saltos de color") + '">' + L("Contín.", "Smooth", "Contin.") + "</th></tr></thead><tbody>";
     for (const k of ks.slice(0, tf.lim)) {
       const n = notas(k), c = cores(k, st.fx, "normal", st.zero).slice(1).map(css);
       h += '<tr data-k="' + k + '" class="' + (k === st.pal ? "atual " : "") + (n.passa ? "passa" : "") + '"><td><button type="button" class="pino' + (fx.includes(k) ? " on" : "") + '" data-f="' + k + '" title="' + L("Fixar nos mapas ao lado", "Pin to the side maps", "Fijar en los mapas al lado") + '">📌</button></td><td><span class="tgr">' + c.map((x) => '<i style="background:' + x + '"></i>').join("") + "</span>" + letra(k) + " " + nomeP(k) + '<br><small class="tg">' + gnome[GRUPO[k]] + "</small></td>" +
-        COLS.map(([col]) => { const v = n[col], st_ = Math.round(v * 10) === melhor[col]; return '<td class="num' + (v < 5 ? " ruim" : "") + '">' + (st_ ? "★ " : "") + NF(v, 1) + "</td>"; }).join("") + "<td>" + (n.desce ? "✓" : '<span class="ruim-t">✗</span>') + "</td></tr>";
+        COLS.map(([col]) => { const v = n[col], st_ = Math.round(v * 10) === melhor[col]; return '<td class="num' + (v < 5 ? " ruim" : "") + '">' + (st_ ? "★ " : "") + NF(v, 1) + "</td>"; }).join("") + "<td>" + (n.desce ? "✓" : '<span class="ruim-t">✗</span>') + '</td><td title="' + NF(n.ang, 0) + '°">' + (n.cont ? "✓" : '<span class="ruim-t">✗</span>') + "</td></tr>";
     }
     el.innerHTML = h + "</tbody>";
     $("#tpal-mais").style.display = ks.length > tf.lim ? "" : "none";

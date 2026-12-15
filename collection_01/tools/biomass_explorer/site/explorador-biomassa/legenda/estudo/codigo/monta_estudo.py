@@ -426,6 +426,8 @@ small.tg {{ color: var(--muted); font-size: .7rem; }}
 .pino.on {{ opacity: 1; }}
 .ruim-t {{ color: var(--warn); font-weight: 700; }}
 #c-filt {{ margin-top: 6px; }}
+.tpal-n {{ margin: 10px 0 0; font-size: .9rem; }}
+.tpal-n b {{ font-size: 1.1rem; }}
 @media (max-width: 1100px) {{
   .es.painel {{ grid-template-columns: minmax(0, 1fr); }}
   .painel .dir {{ position: static; max-height: none; overflow: visible; }}
@@ -533,7 +535,7 @@ small.tg {{ color: var(--muted); font-size: .7rem; }}
 <script>
 window.PAL_ANC = {json.dumps(PAL)}; window.ESTUDO_BASE = "estudo/"; window.FX_EXTRA = {json.dumps(FXE, ensure_ascii=False)};
 </script>
-<script src="estudo/estudo.js?v=17"></script>
+<script src="estudo/estudo.js?v=18"></script>
 </body>
 </html>
 '''
@@ -580,7 +582,7 @@ PAINEL = (HTML[:_ini].replace(f'<h1>{TIT}</h1>', f'<h1>{NAV4}</h1>').replace(f'<
           .replace(f'<a href="./" aria-current="page">{NAV2}</a><a href="painel/">{NAV4}</a><a href="resumo/">{NAV3}</a><a href="oficial/">{NAV1D}</a>',
                    f'<a href="../">{NAV2}</a><a href="./" aria-current="page">{NAV4}</a><a href="../resumo/">{NAV3}</a><a href="../oficial/">{NAV1D}</a>')
           + '  <div class="es painel">\n' + _ctl + '\n    <div class="meio">\n'
-          + f'      <div class="card">\n        <h3>{H_TAB}</h3>\n        <p class="sub">{S_TAB}</p>\n        <div class="chips" id="c-grp"></div>\n        <div class="chips" id="c-filt"></div>\n'
+          + f'      <div class="card">\n        <h3>{H_TAB}</h3>\n        <p class="sub">{S_TAB}</p>\n        <div class="chips" id="c-grp"></div>\n        <div class="chips" id="c-filt"></div>\n        <p class="tpal-n" id="tpal-n"></p>\n'
           + '        <div class="tabela tpal-box"><table id="tpal"></table></div>\n        <button class="link-btn" id="tpal-mais" type="button"></button>\n      </div>\n'
           + _ros + '    </div>\n    <div class="dir">\n' + _mapa
           + f'      <div class="card" id="fixos">\n        <h3>{H_FIX}</h3>\n        <div id="fixos-l"></div>\n      </div>\n    </div>\n  </div>\n'
