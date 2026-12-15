@@ -140,6 +140,36 @@ td.ruim { background: var(--warn-bg); color: var(--warn); font-weight: 600; }
 ul.lista { padding-left: 18px; margin: 0 0 10px; }
 ul.lista li { margin: 3px 0; color: var(--ink-2); font-size: .9rem; }
 ul.refs li { font-size: .85rem; }
+/* painel de paletas */
+.es.painel { grid-template-columns: 236px minmax(0, 1.15fr) minmax(300px, 0.85fr); }
+.painel .dir { position: sticky; top: 10px; display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - 20px); overflow-y: auto; min-width: 0; }
+.painel .meio { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+#fixos-l { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#fixos-l .mini .nm { font-size: .74rem; align-items: center; }
+.tira { border: 0; background: var(--paper-2); color: var(--ink-2); border-radius: 6px; cursor: pointer; padding: 0 6px; font-size: .9rem; line-height: 1.2; }
+.tpal-box { max-height: 72vh; overflow: auto; margin-top: 8px; }
+#tpal th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+#tpal th.ord { cursor: pointer; white-space: nowrap; }
+#tpal th.ord.on { text-decoration: underline; color: var(--ink); }
+#tpal tbody tr { cursor: pointer; }
+#tpal tbody tr:hover td { background: var(--paper-2); }
+#tpal { font-size: .78rem; }
+#tpal th, #tpal td { padding: 4px 5px; }
+#tpal td { white-space: nowrap; }
+#tpal td:nth-child(2) { white-space: normal; min-width: 150px; line-height: 1.25; }
+#tpal td.ruim { background: transparent; color: var(--warn); font-weight: 500; }
+.tgr { display: inline-flex; width: 64px; height: 10px; border-radius: 3px; overflow: hidden; margin-right: 6px; vertical-align: middle; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
+.tgr i { flex: 1; }
+small.tg { color: var(--muted); font-size: .7rem; }
+.pino { border: 0; background: none; cursor: pointer; opacity: .3; font-size: .9rem; padding: 0; }
+.pino.on { opacity: 1; }
+.ruim-t { color: var(--warn); font-weight: 700; }
+#c-filt { margin-top: 6px; }
+@media (max-width: 1100px) {
+  .es.painel { grid-template-columns: minmax(0, 1fr); }
+  .painel .dir { position: static; max-height: none; overflow: visible; }
+  .painel .meio { order: 3; }
+}
 /* celular */
 @media (max-width: 900px) {
   .wrap { padding: 10px 12px 50px; }
@@ -170,7 +200,7 @@ ul.refs li { font-size: .85rem; }
 <script src="../../topo.js?v=24" data-pagina="legenda"></script>
 <main class="wrap" style="max-width:980px">
   <div class="cabeca"><p class="sobre">Legenda · estudo em discussão</p><h1>Resumo científico</h1><p class="lead">Faixas e cores do mapa de carbono</p></div>
-  <nav class="indice"><a href="../">Estudo de faixas e cores</a><a href="./" aria-current="page">Resumo científico</a><a href="../oficial/">Legenda oficial (em discussão)</a></nav>
+  <nav class="indice"><a href="../">Estudo de faixas e cores</a><a href="../painel/">Painel de paletas</a><a href="./" aria-current="page">Resumo científico</a><a href="../oficial/">Legenda oficial (em discussão)</a></nav>
       <article class="card">
         <h2>Estudo</h2>
         <p class="autor">Wallace Vieira da Silva · Instituto de Pesquisa Ambiental da Amazônia (IPAM) · dezembro de 2026</p>

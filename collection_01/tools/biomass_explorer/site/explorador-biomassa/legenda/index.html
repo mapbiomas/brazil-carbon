@@ -140,6 +140,36 @@ td.ruim { background: var(--warn-bg); color: var(--warn); font-weight: 600; }
 ul.lista { padding-left: 18px; margin: 0 0 10px; }
 ul.lista li { margin: 3px 0; color: var(--ink-2); font-size: .9rem; }
 ul.refs li { font-size: .85rem; }
+/* painel de paletas */
+.es.painel { grid-template-columns: 236px minmax(0, 1.15fr) minmax(300px, 0.85fr); }
+.painel .dir { position: sticky; top: 10px; display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - 20px); overflow-y: auto; min-width: 0; }
+.painel .meio { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+#fixos-l { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#fixos-l .mini .nm { font-size: .74rem; align-items: center; }
+.tira { border: 0; background: var(--paper-2); color: var(--ink-2); border-radius: 6px; cursor: pointer; padding: 0 6px; font-size: .9rem; line-height: 1.2; }
+.tpal-box { max-height: 72vh; overflow: auto; margin-top: 8px; }
+#tpal th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+#tpal th.ord { cursor: pointer; white-space: nowrap; }
+#tpal th.ord.on { text-decoration: underline; color: var(--ink); }
+#tpal tbody tr { cursor: pointer; }
+#tpal tbody tr:hover td { background: var(--paper-2); }
+#tpal { font-size: .78rem; }
+#tpal th, #tpal td { padding: 4px 5px; }
+#tpal td { white-space: nowrap; }
+#tpal td:nth-child(2) { white-space: normal; min-width: 150px; line-height: 1.25; }
+#tpal td.ruim { background: transparent; color: var(--warn); font-weight: 500; }
+.tgr { display: inline-flex; width: 64px; height: 10px; border-radius: 3px; overflow: hidden; margin-right: 6px; vertical-align: middle; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
+.tgr i { flex: 1; }
+small.tg { color: var(--muted); font-size: .7rem; }
+.pino { border: 0; background: none; cursor: pointer; opacity: .3; font-size: .9rem; padding: 0; }
+.pino.on { opacity: 1; }
+.ruim-t { color: var(--warn); font-weight: 700; }
+#c-filt { margin-top: 6px; }
+@media (max-width: 1100px) {
+  .es.painel { grid-template-columns: minmax(0, 1fr); }
+  .painel .dir { position: static; max-height: none; overflow: visible; }
+  .painel .meio { order: 3; }
+}
 /* celular */
 @media (max-width: 900px) {
   .wrap { padding: 10px 12px 50px; }
@@ -174,7 +204,7 @@ ul.refs li { font-size: .85rem; }
     <h1>Faixas e cores do mapa de carbono</h1>
     <p class="lead">Proposta de novas faixas para o mapa de carbono na biomassa viva acima do solo e comparação de paletas de cores. Nada mudou ainda nos mapas do site.</p>
   </div>
-  <nav class="indice"><a href="./" aria-current="page">Estudo de faixas e cores</a><a href="resumo/">Resumo científico</a><a href="oficial/">Legenda oficial (em discussão)</a></nav>
+  <nav class="indice"><a href="./" aria-current="page">Estudo de faixas e cores</a><a href="painel/">Painel de paletas</a><a href="resumo/">Resumo científico</a><a href="oficial/">Legenda oficial (em discussão)</a></nav>
 
   <div class="es">
     <aside class="card ctl" id="ctl">
@@ -242,6 +272,6 @@ ul.refs li { font-size: .85rem; }
 <script>
 window.PAL_ANC = {"atual": ["#FFF5B8", "#F3DF7E", "#D6D27A", "#B2C47F", "#98B98D", "#7FA99B", "#5F9590", "#40807F", "#2C6A70", "#2C5A63", "#2F444A", "#3B332E"], "logo_suave": ["#FBF6E2", "#EFE4B5", "#D5D49F", "#B7C599", "#98B598", "#7BA598", "#619493", "#48838D", "#3D7082", "#345D76", "#304B66", "#293955", "#1F2A44"], "logo_grafite": ["#FBF6E2", "#EEE1AA", "#C5CE9A", "#7FA99B", "#4F7F7A", "#3B332E"], "logo_clara": ["#FFF8D6", "#F0E3A0", "#CFD49A", "#A6C49A", "#7FA99B", "#5F9A9A", "#3F8696", "#2E6F8A"], "viridis": ["#FDE725", "#B5DE2B", "#6ECE58", "#35B779", "#1F9E89", "#26828E", "#31688E", "#3E4989", "#482878", "#440154"], "cividis": ["#FFEA46", "#D3C164", "#AFA36F", "#8F8A73", "#737475", "#575D6D", "#3B496C", "#00326F", "#00224E"], "batlow": ["#FACCFA", "#FDB4A0", "#E89E59", "#B58B33", "#7F7A2C", "#4D6A3F", "#295C56", "#134862", "#011959"], "ylgnbu": ["#FFFFD9", "#EDF8B1", "#C7E9B4", "#7FCDBB", "#41B6C4", "#1D91C0", "#225EA8", "#253494", "#081D58"], "equipe": ["#FFF5B8", "#F3DF7E", "#D6D27A", "#B2C47F", "#98B98D", "#78C26A", "#41AB5D", "#238B45", "#006D2C", "#0B6370", "#2A4D8F", "#3D2A7A"], "equipe2": ["#FFFFCC", "#EDF7B9", "#D2EC9C", "#B3DF79", "#90CC62", "#68B654", "#379F46", "#138439", "#09672B", "#014A1E", "#32453F", "#584169", "#7B3294"], "equipe3": ["#FFFFCC", "#EBF7B6", "#CDEA96", "#AADB6F", "#83C55E", "#56AD4F", "#199340", "#0D7331", "#035422", "#004C3D", "#11587C", "#4655A3", "#7B3294"]}; window.ESTUDO_BASE = "estudo/"; window.FX_EXTRA = [["iguais", "Intervalos iguais (13)", "Equal intervals (13)", "Intervalos iguales (13)", [13.03, 26.06, 39.09, 52.13, 65.16, 78.19, 91.22, 104.25, 117.28, 130.32, 143.35, 156.38]], ["carbono", "Mesmo carbono por faixa (13)", "Equal carbon per class (13)", "Mismo carbono por rango (13)", [34.72, 68.19, 90.23, 103.78, 112.43, 118.19, 124.25, 129.32, 135.27, 140.8, 147.28, 156.38]], ["geom", "Progressão geométrica (13)", "Geometric progression (13)", "Progresión geométrica (13)", [0.25, 0.45, 0.82, 1.48, 2.68, 4.84, 8.75, 15.83, 28.63, 51.79, 93.66, 169.41]], ["jenkslin", "Quebras naturais (Jenks) (13)", "Natural breaks (Jenks) (13)", "Cortes naturales (Jenks) (13)", [6.18, 16.25, 29.36, 43.99, 59.84, 76.16, 92.01, 106.34, 118.84, 130.58, 142.93, 157.1]], ["cauda", "Cabeça e cauda (10)", "Head/tail breaks (10)", "Cabeza y cola (10)", [48.38, 114.0, 135.92, 149.18, 158.95, 167.18, 174.49, 180.61, 186.16]]];
 </script>
-<script src="estudo/estudo.js?v=16"></script>
+<script src="estudo/estudo.js?v=17"></script>
 </body>
 </html>
