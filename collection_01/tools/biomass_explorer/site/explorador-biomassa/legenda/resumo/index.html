@@ -119,6 +119,12 @@ th { font-weight: 600; color: var(--ink-2); }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 tr.es-adot td, tr.atual td { font-weight: 700; }
 td.ruim { background: var(--warn-bg); color: var(--warn); font-weight: 600; }
+.dica { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 12px; font-size: .82rem; }
+.dica span { padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+.dica .ok { background: var(--accent-weak); color: var(--ok); }
+.dica .ruim { background: var(--warn-bg); color: var(--warn); }
+.dica small { flex-basis: 100%; color: var(--muted); font-size: .76rem; }
+.mini .nm small.bom { color: var(--ok); }
 .estrela { font-size: .76rem; color: var(--muted); margin: 10px 0 0; }
 .aviso-fig { font-size: .8rem; color: var(--muted); }
 ul.lista { padding-left: 18px; margin: 0 0 10px; }
@@ -151,7 +157,7 @@ ul.refs li { font-size: .85rem; }
 </style>
 </head>
 <body>
-<script src="../../topo.js?v=22" data-pagina="legenda"></script>
+<script src="../../topo.js?v=23" data-pagina="legenda"></script>
 <main class="wrap" style="max-width:980px">
   <div class="cabeca"><p class="sobre">Legenda · estudo em discussão</p><h1>Resumo científico</h1><p class="lead">Faixas e cores do mapa de carbono</p></div>
   <nav class="indice"><a href="../">Estudo de faixas e cores</a><a href="./" aria-current="page">Resumo científico</a><a href="../oficial/">Legenda oficial (em discussão)</a></nav>

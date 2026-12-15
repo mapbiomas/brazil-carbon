@@ -227,8 +227,8 @@
     h += '<div class="leg-rot"><span class="z" style="left:0">0</span>' + b.map((x, i) => '<span style="left:' + (100 * (i + 1) / n).toFixed(2) + '%">' + fmt(x) + "</span>").join("") + "</div>";
     h += '<div class="leg-un">t C/ha · ' + L("cada faixa vai de “maior que o limite da esquerda” até “menor ou igual ao da direita”", "each class goes from “greater than the left limit” to “less than or equal to the right one”", "cada rango va de “mayor que el límite de la izquierda” a “menor o igual que el de la derecha”") + "</div>";
     $("#legenda").innerHTML = h;
-    const nt = VIS.map(([v, nm]) => { const m = menorDist(st.pal, st.fx, v); return '<span class="' + (m < 5 ? "ruim" : "") + '">' + nm + " " + NF(m, 1) + "</span>"; });
-    $("#notas").innerHTML = '<span style="background:none;padding-left:0">' + L("Menor diferença entre cores vizinhas (OKLab × 100; abaixo de 5 se confundem):", "Smallest difference between neighboring colors (OKLab × 100; below 5 they look alike):", "Menor diferencia entre colores vecinos (OKLab × 100; por debajo de 5 se confunden):") + "</span>" + nt.join("");
+    const nt = VIS.map(([v, nm]) => { const m = menorDist(st.pal, st.fx, v); return '<span class="' + (m < 5 ? "ruim" : "") + '">' + (m < 5 ? "⚠ " : "✓ ") + nm + " " + NF(m, 1) + "</span>"; });
+    $("#notas").innerHTML = '<span style="background:none;padding-left:0">' + L("Diferença entre cores vizinhas (✓ 5 ou mais se distinguem; ⚠ abaixo de 5 se confundem):", "Difference between neighboring colors (✓ 5 or more can be told apart; ⚠ below 5 look alike):", "Diferencia entre colores vecinos (✓ 5 o más se distinguen; ⚠ por debajo de 5 se confunden):") + "</span>" + nt.join("");
   }
   function minis() {
     const el = $("#minis");
@@ -244,7 +244,7 @@
     el.querySelectorAll(".mini").forEach((m) => {
       const k = m.dataset.v, c = cores(k, st.fx, st.vis, st.zero), md = menorDist(k, st.fx, st.vis);
       m.querySelector(".gr").innerHTML = c.map((x) => '<i style="background:' + css(x) + '"></i>').join("");
-      const sm = m.querySelector("small"); sm.textContent = NF(md, 1); sm.className = md < 5 ? "ruim" : "";
+      const sm = m.querySelector("small"); sm.textContent = (md < 5 ? "⚠ " : "✓ ") + NF(md, 1); sm.className = md < 5 ? "ruim" : "bom";
       sm.title = L("menor diferença entre cores vizinhas nesta visão", "smallest difference between neighboring colors in this vision", "menor diferencia entre colores vecinos en esta visión");
     });
   }
@@ -264,7 +264,7 @@
       const v = m.dataset.vis, c = cores(st.pal, st.fx, v, st.zero), md = menorDist(st.pal, st.fx, v);
       m.setAttribute("aria-pressed", String(v === st.vis));
       m.querySelector(".gr").innerHTML = c.map((x) => '<i style="background:' + css(x) + '"></i>').join("");
-      const sm = m.querySelector("small"); sm.textContent = NF(md, 1); sm.className = md < 5 ? "ruim" : "";
+      const sm = m.querySelector("small"); sm.textContent = (md < 5 ? "⚠ " : "✓ ") + NF(md, 1); sm.className = md < 5 ? "ruim" : "bom";
     });
   }
   function tab2() {
