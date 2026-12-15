@@ -54,7 +54,7 @@
   const GRP = [[-1, L("Toda a área", "All area", "Toda el área")], [1, L("Floresta e savana", "Forest and savanna", "Bosque y sabana")],
     [2, L("Herbácea nativa", "Native herbaceous", "Herbácea nativa")], [3, L("Pastagem e mosaico", "Pasture and mosaic", "Pastura y mosaico")], [4, L("Agricultura", "Agriculture", "Agricultura")]];
 
-  const st = { reg: "brasil_02", fx: "adot", pal: "logo_suave", zero: "cinza", vis: "normal", bio: 0 };
+  const st = { reg: "brasil_02", fx: "adot", pal: "logo_suave", zero: "cinza", vis: "normal", bio: 0, inv: "0" };
   const q = new URLSearchParams(location.hash.slice(1));
   for (const k of Object.keys(st)) if (q.has(k)) st[k] = k === "bio" ? +q.get(k) : q.get(k);
   if (!PALS.includes(st.pal)) st.pal = PALS[0];
@@ -108,7 +108,8 @@
   function cores(pal, fx, vis, zero) {
     const n = fxDe(fx)[2].length + 1;
     const z = hex2((ZERO.find((x) => x[0] === zero) || ZERO[0])[2]);
-    return [z, ...rampa(PAL_ANC[pal], n)].map((c) => simula(c, vis));
+    const r = rampa(PAL_ANC[pal], n).slice(); if (st.inv === "1") r.reverse();
+    return [z, ...r].map((c) => simula(c, vis));
   }
   function menorDist(pal, fx, vis) {
     const c = cores(pal, fx, vis, st.zero).slice(1).map(oklab);
@@ -334,7 +335,8 @@
   async function atualiza(o) {
     marca(); hash();
     $("#pal-nome").innerHTML = letra(st.pal) + " " + nomeP(st.pal);
-    if (o === "vis" || o === "fx" || o === "zero" || o === "init") montaChips();
+    if (o === "vis" || o === "fx" || o === "zero" || o === "inv" || o === "init") montaChips();
+    $("#inv").setAttribute("aria-pressed", String(st.inv === "1"));
     if (o === "reg" || o === "init") {
       $("#reg-nome").textContent = (REG.find((r) => r[0] === st.reg) || REG[0])[1];
       const d = await carrega(st.reg); dAtual = d; dimensiona(); encaixa();
@@ -370,6 +372,7 @@
   $("#z-mais").onclick = () => zoomEm(1.6, mapa.width / 2, mapa.height / 2);
   $("#z-menos").onclick = () => zoomEm(1 / 1.6, mapa.width / 2, mapa.height / 2);
   $("#z-tudo").onclick = () => { encaixa(); redesenha(); };
+  $("#inv").onclick = () => { st.inv = st.inv === "1" ? "0" : "1"; atualiza("inv"); };
   $("#mais").onclick = () => { const a = $("#ctl").classList.toggle("aberto"); $("#mais").setAttribute("aria-expanded", String(a)); };
   // ------------------------------------------------------------ código para o Code Editor do Earth Engine
   function codigoEE() {
@@ -388,7 +391,7 @@
       "  asset: 'projects/mapbiomas-brazil/assets/CARBON/MAPPING/public_final_assets/mapbiomas_brazil_collection1_aboveground_biomass_carbon_v1',",
       "  banda: 'aboveground_biomass_carbon_',   // + " + L("ano", "year", "año") + " (t C/ha)",
       "  anos: [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],",
-      "  inicio: { ano: 2025, paleta: " + q(LET[PROPOSTA] + " " + nomeP(PROPOSTA)) + ", faixas: " + q(FX[0][1]) + ", zero: " + q(ZERO[0][1]) + " },",
+      "  inicio: { ano: 2025, paleta: " + q(LET[PROPOSTA] + " " + nomeP(PROPOSTA)) + ", faixas: " + q(FX[0][1]) + ", zero: " + q(ZERO[0][1]) + ", inverter: false },",
       "  // " + L("cada paleta: cores-âncora do menor para o maior valor; a interface interpola uma cor por faixa", "each palette: anchor colors from lowest to highest value; the interface interpolates one color per class", "cada paleta: colores ancla del menor al mayor valor; la interfaz interpola un color por rango"),
       "  paletas: {", pal.join(",\n") + ",", "    // " + L("exemplo: 'Minha paleta': ['FFFFCC', '41B6C4', '253494'],  (2 cores ou mais, em hexadecimal)", "example: 'My palette': ['FFFFCC', '41B6C4', '253494'],  (2 or more colors, in hex)", "ejemplo: 'Mi paleta': ['FFFFCC', '41B6C4', '253494'],  (2 colores o más, en hexadecimal)"), "  },",
       "  // " + L("cada conjunto: limites superiores das faixas, em t C/ha (a última faixa é maior que o último limite)", "each set: upper limits of the classes, in t C/ha (the last class is greater than the last limit)", "cada conjunto: límites superiores de los rangos, en t C/ha (el último rango es mayor que el último límite)"),
@@ -446,13 +449,17 @@
       "var selPal = seletor(" + q(L("Paleta", "Palette", "Paleta")) + ", Object.keys(options.paletas), options.inicio.paleta);",
       "var selFx = seletor(" + q(L("Faixas", "Classes", "Rangos")) + ", Object.keys(options.faixas), options.inicio.faixas);",
       "var selZero = seletor(" + q(L("Zero (sem vegetação)", "Zero (no vegetation)", "Cero (sin vegetación)")) + ", Object.keys(options.zero), options.inicio.zero);",
+      "var chkInv = ui.Checkbox({ label: " + q(L("Inverter as cores", "Reverse the colors", "Invertir los colores")) + ", value: options.inicio.inverter, onChange: desenha });",
+      "painel.add(chkInv);",
       "painel.add(ui.Label(" + q(L("Legenda (t C/ha)", "Legend (t C/ha)", "Leyenda (t C/ha)")) + ", { fontWeight: 'bold', margin: '12px 8px 4px' }));",
       "painel.add(legenda);",
       "",
       "function desenha() {",
-      "  if (!selZero) return;",
+      "  if (!chkInv) return;",
       "  var lim = options.faixas[selFx.getValue()], n = lim.length + 1;",
-      "  var cores = [options.zero[selZero.getValue()]].concat(rampa(options.paletas[selPal.getValue()], n));",
+      "  var rp = rampa(options.paletas[selPal.getValue()], n).slice();",
+      "  if (chkInv.getValue()) rp.reverse();",
+      "  var cores = [options.zero[selZero.getValue()]].concat(rp);",
       "  var img = carbono.select(options.banda + selAno.getValue());",
       "  // " + L("classe 0 = 0 t C/ha; classe i = maior que o limite anterior e até o limite i", "class 0 = 0 t C/ha; class i = above the previous limit and up to limit i", "clase 0 = 0 t C/ha; clase i = mayor que el límite anterior y hasta el límite i"),
       "  var classe = ee.Image(0).where(img.gt(0), 1);",

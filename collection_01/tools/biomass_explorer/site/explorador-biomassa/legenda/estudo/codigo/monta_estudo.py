@@ -31,6 +31,7 @@ NAV1 = t('Legenda oficial', 'Official legend', 'Leyenda oficial')
 NAV2 = t('Estudo de faixas e cores', 'Study of classes and colors', 'Estudio de rangos y colores')
 G_REG = t('Região', 'Region', 'Región'); G_FX = t('Faixas', 'Classes', 'Rangos'); G_PAL = t('Paleta', 'Palette', 'Paleta')
 G_ZERO = t('Zero (sem vegetação)', 'Zero (no vegetation)', 'Cero (sin vegetación)'); G_VIS = t('Visão', 'Vision', 'Visión')
+INV = t('Inverter as cores', 'Reverse the colors', 'Invertir los colores')
 MAIS = t('Mais ajustes', 'More settings', 'Más ajustes')
 H_MAPA = t('Mapa de 2025 com a escolha atual', '2025 map with the current choice', 'Mapa de 2025 con la elección actual')
 S_MAPA = t('Arraste para mover. Aproxime com a roda do mouse, com dois dedos ou com os botões.',
@@ -307,6 +308,7 @@ h1 {{ font: 600 clamp(1.5rem, 3vw, 2.1rem)/1.15 var(--display); margin: 4px 0 6p
 .ctl .chip {{ white-space: normal; text-align: left; }}
 .ctl {{ overflow-x: hidden; }}
 .mais {{ display: none; }}
+.inv-l {{ margin-top: 6px; }}
 .link-btn {{ margin-top: 14px; width: 100%; border: 1px dashed var(--axis); background: transparent; color: var(--ink-2); border-radius: 8px; padding: 6px; cursor: pointer; font-size: .8rem; }}
 .conteudo {{ display: flex; flex-direction: column; gap: 18px; min-width: 0; }}
 .mapa-box {{ position: relative; border-radius: 10px; overflow: hidden; background: var(--paper-2); }}
@@ -428,7 +430,7 @@ ul.refs li {{ font-size: .85rem; }}
 
   <div class="es">
     <aside class="card ctl" id="ctl">
-      <div class="grupo"><b>{G_PAL}</b><div class="chips" id="c-pal"></div></div>
+      <div class="grupo"><b>{G_PAL}</b><div class="chips" id="c-pal"></div><div class="chips inv-l"><button type="button" class="chip" id="inv" aria-pressed="false">⇄ {INV}</button></div></div>
       <div class="grupo oc"><b>{G_VIS}</b><div class="chips" id="c-vis"></div></div>
       <div class="grupo oc"><b>{G_REG}</b><div class="chips" id="c-reg"></div></div>
       <div class="grupo oc"><b>{G_FX}</b><div class="chips" id="c-fx"></div>
@@ -492,7 +494,7 @@ ul.refs li {{ font-size: .85rem; }}
 <script>
 window.PAL_ANC = {json.dumps(PAL)}; window.ESTUDO_BASE = "estudo/"; window.FX_EXTRA = {json.dumps(FXE, ensure_ascii=False)};
 </script>
-<script src="estudo/estudo.js?v=13"></script>
+<script src="estudo/estudo.js?v=14"></script>
 </body>
 </html>
 '''

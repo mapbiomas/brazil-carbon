@@ -9228,6 +9228,7 @@ Object.assign(window.MBI18N_DICT, {
 "Paleta": ["Palette", "Paleta"],
 "Zero (sem vegetação)": ["Zero (no vegetation)", "Cero (sin vegetación)"],
 "Visão": ["Vision", "Visión"],
+"Inverter as cores": ["Reverse the colors", "Invertir los colores"],
 "Mais ajustes": ["More settings", "Más ajustes"],
 "Mapa de 2025 com a escolha atual": ["2025 map with the current choice", "Mapa de 2025 con la elección actual"],
 "Arraste para mover. Aproxime com a roda do mouse, com dois dedos ou com os botões.": ["Drag to move. Zoom with the mouse wheel, two fingers or the buttons.", "Arrastre para mover. Acerque con la rueda del mouse, con dos dedos o con los botones."],
