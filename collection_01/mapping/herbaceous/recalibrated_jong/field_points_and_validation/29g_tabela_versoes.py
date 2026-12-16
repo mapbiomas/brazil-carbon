@@ -1,7 +1,7 @@
 """Tabela v2 × v3 (Bagé-HLS) × v4 (Carbon Data) para o deck.
 v3: 02_codigo/gee/02_export_herbaceas_v3.py e 03_saidas/18d_escada_metricas.csv (base 'F nativas (11/12/50)').
 v4: 02_codigo/gee/02_export_herbaceas_v4.py e 03_saidas/28_metricas_v4.csv.
-v2: não há mapa nacional v2 no projeto (v2 = protocolo de validação) -> 'a confirmar'.
+v2: não há mapa nacional v2 no projeto (v2 = protocolo de validação) -> '—'.
 Saída: 03_saidas/29_deck_v4/versoes_tabela.png
 """
 import os
@@ -9,7 +9,7 @@ import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(D)
-AC = 'a confirmar'
+AC = '—'
 linhas = [
     ['Equação', AC, 'Bagé, coeficientes\npublicados', 'CD·Bagé, CD·NDVI e\nCD·mediana, por estrato'],
     ['Fonte espectral', AC, 'HLS L30+S30,\nOLI→ETM+ (Roy 2016)', 'HLS + Roy; Landsat ±1 mês\nsó em pontos antigos'],

@@ -40,7 +40,7 @@ Script names and code comments are in Portuguese. The scripts were written for a
 
 ## Field data and credits
 
-The recalibration and the validation use 482 measurements of herbaceous biomass at 101 sites, from 42 studies, in the six biomes. Measurements from the same site, year and month are combined by their median, which gives the 198 calibration units, in 27 spatial groups. They come from the published literature and from datasets shared by their authors, among them the dataset of the Fogo FAPESP project (Unesp), shared by Alessandra Fidelis. The field data are not in this repository.
+The recalibration and the validation use 482 measurements of herbaceous biomass at 101 sites, from 42 studies, in the six biomes. Measurements from the same site, year and month are combined by their median, which gives the 198 calibration units, in 27 spatial groups. The data come from the published literature and from datasets shared by their authors, among them the dataset of the Fogo FAPESP project (Unesp), shared by Alessandra Fidelis. The field data are not in this repository.
 
 Grassland types follow the GrassSyn map: Overbeck et al. (2022), *Perspectives in Plant Ecology, Evolution and Systematics* 56, 125687, https://doi.org/10.1016/j.ppees.2022.125687.
 

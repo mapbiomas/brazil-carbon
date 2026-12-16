@@ -77,7 +77,7 @@ for k, e in enumerate(ESTR):
     xm = sub["MAD"].max()
     ax.set_xlim(0, xm * 1.35)
 
-# Úmido não cabe na grade 2×3: vai no texto do slide.
+# Úmido não cabe na grade 2×3: vai no texto.
 leg = [Patch(color=COR[m]) for m in ORDEM] + [Patch(color="#555"), Patch(color="#cfcfcf")]
 fig.legend(leg, ORDEM + ["escuro = erro de nível (quantidade)", "claro = erro de padrão (alocação)"],
            loc="upper left", bbox_to_anchor=(0.095, 0.995), ncol=5, frameon=False, fontsize=11)
