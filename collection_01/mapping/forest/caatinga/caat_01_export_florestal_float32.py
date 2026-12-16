@@ -1,4 +1,4 @@
-"""Congela a floresta da Caatinga (entrega do GT) em entregas/ (integração v1, 10/12/2026).
+"""Congela a floresta da Caatinga (entrega do GT) em entregas/ como cópia em float32.
 
 Origem: CAATINGA_FOREST/SAMPLES/AGB_ifn_px30_ajustado. São 637 imagens (13 anos × 49 bacias) com banda AGB em
 int32, Mg/ha × 100, sem LandTrendr. É o asset final.

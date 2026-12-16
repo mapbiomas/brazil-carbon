@@ -50,7 +50,7 @@ def pantanal(year, carbon_v2, source_v2):
         ok = pasture.And(has.Not()).And(in_classes(d, GROUP_PASTURE)).And(has_d)
         value, source, done = value.where(ok, carbon_d), source.where(ok, SRC_PARAGUAY + mark), done.Or(ok)
 
-    # FT02: median of the neighbours of the same class. Across the biome limit the neighbours are the pixels of the previous release not filled by FT02 or FT03
+    # FT02: median of the neighbors of the same class. Across the biome limit the neighbors are the pixels of the previous release not filled by FT02 or FT03
     outside = source_v2.lt(400).And(INSIDE.Not())
     near = value.updateMask(done).updateMask(INSIDE).unmask(carbon_v2.updateMask(outside), False)
     near_source = source.updateMask(done).updateMask(INSIDE).unmask(source_v2.updateMask(outside), False)

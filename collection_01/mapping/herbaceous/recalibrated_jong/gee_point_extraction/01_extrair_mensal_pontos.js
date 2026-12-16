@@ -18,9 +18,9 @@
 // ---------- 1. CONFIGURAÇÃO (ajuste os IDs) ----------
 var PONTOS  = ee.FeatureCollection('users/SEU_USUARIO/herbaceas/pontos_gee_86');   // subir 01_dados/restrito/pontos_gee_86.csv (colunas uid, sitio_id, bioma, ano, mes, lat, lon)
 var GSYN    = ee.FeatureCollection('users/SEU_USUARIO/herbaceas/gsyn_major_grassy_ecosystems'); // subir o shapefile 20220601_gsyn_major_grassy_ecosystems
-var CAMPO_GSYN = 'grasssyn';  // nome real da coluna no shapefile (3 s)  // confira o nome exato da coluna no asset
+var CAMPO_GSYN = 'grasssyn';  // a coluna do shapefile se escreve com 3 s
 var COBERTURA = ee.Image('projects/mapbiomas-public/assets/brazil/lulc/collection10_1/mapbiomas_brazil_collection10_1_coverage_v1');
-var PASTA_DRIVE = 'herbaceas_eliana_recal';
+var PASTA_DRIVE = 'herbaceas_jong_recal';
 
 // ---------- 2. Landsat como no original ----------
 var nomes  = ['blue', 'green', 'red', 'nir', 'swir1', 'swir2'];

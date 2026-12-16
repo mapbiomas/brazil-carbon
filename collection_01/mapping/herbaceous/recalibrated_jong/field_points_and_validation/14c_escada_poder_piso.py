@@ -3,7 +3,7 @@ Organiza a avaliação na escada do projeto e completa a revisão:
  1. ESCADA: nulo (bioma) -> degrau 1 E0 Jong original -> degrau 2 global (um só conjunto de coeficientes p/ o Brasil)
     -> degrau 3 grassyn UFRGS (tipos de campo do GrassSyn, Overbeck et al. 2022; coluna `tipo`), com pooling parcial.
     Cada degrau é comparado ao nulo E ao degrau anterior, grupo a grupo (permutação exata de sinais).
- 2. Sensibilidades de garantia (15_garantia_unidades.py): sem cada uma das maiores fontes, para ver o peso de cada uma no resultado; só unidades verdes.
+ 2. Sensibilidades: sem a maior fonte; sem os dados de calibração do Jong, que não são independentes para o E0; só unidades com conferência completa (15_conferencia_unidades.py).
  3. Permutação dos espectros (substitui o bloco F do 14b).
  4. Poder do critério principal por simulação (12 grupos reais).
  5. Piso de erro POR UNIDADE (réplicas/√n) + incerteza de compartimento (serapilheira não informada).
@@ -13,6 +13,7 @@ Saídas: 03_saidas/14c_*.csv e 03_saidas/14c_log.txt (via redirecionamento)
 """
 import os, itertools, importlib.util, warnings, numpy as np, pandas as pd
 from scipy import stats
+import selecao_fontes as SF
 warnings.filterwarnings('ignore')
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(D, '..'); S = os.path.join(R, '03_saidas'); DR = os.path.join(R, '01_dados', 'restrito')
 spec = importlib.util.spec_from_file_location('m14b', os.path.join(D, '14b_revisao_metricas.py')); m14b = importlib.util.module_from_spec(spec); spec.loader.exec_module(m14b)
@@ -20,13 +21,13 @@ B, ft, ridge_nested, hier_intercepto = m14b.B, m14b.ft, m14b.ridge_nested, m14b.
 rng = np.random.default_rng(20261209)
 pd.set_option('display.width', 250); pd.set_option('display.max_columns', 30)
 
-# garantia (cor por unidade = pior cor das medições)
-GA = pd.read_csv(os.path.join(S, 'garantia_unidades_medicoes.csv'))
-ordem = {'verde': 0, 'amarelo': 1, 'amarelo forte': 2}
-GA['cor'] = GA.garantia.str.split(':').str[0].str.strip()
-cor_u = GA.groupby('uid').cor.agg(lambda s: max(s, key=lambda c: ordem.get(c, 1)))
-fid_u = GA.groupby('uid').fonte_codigo.agg(lambda s: s.astype(str).str.startswith('FOGO_FAPESP').any())
-B['cor'] = B.uid.map(cor_u); B['fonte_ff'] = B.uid.map(fid_u).fillna(False).astype(bool)
+# conferência de unidades (por unidade, a categoria menos completa das medições)
+GA = pd.read_csv(os.path.join(S, 'conferencia_unidades_medicoes.csv'))
+ordem = {'completa': 0, 'parcial': 1, 'compartimento': 2}
+GA['conf'] = GA.conferencia.str.split(':').str[0].str.strip()
+conf_u = GA.groupby('uid').conf.agg(lambda s: max(s, key=lambda c: ordem.get(c, 1)))
+maior_u = GA.groupby('uid').fonte_codigo.agg(lambda s: s.astype(str).str.startswith(tuple(SF.codigos('maior_fonte'))).any())
+B['conf'] = B.uid.map(conf_u); B['maior_fonte'] = B.uid.map(maior_u).fillna(False).astype(bool)
 
 # ------------------------------------------------------------------ escada
 def pp_intercepto(r, chave, grupo):
@@ -97,14 +98,13 @@ def compara(d, P, gcol, rot, nboot=1000):
 
 if __name__ == '__main__':
     d0 = B[B.f_principal_BR].reset_index(drop=True)
-    print('cores no principal:', d0.cor.value_counts(dropna=False).to_dict(), '| unidades da fonte 1:', int(d0.fonte_ff.sum()))
+    print('conferência no principal:', d0.conf.value_counts(dropna=False).to_dict(), '| unidades da maior fonte:', int(d0.maior_fonte.sum()))
     print('grassyn UFRGS no principal (tipo: unidades / grupos150):')
     print(d0.groupby(['bioma', 'tipo']).agg(n=('y', 'size'), grupos=('g150', 'nunique')).to_string())
     rows, exs = [], []
-    # fontes 1 e 2: teste sem cada uma das maiores fontes
     CEN = [('principal BR, LOGO 150 km', d0, 'g150'), ('principal BR, LOGO 50 km', d0, 'g50'), ('principal BR, deixa-uma-fonte', d0.assign(f_=d0.fonte_), 'f_'),
-           ('sem a fonte 1 (150 km)', d0[~d0.fonte_ff], 'g150'), ('só verdes (150 km)', d0[d0.cor == 'verde'], 'g150'),
-           ('sem a fonte 2 (150 km)', d0[~d0.sitio_id.str.startswith('FONSECA_2004')], 'g150'),
+           ('sem a maior fonte (150 km)', d0[~d0.maior_fonte], 'g150'), ('só conferência completa (150 km)', d0[d0.conf == 'completa'], 'g150'),
+           ('sem os dados de calibração do Jong (150 km)', d0[~d0.sitio_id.str.startswith('FONSECA_2004')], 'g150'),
            ('+ savana BR (150 km)', B[B.f_principal_BR_savana], 'g150'), ('+ vizinhos (150 km)', B[B.f_viz], 'g150')]
     for rot, dd, gcol in CEN:
         d, P, ex = cv(dd, gcol); rows += compara(d, P, gcol, rot); ex['esquema'] = rot; exs.append(ex)

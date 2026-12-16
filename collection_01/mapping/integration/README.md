@@ -1,6 +1,6 @@
 # Integration: aboveground carbon of MapBiomas Carbon Collection 1
 
-In each pixel and year, the Collection 11 class and the IBGE 2026 biome determine which source map is used, and the sources are joined into a single map of aboveground biomass carbon (t C/ha, 30 m, 2013–2025). The code for the current maps is in [`v3/`](v3/), which starts from the maps of [`v2/`](v2/); both folders explain the rule, the order of the steps and what was checked. The scripts in this folder produced the first release and are kept as history.
+In each pixel and year, the Collection 11 class and the IBGE 2026 biome determine which source map is used, and the sources are joined into a single map of aboveground biomass carbon (t C/ha, 30 m, 2013–2025). The code for the current maps is in [`v3/`](v3/), which starts from the maps of [`v2/`](v2/); both folders explain the rule, the order of the steps and what was checked. The scripts in this folder produced the first release and are kept as history. The terms first, previous and current release are explained in the [collection README](../../README.md#releases).
 
 ## Sources and credits
 

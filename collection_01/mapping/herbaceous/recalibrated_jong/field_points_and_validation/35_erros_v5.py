@@ -1,4 +1,4 @@
-"""Erros da escada v5 nas 198 unidades (base canônica v4), para os slides de erro do ATBD.
+"""Erros da escada v5 nas 198 unidades (base canônica v4), para as figuras de erro do ATBD.
 
 Modelos (validação cruzada espacial LOGO 150 km; o grupo testado nunca entra no ajuste):
   0  Mediana do estrato (bioma + Úmido)       sem satélite (referência)

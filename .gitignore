@@ -1,0 +1,9 @@
+# inputs with restricted use and outputs of the scripts
+01_dados/
+03_saidas/
+entradas/
+restrito/
+logs/
+__pycache__/
+*.pyc
+*.log

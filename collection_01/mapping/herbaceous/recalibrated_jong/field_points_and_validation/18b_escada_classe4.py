@@ -15,7 +15,7 @@ R, S, DR = m.R, m.S, m.DR
 
 U = pd.read_csv(os.path.join(DR, '14_base_auditoria.csv'))
 GA = m.GA
-U['cor'] = U.uid.map(GA.groupby('uid').cor.agg(lambda s: max(s, key=lambda c: m.ordem.get(c, 1))))
+U['conf'] = U.uid.map(GA.groupby('uid').conf.agg(lambda s: max(s, key=lambda c: m.ordem.get(c, 1))))
 U['bage'] = U.sitio_id.str.startswith('FONSECA_2004')
 U = U[U.f_principal_BR_savana].copy()
 C = pd.read_csv(os.path.join(R, '01_dados', 'candidatos', '_CONSOLIDADO.csv'))
@@ -38,7 +38,7 @@ for uid, r in ul.iterrows():
     else: continue
     q['uid'] = uid; rows.append(q)
 B = m.prep(pd.DataFrame(rows))
-B['fonte_ff'] = False
+B['maior_fonte'] = False
 D1 = B
 D2 = B[B.f_principal_BR.astype(bool) | B.fis_campo.astype(bool)]
 D3 = B[B.bioma != 'Caatinga']

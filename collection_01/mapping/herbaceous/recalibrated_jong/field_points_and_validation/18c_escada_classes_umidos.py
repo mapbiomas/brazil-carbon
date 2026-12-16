@@ -15,7 +15,7 @@ m = mb.m; S, DR = m.S, m.DR
 
 U = pd.read_csv(os.path.join(DR, '14_base_auditoria.csv'))
 U = U[U.pais == 'BR'].copy()
-U['cor'] = U.uid.map(m.GA.groupby('uid').cor.agg(lambda s: max(s, key=lambda c: m.ordem.get(c, 1))))
+U['conf'] = U.uid.map(m.GA.groupby('uid').conf.agg(lambda s: max(s, key=lambda c: m.ordem.get(c, 1))))
 U['bage'] = U.sitio_id.str.startswith('FONSECA_2004')
 U['fis_txt'] = U.fis.fillna('').astype(str) + '|' + U.sitio_id.map(mb.fc).fillna('').astype(str)
 U['fis_campo'] = U.fis_txt.apply(lambda t: bool(mb.CAMPO.search(t)) and not mb.NAO.search(t))
@@ -42,7 +42,7 @@ for uid, r in ul.iterrows():
         q = r.copy(); q['sensor'] = 'Landsat-Roy' if r.ano < 2013 else 'Landsat-Roy (sem HLS no mês)'
     else: continue
     q['uid'] = uid; rows.append(q)
-E = m.prep(pd.DataFrame(rows)); E['fonte_ff'] = False
+E = m.prep(pd.DataFrame(rows)); E['maior_fonte'] = False
 E['umido_any'] = E.umido_any.astype(bool)
 BASES = [('E', 'E Col.11 +4 +15 +33úmido, com úmidos', E), ('E_semCaat', 'E sem Caatinga', E[E.bioma != 'Caatinga']),
          ('E_umidos', 'E só úmidos/alagáveis', E[E.umido_any]), ('E_secos', 'E sem úmidos (comparação)', E[~E.umido_any])]

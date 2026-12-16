@@ -5,7 +5,7 @@ e 01e (12 meses). Saídas: extracao_mensal_viz_<ISO>.csv, fogo_viz_<ISO>.csv, ex
 """
 import os, glob, subprocess, sys
 
-D = os.path.dirname(os.path.abspath(__file__)); G = os.path.join(D, 'gee'); DR = os.path.join(D, '..', '01_dados', 'restrito')
+D = os.path.dirname(os.path.abspath(__file__)); G = os.path.join(D, '..', 'gee_point_extraction'); DR = os.path.join(D, '..', '01_dados', 'restrito')
 MP = 'projects/mapbiomas-public/assets/'
 MB = {'UY': (MP + 'uruguay/lulc/collection4/mapbiomas_uruguay_collection4_coverage_v1', 2025),
       'AR': (MP + 'argentina/lulc/collection3/mapbiomas_argentina_collection3_coverage_v1', 2025),

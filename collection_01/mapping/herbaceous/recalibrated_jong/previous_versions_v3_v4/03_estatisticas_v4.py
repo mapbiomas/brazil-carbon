@@ -111,11 +111,11 @@ def para_df(feats):
             media = r[f'tc_{v}'] / r[f'ha_{v}'] if r[f'ha_{v}'] > 0 else float('nan')
             out.append(dict(ano=int(r.ano), bioma=r.bioma, versao=nome, area_campo_Mha=r.ha_campo / 1e6,
                             frac_com_valor=r[f'ha_{v}'] / r.ha_campo if r.ha_campo else float('nan'),
-                            media_tC_ha=media, total_MtC=media * r.ha_campo / 1e6, area_c29_Mha=r.ha_c29 / 1e6))
+                            media_tC_ha=media, total_milhoes_tC=media * r.ha_campo / 1e6, area_c29_Mha=r.ha_c29 / 1e6))
     O = pd.DataFrame(out)
-    br = O.groupby(['ano', 'versao']).agg(area_campo_Mha=('area_campo_Mha', 'sum'), total_MtC=('total_MtC', 'sum'),
+    br = O.groupby(['ano', 'versao']).agg(area_campo_Mha=('area_campo_Mha', 'sum'), total_milhoes_tC=('total_milhoes_tC', 'sum'),
                                          area_c29_Mha=('area_c29_Mha', 'sum')).reset_index()
-    br['bioma'] = 'Brasil'; br['media_tC_ha'] = br.total_MtC / br.area_campo_Mha; br['frac_com_valor'] = float('nan')
+    br['bioma'] = 'Brasil'; br['media_tC_ha'] = br.total_milhoes_tC / br.area_campo_Mha; br['frac_com_valor'] = float('nan')
     return pd.concat([O, br[O.columns]], ignore_index=True)
 
 
@@ -154,7 +154,7 @@ if a.figuras:
     cores = {'Mediana por estrato': '#7a7a7a', 'Jong recalibrado (3b)': '#1b7a3a', 'NDVI + estrato': '#5568b8',
              'Jong original': '#c0562f'}
     ordem = ['Amazônia', 'Caatinga', 'Cerrado', 'Mata Atlântica', 'Pampa', 'Pantanal']
-    for met, rot, nome in [('total_MtC', 'milhões de t C', 'linhas_total_MtC'), ('media_tC_ha', 't C/ha', 'linhas_media_tCha')]:
+    for met, rot, nome in [('total_milhoes_tC', 'milhões de t C', 'linhas_total_milhoes_tC'), ('media_tC_ha', 't C/ha', 'linhas_media_tCha')]:
         fig = plt.figure(figsize=(13, 5.2))
         gs = fig.add_gridspec(2, 5, width_ratios=[2.2, 1, 1, 1, 0.01], wspace=0.35, hspace=0.45)
         ax = fig.add_subplot(gs[:, 0])
@@ -169,7 +169,7 @@ if a.figuras:
                 q = R[(R.bioma == b) & (R.versao == v)].sort_values('ano'); axb.plot(q.ano, q[met], '-', color=c, lw=1.6)
             axb.set_title(b, loc='left', fontsize=9.5); axb.grid(alpha=.3); axb.set_ylim(bottom=0); axb.tick_params(labelsize=7)
             axb.set_xticks([2013, 2019, 2025])
-        fig.suptitle(f'Herbáceas v4: {"carbono total" if met == "total_MtC" else "carbono médio por hectare"} por versão, 2013–2025',
+        fig.suptitle(f'Herbáceas v4: {"carbono total" if met == "total_milhoes_tC" else "carbono médio por hectare"} por versão, 2013–2025',
                      x=0.01, ha='left', fontsize=13)
         fig.savefig(os.path.join(OUT, nome + '.png'), dpi=200, bbox_inches='tight'); plt.close(fig)
     # mapas de 2024 com o limite IBGE 2026 em linha

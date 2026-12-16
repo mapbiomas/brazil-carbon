@@ -1,7 +1,7 @@
 """Agricultura v2: carbono só na biomassa acima do solo (AGB), t C/ha, 2013–2025.
 
 Valores por classe da Coleção 11 (classification_YYYY):
-- Temporárias 39, 40, 41, 62: 4,7 (IPCC 2019 Tab. 5.9; o próprio capítulo diz que é só AGB).
+- Temporárias 39, 40, 41, 62: 4,7 (IPCC 2019 Tab. 5.9, usado como AGB).
 - Perenes 35, 46, 47, 48: 23,85 (média do Lmean AGB 23,7 e 24,0 das Tab. 5.1/5.3 do IPCC 2019, sem o R:S).
 - Cana 20: Cveg Hernandes et al. 2026 × 0,676 (parte aérea com fator C 0,47), por município, constante no tempo.
 Fator biomassa → carbono uniforme 0,47 em toda a agricultura, inclusive no Pampa.

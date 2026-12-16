@@ -2,6 +2,7 @@
 
 > This is the previous release. The [current release](../v3/) starts from these maps and changes only the Pantanal biome. The official asset IDs
 > hold the current release, so `step5_check.py` shows differences in its Pantanal window. The maps of the previous release were kept, in `v2_ate_20261214/`.
+> The terms first, previous and current release are explained in the [collection README](../../../README.md#releases).
 
 Annual maps of aboveground biomass carbon for Brazil, 2013 to 2025, 30 m, t C/ha. These scripts join the carbon sources, fill the
 gaps and write the ten final maps. They run on Google Earth Engine (Python API, `earthengine-api`).

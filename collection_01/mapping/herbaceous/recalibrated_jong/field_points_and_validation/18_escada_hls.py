@@ -9,11 +9,12 @@ Escada (todas comparadas ao N0 = mediana do ln por bioma, e ao degrau anterior):
   4   outros: cada índice + bioma; melhor combinação de 1–2 índices (escolha aninhada); ridge com tudo (λ aninhado);
       nível por bioma com pooling parcial (NH)
 Bases: (A) só HLS (ano >= 2013) ; (B) HLS >= 2013 + Landsat-Roy < 2013 (sem cena HLS no mês -> Landsat-Roy, marcado).
-       (C, sensibilidade) "pixel verdadeiro": base 599 reagrupada por coordenada de medição (ver nota no RESUMO).
+       (C, sensibilidade) "pixel verdadeiro": base 599 reagrupada por coordenada de medição.
 Unidades e filtros = v2 (janela 0, n_cenas >= 1, pureza >= 8/9, sem úmidos, só BR). LOGO 150 km. IC por bootstrap de grupos.
-Saídas: 03_saidas/18_*.csv, 18_*.png, 18_coeficientes.csv. O arquivo 18_RESUMO.md resume estas tabelas.
+Saídas: 03_saidas/18_*.csv, 18_*.png, 18_coeficientes.csv.
 """
 import os, re, json, itertools, warnings, numpy as np, pandas as pd
+import selecao_fontes as SF
 warnings.filterwarnings('ignore')
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 
@@ -26,11 +27,11 @@ VARS = BANDS + ['bio_eliana'] + IDX
 
 # ------------------------------------------------------------------ dados
 U = pd.read_csv(os.path.join(DR, '14_base_auditoria.csv'))      # unidades v2 (14a reproduz 10_validacao_v2)
-GA = pd.read_csv(os.path.join(S, 'garantia_unidades_medicoes.csv'))
-ordem = {'verde': 0, 'amarelo': 1, 'amarelo forte': 2}
-GA['cor'] = GA.garantia.str.split(':').str[0].str.strip()
-U['cor'] = U.uid.map(GA.groupby('uid').cor.agg(lambda s: max(s, key=lambda c: ordem.get(c, 1))))
-U['fonte_ff'] = U.uid.map(GA.groupby('uid').fonte_codigo.agg(lambda s: s.astype(str).str.startswith('FOGO_FAPESP').any())).fillna(False).astype(bool)
+GA = pd.read_csv(os.path.join(S, 'conferencia_unidades_medicoes.csv'))
+ordem = {'completa': 0, 'parcial': 1, 'compartimento': 2}
+GA['conf'] = GA.conferencia.str.split(':').str[0].str.strip()
+U['conf'] = U.uid.map(GA.groupby('uid').conf.agg(lambda s: max(s, key=lambda c: ordem.get(c, 1))))
+U['maior_fonte'] = U.uid.map(GA.groupby('uid').fonte_codigo.agg(lambda s: s.astype(str).str.startswith(tuple(SF.codigos('maior_fonte'))).any())).fillna(False).astype(bool)
 U['bage'] = U.sitio_id.str.startswith('FONSECA_2004')
 U = U[U.f_principal_BR].copy()
 U = U.drop(columns=[c for c in ['bio_eliana', 'red', 'swir1', 'swir2', 'n_cenas', 'janela', 'ln_eli', 'ndti'] if c in U])
@@ -86,13 +87,13 @@ M['bio'] = M.bio.astype(float)
 M = M.dropna(subset=['ano', 'mes']); M['ano'] = M.ano.astype(int); M['mes'] = M.mes.astype(int)
 pur = pd.read_csv(os.path.join(DR, 'extracao_mensal_599.csv'))[['uid', 'pureza']].rename(columns={'uid': 'id'})
 M = M.merge(pur, on='id', how='left')
-ub = U[U.origem == 'base'][['sitio_id', 'ano', 'mes', 'g150', 'bioma', 'cor', 'fonte_ff', 'bage', 'tipo']]
+ub = U[U.origem == 'base'][['sitio_id', 'ano', 'mes', 'g150', 'bioma', 'conf', 'maior_fonte', 'bage', 'tipo']]
 M = M.merge(ub, on=['sitio_id', 'ano', 'mes'], suffixes=('_m', ''))
 M['latr'] = M.lat.astype(float).round(4); M['lonr'] = M.lon.astype(float).round(4)
 M = M[M.pureza >= 8 / 9 - 1e-9]
 PX = (M.groupby(['sitio_id', 'latr', 'lonr', 'ano', 'mes'])
         .agg(y=('bio', lambda v: np.log(np.median(v) * 1000)), n=('bio', 'size'), g150=('g150', 'first'), bioma=('bioma', 'first'),
-             cor=('cor', 'first'), fonte_ff=('fonte_ff', 'first'), bage=('bage', 'first'), tipo=('tipo', 'first')).reset_index())
+             conf=('conf', 'first'), maior_fonte=('maior_fonte', 'first'), bage=('bage', 'first'), tipo=('tipo', 'first')).reset_index())
 def px_espectro(d):
     out = []
     for _, r in d.iterrows():
@@ -278,10 +279,10 @@ if __name__ == '__main__':
     print('Base A (só HLS):', len(A), 'unid.,', A.g150.nunique(), 'grupos | multi_pixel', int(A.multi_pixel.sum()))
     print('Base B (HLS+Landsat-Roy):', len(Bb), 'unid.,', Bb.g150.nunique(), 'grupos |', Bb.sensor.value_counts().to_dict(), '| multi_pixel', int(Bb.multi_pixel.sum()))
     print('Base C (pixel verdadeiro):', len(C), 'unid.,', C.g150.nunique(), 'grupos')
-    # fontes 1 e 2: teste sem cada uma das maiores fontes
+    # o teste sem os dados de calibração do Jong existe porque eles não são independentes para o E0
     BASES = [('A só HLS', A), ('B HLS+Landsat-Roy', Bb),
-             ('B sem a fonte 1', Bb[~Bb.fonte_ff.astype(bool)]), ('B só verdes', Bb[Bb.cor == 'verde']), ('B sem a fonte 2', Bb[~Bb.bage.astype(bool)]),
-             ('A só verdes', A[A.cor == 'verde']), ('C pixel verdadeiro', C)]
+             ('B sem a maior fonte', Bb[~Bb.maior_fonte.astype(bool)]), ('B só conferência completa', Bb[Bb.conf == 'completa']), ('B sem os dados de calibração do Jong', Bb[~Bb.bage.astype(bool)]),
+             ('A só conferência completa', A[A.conf == 'completa']), ('C pixel verdadeiro', C)]
     MET, BIO, EST, INF, PRED = [], [], [], [], {}
     for rot, d in BASES:
         d = d.reset_index(drop=True)

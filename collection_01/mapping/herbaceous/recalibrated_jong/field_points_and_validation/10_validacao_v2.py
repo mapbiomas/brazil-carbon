@@ -2,6 +2,7 @@
 """
 import os, json, re, numpy as np, pandas as pd
 from scipy import stats
+import selecao_fontes as SF
 from scipy.cluster.hierarchy import linkage, fcluster
 
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(D, '..'); S = os.path.join(R, '03_saidas'); DR = os.path.join(R, '01_dados', 'restrito')
@@ -169,7 +170,7 @@ if AMPL:
                    'sens. + vizinhos sem úmidos': base[(base.pureza >= 8 / 9 - 1e-9) & (base.umido == 0)],
                    'sens. + vizinhos incl. savana sem úmidos': base[(base.pureza_c4 >= 8 / 9 - 1e-9) & (base.umido == 0)],
                    # um sítio de savana entra sem o filtro de pureza, só nesta análise de sensibilidade
-                   'sens. + vizinhos + um sítio de savana sem filtro de pureza': base[((base.pureza >= 8 / 9 - 1e-9) | base.sitio_id.astype(str).str.contains('CALABOZO')) & (base.umido == 0)]}
+                   'sens. + vizinhos + um sítio de savana sem filtro de pureza': base[((base.pureza >= 8 / 9 - 1e-9) | base.sitio_id.astype(str).str.contains('|'.join(SF.codigos('sitio_sem_pureza')))) & (base.umido == 0)]}
     pd.DataFrame([dict(filtro=k, origem=o, bioma=b, n=len(g), sitios=g.sitio_id.nunique(), g150=g.g150.nunique())
                   for k, v in FILTROS.items() for (o, b), g in v.groupby([v.origem + '_' + v.pais, 'bioma'])]).to_csv(os.path.join(S, f'validacao_v2{SUFX}_n.csv'), index=False)
 rows = []
@@ -198,11 +199,10 @@ for rot, keys in [('réplicas: mesmo sítio, ano e mês', ['sitio_id', 'ano', 'm
         g = A.groupby(keys); dev = A.lb - g.lb.transform('mean'); nn = g.lb.transform('size'); mk = nn >= 2
     else:
         g = B.groupby(keys); dev = B.lb - g.lb.transform('mean'); nn = g.lb.transform('size'); mk = nn >= 2
-    k_ = (g.ngroups if False else int(pd.Series(list(zip(*[(B if len(keys) == 3 else A)[c] for c in keys])))[mk.values].nunique()))
+    k_ = int(pd.Series(list(zip(*[(B if len(keys) == 3 else A)[c] for c in keys])))[mk.values].nunique())
     var = (dev[mk] ** 2).sum() / (mk.sum() - k_)
     for bm in [None]:
         pis.append(dict(piso=rot, n=int(mk.sum()), conjuntos=k_, sd_ln=round(np.sqrt(var), 2), fator_tipico=round(np.exp(np.sqrt(var)), 2)))
-src = B if True else None
 for bm, q in B.groupby('bioma'):
     g = q.groupby(['sitio_id', 'ano', 'mes']); dev = q.lb - g.lb.transform('mean'); mk = g.lb.transform('size') >= 2
     if mk.sum() > 5:

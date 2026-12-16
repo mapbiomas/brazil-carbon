@@ -8,6 +8,8 @@ Regras usadas pelos scripts desta pasta:
   so_tratamento         detalhe = início do tratamento que entra; os outros ficam fora
   fora_texto            detalhe = expressão regular procurada no texto da medição
   umido                 início do código das fontes de campo úmido ou várzea
+  maior_fonte           início do código da fonte com mais medições, para o teste sem ela
+  sitio_sem_pureza      sítio de savana que entra sem o filtro de pureza numa análise de sensibilidade
   contexto              fonte lida para contexto, sem medição de biomassa por sítio; detalhe = o que ela mede
 """
 import os

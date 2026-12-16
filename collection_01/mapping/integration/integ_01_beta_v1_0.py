@@ -11,7 +11,7 @@ da Col. 11 daquele ano e o bioma IBGE 2026 escolhem a fonte:
   BAP        dentro do limite da BAP (FEATURE_ID 3), só nas classes nativas: BAP florestal + herbáceo, somados.
 Onde a fonte não tem valor, o pixel fica sem dado (fonte 0). O gapfill é a _ft01 (integ_02).
 
-Saída: agb_YYYY em float32 (t C/ha) e fonte_YYYY em uint8. As herbáceas são as da v5. O teste
+Saída: agb_YYYY em float32 (t C/ha) e fonte_YYYY em inteiro. As herbáceas são as da v5. O teste
 em memória com herb_teste=True usa o Jong recalibrado v4 em todas as herbáceas.
 
 Uso:
@@ -28,11 +28,11 @@ ANOS = list(range(2013, 2026))
 
 # (asset, padrão da banda)
 FLORESTA = {
-    'Amazônia': (EPI + 'amazonia_carbono_eba_sdarv_v1_interp', 'carbono_{y}'),        # TODO congelar em entregas/
-    'Cerrado': (EPI + 'cerrado_carbono_ifn_sdarv_v1', 'carbono_{y}'),                   # TODO congelar em entregas/
+    'Amazônia': (EPI + 'amazonia_carbono_eba_sdarv_v1_interp', 'carbono_{y}'),
+    'Cerrado': (EPI + 'cerrado_carbono_ifn_sdarv_v1', 'carbono_{y}'),
     'Caatinga': (E + 'florestal_caatinga_gt_v1', 'b{y}'),
-    'Mata Atlântica': (R + 'COLLECTION_00/MATAATLANTICA_FOREST/GENERAL/IFN030m_MA_v3_carbono', 'agb_carbon_{y}'),  # TODO
-    'Pampa': (R + 'COLLECTION_00/PAMPA_FOREST/GENERAL/IFN030m_PAMPA_v3_carbono', 'agb_carbon_{y}'),               # TODO
+    'Mata Atlântica': (R + 'COLLECTION_00/MATAATLANTICA_FOREST/GENERAL/IFN030m_MA_v3_carbono', 'agb_carbon_{y}'),
+    'Pampa': (R + 'COLLECTION_00/PAMPA_FOREST/GENERAL/IFN030m_PAMPA_v3_carbono', 'agb_carbon_{y}'),
 }
 # Herbáceas v5: lidas direto das cartas, sem esperar os mosaicos nacionais.
 # 'cartas:{F}' = mosaico de HERBACEAS/BRASIL_v5/{F} (originais) + {F}_f (refeitas com filtro de cena, têm precedência);

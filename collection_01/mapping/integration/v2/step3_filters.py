@@ -1,10 +1,10 @@
 """Step 3. Three gap filters, in sequence. They only fill empty pixels of classes that should have carbon; no value is changed.
 
   FT01  time: same pixel, nearest year in the same class group, first the past and then the future.      source + 200 / + 300
-  FT02  local: median of the neighbours of the same class and year, 3x3, 5x5, 9x9, 17x17, 33x33 pixels.  400 + main neighbour source
+  FT02  local: median of the neighbors of the same class and year, 3x3, 5x5, 9x9, 17x17, 33x33 pixels.  400 + main neighbor source
   FT03  regional: mean of the same class and year within about 5, 25, 100, 250 km, on a ~1 km grid.      510, 520, 530, 540
 
-FT02 and FT03 run sheet by sheet (neighbours across the sheet edge are used) and store integer kg C/ha.
+FT02 and FT03 run sheet by sheet (neighbors across the sheet edge are used) and store integer kg C/ha.
 
 Run, waiting for the exports of each stage to finish before starting the next one:
   python step3_filters.py ft01 | ft02 | means | fill | ft03
@@ -77,7 +77,7 @@ def fill_1km(means):
     """Value (v{class}, kg C/ha) and source code (s{class}, 0 = nothing within 250 km) at the shortest distance with data.
 
     The sum and the count are integers and the division comes last: a decimal moving mean ('boxcar') accumulates rounding error
-    and creates values where there is no neighbour."""
+    and creates values where there is no neighbor."""
     bands = []
     for c in VEGETATED:
         m = means.select(f'c{c}')

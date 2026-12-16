@@ -10,12 +10,9 @@ third-party data with restricted use.
 
 | Folder | Contents |
 |---|---|
-| `integration_v1/raw/` | Integration v1 without filters (raw version), per year: state × biome × BAP × class × source |
-| `integration_v1/ft01/` | Integration v1 with the temporal filter (when available) |
-| `integration_v1/ft02/` | Final integration v1 (temporal and spatial filters): by source, by state and by municipality |
-| `inputs/` | Aggregates of each input dataset (agriculture v2, pasture LAPIG uGPP v1, herbaceous v5, forests from the GTs) |
 | `references/4cn/` | 4th National Communication, original and corrected versions, by biome × Collection 11 class of 2010 |
-| `validation/` | Validation metrics (forests against IFN and GEDI; herbaceous against field data): multiplicative error, bias, r, quantity and allocation |
+
+The integration tables by biome, state, municipality, class and source can be downloaded from the [biomass explorer](https://mapbiomas.github.io/brazil-carbon/). Their columns and source codes are described below.
 
 ## Columns and units
 
@@ -46,18 +43,18 @@ GT method states otherwise (original Jong: 0.5).
 | 4 | Forest · Mata Atlântica GT (IFN v3) |
 | 5 | Forest · Pampa GT (IFN v3) |
 | 10 | Pantanal GT · BAP (forest + herbaceous) |
-| 20 | Herbaceous v5 · recalibrated Jong (coefficients per biome fitted to field points) |
-| 21 | Herbaceous v5 · original Jong (coefficients of Fonseca, 2004, calibrated in Bagé), only in Mata Atlântica and Pampa |
-| 30 | Pasture and mosaic · LAPIG uGPP v1 |
-| 40 | Agriculture · Embrapa v2 (aboveground biomass only) |
+| 20 | Herbaceous · recalibrated Jong (coefficients per biome fitted to field points) |
+| 21 | Herbaceous · original Jong (coefficients of Fonseca, 2004, calibrated in Bagé), only in Mata Atlântica and Pampa |
+| 30 | Pasture and mosaic · uGPP of Global Pasture Watch, converted |
+| 40 | Agriculture · Embrapa (aboveground biomass only) |
 | 90 | Zero by rule (classes without vegetation) |
 | 0 | No value |
 
 In the filtered versions, `fonte` may carry 100 × the fill type: 2 carried from the previous year, 3 from the next year
-(`_ft01`); 4 neighbourhood of the same class (`_ft02`, code 400 + source).
+(`_ft01`); 4 neighbors of the same class (`_ft02`, code 400 + source).
 
 ## Origin (Google Earth Engine, project mapbiomas-brazil)
 
-- Integration v1: `projects/mapbiomas-brazil/assets/CARBON/MAPPING/public_final_assets/integrado/carbono_agb_integrado_beta_v1_0` (+ `_ft01`, `_ft02`)
+- First release of the integration: `projects/mapbiomas-brazil/assets/CARBON/MAPPING/public_final_assets/integrado/carbono_agb_integrado_beta_v1_0` (+ `_ft01`, `_ft02`)
 - Statistics tables: `projects/mapbiomas-brazil/assets/CARBON/MAPPING/public_final_assets/_trabalho/`
 - 4CN: `projects/mapbiomas-brazil/assets/CARBON/REFERENCE_DATA/ORIGINAIS/QCN_4A_COMUNICACAO/`

@@ -1,5 +1,5 @@
 """Exploratório. Não substitui o teste principal.
-Usa a base reconstruída por 14a_base_auditoria.py (idêntica à de 10_validacao_v2.py modo vizinhos; confere N0 1,83 / E0 6,28 / E3 1,17).
+Usa a base reconstruída por 14a_base_auditoria.py (idêntica à de 10_validacao_v2.py modo vizinhos).
 
 Blocos:
  A. composição da amostra (pesos por grupo, sítio, fonte)

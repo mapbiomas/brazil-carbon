@@ -8,8 +8,7 @@ Four parts: `mapping/` holds the mapping methods for each theme and the integrat
 
 | Folder | Contents |
 |---|---|
-| `docs/` | Bacia do Alto Paraguai (BAP) methodological summary |
-| `docs/pantanal_bap/` | methodological summary by the Pantanal team (BAP) |
+| `docs/pantanal_bap/` | methodological summary of the Bacia do Alto Paraguai (BAP) maps, by the Pantanal team |
 | `mapping/forest/atlantic_forest/` | Mata Atlântica and Pampa, forest stratum (joint work with the Mata Atlântica working group, GT): National Forest Inventory (IFN) samples with covariates in the year of collection, choice of method, biomass maps at 30 m and 100 m, coastal patch and standardization in t C/ha per year (`step_01` to `step_04`) |
 | `mapping/forest/caatinga/` | float32 copy of the forest map by the Caatinga GT |
 | `mapping/forest/pantanal_bap/` | BAP, forest stratum (Pantanal team), including the delivery of both strata |
@@ -28,7 +27,17 @@ Four parts: `mapping/` holds the mapping methods for each theme and the integrat
 | `mapping/integration/v2/` | base of the current maps: the full sequence, from the inputs to ten final maps, with the check against the published maps |
 | `mapping/integration/` | first release (history): base version, `_ft01` (temporal gap filling within the same class group), `_ft02` (spatial filter), chained export, statistics (`integ_12`, `12b`, `12c`, `14`, `18`), platform versions (`integ_16`), explorer data (`integ_19`, `20`) and comparison of the forest maps (`integ_23`), all in the same folder because they import each other |
 | `tools/biomass_explorer/` | tool: biomass explorer (statistics and pages); `site/` holds the pages, served by GitHub Pages at <https://mapbiomas.github.io/brazil-carbon/> (Portuguese, with Spanish and English) |
-| `data/` | aggregated tables for use outside the site: first-release integration (raw, `_ft01`, `_ft02`, by state and municipality), input data, 4th National Communication (4CN) and validation metrics; column dictionary and source codes in `data/README.md` |
+| `data/` | aggregated table of the 4th National Communication (4CN); column dictionary and source codes of the integration tables in `data/README.md` |
+
+## Releases
+
+The folder and file names keep the order in which the maps were made. The terms used in the READMEs are:
+
+| Term | Maps | Code |
+|---|---|---|
+| first release | first complete integration | `mapping/integration/` |
+| previous release | pasture and mosaic of uses updated | `mapping/integration/v2/` |
+| current release | the maps published as Collection 1 (beta): previous release with the Pantanal biome updated | `mapping/integration/v3/` |
 
 ## Conventions
 
