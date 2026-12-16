@@ -45,3 +45,7 @@ The recalibration and the validation use 482 measurements of herbaceous biomass 
 Grassland types follow the GrassSyn map: Overbeck et al. (2022), *Perspectives in Plant Ecology, Evolution and Systematics* 56, 125687, https://doi.org/10.1016/j.ppees.2022.125687.
 
 We thank Eliana Fonseca for the model and her guidance, and all the researchers who shared their field data.
+
+## Note on AI use
+
+Part of the code and documentation in this folder was written with the help of an AI assistant (Claude, by Anthropic), used for programming, organizing and revising text. Method decisions, checking of results and responsibility for the content rest with the MapBiomas Carbon team.
