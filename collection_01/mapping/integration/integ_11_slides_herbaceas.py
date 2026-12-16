@@ -1,8 +1,8 @@
-"""Dois slides NOVOS sobre os campos nativos (pedido do usuário, 10/12/2026). Não altera os slides de herbáceas existentes.
+"""Dois slides NOVOS sobre os campos nativos (10/12/2026). Não altera os slides de herbáceas existentes.
 
 1. slide_herb_pontos.png: mapa das medições de campo (base canônica v4, só as que entram), com os grupos de 150 km,
    os ecossistemas campestres (GrassSyn) e o limite dos biomas IBGE 2026; ao lado, em 4 passos, como a equação da
-   Jong (Bagé) virou Jong (Carbon Data). Nomes combinados: nunca "equação da Eliana" no slide. Sem detalhes que são só a nossa proposta de calibração (coeficientes, estratos, etc.).
+   Jong (Bagé) virou Jong (Carbon Data).
 2. slide_herb_metodo_regiao.png: o mapa no meio com três cores (BAP; Mata Atlântica + Pampa; demais biomas) e
    setas dizendo qual método vale onde.
 Lê só arquivos locais. Saídas em ../figuras/.
@@ -21,7 +21,7 @@ from matplotlib.lines import Line2D
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 FIG = os.path.join(AQUI, '..', 'figuras')
-H = os.path.normpath(os.path.join(AQUI, '..', '..', 'herbacias_recalibracao', 'herbaceas_eliana_recal'))
+H = os.path.normpath(os.path.join(AQUI, '..', '..', 'herbaceous'))
 CRS = 'EPSG:5880'
 BIOMAS = ['Amazônia', 'Caatinga', 'Cerrado', 'Mata Atlântica', 'Pampa', 'Pantanal']
 COR_B = {'Amazônia': '#257de0', 'Cerrado': '#f47230', 'Mata Atlântica': '#00b894', 'Pampa': '#f2a600',

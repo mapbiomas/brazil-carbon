@@ -1,4 +1,4 @@
-"""Tabela por município 2013/2025 DIVIDIDA POR UF (a nacional deu "Computation timed out", 11/12 09h21).
+"""Tabela por município 2013/2025 DIVIDIDA POR UF (a nacional excedeu o tempo de cálculo do Earth Engine).
 Mesmo grafo e mesma chave de integ_12 (município·10⁸ + UF·10⁶ + bioma·10⁵ + BAP·10⁴ + classe·10² + fonte), mas uma task por
 UF: região = limite da UF (bounds) e pixels mascarados para a UF. 27 tabelas prelim_nac_mun_{versao}_{ano}_uf{CD_UF}.
   --exportar VERSAO ANO     envia as 27 pela mbsa, prioridade 98 (pula as que já existem)

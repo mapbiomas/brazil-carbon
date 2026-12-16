@@ -1,4 +1,4 @@
-"""Tabelas rápidas 2013 × 2025 por bioma × classe × fonte, com os FILTROS EM MEMÓRIA (pedido do usuário 11/12 ~07h40,
+"""Tabelas rápidas 2013 × 2025 por bioma × classe × fonte, com os FILTROS EM MEMÓRIA (11/12/2026,
 para os "grandes números" da reunião). PRELIMINAR: filtros calculados em memória, montado com os nacionais v5.
 
 6 tabelas = 2 versões (principal = beta_v1_0, alt_jongcd) × 3 etapas:
@@ -7,7 +7,7 @@ para os "grandes números" da reunião). PRELIMINAR: filtros calculados em memó
   ft02 = integ_08.preencher(ft01)        (espacial, sobre o _ft01 em memória)
 Só 2013 e 2025 entram na redução. Bioma: ee-ipam/ORIGINAIS/IBGE/limite_biomas_IBGE_2026; classe: Col. 11 (a mesma da
 integração). fonte_cod = código da fonte + 100 × preenchido (0 = sem valor).
-  --exportar [--conta ITENS]   envia (conta Wallace para os itens dados, o resto pela mbsa, prioridade 98)
+  --exportar [--conta ITENS]   envia (conta GEE do projeto para os itens dados, o resto pela mbsa, prioridade 98)
   --baixar                     baixa e escreve rapida_bioma_classe.csv + RESUMO_rapida_bioma_classe.md
 """
 import argparse, csv, os, sys, urllib.request

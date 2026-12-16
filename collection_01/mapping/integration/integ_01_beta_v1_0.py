@@ -1,6 +1,6 @@
 ﻿"""Integração v1: carbono_agb_integrado_beta_v1_0, a versão-base sem filtro (rascunho de 10/12/2026).
 
-Regra, decidida pelo usuário em 09 e 10/12/2026 (ver ../ATBD_INTEGRACAO.md, seção 3). Em cada pixel e ano, a classe
+Regra definida pela equipe em 09 e 10/12/2026 (ATBD da integração, seção 3). Em cada pixel e ano, a classe
 da Col. 11 daquele ano e o bioma IBGE 2026 escolhem a fonte:
   floresta   3, 4, 5, 6, 49               GT do bioma, sem LandTrendr
   herbácea   7, 11, 12, 29, 50, 77, 84     Jong (CD) v5 em Amazônia, Cerrado e Caatinga;
@@ -34,7 +34,7 @@ FLORESTA = {
     'Mata Atlântica': (R + 'COLLECTION_00/MATAATLANTICA_FOREST/GENERAL/IFN030m_MA_v3_carbono', 'agb_carbon_{y}'),  # TODO
     'Pampa': (R + 'COLLECTION_00/PAMPA_FOREST/GENERAL/IFN030m_PAMPA_v3_carbono', 'agb_carbon_{y}'),               # TODO
 }
-# Herbáceas v5. Decisão do usuário (11/12 ~00h40): consumir as CARTAS direto, sem esperar os nacionais.
+# Herbáceas v5: lidas direto das cartas, sem esperar os mosaicos nacionais.
 # 'cartas:{F}' = mosaico de HERBACEAS/BRASIL_v5/{F} (originais) + {F}_f (refeitas com filtro de cena, têm precedência);
 # uma imagem por carta (distinct 'carta': original × _rm da redundância da v5 vira uma só).
 PASTA_V5 = R + 'HERBACEAS/BRASIL_v5/'
@@ -102,7 +102,7 @@ def banda(fonte, y):
     return imagem_fonte(fonte[0]).select(fonte[1].format(y=y)).toFloat()
 
 
-HERB_MA_PAMPA = ('jong_bage', 'jong_cd')   # regra atual × alternativa pendente de decisão do usuário (10/12)
+HERB_MA_PAMPA = ('jong_bage', 'jong_cd')   # regra atual × alternativa
 
 
 def montar_ano(y, herb_teste=False, herb_ma_pampa='jong_bage'):

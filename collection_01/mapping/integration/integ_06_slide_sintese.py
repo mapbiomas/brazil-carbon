@@ -3,7 +3,7 @@
 Esquerda: carbono acima do solo do Brasil (grosseiro, 0,04°) com o limite dos biomas do IBGE.
 Centro: uma área de exemplo se desfazendo em camadas, um grupo de cobertura por camada.
 Direita: os grupos e as classes do MapBiomas que cada um cobre.
-Não diz quem fez cada parte nem detalha a BAP: só os grupos.
+Mostra só os grupos de cobertura; os créditos de cada entrega estão no README da integração.
 
 Lê tudo em memória (computePixels), não salva nada no GEE.
 Saídas em ../figuras/:

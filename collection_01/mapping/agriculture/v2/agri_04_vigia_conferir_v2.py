@@ -1,7 +1,7 @@
-"""Vigia da agricultura v2: espera a task de export terminar e confere o asset contra a v1.
+"""Agricultura (entrega atual da Embrapa): espera a task de export terminar e confere o asset contra a v1.
 
-OK do usuário (via orquestração, 10/12/2026): deixar rodando de madrugada. Não reexporta nada.
-1. Espera a task (padrão BJ5SEUDYEPQFTJJPCOLIEDGE). FAILED/CANCELLED -> registra e sai (código 3).
+Não reexporta nada.
+1. Espera a task (ID dado como argumento). FAILED/CANCELLED -> registra e sai (código 3).
 2. Estrutura: 13 bandas b2013..b2025, todas float32, mesma grade da v1.
 3. Σ área (ha) e Σ t C por bioma IBGE 2026 × grupo (temporárias, perenes, cana, silvicultura) × ano, v1 e v2,
    em lote (Export.table -> gs://mapbiomas-fire/temp/AGRI_EMBRAPA_V2/), na grade da v1.
@@ -14,7 +14,9 @@ Log: 03_saidas/agri_04_vigia_v2.log; tabela: 03_saidas/agri_04_conferir_v2.csv
 import ee, csv, io, os, sys, time, datetime, hashlib, google.oauth2.credentials
 from google.auth.transport.requests import AuthorizedSession
 
-TASK_ID = sys.argv[1] if len(sys.argv) > 1 else 'BJ5SEUDYEPQFTJJPCOLIEDGE'
+if len(sys.argv) < 2:
+    sys.exit('uso: agri_04_vigia_conferir_v2.py TASK_ID')
+TASK_ID = sys.argv[1]
 AQUI = os.path.abspath(__file__)
 SAIDA = os.path.join(os.path.dirname(AQUI), '..', '03_saidas')
 os.makedirs(SAIDA, exist_ok=True)
@@ -65,7 +67,7 @@ def esperar(tid, rotulo):
 
 
 ee.Initialize(project='mapbiomas-brazil')
-log('início do vigia; task', TASK_ID, 'sha1', SHA1)
+log('início; task', TASK_ID, 'sha1', SHA1)
 
 # 1. task do export
 s = esperar(TASK_ID, 'export v2')
@@ -156,7 +158,7 @@ with open(os.path.join(SAIDA, 'agri_04_conferir_v2.csv'), 'w', newline='', encod
 for y in ANOS:
     t1 = sum(l['tC_v1'] for l in linhas if l['ano'] == y)
     t2 = sum(l['tC_v2'] for l in linhas if l['ano'] == y)
-    log(f'Brasil {y}: v1 {t1 / 1e6:.1f} Mt C | v2 {t2 / 1e6:.1f} Mt C | v2/v1 {t2 / t1:.3f}')
+    log(f'Brasil {y}: v1 {t1 / 1e6:.1f} milhões de t C | v2 {t2 / 1e6:.1f} milhões de t C | v2/v1 {t2 / t1:.3f}')
 if len(linhas) != len(BIOMAS) * len(ANOS) * len(GRUPOS):
     reprovar(f'esperava {len(BIOMAS) * len(ANOS) * len(GRUPOS)} linhas, veio {len(linhas)}')
 if erros:

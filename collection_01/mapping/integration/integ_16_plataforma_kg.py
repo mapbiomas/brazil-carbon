@@ -1,4 +1,4 @@
-"""Versões da integração para a plataforma MapBiomas (pedido do usuário 11/12/2026 ~11h55).
+"""Versões da integração para a plataforma MapBiomas, 11/12/2026.
 
 A partir do asset final salvo `carbono_agb_integrado_beta_v1_0_ft02` (float32, t C/ha):
 
@@ -16,7 +16,7 @@ A partir do asset final salvo `carbono_agb_integrado_beta_v1_0_ft02` (float32, t
 - Envio pela mbsa, lote WS_IPAM_CARBONO_integracao_v1, prioridade 99, sem _rm automática.
 
 Uso:  --teste            monta os grafos num recorte a partir de um asset que já existe (a base) e confere a decodificação
-      --enviar ORIGEM    envia os 2 exports e a tabela de máximo (o vigia chama só depois do _ft02 conferido)
+      --enviar ORIGEM    envia os 2 exports e a tabela de máximo (só depois do _ft02 conferido)
 """
 import os
 import sys
@@ -31,8 +31,8 @@ import integ_01_beta_v1_0 as I1  # noqa: E402
 DEST = I1.R + 'public_final_assets/integrado/'
 TAB = I1.R + 'public_final_assets/_trabalho/conferencia_integracao/'
 LOTE = 'WS_IPAM_CARBONO_integracao_v1'
-PRIORIDADE = 100   # usuário 11/12 ~12h25
-TABELAS = False   # usuário 11/12 ~12h15: só imagens; tabelas de máximo/arredondamento só quando ele mandar
+PRIORIDADE = 100   # com 99 a task ficava atrás da fila global
+TABELAS = False   # só imagens; tabelas de máximo/arredondamento à parte
 ANOS = I1.ANOS
 COL11 = I1.COL11
 PROJ = COL11.projection().getInfo()
@@ -68,7 +68,7 @@ def kg_classe(origem):
 
 
 def t_classe(origem):
-    """round(t C/ha) × 100 + classe Col. 11 do mesmo ano, int32 (usuário 11/12 ~12h55). classe = v % 100; t = v // 100."""
+    """round(t C/ha) × 100 + classe Col. 11 do mesmo ano, int32. classe = v % 100; t = v // 100."""
     o = ee.Image(origem)
     b = []
     for y in ANOS:
@@ -164,7 +164,7 @@ def enviar(origem):
             crs=PROJ['crs'], crsTransform=PROJ['transform'], maxPixels=1e13, pyramidingPolicy={'.default': pir})
         out.append((item, sa.submit(task, batch=lote, priority=PRIORIDADE).id, lote.id, DEST + item))
     if not I1.existe(TAB.rstrip('/')):
-        ee.data.createAsset({'type': 'FOLDER'}, TAB.rstrip('/'))     # OK do usuário (11/12 ~12h05)
+        ee.data.createAsset({'type': 'FOLDER'}, TAB.rstrip('/'))     
     for suf, fc in (('_maximo_30m', tabela_maximo(origem)), ('_arredondamento_30m', tabela_arredondamento(origem))):
         item = nome + suf
         if not I1.existe(TAB + item):
@@ -232,7 +232,7 @@ def relatorio(nome, tipo_t):
 
 
 def plataforma(nome, linhas, log):
-    """Passo do vigia (integ_07) depois do _ft02 conferido. Usa o log do integ_03. Devolve 'andando', 'fim' ou 'falhou'."""
+    """Passo seguinte ao _ft02 conferido. Usa o log do integ_03. Devolve 'andando', 'fim' ou 'falhou'."""
     import integ_03_exportar_encadeado as X
     ft2 = nome + '_ft02'
     c = X.registro(linhas, ft2 + '#conferido')
@@ -348,9 +348,8 @@ if __name__ == '__main__':
             print('ENVIADO', *x)
 
 
-# Assets públicos (pedido do usuário relayado pela orquestradora 11/12 ~12h05). Só a principal; nunca _alt_jongcd nem
-# _trabalho/. Desligado até o OK do usuário nesta sessão: tornar público é publicar.
-PUBLICAR = True    # OK do usuário nesta sessão, 11/12 ~12h30
+# Assets públicos: só a principal; nunca _alt_jongcd nem _trabalho/.
+PUBLICAR = True
 PUBLICOS = ['', '_ft01', '_ft02', '_ft02_kg', '_ft02_kg_classe', '_ft02_t_int', '_ft02_t_classe']
 
 
@@ -389,7 +388,7 @@ def acompanhar_pares(nome, linhas, log):
 
 
 def cancela_fila_do_par(nome, linhas, log):
-    """Usuário 11/12 ~12h45: num par mbsa × conta (_rm), assim que um começar a RODAR, cancela o outro se ainda estiver
+    """Num par mbsa × conta (_rm), assim que um começar a RODAR, cancela o outro se ainda estiver
     na fila (QUEUED/READY), para não gastar CPU em dobro. Se os dois já rodam, vale a regra de sempre (o primeiro a
     terminar). Só ids registrados no log (prefixo WS_IPAM_CARBONO_)."""
     import integ_03_exportar_encadeado as X

@@ -1,6 +1,6 @@
 ﻿"""Integração v1: _ft01, o gapfill temporal sobre a beta_v1_0 (rascunho de 10/12/2026).
 
-Regra (decisão do usuário em 10/12/2026): o pixel sem valor no ano Y herda o valor do ano mais próximo em que ele
+Regra (definida pela equipe em 10/12/2026): o pixel sem valor no ano Y herda o valor do ano mais próximo em que ele
 estava **no mesmo grupo de classe** e tinha valor. Primeiro procura no passado (Y-1, Y-2, …), depois no futuro
 (Y+1, …). Se o pixel nunca teve valor naquele grupo, fica sem dado.
 Grupos: 1 floresta, 2 herbácea, 3 pastagem e mosaico, 4 agricultura, 5 sem vegetação (as classes da integ_01).

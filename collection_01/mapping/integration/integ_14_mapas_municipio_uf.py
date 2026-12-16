@@ -1,4 +1,4 @@
-"""Mapas coropléticos por município e por UF, 2013, 2025 e diferença (pedido do usuário 11/12 ~07h50, para os factsheets).
+"""Mapas coropléticos por município e por UF, 2013, 2025 e diferença (para os factsheets).
 
 Fonte: tabelas prelim_nac_mun_{versao}_{ano} (integ_12; 30 m; ETAPA BASE: sem _ft01/_ft02; nacionais v5).
 Métricas por unidade: carbono total (município: t C; UF: Gt C) e média ponderada pela área mapeada (t C/ha = Σ t C / Σ ha com valor, fonte ≠ 0).
@@ -134,7 +134,7 @@ def principal():
     for nivel, fc, chave, dd in [('munic', MUN_FC, 'CD_MUN', d), ('uf', UF_FC, 'CD_UF', {y: por_uf(d[y]) for y in M.ANOS})]:
         a13, a25 = dd[2013], dd[2025]
         cods = sorted(set(a13) | set(a25))
-        esc, un = (1, 't C') if nivel == 'munic' else (1e9, 'Gt C')     # município em t C, UF em Gt C (sem Tg, pedido do usuário)
+        esc, un = (1, 't C') if nivel == 'munic' else (1e9, 'Gt C')     # município em t C, UF em Gt C (sem Tg)
         tot = {y: {c: dd[y].get(c, [0, 0, 0])[0] / esc for c in cods} for y in M.ANOS}
         med = {y: {c: (dd[y][c][0] / dd[y][c][2] if dd[y].get(c, [0, 0, 0])[2] else 0) for c in cods} for y in M.ANOS}
         for c in cods:

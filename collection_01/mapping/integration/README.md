@@ -1,40 +1,31 @@
-# Integration v1: integrated aboveground carbon (MapBiomas Carbon)
+# Integration: aboveground carbon of MapBiomas Carbon Collection 1
 
-> The current code is in [`v3/`](v3/) (new rule in the Pantanal biome), which starts from the maps of [`v2/`](v2/). The scripts listed below produced V1 and
-> are kept as history.
+In each pixel and year, the Collection 11 class and the IBGE 2026 biome determine which source map is used, and the sources are joined into a single map of aboveground biomass carbon (t C/ha, 30 m, 2013–2025). The code for the current maps is in [`v3/`](v3/), which starts from the maps of [`v2/`](v2/); both folders explain the rule, the order of the steps and what was checked. The scripts in this folder produced the first release and are kept as history.
 
-This folder holds the code and documentation of the integration. The herbaceous map (v5, Jong (Bagé) and Jong (Carbon Data))
-has its own folder: [`../herbaceous/`](../herbaceous/).
+## Sources and credits
 
-| File | What it is |
+| Theme | Source | Code |
+|---|---|---|
+| Native forest and savanna | forest map of each biome, produced by its MapBiomas Carbon working group (Amazônia, Caatinga, Cerrado, Mata Atlântica, Pampa) | [`../forest/`](../forest/) |
+| Native herbaceous vegetation | Jong model (Fonseca, 2004), in two versions by the MapBiomas Carbon team | [`../herbaceous/`](../herbaceous/) |
+| Pantanal | woody and herbaceous maps of the Pantanal team | [`../forest/pantanal_bap/`](../forest/pantanal_bap/), [`../../docs/pantanal_bap/`](../../docs/pantanal_bap/) |
+| Pasture | LAPIG pasture biomass (version 5); where it is empty, Global Pasture Watch uGPP converted with the LAPIG formula | [`../pasture/`](../pasture/), [`../pasture_mosaic_ugpp/`](../pasture_mosaic_ugpp/) |
+| Mosaic of uses | Global Pasture Watch uGPP, converted with the LAPIG formula | [`../pasture_mosaic_ugpp/`](../pasture_mosaic_ugpp/) |
+| Agriculture | Embrapa municipal data for sugarcane and forest plantation; IPCC 2019 Tier 1 values for temporary and perennial crops | [`../agriculture/`](../agriculture/) |
+
+## Scripts of the first release
+
+| File | What it does |
 |---|---|
-| `integ_01_beta_v1_0.py` | base version without filters (`carbono_agb_integrado_beta_v1_0`); `--faltando` lists the missing inputs |
+| `integ_01_beta_v1_0.py` | base map without filters; `--faltando` lists missing inputs |
+| `integ_00_teste_memoria.py` | in-memory test of the base map and of `_ft01` in small windows |
 | `integ_02_ft01_gapfill.py` | temporal gap filling within the same class group, first from the past and then from the future (`_ft01`) |
-| (decision pending) | two base versions: Atlantic Forest and Pampa herbaceous with Jong (Bagé) v5 (`herb_ma_pampa='jong_bage'`, current rule) or with Jong (CD) v5 (`'jong_cd'`); see ATBD, section 5 |
-| `integ_03_exportar_encadeado.py` | chained export: base → check of the saved asset → `_ft01` (option B names in `NOMES`) |
-| `integ_07_vigia_madrugada.py` | watcher: waits for v5 + checked agriculture v2, launches the base versions and chains `_ft01`; log in `logs/` |
-| `integ_08_ft02_espacial.py` | spatial `_ft02` and the in-memory test on the windows (`logs/teste_ft02.json`) |
-| `integ_06_slide_sintese.py`, `integ_09_slide_filtros.py`, `integ_10_exemplo_ft02.py` | figures: summary slide, filters slide, real example of `_ft02` |
-| statistics by biome × class × year | produced by the explorer panel (`../../tools/biomass_explorer/35_explorador_estatisticas.py`) |
+| `integ_08_ft02_espacial.py` | spatial gap filling from neighbors of the same class (`_ft02`) |
+| `integ_03_exportar_encadeado.py` | chained export: base, check of the saved asset, `_ft01`, check |
+| `integ_16_plataforma_kg.py` | integer versions for the MapBiomas platform |
+| `integ_12_preliminar_2013_2025.py`, `integ_12b_sem_municipio.py`, `integ_12c_municipio_por_uf.py`, `integ_13_rapida_bioma_classe.py`, `integ_18_estatisticas_ft02.py` | statistics by biome, state, municipality, class and source |
+| `integ_19_explorador_fontes.py`, `integ_20_explorador_thumbs.py`, `integ_22_pagina_integracao_v1.py`, `integ_24_paginas_entradas.py` | statistics, thumbnails and pages of the explorer |
+| `integ_23_validacao_florestas.py`, `integ_23b_metricas_florestas.py`, `integ_23c_pagina_florestas.py` | comparison of forest and savanna maps with GEDI L4A and the National Forest Inventory, and the Forests page of the explorer; only aggregates are published |
+| `integ_04_figuras_algebra.py`, `integ_05_camadas_explodidas.py`, `integ_06_slide_sintese.py`, `integ_09c_slide_filtros_v3.py`, `integ_10_exemplo_ft02.py`, `integ_11_slides_herbaceas.py`, `integ_14_mapas_municipio_uf.py` | figures for presentations |
 
-## Input scripts
-
-| Script | Produces |
-|---|---|
-| `../pasture_mosaic_ugpp/ugpp_01_conferir_k.py`, `ugpp_02_export_pastagem_mosaico.py`, `ugpp_03_conferir_bioma_classe_ano.py` | `entregas/pastagem_mosaico_brasil_lapigugpp_v1` |
-| `../agriculture/v1_float32_copy/agri_01_export_embrapa_float32.py`, `agri_02_conferir_copia_float32.py` | `entregas/agricultura_brasil_embrapa_v1` |
-| `../agriculture/v2/agri_03a_tabela_municipal_v2.py`, `agri_03b_export_agricultura_v2_agb.py` | `entregas/agricultura_brasil_embrapa_v2` (AGB only: sugarcane and silviculture by municipality, Embrapa 2025–26; temporary crops 4.7; perennial crops 23.85) |
-| `../forest/caatinga/caat_01_export_florestal_float32.py` | `entregas/florestal_caatinga_gt_v1` |
-| `../herbaceous/recalibrated_jong/jong_bage_landsat_superseded/` | superseded (Landsat + maximum); do not use |
-
-The `script` property of the assets records the path of each script in the original working folder (`collection_00`).
-The auxiliary assets `auxiliares/biomas_ibge_2026` and `auxiliares/bap_pantanal_planalto` are direct copies
-(`ee.data.copyAsset`, 10/12/2026), without a script.
-
-## Project rules
-
-- GEE: project `mapbiomas-brazil`; tasks named `WS_IPAM_CARBONO_{file}`.
-- Export through mbsa (priority 100); when the queue is full, through the user's own account.
-- Never double: always float32 or scaled integer.
-- Always measure coverage at 30 m and only inside the right subset (biome, BAP).
-- Nothing is deleted without the list on screen and the user's approval. Nothing is published without their approval.
+Script names and comments are in Portuguese. The scripts run in Google Earth Engine (project `mapbiomas-brazil`); some send exports through MapBiomas Super Accounts (`mbsa`), an internal client, and read inputs that are not in this repository. Exports are float32 or scaled integers.

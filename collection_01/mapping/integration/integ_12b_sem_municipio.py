@@ -1,4 +1,4 @@
-"""Rodada SEM município da tabela preliminar 2013/2025 (pedido do usuário 11/12 ~07h15: "pode enviar sem municípios").
+"""Rodada SEM município da tabela preliminar 2013/2025, 11/12/2026.
 Mesmo grafo e mesmos limites de integ_12 (ee-ipam/ORIGINAIS/IBGE + BAP da equipe Pantanal), com o município zerado na
 chave: colunas uf_cod, bioma_cod, bap, classe_c11, fonte_cod. As 4 tabelas com município seguem rodando (não canceladas).
   --exportar   envia 4 tabelas prelim_nac_{versao}_{ano}_sem_municipio pela mbsa, prioridade 98
@@ -59,7 +59,7 @@ def baixar():
         print('ainda faltam:', falta)
         if not linhas:
             return False
-    # parcial: escreve com o que já exportou (o resumo diz o que falta); o vigia refaz quando chegar o resto
+    # parcial: escreve com o que já exportou (o resumo diz o que falta); o acompanhamento refaz quando chegar o resto
     arq = os.path.join(M.OUT, 'numeros_30m_sem_municipio.csv')
     M.gravar_csv(linhas, arq)
     tit = 'Integração v1: números de 2013 e 2025 a 30 m (sem município)'

@@ -1,4 +1,4 @@
-"""Números e mapas PRELIMINARES de 2013 e 2025 da integração v1 (pedido do usuário 11/12 ~06h50, via orquestradora).
+"""Números e mapas PRELIMINARES de 2013 e 2025 da integração v1, 11/12/2026.
 
 PRELIMINAR: sem filtros _ft01/_ft02, montado em memória com os NACIONAIS v5 das herbáceas
 (jong_cd_brasil; Bagé = jong_bage_ma_pampa), agricultura v2. Não espera os assets das bases que estão exportando.
@@ -30,7 +30,7 @@ LOTE = 'WS_IPAM_CARBONO_preliminar_2013_2025'
 LOG = os.path.join(OUT, 'export_log.csv')
 ANOS = [2013, 2025]
 VERS_TODAS = {'principal': 'jong_bage', 'alt_jongcd': 'jong_cd'}
-VERS = {'principal': 'jong_bage'}   # alt_jongcd cancelada pelo usuário (11/12 ~11h35); fica para depois
+VERS = {'principal': 'jong_bage'}   # alt_jongcd pausada; fica para depois
 MARCA = 'preliminar: sem filtros _ft01/_ft02, montado com os nacionais v5'
 BIOMAS = {1: 'Amazônia', 2: 'Caatinga', 3: 'Cerrado', 4: 'Mata Atlântica', 5: 'Pampa', 6: 'Pantanal'}
 GRUPO = {**{c: 'floresta' for c in I1.C_FLOR}, **{c: 'herbácea' for c in I1.C_HERB}, **{c: 'pastagem/mosaico' for c in I1.C_PAST},
@@ -48,7 +48,7 @@ def agora():
     return dt.datetime.now().isoformat(timespec='seconds')
 
 
-# Limites do usuário (decisão 11/12 ~07h10): projects/ee-ipam/assets/ORIGINAIS/IBGE/
+# Limites IBGE: projects/ee-ipam/assets/ORIGINAIS/IBGE/
 IBGE = 'projects/ee-ipam/assets/ORIGINAIS/IBGE/'
 BIO_ASSET, UF_ASSET, MUN_ASSET = IBGE + 'limite_biomas_IBGE_2026', IBGE + 'limite_ufs_IBGE_2025', IBGE + 'limite_municipios_IBGE_2025'
 FC = ee.FeatureCollection(BIO_ASSET)
@@ -72,7 +72,7 @@ def camada(var, y):
 # BAP: o mesmo limite da integração (auxiliares/bap_pantanal_planalto, FEATURE_ID 3 = Pantanal + Planalto)
 BAP_ASSET = PFA + 'auxiliares/bap_pantanal_planalto'
 BAP = ee.Image(0).paint(ee.FeatureCollection(BAP_ASSET).filter(ee.Filter.eq('FEATURE_ID', 3)), 1).eq(1).toLong()
-# Só a BAP como território especial nesta rodada (decisão do usuário); Matopiba, AMACRO, Amazônia Legal e Lei da MA depois.
+# Só a BAP como território especial nesta rodada; Matopiba, AMACRO, Amazônia Legal e Lei da MA depois.
 
 E8, E6, E5, E4 = 100000000, 1000000, 100000, 10000
 
@@ -201,7 +201,7 @@ def mapas():
             print(agora(), 'mapa', r, flush=True)
 
 
-# ------------------------------------------------------------------ 30 m (único caminho dos números: decisão do usuário ~07h)
+# ------------------------------------------------------------------ 30 m (único caminho dos números)
 
 def exportar():
     """Cancela as tabelas antigas sem UF (só as deste log, prefixo WS_IPAM_CARBONO_prelim_) e envia as novas com UF."""
