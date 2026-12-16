@@ -8,18 +8,18 @@ Four parts: `mapping/` holds the mapping methods for each theme and the integrat
 
 | Folder | Contents |
 |---|---|
-| `docs/` | asset plan, herbaceous v5 plan, herbaceous validation and the Pantanal (BAP) methodological summary |
-| `docs/herbaceous_validation/` | pre-registrations, reports and review of the validation method for herbaceous vegetation |
+| `docs/` | Pantanal (BAP) methodological summary |
 | `docs/pantanal_bap/` | methodological summary by the Pantanal team (BAP) |
 | `mapping/forest/atlantic_forest/` | Atlantic Forest and Pampa, forest stratum (joint work with the Atlantic Forest working group, GT): National Forest Inventory (IFN) samples with covariates in the year of collection, choice of method, biomass maps at 30 m and 100 m, coastal patch and standardization in t C/ha per year (`step_01` to `step_04`) |
 | `mapping/forest/caatinga/` | float32 copy of the forest map by the Caatinga GT |
 | `mapping/forest/pantanal_bap/` | BAP, forest stratum (Pantanal team), including the delivery of both strata |
+| `mapping/herbaceous/` | native herbaceous vegetation: overview, model names and credits in the folder README |
 | `mapping/herbaceous/recalibrated_jong/v5/` | native grasslands v5: Jong (Bagé) and Jong (Carbon Data), by season in each biome, with HLS |
-| `mapping/herbaceous/recalibrated_jong/field_points_and_validation/` | field point database, recalibration, grouped cross-validation and Pontius metrics |
+| `mapping/herbaceous/recalibrated_jong/field_points_and_validation/` | preparation of the field data, recalibration and grouped cross-validation |
 | `mapping/herbaceous/recalibrated_jong/gee_point_extraction/` | extraction of time series in GEE at the field points |
 | `mapping/herbaceous/recalibrated_jong/previous_versions_v3_v4/` | exports and statistics of versions v3 and v4 (history) |
 | `mapping/herbaceous/recalibrated_jong/jong_bage_landsat_superseded/` | first version of Jong (Bagé) with Landsat (superseded by v5) |
-| `mapping/herbaceous/original_jong/` | original Jong (Bagé) model by Eliana Fonseca (UFRGS), unchanged copy; origin in `ORIGIN.md` |
+| `mapping/herbaceous/original_jong/` | original Jong model by Eliana Fonseca (UFRGS), unchanged copy; origin in `ORIGIN.md` |
 | `mapping/herbaceous/pantanal_bap/` | BAP, herbaceous stratum (Pantanal team) |
 | `mapping/agriculture/` | agriculture v2: aboveground biomass only, carbon factor 0.47 (sugarcane, silviculture, temporary and perennial crops); `v2/`, `v1_float32_copy/` and `figures/`, see the folder README |
 | `mapping/pasture/` | **pasture (15) and mosaic of uses (21), current code**: LAPIG v5 in class 15 and the uGPP of Global Pasture Watch, converted, in class 21. From V3 on, it applies outside the Pantanal biome |

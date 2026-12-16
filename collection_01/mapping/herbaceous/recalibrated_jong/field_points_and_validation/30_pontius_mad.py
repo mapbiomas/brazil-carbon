@@ -1,6 +1,6 @@
 """[09/12/2026] EXPLORATÓRIO, SEPARADO. Métricas de Pontius (MD, MAD = quantidade + alocação) na validação cruzada LOGO 150 km.
 Base: canônica v4 (01_dados/restrito/28_base_canonica_unidades.csv, entra == True), estrato = bioma ou 'Úmido'.
-Modelos do mapa: Eliana original (sem Duan), 3b, NDVI+estrato, e a mediana do estrato (N0). Duan por estrato no treino.
+Modelos do mapa: Jong (Bagé) (sem Duan), 3b, NDVI+estrato, e a mediana do estrato (N0). Duan por estrato no treino.
 Unidade: t C/ha (C = 0,47·MS). MD = média(prev − obs); quantidade = |MD|; alocação = MAD − |MD|.
 Não altera nada do projeto: saídas só em 03_saidas/30_pontius/.
 """

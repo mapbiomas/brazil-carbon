@@ -1,4 +1,4 @@
-"""Extração mensal nos pontos com HLS (Harmonized Landsat Sentinel-2) — equação da Eliana fiel.
+"""Extração mensal nos pontos com HLS (Harmonized Landsat Sentinel-2) — modelo Jong original.
 Única troca em relação ao original: a fonte de reflectância (HLS L30 + S30 no lugar de Landsat C02 + Roy).
 Mantido: biomassa por CENA -> média do mês; cobertura de nuvem < 40; máscara de nuvem/sombra; sem teto.
 

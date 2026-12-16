@@ -1,4 +1,4 @@
-"""Extração GEE dos pontos de países vizinhos (PRE_REGISTRO_adendo_vizinhos.md).
+"""Extração GEE dos pontos de países vizinhos.
 Para cada 01_dados/restrito/pontos_gee_viz_<ISO>.csv (gerado pelo 12a), roda 01c com a coleção MapBiomas do país,
 01f (fogo: MapBiomas Fogo do país; sem coleção -> MODIS MCD64A1)
 e 01e (12 meses). Saídas: extracao_mensal_viz_<ISO>.csv, fogo_viz_<ISO>.csv, extracao_12meses_viz_<ISO>.csv

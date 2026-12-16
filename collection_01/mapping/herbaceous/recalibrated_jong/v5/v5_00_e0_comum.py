@@ -1,6 +1,6 @@
 """v5_00: módulo comum das herbáceas v5 (importado por v5_01_jong_bage.py e v5_02_jong_cd.py). Não roda sozinho.
 
-Plano: PLANO_V5_HERBACEAS.md (10/12/2026). O que fica aqui, igual para os dois fluxos:
+O que fica aqui, igual para os dois fluxos:
 - HLS L30 + S30 v002, Fmask bits 0-3 = 0 (cirrus, nuvem, adjacente, sombra), filtro CLOUD_COVERAGE por cena;
 - harmonização Roy 2016 invertida, OLI -> ETM+ (mesmos slopes/itcps da v3/v4);
 - E0 = equação da Eliana por cena: exp(5,8195 + 26,1616·red + 21,6240·swir1 − 48,9521·swir2), kg MS/ha;
@@ -8,7 +8,7 @@ Plano: PLANO_V5_HERBACEAS.md (10/12/2026). O que fica aqui, igual para os dois f
 - estação de crescimento por bioma (tabela do herbaceas_geral.js); a banda bYYYY leva o ano de início da estação;
 - máscara: união 2013-2025 das classes 7/11/12/29/50/77/84 da Col. 11; grade da Col. 11; float32; t C/ha (C = 0,47·MS);
 - agendador mbsa por carta (549), com redundância _rm de tasks lentas. Diferença da v4: NADA é apagado
-  (duplicata só vai para o log de alertas; a decisão de apagar fica com o usuário). Sem fallback pela conta própria.
+  (duplicata só vai para o log de alertas; a decisão de apagar fica com a equipe). Sem fallback pela conta própria.
 
 Pixel fora dos biomas IBGE 2026 (faixa costeira): usa a estação do bioma dominante da carta (aproxima "bioma mais próximo").
 """
@@ -57,7 +57,7 @@ BANDAS_L30 = ['B2', 'B4', 'B5', 'B6', 'B7']
 BANDAS_S30 = ['B2', 'B4', 'B8A', 'B11', 'B12']
 
 
-# Cena anômala (decisão do usuário, 10/12/2026, depois da cena L30 de 18/10/2025 nos Campos Gerais, que o Fmask não pegou):
+# Cena anômala (decisão da equipe, 10/12/2026, depois da cena L30 de 18/10/2025 nos Campos Gerais, que o Fmask não pegou):
 # descarta a cena inteira se mais de ANOM_FRAC dos pixels válidos dela, dentro da região, têm E0 bruto > ANOM_KG.
 ANOM_KG = 20000     # kg MS/ha = o teto por cena do CD (9,4 t C/ha); nenhuma unidade de campo passa disso
 ANOM_FRAC = 0.10
@@ -218,7 +218,7 @@ def status_conta(tid):
         out['finishedAt'] = pd.Timestamp(int(st['update_timestamp_ms']), unit='ms', tz='UTC').isoformat()
     return out
 MAX_TENT = 3
-# prioridade na mbsa (teto da política 100; maior passa na frente). Ordem do usuário (11/12 ~00h40):
+# prioridade na mbsa (teto da política 100; maior passa na frente). Ordem:
 # cartas _f CD / Bagé MA-Pampa = 100 (padrão) > integração (padrão 100, enviada depois) > _rm 80 > nacionais 60 > resto Bagé 20
 PRIO_RM, PRIO_NACIONAL, PRIO_RESTO = 80, 60, 20
 
@@ -329,7 +329,7 @@ class Agendador:
 
     def trata_lentas(self, sa, L):
         """lenta (RUNNING >> mediana) -> cópia _rm pelo mbsa. Quando uma versão exporta, cancela as outras abertas.
-        Se as duas exportarem, a segunda vira DUPLICATA no log e no alerta; NÃO é apagada (pedir OK ao usuário)."""
+        Se as duas exportarem, a segunda vira DUPLICATA no log e no alerta; NÃO é apagada (pedir OK à equipe)."""
         lim, ref = self.limite_lenta(L)
         agora_utc = pd.Timestamp.now(tz='UTC')
         for c, g in L.groupby('carta'):
@@ -346,7 +346,7 @@ class Agendador:
                 for i, r in oks.iterrows():
                     if i != fica.name and r.asset != fica.asset:
                         L.at[i, 'estado'] = 'DUPLICATA'
-                        # par original × _rm da mesma carta (nossa redundância): o usuário autorizou apagar a que
+                        # par original × _rm da mesma carta (nossa redundância): a equipe autorizou apagar a que
                         # terminou depois sem pedir OK (10/12/2026). Qualquer outro caso: só alerta, não apaga.
                         par = {r.asset, fica.asset} == {self.asset_de(c), self.asset_de(c) + '_rm'}
                         if par and existe(r.asset):
@@ -360,7 +360,7 @@ class Agendador:
                         elif existe(r.asset):
                             self.alerta([agora(), 'duplicata (não apagada)', c, r.task_id, '', round(lim), round(ref),
                                          f'{r.asset} (fica {fica.asset})'])
-                # a que ficou é a cópia _rm e o nome padrão está livre: renomeia (autorizado pelo usuário, 10/12/2026)
+                # a que ficou é a cópia _rm e o nome padrão está livre: renomeia (autorizado pela equipe, 10/12/2026)
                 padrao = self.asset_de(c)
                 if fica.asset == padrao + '_rm' and not existe(padrao) and existe(fica.asset):
                     try:
@@ -425,7 +425,7 @@ class Agendador:
             except Exception as e:
                 print('ERRO ao enviar', c, type(e).__name__, e, flush=True)
                 if 'permiss' in str(e).lower() or 'Nenhuma conta' in str(e):
-                    self.grava_log(L); sys.exit('destino sem permissão de escrita para o pool; parar e perguntar ao usuário')
+                    self.grava_log(L); sys.exit('destino sem permissão de escrita para o pool')
             if k and k % 20 == 0:
                 self.grava_log(L)
         self.grava_log(L)
@@ -564,7 +564,7 @@ def argumentos(doc):
     ap.add_argument('--conta', type=int, default=0, help='mantém até N tasks abertas na conta própria, puxadas do fim da fila')
     ap.add_argument('--sufixo', default='', help='sufixo do fluxo (ex.: _f = refeitas com filtro de cena)')
     ap.add_argument('--lista', default='', help='arquivo com as cartas (uma por linha) em vez das 549')
-    ap.add_argument('--sem-nacional', action='store_true', help='não dispara o nacional no fim (quem dispara é o vigia)')
+    ap.add_argument('--sem-nacional', action='store_true', help='não dispara o nacional no fim (quem dispara é o agendador)')
     ap.add_argument('--conta-mais1', action='store_true', help='na conta: só as RUNNING + 1 na espera (teto --conta)')
     ap.add_argument('--conta-apos', default='', help='id de task da conta que precisa estar RUNNING antes de enviar pela conta')
     ap.add_argument('--conta-puxa', action='store_true', help='sem pendentes: cancela QUEUED do fim da fila mbsa e manda pela conta')

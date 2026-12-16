@@ -1,6 +1,6 @@
-"""Junta os candidatos do deep research (01_dados/candidatos/*.csv), remove duplicatas e calcula os grupos novos.
+"""Junta os candidatos do levantamento bibliográfico (01_dados/candidatos/*.csv), remove duplicatas e calcula os grupos novos.
 - Duplicata com a base atual: mesma coordenada (0,01°) + ano + mês, ou mesma referência que uma fonte atual.
-- Duplicata entre agentes: mesma coordenada (0,01°) + ano + mês + bio (2 casas).
+- Duplicata entre levantamentos: mesma coordenada (0,01°) + ano + mês + bio (2 casas).
 - Distância ao sítio atual mais próximo; grupos de 150 km (single linkage) recalculados com sítios atuais + novos.
 Saídas: 01_dados/candidatos/_CONSOLIDADO.csv e 03_saidas/candidatos_resumo.csv
 """

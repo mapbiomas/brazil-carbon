@@ -13,7 +13,7 @@ spec = importlib.util.spec_from_file_location('m18d', os.path.join(D, '18d_escad
 md = importlib.util.module_from_spec(spec); spec.loader.exec_module(md)
 F = md.F.copy()
 F['fonte'] = F.fonte.fillna(F.sitio_id.str.split(':').str[0])
-# FF = base de fogo do Fidelis: cada sítio é um trabalho de campo próprio
+# FF = base do projeto Fogo FAPESP: cada sítio é um trabalho de campo próprio
 F['trabalho'] = np.where(F.fonte == 'FF', 'FF:' + F.sitio_id.str.split(':').str[1], F.fonte)
 
 LOCAL = {3: 'Boa Vista (RR)', 5: 'Monte Alegre (PA), várzea', 7: 'Maracanã (PA)', 19: 'Norte do Pantanal (MT)',

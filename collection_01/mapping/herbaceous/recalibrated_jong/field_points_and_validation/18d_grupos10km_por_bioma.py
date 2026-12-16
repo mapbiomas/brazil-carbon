@@ -1,4 +1,4 @@
-﻿"""[EXPLORATÓRIO — 09/12/2026] Pergunta do usuário: 150 km ou 10 km? E quanto a versão corrigida (3b) difere da Eliana por bioma.
+﻿"""[EXPLORATÓRIO — 09/12/2026] Pergunta: 150 km ou 10 km? E quanto a versão corrigida (3b) difere da Eliana por bioma.
 Base E da 18c (Col.11, +4, +15 pela regra, +33 úmido, sem filtro de úmido). Agrupamento single-linkage a 10 km vs 150 km.
 Saídas: 03_saidas/18d_*.csv, 18d_log.txt
 """

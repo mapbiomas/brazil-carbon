@@ -1,6 +1,6 @@
 """[09/12/2026] Base CANÔNICA de pontos (v4). Única fonte para calibração e validação; as outras sessões leem daqui.
 
-Regras aprovadas pelo usuário (09/12/2026; R4 = 30 % e R6 = úmido nas classes 7/11 pela recomendação, "pode pôr para exportar"):
+Regras aprovadas pela equipe (09/12/2026; R4 = 30 % e R6 = úmido nas classes 7/11 pela recomendação):
   Exclusões duras: avaliada inválida, carga de combustível (CAFE), coordenada de sede/estação, tratamento com adubo/corte,
                    ressalvas do 12a (ex-buffel, valor de regressão/derivado, acúmulo), sem ano/mês/valor, antes de 1985.
   Espectro: HLS mês exato (ano >= 2013) > Landsat-Roy mês exato > Landsat-Roy ±1 mês (R2, R3).

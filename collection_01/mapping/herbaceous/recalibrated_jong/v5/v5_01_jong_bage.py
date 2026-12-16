@@ -1,12 +1,12 @@
 ﻿"""v5_01: fluxo 1, Jong (Bagé), degrau 1 da escada. A equação da Eliana, o mais fiel possível ao herbaceas_geral.js.
 
 Para conferir contra o herbaceas_geral.js (Eliana Fonseca), linha a linha:
-  imagens   HLS L30 + S30 v002 (no lugar do Landsat C2; decisão do usuário), CLOUD_COVERAGE < 80
+  imagens   HLS L30 + S30 v002 (no lugar do Landsat C2; decisão da equipe), CLOUD_COVERAGE < 80
   nuvem     Fmask bits 0-3 = 0 (equivalente ao QA_PIXEL bits 1-4 do Landsat)
   OLI       Roy 2016 invertido, OLI -> ETM+
   por cena  E0 = exp(5,8195 + 26,1616·red + 21,6240·swir1 − 48,9521·swir2), clamp(0, 3000) kg MS/ha
   estação   média das cenas da estação de crescimento do bioma (col.mean()); banda = ano de início
-  carbono   × 0,5 (fator da Eliana; decisão do usuário em 10/12) ÷ 1000 -> t C/ha
+  carbono   × 0,5 (fator da Eliana; decisão da equipe em 10/12) ÷ 1000 -> t C/ha
 Uso na integração v1: herbáceas da Mata Atlântica e do Pampa. Exportado para o Brasil inteiro (comparação).
 Saída: BRASIL_v5/jong_bage (cartas) e BRASIL_v5/jong_bage_brasil (13 bandas b2013..b2025, float32).
 
@@ -23,7 +23,7 @@ import v5_00_e0_comum as C
 FLUXO = 'jong_bage'
 NUVEM = 80
 TETO = 3000
-FC = 0.5  # fator da Eliana (decisão do usuário, 10/12); o Jong (CD) usa 0,47
+FC = 0.5  # fator do modelo original; o Jong (Carbon Data) usa 0,47
 
 
 def estacao(geom, ano, grupo):

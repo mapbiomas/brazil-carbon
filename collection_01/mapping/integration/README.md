@@ -3,12 +3,11 @@
 > The current code is in [`v3/`](v3/) (new rule in the Pantanal biome), which starts from the maps of [`v2/`](v2/). The scripts listed below produced V1 and
 > are kept as history.
 
-This folder holds the code and documentation of the integration. The herbaceous map (v5, Jong Bagé and Jong Carbon Data)
-has its own folder: `../herbaceous/recalibrated_jong/` and `../../docs/PLANO_V5_HERBACEAS.md`.
+This folder holds the code and documentation of the integration. The herbaceous map (v5, Jong (Bagé) and Jong (Carbon Data))
+has its own folder: [`../herbaceous/`](../herbaceous/).
 
 | File | What it is |
 |---|---|
-| `../../docs/PLANO_ASSETS_INTEGRACAO.md` | asset organization (entregas/, auxiliares/, integrado/, _trabalho/), the class → source rule and status |
 | `integ_01_beta_v1_0.py` | base version without filters (`carbono_agb_integrado_beta_v1_0`); `--faltando` lists the missing inputs |
 | `integ_02_ft01_gapfill.py` | temporal gap filling within the same class group, first from the past and then from the future (`_ft01`) |
 | (decision pending) | two base versions: Atlantic Forest and Pampa herbaceous with Jong (Bagé) v5 (`herb_ma_pampa='jong_bage'`, current rule) or with Jong (CD) v5 (`'jong_cd'`); see ATBD, section 5 |

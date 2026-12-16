@@ -264,7 +264,7 @@ def envia(sa, L, lista, n):
         except Exception as e:
             print('ERRO ao enviar', t, c, type(e).__name__, e, flush=True)
             if 'permiss' in str(e).lower() or 'Nenhuma conta' in str(e):
-                grava_log(L); sys.exit('destino sem permissão de escrita para o pool; parar e perguntar ao usuário')
+                grava_log(L); sys.exit('destino sem permissão de escrita para o pool')
         if enviados % 20 == 0:
             grava_log(L)
     grava_log(L)

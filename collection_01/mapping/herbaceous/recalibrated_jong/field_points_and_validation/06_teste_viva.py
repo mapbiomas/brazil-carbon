@@ -1,4 +1,4 @@
-"""Diagnóstico pré-registrado (adendo do PRE_REGISTRO): E0 contra biomassa VIVA em vez do total em pé.
+"""Diagnóstico: E0 contra biomassa VIVA em vez do total em pé.
 Unidade: mediana por sitio_id × ano × mes das medições que passaram o funil (unidades.csv define grupos g).
 Saída: 03_saidas/teste_viva.csv
 """

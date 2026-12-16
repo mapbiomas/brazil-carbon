@@ -38,7 +38,7 @@ for uid, r in ul.iterrows():
     else: continue
     q['uid'] = uid; rows.append(q)
 B = m.prep(pd.DataFrame(rows))
-B['fidelis'] = False
+B['fonte_ff'] = False
 D1 = B
 D2 = B[B.f_principal_BR.astype(bool) | B.fis_campo.astype(bool)]
 D3 = B[B.bioma != 'Caatinga']

@@ -1,4 +1,4 @@
-"""Degrau 2 da escada (PRE_REGISTRO): tipos de campo grasssyn (Vélez).
+"""Degrau 2 da escada: tipos de campo do GrassSyn (Overbeck et al. 2022).
 N0 mediana do bioma | N1 mediana bioma×tipo | E2 Eliana + intercepto bioma×tipo (+Duan) | H1 nível N1 × razão sazonal da Eliana.
 Validação deixando um grupo de 150 km de fora. Saídas: 03_saidas/degrau2_grassyn.csv e degrau2_ponto_a_ponto.csv
 """

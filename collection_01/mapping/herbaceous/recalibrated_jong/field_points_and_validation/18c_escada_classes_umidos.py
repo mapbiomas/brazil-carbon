@@ -1,5 +1,5 @@
 """[EXPLORATÓRIO — 09/12/2026] Escada (funções do 18) em bases com pureza recalculada pela Col. 11 (classes_3x3_unidades.csv, denominador n_tot)
-e COM campos úmidos/alagáveis (pedido do usuário: a predição precisa cobrir campo úmido).
+e COM campos úmidos/alagáveis (pedido da equipe: a predição precisa cobrir campo úmido).
 Classes que contam como campo na janela 3×3:
   sempre: 11, 12, 50, 4
   15 pastagem: sempre no Pantanal; fora dele só se a fonte declara campo nativo
@@ -42,7 +42,7 @@ for uid, r in ul.iterrows():
         q = r.copy(); q['sensor'] = 'Landsat-Roy' if r.ano < 2013 else 'Landsat-Roy (sem HLS no mês)'
     else: continue
     q['uid'] = uid; rows.append(q)
-E = m.prep(pd.DataFrame(rows)); E['fidelis'] = False
+E = m.prep(pd.DataFrame(rows)); E['fonte_ff'] = False
 E['umido_any'] = E.umido_any.astype(bool)
 BASES = [('E', 'E Col.11 +4 +15 +33úmido, com úmidos', E), ('E_semCaat', 'E sem Caatinga', E[E.bioma != 'Caatinga']),
          ('E_umidos', 'E só úmidos/alagáveis', E[E.umido_any]), ('E_secos', 'E sem úmidos (comparação)', E[~E.umido_any])]

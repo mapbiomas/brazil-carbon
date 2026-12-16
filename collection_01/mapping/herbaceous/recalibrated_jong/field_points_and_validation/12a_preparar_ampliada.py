@@ -1,8 +1,8 @@
-"""Base ampliada: candidatos do deep research -> unidades pixel-mês no mesmo formato de 03_saidas/unidades.csv.
-Regras (as mesmas da base atual + limpeza das ressalvas dos agentes):
+"""Base ampliada: candidatos do levantamento bibliográfico -> unidades pixel-mês no mesmo formato de 03_saidas/unidades.csv.
+Regras (as mesmas da base atual + limpeza das ressalvas do levantamento):
 - só linhas usáveis do _CONSOLIDADO (coord, ano, bio>0, sem duplicata, fora de _EXCLUIR_FONTES) com MÊS e ano >= 1985 (Landsat);
-- excluídas: campo ex-buffel (Santa Teresinha R2/R17), valor de regressão (Fedrigo), valor derivado (Pinheiro Jr), estudo de acúmulo (Proner);
-- flag `umido`: campo hidrófilo/turfoso (teses Sousa) e várzea de macrófitas (LC-07) -> analisados em sensibilidade (decisão pendente do usuário).
+- excluídas: valores que não são medição direta de biomassa em campo nativo (lista de exclusão na pasta restrita);
+- flag `umido`: campo hidrófilo/turfoso (teses Sousa) e várzea de macrófitas (LC-07) -> analisados em sensibilidade.
 - unidade = mediana de ln(t/ha) por sítio × ano × mês; sítio = fonte + coordenada (4 casas).
 Saídas: 03_saidas/unidades_cand.csv, 01_dados/restrito/pontos_gee_cand.csv, 01_dados/restrito/gsyn_pontos_cand.csv
 """
@@ -28,7 +28,7 @@ U = (A.groupby(['sitio_id', 'ano', 'mes'])
        .reset_index())
 U['ano'] = U.ano.astype(int); U['mes'] = U.mes.astype(int)
 U['uid'] = ['C%03d' % i for i in range(len(U))]
-# países vizinhos (PRE_REGISTRO_adendo_vizinhos.md): fonte VIZ_<ISO>_..., só sensibilidade
+# países vizinhos: fonte VIZ_<ISO>_..., só sensibilidade
 U['pais'] = np.where(U.fonte.str.startswith('VIZ_'), U.fonte.str.split('_').str[1], 'BR')
 U.to_csv(os.path.join(R, '03_saidas', 'unidades_cand.csv'), index=False)
 cp = ['uid', 'sitio_id', 'bioma', 'ano', 'mes', 'lat', 'lon']

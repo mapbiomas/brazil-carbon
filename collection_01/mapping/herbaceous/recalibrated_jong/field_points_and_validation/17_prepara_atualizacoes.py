@@ -2,7 +2,7 @@
 
 Entradas
 - 01_dados/restrito/dados.js            -> página atual (599 pontos, 38 fontes); nada dele é alterado
-- 01_dados/candidatos/_CONSOLIDADO.csv  -> medições individuais das novas fontes (deep research / downloads)
+- 01_dados/candidatos/_CONSOLIDADO.csv  -> medições individuais das novas fontes (levantamento bibliográfico)
 - 01_dados/restrito/14_base_auditoria.csv -> base de unidades pixel-mês (só para conferir cobertura e v0_2)
 - 03_saidas/TABELA_FONTES.csv           -> textos das fontes (referencia, titulo_curto, link, resumo, destaque)
 
@@ -53,7 +53,7 @@ regras = [  # em ordem: o primeiro motivo que se aplica fica registrado
     (A.ano.isna(), 'sem ano'),
     (A.bio_t_ha.isna() | (A.bio_t_ha <= 0), 'sem biomassa válida'),
     (A.excluida, 'fonte excluída (_EXCLUIR_FONTES)'),
-    (A.dup_entre_agentes, 'duplicata entre agentes'),
+    (A.dup_entre_agentes, 'duplicata entre levantamentos'),
     (A.dup_base_atual, 'já na base atual (coord 0,01° + ano + mês)'),
     (sem_mes, 'sem mês'),
     (fora_ano, 'ano fora de 1985-2025'),

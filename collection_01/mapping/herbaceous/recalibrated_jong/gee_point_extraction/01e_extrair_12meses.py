@@ -1,5 +1,5 @@
-﻿"""Para cada pixel-mês dos 86 (pontos_gee_86.csv): biomassa da Eliana (Landsat original, fiel) nos 12 meses do ANO da coleta.
-Serve à razão sazonal do híbrido H1 (degrau 2 do PRE_REGISTRO). Saída: 01_dados/restrito/extracao_12meses_86.csv (formato longo).
+﻿"""Para cada pixel-mês dos 86 (pontos_gee_86.csv): biomassa do Jong (Landsat original) nos 12 meses do ANO da coleta.
+Serve à razão sazonal do híbrido H1 (degrau 2). Saída: 01_dados/restrito/extracao_12meses_86.csv (formato longo).
 """
 import os
 import ee

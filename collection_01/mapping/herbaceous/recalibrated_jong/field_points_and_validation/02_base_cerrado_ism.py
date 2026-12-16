@@ -12,7 +12,7 @@ d['tsf']=num(d.Time_since_last_fire);d['fonte']=d.Data_Source.str.strip();d['tip
 d['inv']=d.Invasive_species_name.fillna('NA').str.strip()
 n0=len(d); log=[('linhas',n0)]
 d=d[d.bio.notna()]; log.append(('com biomassa total',len(d)))
-d=d[~(d.fonte.eq('Newberry et al (2020)_Updated')&d.bio.round(1).eq(10.2))]; log.append(('sem valor constante 1,02 kg/m² (Newberry Updated, imputado)',len(d)))
+d=d[~(d.fonte.eq('Newberry et al (2020)_Updated')&d.bio.round(1).eq(10.2))]; log.append(('sem valor constante 1,02 kg/m² (Newberry Updated)',len(d)))
 d=d[d.lat.notna()&d.lon.notna()]; log.append(('com coordenada',len(d)))
 bad=(d.Site.str.contains('IBGE'))&(d.lat>-10); log.append(('IBGE com latitude -5,85 (sinal/dígito trocado; fora)',int(bad.sum())))
 d=d[~bad]

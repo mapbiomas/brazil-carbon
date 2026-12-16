@@ -1,4 +1,4 @@
-"""[EXPLORATÓRIO — revisão crítica do método, 08/12/2026. NÃO substitui o teste pré-registrado.]
+"""[Exploratório, 08/12/2026. Não substitui o teste principal.]
 Usa a base reconstruída por 14a_base_auditoria.py (idêntica à de 10_validacao_v2.py modo vizinhos; confere N0 1,83 / E0 6,28 / E3 1,17).
 
 Blocos:
@@ -98,7 +98,7 @@ def candidatos(tr, te, gcol):
     return out
 
 MODS = ['N0', 'N0m', 'NH', 'E0', 'E1', 'E3', 'E1b', 'E3r', 'ND', 'EA']
-NOMES = {'N0': 'mediana do ln por bioma (nulo pré-registrado)', 'N0m': 'média do ln por bioma', 'NH': 'média do ln por bioma com pooling parcial',
+NOMES = {'N0': 'mediana do ln por bioma (nulo)', 'N0m': 'média do ln por bioma', 'NH': 'média do ln por bioma com pooling parcial',
          'E0': 'Eliana fiel', 'E1': 'Eliana + intercepto bioma (inclinação 1)', 'E3': '4 coeficientes (MQO)',
          'E1b': 'Eliana com intercepto bioma + inclinação estimada', 'E3r': 'mediana bioma + ridge nas 3 bandas (λ aninhado)',
          'ND': 'NDTI (SWIR1-SWIR2)/(SWIR1+SWIR2) + bioma', 'EA': 'Eliana média anual (12 meses) + bioma'}

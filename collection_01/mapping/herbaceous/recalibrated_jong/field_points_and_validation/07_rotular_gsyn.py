@@ -1,4 +1,4 @@
-"""Rotula as 599 medições com os tipos de campo do gsyn (Eduardo Vélez, 20220601_gsyn_major_grassy_ecosystems).
+"""Rotula as 599 medições com os tipos de campo do GrassSyn (Overbeck et al. 2022; arquivo 20220601_gsyn_major_grassy_ecosystems).
 Coluna do rótulo: `grasssyn` (com 3 s). Também guarda ibge_leg e legenda_2 (fisionomia IBGE de origem).
 Pontos fora de qualquer polígono: rótulo do polígono mais próximo até 2 km (dist_km), senão 'fora_do_mapa'.
 Saídas: 01_dados/restrito/gsyn_pontos_599.csv; 03_saidas/gsyn_classes.csv (área por classe) e gsyn_resumo_pontos.csv.

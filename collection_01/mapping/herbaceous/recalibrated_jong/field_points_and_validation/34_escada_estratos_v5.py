@@ -1,11 +1,11 @@
-"""[10/12/2026] Opções de estrato para o Jong (CD) v5, antes do export (pedido do usuário).
+"""[10/12/2026] Opções de estrato para o Jong (CD) v5, antes do export (pedido da equipe).
 
 Mesma base canônica v4 (198 unidades, 27 grupos), mesmo LOGO de 150 km, mesmo ajuste do 18_escada_hls.py
 (pen_fit: ln B = a′ + β·ln E0 com pooling parcial, λ aninhado por LOGO interno). Só muda o ESTRATO:
   A  Brasil único            uma equação só (a, β)
   B  bioma + Úmido           o atual (v4/v5): 6 biomas; pixels 7/11 = 'Úmido'
   C  bioma                   6 biomas, sem estrato úmido
-  D  grassyn                 tipo de campo do gsyn (E. Vélez), sem bioma
+  D  grassyn                 tipo de campo do GrassSyn (Overbeck et al. 2022), sem bioma
   E  grassyn + Úmido         idem, com o estrato úmido
 e, sem satélite, a mediana por estrato de cada esquema. Referência fixa para todos: N0 = mediana por bioma+Úmido (v4).
 Rótulo grassyn: dentro do polígono; senão o mais próximo até 2 km (regra do 07/12a); senão 'fora do gsyn'.

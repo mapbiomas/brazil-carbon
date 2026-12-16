@@ -129,7 +129,7 @@ if a.rapido:
     sys.exit(0)
 
 if a.mover_mbsa:
-    # 09/12 17h: mbsa com vaga de novo. Anos ainda PARADOS (READY) na conta do usuário -> cancela lá e manda pelo mbsa.
+    # 09/12 17h: mbsa com vaga de novo. Anos ainda PARADOS (READY) na conta própria -> cancela lá e manda pelo mbsa.
     # Os que já estão RUNNING na conta continuam (regra: não mexer no que já roda).
     import mbsa
     sa = mbsa.Client()
@@ -148,7 +148,7 @@ if a.mover_mbsa:
     sys.exit(0)
 
 if a.enviar:
-    # 09/12: fila do mbsa cheia -> regra do usuário: tabelas de estatística pela conta dele (earthengine-api direto).
+    # 09/12: fila do mbsa cheia -> regra da equipe: tabelas de estatística pela conta própria (earthengine-api direto).
     # Pula ano com asset pronto ou com task READY/RUNNING de mesmo nome na conta (não duplica).
     ativas = {t['description'] for t in ee.data.getTaskList() if t['state'] in ('READY', 'RUNNING')}
     for y in ANOS:
@@ -158,7 +158,7 @@ if a.enviar:
         if nome in ativas:
             print('já rodando na conta', nome); continue
         t = ee.batch.Export.table.toAsset(collection=ee.FeatureCollection([reduz(y, 30)]), description=nome, assetId=aid)
-        t.start(); print('enviada (conta do usuário)', y, t.id, flush=True)
+        t.start(); print('enviada (conta própria)', y, t.id, flush=True)
     sys.exit(0)
 
 if a.baixar:

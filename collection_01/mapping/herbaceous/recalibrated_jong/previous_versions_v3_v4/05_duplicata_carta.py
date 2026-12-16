@@ -1,5 +1,5 @@
 """05: export duplicado de uma carta lenta (corrida entre duas tasks) — v3 tres_testes.
-Envia a cópia para {asset}_b e vigia as duas a cada 2 min:
+Envia a cópia para {asset}_b e acompanha as duas a cada 2 min:
   - se a original (A) terminar primeiro: cancela B e apaga {asset}_b se existir;
   - se B terminar primeiro: copia {asset}_b -> {asset} (id canônico), cancela A, apaga {asset}_b.
     O agendador (02 --agendar) vê A CANCELLED, encontra o asset canônico e marca SUCCEEDED; o gatilho 22 segue o log.

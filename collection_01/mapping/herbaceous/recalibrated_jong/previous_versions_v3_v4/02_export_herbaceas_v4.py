@@ -6,7 +6,7 @@ Testes exportados (uma task por carta, 26 bandas, HLS lido uma vez -> coleção 
   eq3b_bYYYY   exp(a_estrato + b_estrato * ln E0_mês) * Duan, média anual dos meses
   ndvi_bYYYY   exp(a_estrato + b * NDVI_mês) * Duan, média anual dos meses
 Mediana (N0 x Duan por estrato): 1 imagem nacional direta (--teste mediana), sem satélite.
-Eliana fiel: não muda; usar BRASIL_v3/eliana_original_brasil.
+Jong (Bagé): não muda; usar BRASIL_v3/eliana_original_brasil.
 Nada é zerado aqui (zerar classe é papel da integração). Máscara: união 2013-2025 de 7/11/12/29/50/77/84.
 Saída float32 em t C/ha (C = 0,47 * MS). Destino: .../HERBACEAS/BRASIL_v4. Tasks: WS_IPAM_herbaceas_v4_*. Log: 03_saidas/28_export_log.csv.
 
@@ -29,7 +29,7 @@ LOG = os.path.join(S, '28_export_log.csv')
 CAMPOS = ['carta', 'teste', 'task_id', 'estado', 'tentativa', 'asset', 'enviado_em', 'atualizado_em', 'erro',
           'iniciado_em', 'duracao_s']
 ALERTAS = os.path.join(S, '28_alertas_lentas.csv')
-TESTES = ['eq_3b', 'ndvi_bioma']  # Eliana fiel não muda: usa a do v3
+TESTES = ['eq_3b', 'ndvi_bioma']  # o Jong (Bagé) não muda: usa o do v3
 BASE_COEF = 'v4 canônica'
 PASTA = 'projects/mapbiomas-brazil/assets/CARBON/MAPPING/HERBACEAS/BRASIL_v4'
 ANOS = list(range(2013, 2026))
@@ -347,7 +347,7 @@ def envia(sa, L, lista, n):
         except Exception as e:
             print('ERRO ao enviar', t, c, type(e).__name__, e, flush=True)
             if 'permiss' in str(e).lower() or 'Nenhuma conta' in str(e):
-                grava_log(L); sys.exit('destino sem permissão de escrita para o pool; parar e perguntar ao usuário')
+                grava_log(L); sys.exit('destino sem permissão de escrita para o pool')
         if enviados % 20 == 0:
             grava_log(L)
     grava_log(L)

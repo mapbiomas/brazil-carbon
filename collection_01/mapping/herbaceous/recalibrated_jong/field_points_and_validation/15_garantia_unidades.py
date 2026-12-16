@@ -11,7 +11,7 @@ Para cada medição das unidades pixel-mês do filtro principal (e dos vizinhos)
   3. compartimento: aérea em pé com/sem serapilheira, só viva, raiz (erro);
   4. massa seca declarada ou presumida.
 Saídas: 03_saidas/garantia_unidades_medicoes.csv, 03_saidas/garantia_unidades_resumo.csv e
-GARANTIA_UNIDADES_COMPARTIMENTO.md (raiz).
+03_saidas/garantia_unidades.md.
 """
 import os, re, json, glob, numpy as np, pandas as pd
 
@@ -93,8 +93,8 @@ M['garantia'] = np.select(
     [~M.ok_conversao | ~M.ok_faixa | (M.compartimento == 'ERRO: inclui raiz'),
      ~M.ok_soma_viva_morta | (M.compartimento == 'aérea em pé + serapilheira'),
      (M.massa_seca == 'declarada') & (M.corte == 'corte direto')],
-    ['vermelho: unidade ou compartimento errado',
-     'amarelo forte: compartimento ambíguo (soma viva+morta não fecha ou inclui serapilheira)',
+    ['vermelho: unidade ou compartimento fora do padrão do teste',
+     'amarelo forte: compartimento diferente do total em pé (viva+morta diferente do total ou com serapilheira)',
      'verde: MS declarada e corte direto'],
     'amarelo: MS presumida ou método não descrito')
 
@@ -151,9 +151,6 @@ Uma unidade herda a pior cor entre as suas medições.
 
 {tab(pr.assign(o=pr.garantia.str.split(':').str[0].map({'verde': 0, 'amarelo': 1, 'amarelo forte': 2, 'vermelho': 3})).sort_values('o').groupby('uid').garantia.last().value_counts().rename_axis('garantia').reset_index(name='unidades'))}
 
-| Fontes em amarelo forte | Medições | Unidades | Motivo |
-|---|---|---|---|
-{chr(10).join(f"| {f} | {len(g)} | {g.uid.nunique()} | " + ('soma viva+morta não fecha com o total' if (~g.ok_soma_viva_morta).any() else 'inclui serapilheira') + ' |' for f, g in pr[pr.garantia.str.startswith('amarelo forte')].groupby('fonte_codigo'))}
 
 ### Compartimento (teste principal)
 
@@ -169,15 +166,14 @@ Uma unidade herda a pior cor entre as suas medições.
 
 ## Pendências
 
-{tab(M[~M.ok_conversao | ~M.ok_faixa | (M.compartimento == 'ERRO: inclui raiz')][['teste', 'fonte_codigo', 'ano', 'mes', 'bio_valor', 'bio_unidade', 'bio_t_ha', 'compartimento']].drop_duplicates().head(40)) if (~M.ok_conversao | ~M.ok_faixa).any() else 'Nenhuma medição com problema de conversão ou de faixa.'}
+{tab(M[~M.ok_conversao | ~M.ok_faixa | (M.compartimento == 'ERRO: inclui raiz')][['teste', 'ano', 'mes', 'bio_valor', 'bio_unidade', 'bio_t_ha', 'compartimento']].drop_duplicates().head(40)) if (~M.ok_conversao | ~M.ok_faixa).any() else 'Nenhuma medição com problema de conversão ou de faixa.'}
 
 Limites desta garantia:
 - **Base v1 (dados.js):** essas medições já foram convertidas para t/ha na compilação original, e a unidade original não ficou registrada linha a linha. Aqui só conferimos a faixa e a soma viva + morta; a conversão foi conferida na época, fonte a fonte.
-- **Fidelis (Fogo FAPESP):** o total não fecha com viva + morta, e fora de jul/2017 o método não é descrito. O total pode incluir serapilheira ou arbustos. Vale rodar uma sensibilidade sem essa fonte.
 
 Detalhe por medição: `03_saidas/garantia_unidades_medicoes.csv`.
 
 "Serapilheira não informada" quer dizer que a fonte não diz se incluiu a palha solta. O valor continua sendo biomassa aérea em pé, mas pode vir um pouco acima. A tabela do compartimento mostra quantas unidades estão nessa situação.
 """
-open(os.path.join(R, 'GARANTIA_UNIDADES_COMPARTIMENTO.md'), 'w', encoding='utf-8').write(md)
+open(os.path.join(S, 'garantia_unidades.md'), 'w', encoding='utf-8').write(md)
 print(md)
