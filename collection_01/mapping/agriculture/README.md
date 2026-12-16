@@ -32,6 +32,8 @@ A municipality without a value receives the mean of its state, or the national m
 
 Bands `b2013`–`b2025`, float32, t C/ha, Collection 11 grid.
 
+The agricultural classes are read from `coverage_v1` of Collection 11, while the integration reads `coverage_v3`. In a random sample of up to 15,000 points between 62°W and 40°W, 33°S and 2°S, in 2013, 2020 and 2025, no agricultural pixel had a different class in the two versions.
+
 ## Data not included
 
 The Embrapa municipal spreadsheets are not in the repository. The full method is described in the agriculture ATBD.
