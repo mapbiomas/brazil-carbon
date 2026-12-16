@@ -1,7 +1,7 @@
 # Integration code: MapBiomas Carbon, Collection 1 (beta)
 
 > This is the previous release. The [current release](../v3/) starts from these maps and changes only the Pantanal biome. The official asset IDs
-> have held the current release since 14 December 2026, so `step5_check.py` shows differences in its Pantanal window. The maps of the previous release were kept, in `v2_ate_20261214/`.
+> hold the current release, so `step5_check.py` shows differences in its Pantanal window. The maps of the previous release were kept, in `v2_ate_20261214/`.
 
 Annual maps of aboveground biomass carbon for Brazil, 2013 to 2025, 30 m, t C/ha. These scripts join the carbon sources, fill the
 gaps and write the ten final maps. They run on Google Earth Engine (Python API, `earthengine-api`).
@@ -33,8 +33,8 @@ In each pixel and year, the Collection 11 class and the IBGE 2026 biome choose o
 | Classes | Source | Unit of the input | Source code |
 |---|---|---|---|
 | Forest: 3, 4, 5, 6, 49 | forest map of the biome: Amazônia, Cerrado, Caatinga, Mata Atlântica, Pampa | t C/ha | 1, 2, 3, 4, 5 |
-| Native herbaceous: 7, 11, 12, 29, 50, 77, 84 | Jong (Carbon Data) in Amazônia, Cerrado and Caatinga | t C/ha | 20 |
-| | Jong (Bagé) in Mata Atlântica and Pampa | t C/ha | 21 |
+| Native herbaceous: 7, 11, 12, 29, 50, 77, 84 | recalibrated Jong (coefficients per biome fitted to field points) in Amazônia, Cerrado and Caatinga | t C/ha | 20 |
+| | original Jong (coefficients of Fonseca, 2004, calibrated in Bagé) in Mata Atlântica and Pampa | t C/ha | 21 |
 | Forest and herbaceous inside the Bacia do Alto Paraguai (BAP) | Pantanal team, forest + herbaceous | t C/ha | 10 |
 | Pasture: 15 | LAPIG v5; converted uGPP where LAPIG v5 is empty | 0.01 t C/ha | 31; 30 |
 | Mosaic of uses: 21 | uGPP of Global Pasture Watch, converted; LAPIG v5 would have priority, but it does not cover this class | gC/m2/year | 30 |

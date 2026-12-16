@@ -3,7 +3,7 @@
 The current release is the previous one with one change, and only inside the Pantanal biome (IBGE 2026), not in the whole Bacia do Alto Paraguai (BAP). These scripts take the previous-release
 maps, apply the new rule and write the eleven final maps. Everything that did not change runs from [`../v2/`](../v2/) and is not repeated here.
 
-The official asset IDs have held the current release since 14 December 2026. They kept the same names, ending in `_v1`, and `_gm2` is new. The property `version` of each map
+The official asset IDs hold the current release. They kept the same names, ending in `_v1`, and `_gm2` is new. The property `version` of each map
 tells which version it holds. The maps of the previous release were kept in the folder `v2_ate_20261214/`.
 
 ## The rule
