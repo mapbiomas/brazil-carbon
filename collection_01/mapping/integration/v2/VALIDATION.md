@@ -93,6 +93,8 @@ For the integer products any difference counts. Away from the two limit pixels, 
 fall in the neighboring carbon class because they sit on a class limit. Band names and data types were compared for the ten products,
 and are equal.
 
+The ranges of the carbon classes were revised after this check, so the counts of the last row refer to the earlier ranges. The current ranges are in the README.
+
 ## Not tested
 
 - The full chain of exports (about 1,150 tasks) was not run. The exports of every step were built but not submitted (for

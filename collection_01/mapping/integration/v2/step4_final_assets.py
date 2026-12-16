@@ -9,7 +9,7 @@ import ee
 from config import *
 from step1_pasture import lapig_v5
 
-LIMITS = [0, 0.25, 0.5, 0.75, 1, 2, 5, 10, 25, 50, 100, 150]   # t C/ha; the upper limit belongs to the range
+LIMITS = [0, 0.25, 0.5, 1, 1.5, 2, 5, 10, 20, 30, 50, 80, 120]   # t C/ha; the upper limit belongs to the range
 
 
 def final_year(filtered, ugpp, year):
@@ -21,7 +21,7 @@ def final_year(filtered, ugpp, year):
 
 
 def carbon_class(carbon):
-    """1 = zero, 2 = up to 0.25, ..., 13 = more than 150 t C/ha."""
+    """1 = zero, 2 = up to 0.25, ..., 14 = more than 120 t C/ha."""
     return ee.Image.cat([carbon.gt(x) for x in LIMITS]).reduce(ee.Reducer.sum()).add(1)
 
 
@@ -43,8 +43,8 @@ PRODUCTS = {
     '_kgha_coverage_mean': (lambda c, s, k: kgha(c).multiply(100).add(k).toInt32(), 'round(kg C/ha) * 100 + Collection 11 class',
                             'class = value % 100; kg C/ha = floor(value / 100)', 'mean'),
     '_source': (lambda c, s, k: s, 'source code of each pixel', 'see README', 'mode'),
-    '_tha_classes': (lambda c, s, k: carbon_class(c).toUint8(), 'carbon class (1-13)', 'value', 'mode'),
-    '_tha_classes_coverage': (lambda c, s, k: k.multiply(100).add(carbon_class(c)).toUint16(), 'Collection 11 class * 100 + carbon class (1-13)',
+    '_tha_classes': (lambda c, s, k: carbon_class(c).toUint8(), 'carbon class (1-14)', 'value', 'mode'),
+    '_tha_classes_coverage': (lambda c, s, k: k.multiply(100).add(carbon_class(c)).toUint16(), 'Collection 11 class * 100 + carbon class (1-14)',
                               'class = floor(value / 100); carbon class = value % 100', 'mode'),
 }
 
