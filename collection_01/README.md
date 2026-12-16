@@ -2,6 +2,18 @@
 
 Annual maps (2013–2025) of aboveground biomass carbon (t C/ha, 30 m) for Brazil, on the grid of MapBiomas Collection 11, and the integration of all themes into a single map.
 
+## Integrated map
+
+The integrated map of Collection 1 (beta) is in Earth Engine at `projects/mapbiomas-public/assets/brazil/carbon/collection1/mapbiomas_brazil_collection1_aboveground_biomass_carbon_v1`. It is one image with 13 bands, `aboveground_biomass_carbon_2013` to `aboveground_biomass_carbon_2025`, in t C/ha.
+
+```javascript
+var carbon = ee.Image('projects/mapbiomas-public/assets/brazil/carbon/collection1/mapbiomas_brazil_collection1_aboveground_biomass_carbon_v1');
+var c2025 = carbon.select('aboveground_biomass_carbon_2025');  // t C/ha
+Map.addLayer(c2025, {min: 0, max: 150}, 'Aboveground carbon 2025');
+```
+
+Collection 1 (beta) is a beta dataset. The values may still change, and it should not be used to make decisions.
+
 ## Structure
 
 Four parts: `mapping/` holds the mapping methods for each theme and the integration; `tools/` holds tools that use the maps, such as the biomass explorer; `docs/` holds the documentation; `data/` holds aggregated tables.
