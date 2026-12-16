@@ -289,7 +289,7 @@ class Agendador:
 
     def grava_log(self, L):
         L[CAMPOS].to_csv(self.log + '.tmp', index=False, encoding='utf-8', quoting=csv.QUOTE_MINIMAL)
-        # OneDrive às vezes trava o arquivo por segundos: tenta de novo antes de desistir
+        # a pasta sincronizada às vezes trava o arquivo por segundos: tenta de novo antes de desistir
         for i in range(12):
             try:
                 os.replace(self.log + '.tmp', self.log); return
@@ -346,7 +346,7 @@ class Agendador:
                 for i, r in oks.iterrows():
                     if i != fica.name and r.asset != fica.asset:
                         L.at[i, 'estado'] = 'DUPLICATA'
-                        # par original × _rm da mesma carta (nossa redundância): a equipe autorizou apagar a que
+                        # par original × _rm da mesma carta (nossa redundância): apaga a que
                         # terminou depois sem pedir OK (10/12/2026). Qualquer outro caso: só alerta, não apaga.
                         par = {r.asset, fica.asset} == {self.asset_de(c), self.asset_de(c) + '_rm'}
                         if par and existe(r.asset):
@@ -360,7 +360,7 @@ class Agendador:
                         elif existe(r.asset):
                             self.alerta([agora(), 'duplicata (não apagada)', c, r.task_id, '', round(lim), round(ref),
                                          f'{r.asset} (fica {fica.asset})'])
-                # a que ficou é a cópia _rm e o nome padrão está livre: renomeia (autorizado pela equipe, 10/12/2026)
+                # a que ficou é a cópia _rm e o nome padrão está livre: renomeia
                 padrao = self.asset_de(c)
                 if fica.asset == padrao + '_rm' and not existe(padrao) and existe(fica.asset):
                     try:

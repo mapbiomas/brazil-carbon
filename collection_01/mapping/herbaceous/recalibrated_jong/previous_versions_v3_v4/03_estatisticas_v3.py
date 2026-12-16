@@ -1,6 +1,6 @@
 """03: estatísticas e figuras das herbáceas v3 (3 versões), a partir da coleção de cartas BRASIL_v3/tres_testes.
 
-Para cada ano 2013–2025 e bioma: área de campo (ha), carbono total (Mt C) e média (t C/ha) de cada versão.
+Para cada ano 2013–2025 e bioma: área de campo (ha), carbono total (milhões de t C) e média (t C/ha) de cada versão.
 Área de campo do ano = classes 7, 11, 12, 50, 77, 84 da Col. 11 naquele ano. A classe 29 (afloramento) é zerada:
 entra com carbono 0 e fica fora da área de campo (é reportada à parte).
 Média t C/ha = carbono dos pixels com valor ÷ área desses pixels. Total = média × área de campo do bioma
@@ -62,8 +62,8 @@ def reduz(y, escala):
     im = img_ano(y)
     nb = im.bandNames().size().subtract(1)
     r = im.reduceRegion(ee.Reducer.sum().repeat(nb).group(nb, 'bioma'), REGIAO, escala, maxPixels=1e13, tileScale=16)
-    # Export.table.toAsset recusa geometria nula ("Unable to export features with null geometry", falha de 09/12):
-    # ponto fixo como geometria e listas como JSON (testado em 09/12 12:52)
+    # Export.table.toAsset recusa geometria nula ("Unable to export features with null geometry"):
+    # ponto fixo como geometria e listas como JSON
     # somas arredondadas para inteiro (ha e t C): nenhum float64 na tabela
     g = ee.List(r.get('groups')).map(lambda d: ee.Dictionary(d).set(
         'sum', ee.List(ee.Dictionary(d).get('sum')).map(lambda v: ee.Number(v).round().toInt64())))
@@ -131,7 +131,7 @@ if a.figuras:
     R = pd.read_csv(CSV, encoding='utf-8')
     cores = {'Eliana original': '#c0562f', 'Eliana recalibrada por bioma (3b)': '#1b7a3a', 'NDVI + bioma': '#5568b8'}
     ordem = ['Amazônia', 'Caatinga', 'Cerrado', 'Mata Atlântica', 'Pampa', 'Pantanal']
-    for met, rot, nome in [('total_MtC', 'Mt C', 'linhas_total_MtC'), ('media_tC_ha', 't C/ha', 'linhas_media_tCha')]:
+    for met, rot, nome in [('total_MtC', 'milhões de t C', 'linhas_total_MtC'), ('media_tC_ha', 't C/ha', 'linhas_media_tCha')]:
         fig = plt.figure(figsize=(13, 5.2))
         gs = fig.add_gridspec(2, 5, width_ratios=[2.2, 1, 1, 1, 0.01], wspace=0.35, hspace=0.45)
         ax = fig.add_subplot(gs[:, 0])

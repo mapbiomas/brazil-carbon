@@ -39,7 +39,7 @@ FIGS = ['linhas_total_MtC.png', 'linhas_media_tCha.png', 'mapa_mediana_2024.png'
         'mapa_ndvi_2024.png', 'mapa_eliana_2024.png']
 ROT_FIG = {'mapa_mediana_2024.png': 'CD·mediana, 2024', 'mapa_eq3b_2024.png': 'CD·Bagé recalibrada, 2024',
            'mapa_ndvi_2024.png': 'CD·NDVI, 2024', 'mapa_eliana_2024.png': 'Bagé-HLS (v3), 2024',
-           'linhas_total_MtC.png': 'Carbono total por versão (Mt C)', 'linhas_media_tCha.png': 'Carbono médio (t C/ha)'}
+           'linhas_total_MtC.png': 'Carbono total por versão (milhões de t C)', 'linhas_media_tCha.png': 'Carbono médio (t C/ha)'}
 
 
 def log(*m):
@@ -138,7 +138,7 @@ def secao(base, tot, M, C, Est, E):
         br = E[E.bioma == 'Brasil']
         anos = sorted(br.ano.unique())
         vers = [v for v in ORDEM if v in set(br.versao)]
-        a('<table class="v4t"><thead><tr><th>Ano</th>' + ''.join(f'<th>{v} (Mt C)</th>' for v in vers) + '</tr></thead><tbody>')
+        a('<table class="v4t"><thead><tr><th>Ano</th>' + ''.join(f'<th>{v} (milhões de t C)</th>' for v in vers) + '</tr></thead><tbody>')
         for y in anos:
             cel = []
             for v in vers:

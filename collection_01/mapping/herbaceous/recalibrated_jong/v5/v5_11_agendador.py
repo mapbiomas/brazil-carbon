@@ -77,8 +77,8 @@ AID_MA_PAMPA = f'{C.PASTA}/jong_bage_ma_pampa'
 
 
 RM_QUEUED_MIN = 45     # QUEUED por mais que isso -> cópia _rm
-RM_RUNNING_MIN = 270   # RUNNING por mais que isso -> cópia _rm (v4 nacionais: 1h35-3h00 na mbsa; 1,5 x 3h)
-RM_VIA = 'conta'       # via da cópia _rm; o v5_15 troca para 'mbsa' (pedido da equipe 11/12: nacional do Bagé pela mbsa)
+RM_RUNNING_MIN = 270   # RUNNING por mais que isso -> cópia _rm (1,5 vez a duração dos nacionais do v4)
+RM_VIA = 'conta'       # via da cópia _rm; o v5_15 troca para 'mbsa' (nacional do Bagé pela mbsa)
 
 
 def _min_desde(iso):
@@ -106,7 +106,7 @@ def exporta_com_rm(E, k, aid, desc, monta):
     """Export único (nacional/mosaico) com o protocolo de redundância das cartas:
     original pela mbsa (lote nacional); QUEUED > 45 min ou RUNNING > 270 min -> cópia {aid}_rm pela conta Wallace
     (se a conta recusar, pela mbsa no mesmo lote). A primeira que terminar vale: a outra é cancelada (nunca antes);
-    se as duas exportarem, apaga a _rm (par autorizado); se só a _rm exportou, renomeia para o nome padrão."""
+    se as duas exportarem, apaga a _rm; se só a _rm exportou, renomeia para o nome padrão."""
     st = E.get(k, '')
     if st == '':
         if C.existe(aid):

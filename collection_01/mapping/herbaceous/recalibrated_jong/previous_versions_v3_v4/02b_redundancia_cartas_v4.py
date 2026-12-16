@@ -1,7 +1,7 @@
 """02b v4: cópias redundantes de cartas travadas no mbsa.
 Para cada carta: 1 cópia pelo mbsa (sufixo _rm) + 1 pela conta própria (sufixo _rc), mesma imagem de
 02_export_herbaceas_v4.task_de, gravadas na coleção dois_testes.
-Vigia: quando toda carta estiver coberta (original SUCCEEDED no log OU alguma cópia SUCCEEDED):
+Acompanhamento: quando toda carta estiver coberta (original SUCCEEDED no log OU alguma cópia SUCCEEDED):
   - se alguma só foi coberta por cópia: encerra o agendador (--agendar), grava SUCCEEDED no log
     (o gatilho 04 lê o log) e dispara --nacional;
   - senão o agendador segue normal.

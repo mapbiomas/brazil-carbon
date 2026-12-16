@@ -26,7 +26,7 @@ ref_b = {f.get('fonte', f.get('codigo', '')): f for f in js['fontes']} if isinst
 A = pd.read_csv(os.path.join(C, '_CONSOLIDADO.csv'))
 A['bioma'] = A.bioma.str.replace(r'\s*\(.*\)', '', regex=True).str.strip()
 A['origem'] = 'levantamento bibliográfico'
-A['excl'] = A.excluida.fillna(False).astype(bool) | A.dup_entre_agentes.fillna(False).astype(bool) | A.dup_base_atual.fillna(False).astype(bool)
+A['excl'] = A.excluida.fillna(False).astype(bool) | A.dup_entre_levantamentos.fillna(False).astype(bool) | A.dup_base_atual.fillna(False).astype(bool)
 A['bio_ok'] = A.bio_t_ha > 0
 # o que entrou no teste: unidades pixel-mês candidatas
 Uc = pd.read_csv(os.path.join(R, '03_saidas', 'unidades_cand.csv')); Xc = pd.read_csv(os.path.join(DR, 'extracao_mensal_cand.csv'))

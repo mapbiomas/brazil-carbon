@@ -53,7 +53,7 @@ regras = [  # em ordem: o primeiro motivo que se aplica fica registrado
     (A.ano.isna(), 'sem ano'),
     (A.bio_t_ha.isna() | (A.bio_t_ha <= 0), 'sem biomassa válida'),
     (A.excluida, 'fonte excluída (_EXCLUIR_FONTES)'),
-    (A.dup_entre_agentes, 'duplicata entre levantamentos'),
+    (A.dup_entre_levantamentos, 'duplicata entre levantamentos'),
     (A.dup_base_atual, 'já na base atual (coord 0,01° + ano + mês)'),
     (sem_mes, 'sem mês'),
     (fora_ano, 'ano fora de 1985-2025'),
