@@ -55,7 +55,7 @@ def baixar():
     # parcial: escreve com o que já exportou (o resumo diz o que falta); o acompanhamento refaz quando chegar o resto
     arq = os.path.join(M.OUT, 'numeros_30m_sem_municipio.csv')
     M.gravar_csv(linhas, arq)
-    tit = 'Integração v1: números de 2013 e 2025 a 30 m (sem município)'
+    tit = 'Primeira versão da integração: números de 2013 e 2025 a 30 m (sem município)'
     if falta:
         tit += ' — PARCIAL, faltam: ' + ', '.join(a.split('/')[-1] for a in falta)
     M.resumo(arq, tit, os.path.join(M.OUT, 'RESUMO_30m_sem_municipio.md'))

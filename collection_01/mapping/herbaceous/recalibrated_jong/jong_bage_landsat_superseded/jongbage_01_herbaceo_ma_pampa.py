@@ -1,6 +1,6 @@
 """Superado pela versão com HLS e média da estação (../v5/). Mantido como histórico; não exportar com este script.
 
-Jong original revisado: herbáceas da Mata Atlântica e do Pampa para a integração v1.
+Jong original revisado: herbáceas da Mata Atlântica e do Pampa para a primeira versão da Coleção 1.
 
 Receita: README atual de `herbaceas_geral.js` (Eliana Fonseca, UFRGS; doi 10.13140/RG.2.2.27192.30723).
 - Landsat C2 L2 L5/L7/L8/L9; CLOUD_COVER < 80; QA_PIXEL bits 1-4 = 0; SR = DN * 0.0000275 - 0.2.
@@ -10,7 +10,7 @@ Receita: README atual de `herbaceas_geral.js` (Eliana Fonseca, UFRGS; doi 10.131
 - Composição: máximo por pixel na estação de crescimento do bioma. Mata Atlântica: out a mar.
   Pampa: set a mar. O ano da banda é o ano em que a estação começa.
 
-Diferenças em relação ao script, por regra da integração v1:
+Diferenças em relação ao script, por regra da primeira versão:
 - fator de carbono 0,47 (o README usa 0,5);
 - máscara: união 2013-2025 das classes 7/11/12/29/50/77/84 da Col. 11, a mesma do eq_3b_brasil.
   A integração escolhe a classe ano a ano. O README usa 7/11/12/50 do ano de início.

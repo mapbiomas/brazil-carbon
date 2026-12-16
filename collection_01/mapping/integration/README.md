@@ -12,7 +12,7 @@ var c2025 = carbon.select('aboveground_biomass_carbon_2025');  // t C/ha
 Map.addLayer(c2025, {min: 0, max: 150}, 'Aboveground carbon 2025');
 ```
 
-It is a beta dataset and should not be used to make decisions; see the [collection README](../../README.md#integrated-map).
+Collection 1 is a beta release, suited to a single year: do not use the time series to estimate emissions, and do not use it to make decisions; see the [collection README](../../README.md#integrated-map).
 
 ## Sources and credits
 
@@ -32,6 +32,8 @@ References for pasture and mosaic of uses (full list in [`../pasture/`](../pastu
 - Parente, L., Sloat, L., Mesquita, V., Consoli, D., Stanimirova, R., Hengl, T., et al. (2024). Annual 30-m maps of global grassland class and extent (2000–2022) based on spatiotemporal Machine Learning. Scientific Data 11, 1303. <https://doi.org/10.1038/s41597-024-04139-6>
 
 ## Scripts of the first release
+
+Some of these scripts read assets in the Earth Engine project `ee-ipam`, which is not open to every account. The addresses are at the top of each file.
 
 | File | What it does |
 |---|---|

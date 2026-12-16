@@ -1,4 +1,4 @@
-"""Números e mapas preliminares de 2013 e 2025 da integração v1.
+"""Números e mapas preliminares de 2013 e 2025 da primeira versão da integração.
 
 Preliminar: sem filtros _ft01/_ft02, montado em memória com os nacionais v5 das herbáceas
 (Jong recalibrado = jong_cd_brasil; Jong original = jong_bage_ma_pampa), agricultura v2.
@@ -237,7 +237,7 @@ def baixar():
         print('ainda faltam:', falta); return False
     arq = os.path.join(OUT, 'numeros_30m.csv')
     gravar_csv(linhas, arq)
-    resumo(arq, 'Integração v1: números de 2013 e 2025 a 30 m', os.path.join(OUT, 'RESUMO_30m.md'))
+    resumo(arq, 'Primeira versão da integração: números de 2013 e 2025 a 30 m', os.path.join(OUT, 'RESUMO_30m.md'))
     print('pronto:', arq); return True
 
 
