@@ -1,7 +1,7 @@
 # Integration code: MapBiomas Carbon, Collection 1 (beta)
 
-> This is V2, the previous version. [`V3`](../v3/) starts from these maps and changes only the Pantanal biome. The official addresses
-> hold V3 since 2026-12-14, so `step5_check.py` shows differences in its Pantanal window. The V2 maps were kept, in `v2_ate_20261214/`.
+> This is the previous release. The [current release](../v3/) starts from these maps and changes only the Pantanal biome. The official addresses
+> hold the current release since 2026-12-14, so `step5_check.py` shows differences in its Pantanal window. The maps of the previous release were kept, in `v2_ate_20261214/`.
 
 Annual maps of live aboveground carbon for Brazil, 2013 to 2025, 30 m, t C/ha. These scripts join the carbon sources, fill the
 gaps and write the ten final maps. They run on Google Earth Engine (Python API, `earthengine-api`).
@@ -87,6 +87,6 @@ Prefix `mapbiomas_brazil_collection1_aboveground_biomass_carbon`, then the suffi
 
 ## History
 
-- V2: pasture (class 15) updated to LAPIG v5 and mosaic of uses (class 21) to the uGPP of Global Pasture Watch, converted with the same formula.
+- Previous release: pasture (class 15) updated to LAPIG v5 and mosaic of uses (class 21) to the uGPP of Global Pasture Watch, converted with the same formula.
   The other classes did not change.
-- V1: first version.
+- First release.

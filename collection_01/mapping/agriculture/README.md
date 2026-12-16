@@ -1,34 +1,37 @@
 # Agriculture
 
-Carbon in aboveground biomass (AGB) of the agricultural classes of Collection 11, in t C/ha, from 2013 to 2025. Values come from Embrapa and the IPCC. The biomass → carbon factor is 0.47 across all agriculture, including the Pampa.
+Carbon in aboveground biomass of the agricultural classes of Collection 11, in t C/ha, from 2013 to 2025. Sugarcane and forest plantation use municipal data from Embrapa. Temporary and perennial crops use IPCC 2019 Tier 1 default values, a single national value with no municipal or yearly variation. Where biomass is converted to carbon, the carbon fraction of dry matter is 0.47.
 
-| Class | Value (v2) | Source |
+| Class | Value | Source |
 |---|---|---|
-| Sugarcane (20) | municipal Cveg × 0.676 (aboveground part), constant over time | Hernandes et al. 2026 |
-| Silviculture (9) | municipal Cveg × municipal AGB fraction (0.75–0.85), 2013 and 2022 interpolated; 2023–2025 = 2022 | Batista et al. 2025, Appendix A (IPCC 2019 Tier 1) |
-| Temporary crops (39, 40, 41, 62) | 4.7 | IPCC 2019, Vol. 4, Ch. 5, Table 5.9 (already AGB) |
-| Perennial crops (35, 46, 47, 48) | 23.85 | IPCC 2019, Tables 5.1 and 5.3 (Lmean AGB) |
+| Sugarcane (20) | municipal Cveg × 0.676: the aboveground share of Cveg, averaged over the crop cycle (half of the pre-harvest stock of stalks, tops and attached dry leaves); constant over time | Hernandes et al. (2026), Embrapa, eq. 1 |
+| Forest plantation (9) | municipal Cveg × municipal aboveground fraction (0.75–0.85), averaged over the rotation; linearly interpolated between 2013 and 2022; 2023–2025 repeat 2022 | Batista et al. (2025), Appendix A (IPCC 2019 Tier 1), Embrapa |
+| Temporary crops (39, 40, 41, 62) | 4.7 | IPCC 2019, Vol. 4, Ch. 5, Table 5.9 (annual cropland) |
+| Perennial crops (35, 46, 47, 48) | 23.85, the mean of the Lmean values 23.7 and 24.0 | IPCC 2019, Vol. 4, Ch. 5, Tables 5.1 and 5.3 |
 
-Municipality without a value: state mean; if the state has none, national mean. The full method is described in the agriculture ATBD (not published here).
+Cveg is the total vegetation carbon of the Embrapa data (aboveground, belowground and dead organic matter). Lmean is the aboveground carbon stock averaged over the crop cycle.
+
+These values are approximations. The sugarcane and forest plantation values are municipal means that do not follow stand age, harvest or renewal, so recently harvested or young areas are overestimated and areas close to harvest are underestimated. The temporary-crop value is the same for soybean, rice, cotton and other temporary crops, for one or two harvests per year, and approximates standing biomass near harvest. The perennial value is the same for coffee, citrus, oil palm and other perennial crops, which have quite different stocks. Straw and other crop residues left on the field are dead organic matter and are not included.
+
+A municipality without a value receives the mean of its state, or the national mean if the state has none; these are estimates, not data. Pixels outside any municipal polygon receive the national mean.
 
 ## Folders
 
 | Folder | File | What it does |
 |---|---|---|
-| `v2/` | `agri_03a_tabela_municipal_v2.py` | builds the municipal table (sugarcane, silviculture 2013/2022, state fill) from the Embrapa spreadsheets |
-| `v2/` | `agri_03b_export_agricultura_v2_agb.py` | produces the v2 map in GEE (`teste` only samples; `exportar` launches the export) |
-| `v2/` | `agri_04_vigia_conferir_v2.py` | waits for the export to finish and checks the asset (bands, type, sums by biome) |
-| `v1_float32_copy/` | `agri_01_export_embrapa_float32.py` | float32 copy of Embrapa's original v1 data (which was in double) |
-| `v1_float32_copy/` | `agri_02_conferir_copia_float32.py` | checks the copy: sum by biome, origin × copy |
-| `figures/` | `agri_05_slide_medias_mapa.py`, `agri_06_figura_mapa_slide.py` | means by class and 2025 map for the slides |
+| `v2/` | `agri_03a_tabela_municipal_v2.py` | builds the municipal table (sugarcane, forest plantation 2013 and 2022, state fill) from the Embrapa spreadsheets |
+| `v2/` | `agri_03b_export_agricultura_v2_agb.py` | produces the map in Google Earth Engine (`teste` only samples; `exportar` launches the export) |
+| `v2/` | `agri_04_vigia_conferir_v2.py` | waits for the export and checks the asset: bands, type, sums by biome and comparison with the first version |
+| `v1_float32_copy/` | `agri_01_export_embrapa_float32.py`, `agri_02_conferir_copia_float32.py` | float32 copy of the first version delivered by Embrapa, and its check |
+| `figures/` | `agri_05_slide_medias_mapa.py`, `agri_06_figura_mapa_slide.py` | means by class and 2025 map for presentations |
 
 ## Assets
 
-- v2: `projects/mapbiomas-brazil/assets/CARBON/MAPPING/public_final_assets/entregas/agricultura_brasil_embrapa_v2`
-- v1 (float32): `projects/mapbiomas-brazil/assets/CARBON/MAPPING/public_final_assets/entregas/agricultura_brasil_embrapa_v1`
+- current: `projects/mapbiomas-brazil/assets/CARBON/MAPPING/public_final_assets/entregas/agricultura_brasil_embrapa_v2`
+- first version (float32): `projects/mapbiomas-brazil/assets/CARBON/MAPPING/public_final_assets/entregas/agricultura_brasil_embrapa_v1`
 
 Bands `b2013`–`b2025`, float32, t C/ha, Collection 11 grid.
 
 ## Data not included
 
-The Embrapa municipal spreadsheets are kept in `v2/entradas/` and are not in the repository. Outputs go to `../03_saidas/`, which is also left out.
+The Embrapa municipal spreadsheets are not in the repository. The full method is described in the agriculture ATBD.
