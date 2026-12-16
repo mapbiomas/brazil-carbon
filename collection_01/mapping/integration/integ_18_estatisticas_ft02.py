@@ -1,4 +1,4 @@
-"""Estatísticas completas do _ft02 salvo (pedido do usuário 11/12 ~13h45). NÃO envia nada sem --enviar.
+"""Estatísticas completas do _ft02 salvo, 11/12/2026. NÃO envia nada sem --enviar.
 
 Duas tabelas por ano (2013–2025 → 26 tasks), cada recorte numa coluna própria:
   A  WS_IPAM_CARBONO_estat_ft02_uf_{ano}   UF × bioma × BAP × classe Col. 11
@@ -42,7 +42,7 @@ BASE = INTEG + 'carbono_agb_integrado_beta_v1_0'
 DEST = I1.R + 'public_final_assets/_trabalho/estatisticas_ft02/'
 LOTE = 'WS_IPAM_CARBONO_estatisticas_ft02'
 PRIORIDADE = 100
-ANOS = [2025, 2013] + list(range(2014, 2025))   # ordem de envio: 2025 e 2013 primeiro (usuário 11/12 ~13h50)
+ANOS = [2025, 2013] + list(range(2014, 2025))   # ordem de envio: 2025 e 2013 primeiro
 OUT = os.path.join(AQUI, '..', 'figuras', 'estatisticas_ft02')
 LOG = os.path.join(OUT, 'export_log.csv')
 UF_FC = M.UF_FC.map(lambda f: f.set('cd', ee.Number.parse(f.get('CD_UF'))))

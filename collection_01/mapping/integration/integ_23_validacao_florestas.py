@@ -1,4 +1,4 @@
-"""Validação das florestas e savanas para a guia Florestas do explorador (pedido do usuário 11/12).
+"""Validação das florestas e savanas para a guia Florestas do explorador (11/12/2026).
 
 Refaz a validação com o integrado v1 (base bruta agora; _ft02 quando existir) e acrescenta a
 decomposição de Pontius (erro de quantidade × alocação). Sem IFN+EBA e sem v0_2_pre.

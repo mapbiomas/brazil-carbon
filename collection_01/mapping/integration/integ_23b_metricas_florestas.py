@@ -34,7 +34,7 @@ GT = {'Amazônia': 'gt_amazonia', 'Cerrado': 'gt_cerrado', 'Caatinga': 'gt_caati
       'Mata Atlântica': 'gt_mata_atlantica', 'Pampa': 'gt_pampa', 'Pantanal': 'bap_florestal'}
 ROTULO_GT = {'Amazônia': 'GT Amazônia (EBA v1)', 'Cerrado': 'GT Cerrado (IFN v1)', 'Caatinga': 'GT Caatinga v1',
              'Mata Atlântica': 'GT Mata Atlântica (IFN v3)', 'Pampa': 'GT Pampa (IFN v3)', 'Pantanal': 'BAP florestal v1'}
-ROTULO_INTEG = 'Integrado v1 (bruto)' if ETAPA == 'base' else 'Integrado v1 (_ft02)'
+ROTULO_INTEG = 'Integrado v1'
 REFS = [('esa_v6', 'ESA CCI v6'), ('ometto', 'Ometto 2023'), ('zimbres', 'Zimbres 2021'),
         ('avitabile', 'Avitabile 2016'), ('qcn_4cn', '4CN (QCN)')]
 REGUA = 'Média do bioma (régua)'
@@ -84,24 +84,6 @@ def tabela(df, obs, grupo_regua, recorte):
     return pd.DataFrame(linhas)
 
 
-def medalhas(t):
-    t = t.copy(); t['medalha'] = ''
-    for (rec, b), s in t[t.tipo != 'regua'].groupby(['recorte', 'bioma']):
-        s = s[s.n >= 30].sort_values('fator')
-        if s.empty:
-            continue
-        nomes = ['ouro', 'prata', 'bronze']; k = 0; ant = None
-        for i, row in s.iterrows():
-            if ant is None:
-                ant = row.fator
-            elif row.fator > ant * 1.02:   # fora do empate (até 2% do primeiro do nível)
-                k += 1; ant = row.fator
-            if k > 2:
-                break
-            t.loc[i, 'medalha'] = nomes[k]
-    return t
-
-
 # ---------- IFN ----------
 def ifn():
     d = pd.read_csv(os.path.join(RESTRITO, f'ifn_{ETAPA}.csv'))
@@ -114,7 +96,7 @@ def ifn():
     ua['fisionomia'] = np.where(ua.frac_fl >= ua.frac_sav, 'floresta', 'savana')
     t = pd.concat([tabela(ua, 'obs', ['bioma', 'fisionomia'], 'floresta + savana'),
                    tabela(ua[ua.fisionomia == 'floresta'], 'obs', ['bioma'], 'só floresta'),
-                   tabela(ua[ua.fisionomia == 'savana'], 'obs', ['bioma'], 'só savana')])
+                   tabela(ua[ua.fisionomia == 'savana'], 'obs', ['bioma'], 'só savana')], ignore_index=True)
     t['dentro_amostra'] = t.produto.isin(DENTRO_IFN | ({ROTULO_INTEG} if True else set())) & t.bioma.isin(['Cerrado', 'Mata Atlântica', 'Pampa', 'Caatinga'])
     return ua, t
 
@@ -127,8 +109,8 @@ def gedi():
     d['fisionomia'] = np.where(d.frac_fl >= d.frac_sav, 'floresta', 'savana')
     t = pd.concat([tabela(d, 'gedi', ['bioma'], 'floresta + savana'),
                    tabela(d[d.fisionomia == 'floresta'], 'gedi', ['bioma'], 'só floresta'),
-                   tabela(d[d.fisionomia == 'savana'], 'gedi', ['bioma'], 'só savana')])
-    return d, medalhas(t)
+                   tabela(d[d.fisionomia == 'savana'], 'gedi', ['bioma'], 'só savana')], ignore_index=True)
+    return d, t
 
 
 # ---------- figuras ----------
@@ -137,16 +119,14 @@ def fig_fator(t, ref, arq, titulo):
     bs = [b for b in BIOMAS if b in set(t.bioma)]
     fig, axs = plt.subplots(1, len(bs), figsize=(3.1 * len(bs), 4.6), sharex=False)
     for ax, b in zip(np.atleast_1d(axs), bs):
-        s = t[(t.bioma == b) & (t.tipo != 'regua')].sort_values('fator', ascending=False)
+        s = t[(t.bioma == b) & (t.tipo != 'regua') & (t.n >= (3 if ref == 'IFN' and b == 'Pantanal' else 30))].sort_values('fator', ascending=False)
         rg = t[(t.bioma == b) & (t.tipo == 'regua')]
         y = np.arange(len(s))
         ax.barh(y, s.fator, color=[CORES[x] for x in s.tipo])
         for yi, (_, r) in zip(y, s.iterrows()):
-            med = {'ouro': ' 🥇', 'prata': ' 🥈', 'bronze': ' 🥉'}.get(r.get('medalha', ''), '')
-            ax.text(r.fator, yi, f' {r.fator:.2f}× ({r.vies_pct:+.0f}%)'.replace('.', ',').replace('-', '−'), va='center', fontsize=7.5)
-            if med:
-                ax.text(0.98, yi, {'ouro': '1º', 'prata': '2º', 'bronze': '3º'}[r.medalha], va='center', ha='right',
-                        fontsize=7.5, color='white', fontweight='bold', transform=ax.get_yaxis_transform())
+            pos = ''
+            ax.text(r.fator, yi, (f' {r.fator:.2f}× ({r.vies_pct:+.0f}%)'.replace('.', ',').replace('-', '−')) + pos,
+                    va='center', fontsize=7.5, fontweight='bold' if pos else 'normal')
         if not rg.empty:
             ax.axvline(rg.fator.iloc[0], ls='--', color='k', lw=1)
         ax.set_yticks(y); ax.set_yticklabels([p + ('*' if ref == 'IFN' and dentro else '') for p, dentro in
@@ -154,7 +134,7 @@ def fig_fator(t, ref, arq, titulo):
                                              fontsize=7.5)
         n = int(s.n.max()) if len(s) else 0
         ax.set_title(f'{b}\n({n} {"UAs" if ref == "IFN" else "pixels"})', fontsize=9)
-        ax.set_xlim(1, max(6, s.fator.max() * 1.45) if len(s) else 6)
+        ax.set_xlim(1, max(6, s.fator.max() * 1.7) if len(s) else 6)
         ax.spines[['top', 'right']].set_visible(False); ax.tick_params(axis='x', labelsize=7)
     fig.suptitle(titulo, fontsize=10.5, x=0.01, ha='left')
     rodape(fig, 'Fator típico de erro (×): exp do RMSE de ln(produto+1) − ln(ref+1). Tracejado = média do bioma sem o bloco de ~150 km. '
@@ -167,14 +147,14 @@ def fig_pontius(t, arq, titulo, unidade):
     bs = [b for b in BIOMAS if b in set(t.bioma)]
     fig, axs = plt.subplots(1, len(bs), figsize=(3.1 * len(bs), 4.6))
     for ax, b in zip(np.atleast_1d(axs), bs):
-        s = t[t.bioma == b].sort_values('MAD', ascending=False)
+        s = t[(t.bioma == b) & (t.n >= (3 if b == 'Pantanal' and t.n[t.bioma == b].max() < 30 else 30))].sort_values('MAD', ascending=False)
         y = np.arange(len(s))
         ax.barh(y, s.quantidade, color='#d6604d', label='quantidade (|MD|)')
         ax.barh(y, s.alocacao, left=s.quantidade, color='#92c5de', label='alocação (MAD − |MD|)')
         for yi, (_, r) in zip(y, s.iterrows()):
             ax.text(r.MAD, yi, f' {r.MAD:.0f} · {100 * r.quantidade / r.MAD:.0f}% qtd. ({"acima" if r.MD >= 0 else "abaixo"})', va='center', fontsize=7)
         ax.set_yticks(y); ax.set_yticklabels(s.produto, fontsize=7.5)
-        ax.set_title(b, fontsize=9); ax.set_xlim(0, s.MAD.max() * 1.9 if len(s) else 1)
+        ax.set_title(b, fontsize=9); ax.set_xlim(0, s.MAD.max() * 2.2 if len(s) else 1)
         ax.spines[['top', 'right']].set_visible(False); ax.tick_params(axis='x', labelsize=7)
     h, l = np.atleast_1d(axs)[0].get_legend_handles_labels()
     fig.legend(h, l, fontsize=8, loc='upper right', ncol=2, frameon=False)
@@ -248,13 +228,13 @@ if __name__ == '__main__':
     if os.path.exists(os.path.join(RESTRITO, f'gedi_{ETAPA}.csv')):
         dg, tg = gedi()
         tg.to_csv(os.path.join(SAIDA, f'metricas_gedi_{ETAPA}.csv'), index=False)
-        fig_fator(tg, 'GEDI', 'validacao_gedi_por_bioma.png', f'Contra o GEDI L4A (2020–2022): quanto erra cada produto, por bioma · {ROTULO_INTEG}')
+        fig_fator(tg, 'GEDI', 'validacao_gedi_por_bioma.png', f'Contra o GEDI L4A (2020–2022): quanto erra cada produto, por bioma')
         fig_pontius(tg, 'pontius_gedi_por_bioma.png', 'Contra o GEDI: erro de quantidade × alocação', 't C/ha')
         saidas.append(('gedi', len(dg)))
     if os.path.exists(os.path.join(RESTRITO, f'ifn_{ETAPA}.csv')):
         ua, ti = ifn()
         ti.to_csv(os.path.join(SAIDA, f'metricas_ifn_{ETAPA}.csv'), index=False)
-        fig_fator(ti, 'IFN', 'validacao_ifn_por_bioma.png', f'Contra o IFN: quanto erra cada produto, por bioma · {ROTULO_INTEG}')
+        fig_fator(ti, 'IFN', 'validacao_ifn_por_bioma.png', f'Contra o IFN: quanto erra cada produto, por bioma')
         fig_pontius(ti, 'pontius_ifn_por_bioma.png', 'Contra o IFN: erro de quantidade × alocação', 't C/ha')
         mapa_vies(ua, 'mapa_ifn_vies.png')
         saidas.append(('ifn', len(ua)))

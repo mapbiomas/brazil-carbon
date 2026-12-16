@@ -1,4 +1,4 @@
-"""Export encadeado da integração v1: versão-base → conferência → _ft01 (pedido do usuário, 10/12/2026).
+"""Export encadeado da integração v1: versão-base → conferência → _ft01 (10/12/2026).
 
 Para cada variante das herbáceas da Mata Atlântica e do Pampa (herb_ma_pampa = jong_bage | jong_cd):
   1. exporta a versão-base (integ_01.montar) para integrado/<nome>;
@@ -14,7 +14,7 @@ Uso:
   python integ_03_exportar_encadeado.py                                    (só mostra o plano; nomes em NOMES)
   python integ_03_exportar_encadeado.py --disparar [--via conta|mbsa] [--nomes variante=nome ...]
   python integ_03_exportar_encadeado.py --conferir <asset>                                  (só a conferência)
-Os nomes dependem do OK do usuário. Via padrão: conta Wallace (2 exports nacionais únicos);
+Via padrão: conta GEE do projeto (2 exports nacionais únicos);
 --via mbsa usa o lote WS_IPAM_CARBONO_integracao_v1. Retoma pelo log se for reiniciado.
 """
 import os, sys, csv, time, json, hashlib, argparse, datetime
@@ -29,9 +29,9 @@ import integ_02_ft01_gapfill as I2
 DEST = I1.R + 'public_final_assets/integrado/'
 LOTE = 'WS_IPAM_CARBONO_integracao_v1'
 LOG = os.path.join(AQUI, '..', 'logs', 'integ_03_exportar.csv')
-# nomes decididos pelo usuário em 10/12/2026 (opção B): a regra atual leva o nome-base
+# nomes (10/12/2026): a regra atual leva o nome-base
 NOMES = {'jong_bage': 'carbono_agb_integrado_beta_v1_0', 'jong_cd': 'carbono_agb_integrado_beta_v1_0_alt_jongcd'}
-AGB_MAX = 1000.0        # t C/ha: acima disso é absurdo (o Jong CD v4 chegou a 77,9 mil na MA)
+AGB_MAX = 1000.0        # t C/ha: limite de sanidade
 COB_MIN = 0.90          # fração mínima de pixels com valor, por bioma × grupo (com n ≥ 50 na amostra)
 ANOS_COB = [2013, 2020, 2025]
 PONTOS = 6000           # pontos aleatórios, 1000 por bioma, para a cobertura (lidos em 30 m; ~2 min por ano)
@@ -110,10 +110,10 @@ def imagem(variante, etapa, base_asset=None):
     return ee.Image.cat(agb, fon).set(props(variante, etapa, base_asset))
 
 
-# prioridade na mbsa (0–9999, maior passa na frente; teto da política = 100). Decisão do usuário 11/12 ~00h40:
-# integração base > _ft01 > estatísticas (98) > nacionais das herbáceas e resto do Bagé (sessão da v5, abaixo de 98).
-PRIORIDADE = {'base': 100, 'ft01': 100, 'ft02': 100}   # usuário 11/12 ~12h25: 99 ficava atrás da fila global
-RM_AUTOMATICA = False   # usuário, 11/12 ~11h45: nenhuma _rm automática; o vigia só avisa a lenta
+# prioridade na mbsa (0–9999, maior passa na frente; teto da política = 100). Ordem:
+# integração base > _ft01 > estatísticas (98) > nacionais das herbáceas (abaixo de 98).
+PRIORIDADE = {'base': 100, 'ft01': 100, 'ft02': 100}   # com 99 a task ficava atrás da fila global
+RM_AUTOMATICA = False   # nenhuma _rm automática; o agendador só avisa a lenta
 
 
 def enviar(img, nome, via, etapa='base'):
@@ -209,7 +209,7 @@ def conferir(asset):
             erros.append(f'{b} não é inteiro')
     rel['propriedade herb_ma_pampa'] = info.get('properties', {}).get('herb_ma_pampa')
 
-    # mínimo e máximo de cada ano (pirâmide grosseira: pega absurdos grandes e negativos)
+    # mínimo e máximo de cada ano (pirâmide grosseira: pega valores extremos e negativos)
     mm = img.select(esp_agb).reduceRegion(ee.Reducer.minMax(), COL11.geometry(), 2000, maxPixels=1e10,
                                           bestEffort=True).getInfo()
     rel['minmax'] = mm
@@ -218,7 +218,7 @@ def conferir(asset):
         if lo is not None and lo < 0:
             erros.append(f'agb_{y} negativo: {lo}')
         if hi is not None and hi > AGB_MAX:
-            erros.append(f'agb_{y} absurdo: {hi:.0f} > {AGB_MAX:.0f}')
+            erros.append(f'agb_{y} acima do limite: {hi:.0f} > {AGB_MAX:.0f}')
 
     # cobertura em 30 m por amostra: pixels de cada bioma × grupo com valor
     pts = pontos_amostra()
@@ -267,7 +267,7 @@ def conferir_com_retentativa(asset, maximo=3):
 
 
 def pode_enviar(via):
-    """Conta Wallace: só as que estão rodando + 1 na espera (regra do usuário). Conta as WS_IPAM_ em espera."""
+    """Conta GEE do projeto: só as que estão rodando + 1 na espera. Conta as WS_IPAM_ em espera."""
     if via != 'conta':
         return True
     espera = [t for t in ee.data.getTaskList()
@@ -277,10 +277,9 @@ def pode_enviar(via):
     return not espera
 
 # ---------------------------------------------------------------- redundância (_rm)
-# Pedido do usuário (11/12, via orquestradora): task em QUEUED > 45 min ou RUNNING bem acima do esperado → cópia _rm
+# Redundância: task em QUEUED > 45 min ou RUNNING bem acima do esperado → cópia _rm
 # pela outra via (mbsa ↔ conta), lote WS_IPAM_CARBONO_integracao_v1. A primeira que terminar vale; a outra é cancelada
-# só depois disso. Se as duas exportarem, apaga a que terminou depois (só o par exato nome × nome_rm, autorização
-# permanente de 10/12) e, se ficou a _rm, renomeia para o nome padrão. _ft01 e estatísticas leem o nome padrão.
+# só depois disso. Se as duas exportarem, apaga a que terminou depois (só o par exato nome × nome_rm) e, se ficou a _rm, renomeia para o nome padrão. _ft01 e estatísticas leem o nome padrão.
 RM_QUEUED_MIN = 45
 RM_RUNNING_H = 6        # sem referência de duração de um nacional integrado; ~2× o que se espera (2–4 h)
 
@@ -314,7 +313,7 @@ def cancelar(r):
 
 
 def precisa_rm(r):
-    # Regra do usuário (11/12 ~11h35): _rm só quando a task está RUNNING muito além do normal (máquina ruim do Google),
+    # _rm só quando a task está RUNNING muito além do normal,
     # como o trata_lentas da v5. Fila (QUEUED) NUNCA dispara cópia: só gasta fila e CPU.
     t = datetime.datetime.now()
     ini = _ts(r.get('iniciado_em'))
@@ -373,7 +372,7 @@ def acompanhar(variante, etapa, item, base, linhas):
             if motivo and not RM_AUTOMATICA:
                 print(agora(), 'LENTA (candidata a _rm, não enviada sem OK):', item, '—', motivo, flush=True)
             elif motivo:
-                via_rm = 'mbsa'                   # redundância sempre pela mbsa (skill mbsa-exports; trata_lentas)
+                via_rm = 'mbsa'                   # redundância sempre pela mbsa (como no trata_lentas)
                 try:
                     img = imagem(variante, etapa, DEST + base if base else None)   # base = asset de origem
                     tid, lote = enviar(img, item + '_rm', via_rm, etapa)
@@ -389,7 +388,7 @@ def acompanhar(variante, etapa, item, base, linhas):
 
 def cadeia(variante, nome, via, linhas):
     """Avança a cadeia de uma variante um passo. Devolve 'fim', 'falhou' ou 'andando'."""
-    # base → _ft01 (lê a base salva) → _ft02 (lê o _ft01 salvo; OK do usuário 11/12 ~00h50). Cada etapa só sai depois
+    # base → _ft01 (lê a base salva) → _ft02 (lê o _ft01 salvo). Cada etapa só sai depois
     # que a anterior exportou e passou na conferência. As estatísticas do explorador correm em paralelo (35_...py).
     ft1, ft2 = nome + '_ft01', nome + '_ft02'
     etapas = (('base', nome, None), ('ft01', ft1, nome), ('ft02', ft2, ft1))
@@ -402,7 +401,7 @@ def cadeia(variante, nome, via, linhas):
                     ok, erros, rel = conferir_com_retentativa(DEST + origem)
                     imprimir_conferencia(DEST + origem, ok, erros, rel)
                     # cobertura baixa antes de um filtro é o que o filtro existe para corrigir: só avisa.
-                    # Bandas, tipo, negativo e valor absurdo continuam barrando.
+                    # Bandas, tipo, negativo e valor acima do limite continuam barrando.
                     trava = [e for e in erros if not e.startswith('cobertura')]
                     c = dict(item=origem + '#conferido', estado='FALHOU' if trava else 'OK', asset=DEST + origem,
                              atualizado_em=agora(), erro='; '.join(trava) + ('' if trava else
@@ -420,7 +419,7 @@ def cadeia(variante, nome, via, linhas):
                 gravar_log(linhas)
                 continue
             v = via
-            if via == 'auto':    # conta Wallace e mbsa em paralelo: a conta se estiver livre, senão a mbsa
+            if via == 'auto':    # conta GEE do projeto e mbsa em paralelo: a conta se estiver livre, senão a mbsa
                 conta_ocupada = any(l.get('via') == 'conta' and l['estado'] not in FINAIS | {'NAO_DISPARADO', 'OK', 'FALHOU'}
                                     for l in linhas)
                 v = 'mbsa' if conta_ocupada or not pode_enviar('conta') else 'conta'
@@ -472,7 +471,7 @@ def principal():
     if falta:
         sys.exit('ENTRADAS FALTANDO — não disparo.')
     if not existe(DEST.rstrip('/')):
-        sys.exit(f'PASTA {DEST} NÃO EXISTE — pedir ao usuário.')
+        sys.exit(f'PASTA {DEST} NÃO EXISTE.')
     linhas = ler_log()
     situ = {}
     while True:

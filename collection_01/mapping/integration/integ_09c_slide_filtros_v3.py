@@ -1,4 +1,4 @@
-﻿"""v2 (pedido do usuário: sem agricultura, que não tem buraco a preencher). Slide dos filtros pós-integração, explicado por figuras: _ft01 (no tempo) e _ft02 (no espaço, proposta).
+﻿"""v3 (sem agricultura, que não tem buraco a preencher). Slide dos filtros pós-integração, explicado por figuras: _ft01 (no tempo) e _ft02 (no espaço, proposta).
 
 Esquemas desenhados (não lê o GEE), na paleta oficial do carbono. Saídas em ../figuras/:
   slide_filtros.png   estático (slide e ATBD)

@@ -1,4 +1,4 @@
-"""Página "Integração v1" do explorador (usuário 11/12/2026 ~15h15): publicar o integrado SEM FILTRO numa caixa própria,
+"""Página "Integração v1" do explorador (11/12/2026): publicar o integrado SEM FILTRO numa caixa própria,
 informando que é a versão bruta; as versões filtradas (_ft01, _ft02) entram depois na mesma página.
 
 Entrada: ../figuras/estatisticas_explorador_fontes/explorador_fontes_{etapa}_{ano}.csv (integ_19) e as miniaturas de

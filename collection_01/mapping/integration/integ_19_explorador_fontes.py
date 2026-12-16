@@ -1,4 +1,4 @@
-"""Estatísticas do explorador por FONTE (pedido do usuário 11/12/2026 ~14h50).
+"""Estatísticas do explorador por FONTE, 11/12/2026.
 
 Uma tabela por ano sobre um integrado salvo (base agora; _ft01/_ft02 quando saírem), agrupada por
 UF × bioma × BAP × classe Col. 11 × fonte. Como a banda fonte_{ano} guarda de onde veio cada pixel, a mesma tabela dá:
@@ -33,7 +33,7 @@ INTEG = E18.INTEG
 ORIGEM = {'base': E18.BASE, 'ft01': E18.BASE + '_ft01', 'ft02': E18.FT02}
 DEST = I1.R + 'public_final_assets/_trabalho/estatisticas_explorador_fontes/'
 LOTE = 'WS_IPAM_CARBONO_explorador_fontes_v1'
-PRIORIDADE = 100   # usuário 11/12 ~15h10: nunca abaixo de 100 na mbsa (fila global)
+PRIORIDADE = 100   # nunca abaixo de 100 na mbsa (fila global)
 ANOS = [2025, 2013] + list(range(2014, 2025))
 OUT = os.path.join(AQUI, '..', 'figuras', 'estatisticas_explorador_fontes')
 LOG = os.path.join(OUT, 'export_log.csv')
