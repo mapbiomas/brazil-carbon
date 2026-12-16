@@ -8,7 +8,7 @@ Média t C/ha = carbono dos pixels com valor ÷ área desses pixels. Total = mé
 
 Uso:
   py 03_estatisticas_v3.py --rapido          teste com getInfo a 2 km (só para conferir o código)
-  py 03_estatisticas_v3.py --enviar          13 tasks (1 por ano) de tabela via mbsa, a 30 m
+  py 03_estatisticas_v3.py --enviar          13 tasks (1 por ano) de tabela, a 30 m
   py 03_estatisticas_v3.py --baixar          lê as tabelas prontas -> 03_saidas/22_estatisticas_v3.csv
   py 03_estatisticas_v3.py --figuras         gráficos de linha (Brasil e biomas) e mapas -> 03_saidas/22_figuras/
 """
@@ -24,7 +24,7 @@ PASTA = 'projects/mapbiomas-brazil/assets/CARBON/MAPPING/HERBACEAS/BRASIL_v3'
 TAB = f'{PASTA}/estatisticas'
 ANOS = list(range(2013, 2026))
 CAMPO = [7, 11, 12, 50, 77, 84]
-VERS = {'eliana': 'Jong (Bagé)', 'eq3b': 'Jong recalibrado por bioma (3b)', 'ndvi': 'NDVI + bioma'}
+VERS = {'eliana': 'Jong original', 'eq3b': 'Jong recalibrado por bioma (3b)', 'ndvi': 'NDVI + bioma'}
 BIOMAS_N = {1: 'Amazônia', 2: 'Caatinga', 3: 'Cerrado', 4: 'Mata Atlântica', 5: 'Pampa', 6: 'Pantanal'}
 
 ap = argparse.ArgumentParser()
@@ -104,8 +104,7 @@ if a.rapido:
     sys.exit(0)
 
 if a.enviar:
-    # tabelas de estatística exportadas direto pelo Earth Engine (earthengine-api).
-    # Pula ano com asset pronto ou com task READY/RUNNING de mesmo nome na conta (não duplica).
+    # pula o ano com asset pronto ou com task de mesmo nome ainda aberta
     ativas = {t['description'] for t in ee.data.getTaskList() if t['state'] in ('READY', 'RUNNING')}
     for y in ANOS:
         aid = f'{TAB}_{y}'; nome = f'WS_IPAM_herbaceas_v3_estatisticas_{y}'
@@ -114,9 +113,9 @@ if a.enviar:
         except ee.EEException:
             pass
         if nome in ativas:
-            print('já rodando na conta', nome); continue
+            print('task já aberta', nome); continue
         t = ee.batch.Export.table.toAsset(collection=ee.FeatureCollection([reduz(y, 30)]), description=nome, assetId=aid)
-        t.start(); print('enviada (conta própria)', y, t.id, flush=True)
+        t.start(); print('enviada', y, t.id, flush=True)
     sys.exit(0)
 
 if a.baixar:
@@ -129,7 +128,7 @@ if a.figuras:
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
     os.makedirs(FIG, exist_ok=True)
     R = pd.read_csv(CSV, encoding='utf-8')
-    cores = {'Jong (Bagé)': '#c0562f', 'Jong recalibrado por bioma (3b)': '#1b7a3a', 'NDVI + bioma': '#5568b8'}
+    cores = {'Jong original': '#c0562f', 'Jong recalibrado por bioma (3b)': '#1b7a3a', 'NDVI + bioma': '#5568b8'}
     ordem = ['Amazônia', 'Caatinga', 'Cerrado', 'Mata Atlântica', 'Pampa', 'Pantanal']
     for met, rot, nome in [('total_MtC', 'milhões de t C', 'linhas_total_MtC'), ('media_tC_ha', 't C/ha', 'linhas_media_tCha')]:
         fig = plt.figure(figsize=(13, 5.2))

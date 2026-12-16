@@ -100,7 +100,6 @@ Export.table.toDrive({collection: res, description: 'WS_IPAM_herbaceas_extracao_
   'n_cenas','janela','pureza','pureza_c4','gsyn']});
 
 // ---------- 4. Checagem antes de tudo: Bagé (Fonseca, 2004) ----------
-// Esperado se a reprodução estiver certa: subir de out→mar
-// (campo: 0,62–0,94 t/ha em out–jan; 1,84–3,0 t/ha em mar).
+// Esperado se a reprodução estiver certa: a biomassa sobe de outubro a março.
 var bage = res.filter(ee.Filter.stringStartsWith('sitio_id', 'FONSECA_2004_TESE'));
 print('Bagé — bio_eliana por mês (kg/ha)', bage.select(['sitio_id','ano','mes','bio_eliana','n_cenas','janela']));

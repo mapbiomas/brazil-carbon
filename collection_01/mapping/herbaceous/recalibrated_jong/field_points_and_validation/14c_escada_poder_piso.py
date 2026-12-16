@@ -1,14 +1,14 @@
 """Exploratório. Não substitui o teste principal.
 Organiza a avaliação na escada do projeto e completa a revisão:
- 1. ESCADA: nulo (bioma) -> degrau 1 E0 Jong (Bagé) -> degrau 2 global (um só conjunto de coeficientes p/ o Brasil)
+ 1. ESCADA: nulo (bioma) -> degrau 1 E0 Jong original -> degrau 2 global (um só conjunto de coeficientes p/ o Brasil)
     -> degrau 3 grassyn UFRGS (tipos de campo do GrassSyn, Overbeck et al. 2022; coluna `tipo`), com pooling parcial.
     Cada degrau é comparado ao nulo E ao degrau anterior, grupo a grupo (permutação exata de sinais).
- 2. Sensibilidades de garantia (15_garantia_unidades.py): sem a base FF (Fogo FAPESP) e sem Bagé, para ver o peso de cada base no resultado; só unidades verdes.
+ 2. Sensibilidades de garantia (15_garantia_unidades.py): sem cada uma das maiores fontes, para ver o peso de cada uma no resultado; só unidades verdes.
  3. Permutação dos espectros (substitui o bloco F do 14b).
  4. Poder do critério principal por simulação (12 grupos reais).
  5. Piso de erro POR UNIDADE (réplicas/√n) + incerteza de compartimento (serapilheira não informada).
  6. Variograma dos resíduos (sítio) com envelope de permutação.
- 7. Domínio de calibração: unidades fora da faixa espectral de Bagé.
+ 7. Domínio de calibração: unidades fora da faixa espectral dos dados de calibração do Jong.
 Saídas: 03_saidas/14c_*.csv e 03_saidas/14c_log.txt (via redirecionamento)
 """
 import os, itertools, importlib.util, warnings, numpy as np, pandas as pd
@@ -97,13 +97,14 @@ def compara(d, P, gcol, rot, nboot=1000):
 
 if __name__ == '__main__':
     d0 = B[B.f_principal_BR].reset_index(drop=True)
-    print('cores no principal:', d0.cor.value_counts(dropna=False).to_dict(), '| base FF:', int(d0.fonte_ff.sum()))
+    print('cores no principal:', d0.cor.value_counts(dropna=False).to_dict(), '| unidades da fonte 1:', int(d0.fonte_ff.sum()))
     print('grassyn UFRGS no principal (tipo: unidades / grupos150):')
     print(d0.groupby(['bioma', 'tipo']).agg(n=('y', 'size'), grupos=('g150', 'nunique')).to_string())
     rows, exs = [], []
+    # fontes 1 e 2: teste sem cada uma das maiores fontes
     CEN = [('principal BR, LOGO 150 km', d0, 'g150'), ('principal BR, LOGO 50 km', d0, 'g50'), ('principal BR, deixa-uma-fonte', d0.assign(f_=d0.fonte_), 'f_'),
-           ('sem a base FF (150 km)', d0[~d0.fonte_ff], 'g150'), ('só verdes (150 km)', d0[d0.cor == 'verde'], 'g150'),
-           ('sem Bagé (150 km)', d0[~d0.sitio_id.str.startswith('FONSECA_2004')], 'g150'),
+           ('sem a fonte 1 (150 km)', d0[~d0.fonte_ff], 'g150'), ('só verdes (150 km)', d0[d0.cor == 'verde'], 'g150'),
+           ('sem a fonte 2 (150 km)', d0[~d0.sitio_id.str.startswith('FONSECA_2004')], 'g150'),
            ('+ savana BR (150 km)', B[B.f_principal_BR_savana], 'g150'), ('+ vizinhos (150 km)', B[B.f_viz], 'g150')]
     for rot, dd, gcol in CEN:
         d, P, ex = cv(dd, gcol); rows += compara(d, P, gcol, rot); ex['esquema'] = rot; exs.append(ex)
@@ -203,10 +204,10 @@ if __name__ == '__main__':
     VG.to_csv(os.path.join(S, '14c_variograma_residuos.csv'), index=False)
     print(f'\nVARIOGRAMA (resíduo da mediana do bioma, {len(st)} sítios BR, pares do mesmo bioma; variância {st.res.var():.3f})'); print(VG.to_string(index=False))
 
-    # --------------------------------------------- 7. domínio de calibração (faixa espectral de Bagé)
+    # --------------------------------------------- 7. domínio de calibração (faixa espectral dos dados de calibração do Jong)
     bg = d0[d0.sitio_id.str.startswith('FONSECA_2004')]
     fora = np.zeros(len(d0), bool)
     for c in ['red', 'swir1', 'swir2']: fora |= (d0[c] < bg[c].min()) | (d0[c] > bg[c].max())
     dom = d0.assign(fora=fora).groupby('bioma').fora.agg(['sum', 'size'])
-    print('\nUnidades fora da faixa espectral das 8 unidades de Bagé (red/swir1/swir2):'); print(dom.to_string())
+    print('\nUnidades fora da faixa espectral das 8 unidades de calibração do Jong (red/swir1/swir2):'); print(dom.to_string())
     dom.to_csv(os.path.join(S, '14c_dominio_bage.csv'))

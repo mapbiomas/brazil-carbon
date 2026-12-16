@@ -64,5 +64,5 @@ if __name__ == '__main__':
     for suffix, (_, unit, decode, pyramid) in PRODUCTS.items():
         image = ee.Image.cat([product(suffix, *maps[y], y) for y in YEARS]).set({
             'collection': 1, 'version': 2, 'unit': unit, 'decode': decode, 'years': '2013-2025', 'theme': 'aboveground biomass carbon',
-            'changes': 'V2: pasture updated to LAPIG v5'})
+            'changes': 'pasture updated to LAPIG v5'})
         export(image, FINAL + suffix + '_v1', pyramid)

@@ -1,6 +1,6 @@
 """Coeficientes do export v4, ajustados na base canônica (28a), com estrato = bioma ou 'Úmido'.
 Duan (retransformação) calculado POR ESTRATO. Modelos exportados: 3b (a+β·lnE0 por estrato, pooling parcial) e NDVI+estrato.
-Também a mediana por estrato (N0) para a imagem da mediana. O Jong (Bagé) não muda (coeficientes fixos).
+Também a mediana por estrato (N0) para a imagem da mediana. O Jong original não muda (coeficientes fixos).
 Saídas: 03_saidas/28_coeficientes_v4.csv ; 03_saidas/28_metricas_v4.csv (LOGO 150 km, só registro)
 """
 import os, importlib.util, numpy as np, pandas as pd

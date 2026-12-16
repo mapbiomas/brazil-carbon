@@ -1,4 +1,4 @@
-"""02 v4: export nacional por carta 1:250.000 das herbáceas v4, via mbsa (MapBiomas Super Accounts).
+"""02 v4: export nacional por carta 1:250.000 das herbáceas v4.
 
 Base de calibração: canônica v4 (02_codigo/28a_base_canonica.py, regras R1–R9); coeficientes em
 03_saidas/28_coeficientes_v4.csv (28b), por ESTRATO = bioma IBGE 2026 ou 'Úmido' (pixels 7/11 do ano), Duan por estrato.
@@ -6,18 +6,18 @@ Testes exportados (uma task por carta, 26 bandas, HLS lido uma vez -> coleção 
   eq3b_bYYYY   exp(a_estrato + b_estrato * ln E0_mês) * Duan, média anual dos meses
   ndvi_bYYYY   exp(a_estrato + b * NDVI_mês) * Duan, média anual dos meses
 Mediana (N0 x Duan por estrato): 1 imagem nacional direta (--teste mediana), sem satélite.
-Jong (Bagé): não muda; usar BRASIL_v3/eliana_original_brasil.
+Jong original: não muda; usar BRASIL_v3/eliana_original_brasil.
 Nada é zerado aqui (zerar classe é papel da integração). Máscara: união 2013-2025 de 7/11/12/29/50/77/84.
-Saída float32 em t C/ha (C = 0,47 * MS). Destino: .../HERBACEAS/BRASIL_v4. Tasks: WS_IPAM_herbaceas_v4_*. Log: 03_saidas/28_export_log.csv.
+Saída float32 em t C/ha (C = 0,47 * MS). Destino: .../HERBACEAS/BRASIL_v4. Tasks: WS_IPAM_herbaceas_v4_*.
 
 Uso:
   py 02_export_herbaceas_v4.py --checar --carta SF-23-V-A
   py 02_export_herbaceas_v4.py --enviar --carta SF-23-V-A
-  py 02_export_herbaceas_v4.py --agendar                 (todas as cartas; no fim dispara os 2 mosaicos nacionais)
+  py 02_export_herbaceas_v4.py --enviar                  (todas as cartas; pula as que já existem)
+  py 02_export_herbaceas_v4.py --nacional                (os 2 mosaicos nacionais, depois das cartas)
   py 02_export_herbaceas_v4.py --teste mediana           (imagem nacional da mediana)
-  py 02_export_herbaceas_v4.py --status
 """
-import argparse, csv, datetime as dt, os, sys, time
+import argparse, datetime as dt, os, sys
 import ee
 import numpy as np
 import pandas as pd
@@ -25,40 +25,19 @@ import pandas as pd
 D = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.normpath(os.path.join(D, '..', '..'))
 S = os.path.join(RAIZ, '03_saidas')
-LOG = os.path.join(S, '28_export_log.csv')
-CAMPOS = ['carta', 'teste', 'task_id', 'estado', 'tentativa', 'asset', 'enviado_em', 'atualizado_em', 'erro',
-          'iniciado_em', 'duracao_s']
-ALERTAS = os.path.join(S, '28_alertas_lentas.csv')
-TESTES = ['eq_3b', 'ndvi_bioma']  # o Jong (Bagé) não muda: usa o do v3
+TESTES = ['eq_3b', 'ndvi_bioma']  # o Jong original não muda: usa o do v3
 BASE_COEF = 'v4 canônica'
 PASTA = 'projects/mapbiomas-brazil/assets/CARBON/MAPPING/HERBACEAS/BRASIL_v4'
 ANOS = list(range(2013, 2026))
 CLASSES = [7, 11, 12, 29, 50, 77, 84]  # máscara frouxa (lista final): 7 savana alagada, 77 = antiga 13, 84 marisma; 4, 15, 32 fora
 FC = 0.47
-ESCALA = 100  # uint16 = t C/ha * 100
-FINAIS = {'SUCCEEDED', 'FAILED', 'CANCELLED', 'CANCELED', 'DUPLICATA_EXCLUIDA'}
-MAX_TENT = 3
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--teste', choices=TESTES + ['todos', 'dois_testes', 'mediana'], default='dois_testes')
 ap.add_argument('--carta')
 ap.add_argument('--checar', action='store_true')
 ap.add_argument('--enviar', action='store_true')
-ap.add_argument('--max', type=int, default=10 ** 6)
-ap.add_argument('--agendar', action='store_true')
-ap.add_argument('--status', action='store_true')
 ap.add_argument('--nacional', action='store_true', help='depois das cartas: 1 imagem multibanda nacional por teste (mosaic da coleção)')
-ap.add_argument('--excluir', default='', help='cartas separadas por vírgula a não enviar agora')
-ap.add_argument('--folga',type=int, default=20, help='vagas da fila mbsa deixadas livres')
-ap.add_argument('--intervalo', type=int, default=600, help='segundos entre voltas do --agendar')
-ap.add_argument('--lenta-fator', type=float, default=4.0,
-                help='task RUNNING há mais que fator x mediana das concluídas = lenta (provável problema de máquina no Earth Engine)')
-ap.add_argument('--lenta-piso', type=int, default=45, help='minutos mínimos de RUNNING antes de chamar de lenta')
-ap.add_argument('--lenta-ref', type=int, default=25, help='minutos de referência enquanto houver < 20 concluídas com duração')
-ap.add_argument('--sem-redundancia', action='store_true', help='só alerta; não dispara cópia _rm das lentas')
-ap.add_argument('--manter-lentas', action='store_true',
-                help='não cancelar a perdedora nem excluir duplicata (padrão: quando uma versão exporta, cancela a outra; '
-                     'se as duas exportarem, exclui o asset da que terminou depois)')
 a = ap.parse_args()
 
 ee.Initialize(project='mapbiomas-brazil')
@@ -182,193 +161,20 @@ def existe(asset):
         return False
 
 
-def task_de(teste, carta, suf=''):
+def task_de(teste, carta):
     g = geom_carta(carta)
     img = anual_dois(g).set({'carta': carta, 'teste': teste, 'versao': 'v4', 'unidade': 't C/ha',
                               'fator_C': FC, 'coeficientes': f'28_coeficientes_v4.csv | {BASE_COEF}',
                               'mascara': 'uniao 2013-2025 classes ' + '/'.join(map(str, CLASSES)) + ' Col11', 'criado': dt.date.today().isoformat()})
     return ee.batch.Export.image.toAsset(
-        image=img, description=f'WS_IPAM_herbaceas_v4_{teste}_{carta.replace("-", "_")}{suf}', assetId=asset_de(teste, carta) + suf,
+        image=img, description=f'WS_IPAM_herbaceas_v4_{teste}_{carta.replace("-", "_")}', assetId=asset_de(teste, carta),
         region=g.bounds(), crs='EPSG:4326', crsTransform=CRS_T, maxPixels=1e13,
         pyramidingPolicy={'.default': 'mean'})
-
-
-# ------------------------------------------------------------------ log
-def le_log():
-    if not os.path.exists(LOG):
-        return pd.DataFrame(columns=CAMPOS)
-    L = pd.read_csv(LOG, dtype=str, encoding='utf-8').fillna('')
-    for c in CAMPOS:
-        if c not in L.columns:
-            L[c] = ''
-    return L
-
-
-def grava_log(L):
-    L[CAMPOS].to_csv(LOG + '.tmp', index=False, encoding='utf-8', quoting=csv.QUOTE_MINIMAL)
-    os.replace(LOG + '.tmp', LOG)
-
-
-def agora():
-    return dt.datetime.now().isoformat(timespec='seconds')
-
-
-def atualiza(sa, L):
-    for i, r in L.iterrows():
-        if r.task_id and r.estado not in FINAIS:
-            try:
-                st = sa.task(r.task_id).status()
-                L.at[i, 'estado'] = st.get('state', r.estado)
-                L.at[i, 'erro'] = str(st.get('errorMessage') or '')[:300]
-                L.at[i, 'atualizado_em'] = agora()
-                if st.get('startedAt'):
-                    L.at[i, 'iniciado_em'] = st['startedAt']
-                if st.get('startedAt') and st.get('finishedAt'):
-                    L.at[i, 'duracao_s'] = str(int((utc(st['finishedAt']) - utc(st['startedAt'])).total_seconds()))
-            except Exception as e:
-                print('status falhou', r.task_id, e)
-    return L
-
-
-def utc(s):
-    return pd.Timestamp(s).tz_convert('UTC') if pd.Timestamp(s).tzinfo else pd.Timestamp(s).tz_localize('UTC')
-
-
-def limite_lenta(L):
-    """minutos a partir dos quais uma task RUNNING é considerada lenta."""
-    d = pd.to_numeric(L.loc[L.estado == 'SUCCEEDED', 'duracao_s'], errors='coerce').dropna() / 60
-    ref = float(d.median()) if len(d) >= 20 else float(a.lenta_ref)
-    return max(a.lenta_piso, a.lenta_fator * ref), ref, len(d)
-
-
-def alerta(linha):
-    novo = not os.path.exists(ALERTAS)
-    with open(ALERTAS, 'a', encoding='utf-8', newline='') as f:
-        w = csv.writer(f)
-        if novo:
-            w.writerow(['quando', 'evento', 'teste', 'carta', 'task_id', 'minutos_running', 'limite_min', 'ref_min', 'detalhe'])
-        w.writerow(linha)
-    print('ALERTA', ' | '.join(map(str, linha)), flush=True)
-
-
-def trata_lentas(sa, L):
-    """Tasks RUNNING muito além do normal (provável problema de máquina no Earth Engine, não carta pesada):
-    alerta + cópia redundante pelo mbsa (sufixo _rm, mesma coleção; duplicata é idêntica, mosaic não muda).
-    Quando uma versão exporta: cancela as outras abertas da mesma carta; se mais de uma exportou,
-    exclui o asset das que terminaram depois (fica só a primeira). --manter-lentas desliga isso."""
-    lim, ref, n = limite_lenta(L)
-    agora_utc = pd.Timestamp.now(tz='UTC')
-    for (t, c), g in L.groupby(['teste', 'carta']):
-        oks = g[g.estado == 'SUCCEEDED']
-        if len(oks):
-            if a.manter_lentas:
-                continue
-            for i, r in g[~g.estado.isin(FINAIS | {'CANCEL_REQUESTED'}) & (g.task_id != '')].iterrows():
-                try:
-                    sa.task(r.task_id).cancel(); L.at[i, 'estado'] = 'CANCEL_REQUESTED'; L.at[i, 'atualizado_em'] = agora()
-                    alerta([agora(), 'cancelada (outra versão exportou)', t, c, r.task_id, '', round(lim), round(ref), r.asset])
-                except Exception as e:
-                    print('cancel falhou', r.task_id, e)
-            # duas versões exportadas: mantém a primeira que terminou, exclui as demais (assets diferentes)
-            fica = oks.assign(_f=oks.atualizado_em).sort_values('_f').iloc[0]
-            for i, r in oks.iterrows():
-                if i == fica.name or r.asset == fica.asset:
-                    continue
-                try:
-                    if existe(r.asset):
-                        ee.data.deleteAsset(r.asset)
-                    L.at[i, 'estado'] = 'DUPLICATA_EXCLUIDA'; L.at[i, 'atualizado_em'] = agora()
-                    alerta([agora(), 'duplicata excluída', t, c, r.task_id, '', round(lim), round(ref), f'{r.asset} (fica {fica.asset})'])
-                except Exception as e:
-                    print('exclusão falhou', r.asset, e)
-            continue
-        if (g.tentativa == 'rm').any():
-            continue  # já tem cópia redundante
-        for i, r in g[(g.estado == 'RUNNING') & (g.iniciado_em != '')].iterrows():
-            minutos = (agora_utc - utc(r.iniciado_em)).total_seconds() / 60
-            if minutos < lim:
-                continue
-            if a.sem_redundancia:
-                alerta([agora(), 'lenta (só alerta)', t, c, r.task_id, round(minutos), round(lim), round(ref), ''])
-                continue
-            aid = asset_de(t, c) + '_rm'
-            if existe(aid):
-                L.loc[len(L)] = dict(carta=c, teste=t, task_id='', estado='SUCCEEDED', tentativa='rm', asset=aid, enviado_em='',
-                                     atualizado_em=agora(), erro='cópia _rm já existia', iniciado_em='', duracao_s='')
-                continue
-            try:
-                h = sa.submit(task_de(t, c, '_rm'))
-                tid = h.id if hasattr(h, 'id') else str(h)
-                L.loc[len(L)] = dict(carta=c, teste=t, task_id=tid, estado='QUEUED', tentativa='rm', asset=aid,
-                                     enviado_em=agora(), atualizado_em=agora(), erro=f'redundante: original {r.task_id} lenta',
-                                     iniciado_em='', duracao_s='')
-                alerta([agora(), 'lenta -> cópia _rm no mbsa', t, c, r.task_id, round(minutos), round(lim), round(ref), tid])
-            except Exception as e:
-                alerta([agora(), 'lenta; falhou enviar cópia', t, c, r.task_id, round(minutos), round(lim), round(ref), str(e)[:200]])
-            break
-    return L
-
-
-def pendentes(L, cartas, testes):
-    """(teste, carta) ainda sem sucesso e sem task em andamento, dentro do limite de tentativas."""
-    feitos = {}
-    for _, r in L.iterrows():
-        feitos.setdefault((r.teste, r.carta), []).append(r)
-    out = []
-    for t in testes:
-        for c in cartas:
-            hist = feitos.get((t, c), [])
-            if any(h.estado == 'SUCCEEDED' for h in hist):
-                continue
-            if any(h.estado not in FINAIS for h in hist):
-                continue  # em andamento
-            if len(hist) >= MAX_TENT:
-                continue
-            out.append((t, c, len(hist) + 1))
-    return out
-
-
-def envia(sa, L, lista, n):
-    enviados = 0
-    for t, c, tent in lista:
-        if enviados >= n:
-            break
-        aid = asset_de(t, c)
-        if existe(aid):
-            L.loc[len(L)] = dict(carta=c, teste=t, task_id='', estado='SUCCEEDED', tentativa=str(tent), asset=aid,
-                                 enviado_em='', atualizado_em=agora(), erro='asset já existia')
-            continue
-        try:
-            h = sa.submit(task_de(t, c))
-            L.loc[len(L)] = dict(carta=c, teste=t, task_id=h.id if hasattr(h, 'id') else str(h), estado='QUEUED',
-                                 tentativa=str(tent), asset=aid, enviado_em=agora(), atualizado_em=agora(), erro='')
-            enviados += 1
-            print('enviada', t, c, 'tentativa', tent, flush=True)
-        except Exception as e:
-            print('ERRO ao enviar', t, c, type(e).__name__, e, flush=True)
-            if 'permiss' in str(e).lower() or 'Nenhuma conta' in str(e):
-                grava_log(L); sys.exit('destino sem permissão de escrita para o pool')
-        if enviados % 20 == 0:
-            grava_log(L)
-    grava_log(L)
-    return enviados
-
-
-def resumo(L):
-    if len(L) == 0:
-        print('log vazio'); return
-    ordem = {'SUCCEEDED': 0, 'RUNNING': 1, 'QUEUED': 2}
-    ult = L.assign(_o=L.estado.map(ordem).fillna(3)).sort_values('_o').groupby(['teste', 'carta']).head(1)
-    print(ult.groupby(['teste', 'estado']).size().unstack(fill_value=0).to_string())
-    n_rm = int((L.tentativa == 'rm').sum())
-    if n_rm:
-        print(f'cópias _rm (redundância de lentas): {n_rm} | alertas em {os.path.basename(ALERTAS)}', flush=True)
 
 
 # ------------------------------------------------------------------ main
 testes = TESTES if a.teste == 'todos' else [a.teste]
 cartas = [a.carta] if a.carta else [l.strip() for l in open(os.path.join(S, '20_cartas_lista.txt'), encoding='utf-8') if l.strip()]
-cartas = [c for c in cartas if c not in set(filter(None, a.excluir.split(',')))]
 
 if a.checar:
     c = cartas[0]
@@ -383,8 +189,7 @@ if a.checar:
     sys.exit(0)
 
 if a.teste == 'mediana':
-    import mbsa
-    sa = mbsa.Client(); cria_pastas()
+    cria_pastas()
     aid = f'{PASTA}/mediana_brasil'
     if existe(aid):
         sys.exit('já existe ' + aid)
@@ -394,21 +199,16 @@ if a.teste == 'mediana':
     task = ee.batch.Export.image.toAsset(image=img, description='WS_IPAM_herbaceas_v4_mediana_brasil', assetId=aid,
                                          region=BIOMAS.geometry().bounds(), crs='EPSG:4326', crsTransform=CRS_T, maxPixels=1e13,
                                          pyramidingPolicy={f'b{y}': 'mean' for y in ANOS})
-    h = sa.submit(task); print('enviada mediana ->', aid, h.id, flush=True)
+    task.start(); print('enviada mediana ->', aid, task.id, flush=True)
     sys.exit(0)
 
 if a.nacional:
-    import mbsa
-    sa = mbsa.Client()
     regiao = BIOMAS.geometry().bounds()
     # coleção dois_testes (26 bandas) -> 2 imagens nacionais separadas (uma por teste, bandas bYYYY)
     PREF = {'eq_3b': 'eq3b', 'ndvi_bioma': 'ndvi'}
     for t in TESTES:
-        if True:
-            col = ee.ImageCollection(f'{PASTA}/dois_testes')
-            col = col.map(lambda i, p=PREF[t]: i.select([f'{p}_b{y}' for y in ANOS], [f'b{y}' for y in ANOS]))
-        else:
-            col = ee.ImageCollection(f'{PASTA}/{t}')
+        col = ee.ImageCollection(f'{PASTA}/dois_testes')
+        col = col.map(lambda i, p=PREF[t]: i.select([f'{p}_b{y}' for y in ANOS], [f'b{y}' for y in ANOS]))
         n = col.size().getInfo()
         aid = f'{PASTA}/{t}_brasil'
         if existe(aid):
@@ -419,42 +219,15 @@ if a.nacional:
         task = ee.batch.Export.image.toAsset(image=img, description=f'WS_IPAM_herbaceas_v4_{t}_brasil', assetId=aid,
                                              region=regiao, crs='EPSG:4326', crsTransform=CRS_T, maxPixels=1e13,
                                              pyramidingPolicy={f'b{y}': 'mean' for y in ANOS})
-        h = sa.submit(task)
-        print('enviada nacional', t, n, 'cartas ->', aid, h.id, flush=True)
+        task.start()
+        print('enviada nacional', t, n, 'cartas ->', aid, task.id, flush=True)
     sys.exit(0)
 
-if a.status and not (a.enviar or a.agendar):
-    import mbsa
-    sa = mbsa.Client(); L = atualiza(sa, le_log()); grava_log(L); resumo(L); sys.exit(0)
-
-if a.enviar or a.agendar:
-    import mbsa
-    sa = mbsa.Client()
+if a.enviar:
     cria_pastas()
-    L = le_log()
-    while True:
-        L = atualiza(sa, L); L = trata_lentas(sa, L); grava_log(L)
-        lim = sa.limits()
-        vagas = int(lim['policy']['maxQueued']) - int(lim.get('open', 0)) - a.folga
-        lista = pendentes(L, cartas, testes)
-        n = max(0, min(vagas, a.max))
-        print(agora(), '| abertas', lim.get('open'), '| vagas', vagas, '| pendentes', len(lista), '| envio agora', min(n, len(lista)), flush=True)
-        if lista and n:
-            envia(sa, L, lista, n)
-        resumo(L)
-        if not a.agendar:
-            break
-        # carta pronta = qualquer linha (original ou cópia _rm) SUCCEEDED; originais lentas ainda abertas não seguram o fim
-        ok = L[L.estado == 'SUCCEEDED'].groupby(['teste', 'carta']).size() if len(L) else pd.Series(dtype=int)
-        sem_ok = L[~L.set_index(['teste', 'carta']).index.isin(ok.index)] if len(L) else L
-        em_and = (~sem_ok.estado.isin(FINAIS)).sum() if len(sem_ok) else 0
-        if not pendentes(L, cartas, testes) and em_and == 0:
-            print('fim: nada pendente nem em andamento', flush=True)
-            falhas = sem_ok.groupby(['teste', 'carta']).tail(1) if len(sem_ok) else sem_ok
-            if len(falhas) == 0 and not a.carta and not a.excluir:
-                import subprocess
-                subprocess.run([sys.executable, '-W', 'ignore', os.path.abspath(__file__), '--nacional', '--teste', a.teste])
-            else:
-                print('mosaico nacional NÃO disparado: falhas', len(falhas), '| cartas excluídas:', a.excluir, flush=True)
-            break
-        time.sleep(a.intervalo)
+    for t in testes:
+        for c in cartas:
+            if existe(asset_de(t, c)):  # nunca sobrescreve
+                print('já existe', t, c); continue
+            task = task_de(t, c); task.start()
+            print('enviada', t, c, task.id, flush=True)

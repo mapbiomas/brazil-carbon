@@ -29,8 +29,8 @@ FOREST = {   # biome: (asset, band, source code)
     'Pampa': (MAPPING + 'COLLECTION_00/PAMPA_FOREST/GENERAL/IFN030m_PAMPA_v3_carbono', 'agb_carbon_{}', 5),
 }
 HERBACEOUS = {   # source code: (collection of sheets, biomes). Sheets in <collection>_f replace the same sheet in <collection>
-    20: (MAPPING + 'HERBACEAS/BRASIL_v5/jong_cd', ['Amazônia', 'Cerrado', 'Caatinga']),   # Jong (Carbon Data)
-    21: (MAPPING + 'HERBACEAS/BRASIL_v5/jong_bage', ['Mata Atlântica', 'Pampa']),         # Jong (Bagé)
+    20: (MAPPING + 'HERBACEAS/BRASIL_v5/jong_cd', ['Amazônia', 'Cerrado', 'Caatinga']),   # Jong recalibrado
+    21: (MAPPING + 'HERBACEAS/BRASIL_v5/jong_bage', ['Mata Atlântica', 'Pampa']),         # Jong original
 }
 PARAGUAY_FOREST = MAPPING + 'COLLECTION_00/BAP_ENTREGA/BAP_carbono_florestal_v1'          # agb_carbon_{year}
 PARAGUAY_HERBACEOUS = MAPPING + 'COLLECTION_00/BAP_ENTREGA/BAP_carbono_herbaceo_v1'       # agb_carbon_{year}

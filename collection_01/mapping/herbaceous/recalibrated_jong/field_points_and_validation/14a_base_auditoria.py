@@ -66,7 +66,7 @@ base['f_principal_BR_savana'] = pur4 & (base.umido == 0) & (base.pais == 'BR')
 base['f_BR_umidos'] = pur & (base.pais == 'BR')
 base.to_csv(os.path.join(DR, '14_base_auditoria.csv'), index=False)
 
-# conferência com o reportado (principal só BR, 150 km): N0 1,83 ; E0 6,28 ; E3 razão 1,17
+# conferência com os valores já calculados (principal só BR, 150 km)
 d = base[base.f_principal_BR].reset_index(drop=True)
 p0, pe3 = np.full(len(d), np.nan), np.full(len(d), np.nan)
 for g in d.g150.unique():

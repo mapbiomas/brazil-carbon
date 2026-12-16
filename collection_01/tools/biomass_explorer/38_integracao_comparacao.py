@@ -83,7 +83,7 @@ def referencias():
     p = next(x for x in (SITE + '/comparacao/r4cn/estatisticas_4cn.csv', SITE + '/herbaceas/r4cn/estatisticas_4cn.csv') if os.path.exists(x))
     for r in csv.DictReader(open(p, encoding='utf-8-sig')):
         for q in ['BR'] + ([BIO[r['bioma']]] if r['bioma'] in BIO else []):
-            if r['variante'] == 'retificada': continue   # só a QCN original no site (decisão de 12/12/2026)
+            if r['variante'] == 'retificada': continue   # no site, só a QCN original
             t = s['qco', 0, q, GRUPO.get(int(r['classe_c11']), 's')]
             a, c = float(r['area_ha']), float(r['agb_tC'])
             t[0] += a; t[1] += a if int(r['fonte_cod']) else 0; t[2] += c

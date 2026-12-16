@@ -99,7 +99,7 @@ def candidatos(tr, te, gcol):
 
 MODS = ['N0', 'N0m', 'NH', 'E0', 'E1', 'E3', 'E1b', 'E3r', 'ND', 'EA']
 NOMES = {'N0': 'mediana do ln por bioma (nulo)', 'N0m': 'média do ln por bioma', 'NH': 'média do ln por bioma com pooling parcial',
-         'E0': 'Jong (Bagé)', 'E1': 'Jong + intercepto bioma (inclinação 1)', 'E3': '4 coeficientes (MQO)',
+         'E0': 'Jong original', 'E1': 'Jong + intercepto bioma (inclinação 1)', 'E3': '4 coeficientes (MQO)',
          'E1b': 'Jong com intercepto bioma + inclinação estimada', 'E3r': 'mediana bioma + ridge nas 3 bandas (λ aninhado)',
          'ND': 'NDTI (SWIR1-SWIR2)/(SWIR1+SWIR2) + bioma', 'EA': 'Jong média anual (12 meses) + bioma'}
 
@@ -210,11 +210,11 @@ if __name__ == '__main__':
     pa = d0[d0.bioma == 'Pampa'].reset_index(drop=True)
     for rot, gcol in [('Pampa: LOGO 50 km', 'g50'), ('Pampa: deixa-uma-fonte', 'fonte_')]:
         d, P, e = cv(pa, gcol); rows += metr(d, P, gcol, rot, nboot=500)
-    # sem Bagé (dados de calibração do modelo original: não são independentes para o E0 no Pampa)
+    # sem os dados de calibração do modelo original, que não são independentes para o E0 no Pampa
     nb = d0[~d0.sitio_id.str.startswith('FONSECA_2004')].reset_index(drop=True)
-    d, P, e = cv(nb, 'g150'); rows += metr(d, P, 'g150', 'sem Bagé (calibração do Jong) 150 km', nboot=500)
+    d, P, e = cv(nb, 'g150'); rows += metr(d, P, 'g150', 'sem os dados de calibração do Jong, 150 km', nboot=500)
     pnb = nb[nb.bioma == 'Pampa']
-    print('\nE0 no Pampa: com Bagé ft=%.2f viés=%.2f ; só Bagé ft=%.2f viés=%.2f ; sem Bagé ft=%.2f viés=%.2f' % (
+    print('\nE0 no Pampa: todos ft=%.2f viés=%.2f ; só calibração do Jong ft=%.2f viés=%.2f ; sem calibração do Jong ft=%.2f viés=%.2f' % (
         ft(d0[d0.bioma == 'Pampa'].y - d0[d0.bioma == 'Pampa'].ln_eli), (d0[d0.bioma == 'Pampa'].ln_eli - d0[d0.bioma == 'Pampa'].y).mean(),
         ft(d0[d0.sitio_id.str.startswith('FONSECA')].y - d0[d0.sitio_id.str.startswith('FONSECA')].ln_eli),
         (d0[d0.sitio_id.str.startswith('FONSECA')].ln_eli - d0[d0.sitio_id.str.startswith('FONSECA')].y).mean(),

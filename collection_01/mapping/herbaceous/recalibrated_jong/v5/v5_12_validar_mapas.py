@@ -1,10 +1,10 @@
-"""Validação por bioma das versões nacionais (para escolher entre Bagé e CD na Mata Atlântica e no Pampa).
+"""Validação por bioma das versões nacionais (para escolher entre o Jong original e o recalibrado na Mata Atlântica e no Pampa).
 Duas tabelas em 03_saidas/33_v5/:
   validacao_cv_logo_por_bioma.csv  validação cruzada LOGO 150 km (do 35_erros_v5.py): fator típico, razão vs mediana (N0),
                                    MD, MAD de Pontius = quantidade + alocação, IC por bootstrap de grupos. É a que vale para decidir.
   validacao_mapas_por_bioma.csv    amostra os MAPAS nacionais nas unidades de 2013 em diante (81 de 198) e calcula as mesmas
-                                   métricas. Atenção: o Jong (CD) e a mediana foram calibrados nessas unidades (dentro da
-                                   amostra); o Jong (Bagé) não. Serve para checar que o mapa reproduz o modelo, não para ranquear.
+                                   métricas. Atenção: o Jong recalibrado e a mediana foram calibrados nessas unidades (dentro da
+                                   amostra); o Jong original não. Serve para checar que o mapa reproduz o modelo, não para ranquear.
 Banda: v5 = estação que contém (ano, mês) da unidade (fora da estação: a mais próxima); v4 = ano civil.
 """
 import os, sys
@@ -17,15 +17,15 @@ R = os.path.normpath(os.path.join(C.S, '..'))
 OUT = os.path.join(C.S, '33_v5'); os.makedirs(OUT, exist_ok=True)
 H = 'projects/mapbiomas-brazil/assets/CARBON/MAPPING/HERBACEAS'
 VERS = {'Mediana por estrato (v4)': (f'{H}/BRASIL_v4/mediana_brasil', 'civil'),
-        'Jong (CD) v4': (f'{H}/BRASIL_v4/eq_3b_brasil', 'civil'),
-        'Jong (Bagé) v5': (f'{H}/BRASIL_v5/jong_bage_brasil', 'estacao'),
-        'Jong (CD) v5': (f'{H}/BRASIL_v5/jong_cd_brasil', 'estacao')}
+        'Jong recalibrado v4': (f'{H}/BRASIL_v4/eq_3b_brasil', 'civil'),
+        'Jong original v5': (f'{H}/BRASIL_v5/jong_bage_brasil', 'estacao'),
+        'Jong recalibrado v5': (f'{H}/BRASIL_v5/jong_cd_brasil', 'estacao')}
 MED = 'Mediana por estrato (v4)'
 
 # ---- 1. CV LOGO (já calculada no 35)
 M = pd.read_csv(os.path.join(C.S, '35_erros_v5', '35_metricas.csv'))
-ren = {'Mediana do estrato (sem satélite)': MED, 'Jong (Bagé)': 'Jong (Bagé) v5 (fator 0,5; pixel-mês)',
-       'Jong (CD) · bioma + Úmido (atual)': 'Jong (CD) v5 (bioma + Úmido)', 'BAP herbáceo (GT Pantanal)': 'BAP (GT Pantanal)'}
+ren = {'Mediana do estrato (sem satélite)': MED, 'Jong original': 'Jong original v5 (fator 0,5; pixel-mês)',
+       'Jong recalibrado · bioma + Úmido (atual)': 'Jong recalibrado v5 (bioma + Úmido)', 'BAP herbáceo (GT Pantanal)': 'BAP (GT Pantanal)'}
 cv = M[M.modelo.isin(ren)].assign(modelo=lambda d: d.modelo.map(ren))
 cv.round(3).to_csv(os.path.join(OUT, 'validacao_cv_logo_por_bioma.csv'), index=False, encoding='utf-8')
 

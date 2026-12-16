@@ -2,7 +2,7 @@
 
 Base do Brasil = modelo Jong com os coeficientes originais + HLS (espaço ETM+ via Roy 2016) + carbono = 0,47 × MS (IPCC).
 Escada (todas comparadas ao N0 = mediana do ln por bioma, e ao degrau anterior):
-  1   E0 Jong (Bagé)
+  1   E0 Jong original
   2a  Brasil: só nível (1 parâmetro)       2b  Brasil: a + β·lnE0       2c  Brasil: 4 coeficientes (red, swir1, swir2)
   3a  bioma: intercepto por bioma          3b  bioma: a + β·lnE0 por bioma, pooling parcial (λ aninhado)
   3c  bioma: 4 coeficientes por bioma, pooling parcial (λ aninhado)
@@ -278,8 +278,9 @@ if __name__ == '__main__':
     print('Base A (só HLS):', len(A), 'unid.,', A.g150.nunique(), 'grupos | multi_pixel', int(A.multi_pixel.sum()))
     print('Base B (HLS+Landsat-Roy):', len(Bb), 'unid.,', Bb.g150.nunique(), 'grupos |', Bb.sensor.value_counts().to_dict(), '| multi_pixel', int(Bb.multi_pixel.sum()))
     print('Base C (pixel verdadeiro):', len(C), 'unid.,', C.g150.nunique(), 'grupos')
+    # fontes 1 e 2: teste sem cada uma das maiores fontes
     BASES = [('A só HLS', A), ('B HLS+Landsat-Roy', Bb),
-             ('B sem a base FF', Bb[~Bb.fonte_ff.astype(bool)]), ('B só verdes', Bb[Bb.cor == 'verde']), ('B sem Bagé', Bb[~Bb.bage.astype(bool)]),
+             ('B sem a fonte 1', Bb[~Bb.fonte_ff.astype(bool)]), ('B só verdes', Bb[Bb.cor == 'verde']), ('B sem a fonte 2', Bb[~Bb.bage.astype(bool)]),
              ('A só verdes', A[A.cor == 'verde']), ('C pixel verdadeiro', C)]
     MET, BIO, EST, INF, PRED = [], [], [], [], {}
     for rot, d in BASES:

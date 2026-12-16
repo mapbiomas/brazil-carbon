@@ -44,7 +44,7 @@ def roda(d, rot):
     def n0(tr, te):
         mu = tr.groupby('bioma').ln_campo.mean()
         return np.array([mu.get(b, tr.ln_campo.mean()) for b in te.bioma])
-    P = {'E0 Jong (Bagé) sem teto': np.log(d.bio_eliana).values,
+    P = {'E0 Jong original sem teto': np.log(d.bio_eliana).values,
          'E1 espectral fixo + intercepto bioma': lgo(e1),
          'E3 4 coeficientes Brasil': lgo(e3),
          'N0 média do bioma': lgo(n0)}
@@ -73,4 +73,4 @@ R = pd.concat(res); C = pd.DataFrame(coefs)
 R.to_csv(os.path.join(D, '..', '03_saidas', 'recalibracao_e3.csv'), index=False)
 C.to_csv(os.path.join(D, '..', '03_saidas', 'coeficientes_e3.csv'), index=False)
 pd.set_option('display.width', 200)
-print(R.to_string(index=False)); print(); print('Jong (Bagé):', COEF0); print(C.round(3).to_string(index=False))
+print(R.to_string(index=False)); print(); print('Jong original:', COEF0); print(C.round(3).to_string(index=False))

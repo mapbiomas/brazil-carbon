@@ -5,7 +5,7 @@ Critério definido antes de ver o resultado:
   a versão nova precisa ter fator típico menor que o nulo (média do bioma) e
   Spearman > 0 dentro do bioma, na validação deixando um grupo de 150 km de fora.
 Candidatos:
-  E0  Jong (Bagé), sem teto (bio_eliana do GEE)
+  E0  Jong original, sem teto (bio_eliana do GEE)
   E1  termos espectrais originais fixos + intercepto por bioma (+ Duan)
   E2  idem, intercepto por bioma × gsyn
   N0  média do bioma (nulo);  N1 média por bioma × gsyn (nulo com tipo de campo)
@@ -42,7 +42,7 @@ def roda(d,rot):
             k=list(zip(*[te[c] for c in chave])) if len(chave)>1 else te.bioma
             return np.array([mu.get(kk,base.get(b,tr.ln_campo.mean())) for kk,b in zip(k,te.bioma)])
         return fn
-    P={'E0 Jong (Bagé) sem teto':np.log(d.bio_eliana).values,
+    P={'E0 Jong original sem teto':np.log(d.bio_eliana).values,
        'E1 espectral fixo + intercepto bioma':lgo(inter(['bioma'])),
        'E2 espectral fixo + intercepto bioma×gsyn':lgo(inter(['bioma','gsyn'])),
        'N0 média do bioma':lgo(nulo(['bioma'])),

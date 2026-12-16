@@ -3,7 +3,7 @@
 Refaz a validação com o integrado v1 (base bruta agora; _ft02 quando existir) e acrescenta a
 decomposição de Pontius (erro de quantidade × alocação). Sem IFN+EBA e sem v0_2_pre.
 
-Duas extrações (tabelas no Earth Engine, via mbsa, lote WS_IPAM_CARBONO_validacao_florestas_v1, prioridade 100):
+Duas extrações (tabelas no Earth Engine):
   ifn   subparcelas do IFN (polígonos), média de cada produto no ano da medição (ano mais próximo disponível),
         lida a 10 m (média ponderada pela área do pixel nativo) + fração de floresta/savana da Col. 11.
   gedi  pixels de 100 m com GEDI L4A (2020–2022, qualidade boa), ≥60% floresta/savana na Col. 11 no ano e em 2016,
@@ -27,9 +27,7 @@ REF = 'projects/mapbiomas-brazil/assets/CARBON/REFERENCE_DATA/CARBONO/'
 PFA = R + 'public_final_assets/'
 INTEG = {'base': PFA + 'integrado/carbono_agb_integrado_beta_v1_0',
          'ft02': PFA + 'integrado/carbono_agb_integrado_beta_v1_0_ft02'}
-DEST = PFA + '_trabalho/estatisticas_explorador_fontes/'   # pasta já liberada para o pool da mbsa
-LOTE = 'WS_IPAM_CARBONO_validacao_florestas_v1'
-PRIORIDADE = 100
+DEST = PFA + '_trabalho/estatisticas_explorador_fontes/'
 NEUTRO = ee.Geometry.Point([0, 0])   # export p/ asset não aceita geometria nula; ponto neutro, sem coordenada real
 AQUI = os.path.dirname(os.path.abspath(__file__))
 SAIDA = os.path.join(AQUI, '..', 'figuras', 'validacao_florestas')
@@ -135,20 +133,13 @@ def tabela_gedi(etapa):
 
 
 def enviar(etapa, so=('ifn', 'gedi')):
-    import mbsa
-    from mbsa.errors import NotFound
-    sa = mbsa.Client()
-    try:
-        lote = sa.get_batch(name=LOTE)
-    except NotFound:
-        lote = sa.batch(LOTE, tags=['ipam', 'carbono', 'validacao'])
     for nome in so:
         fc = tabela_ifn(etapa) if nome == 'ifn' else tabela_gedi(etapa)
         aid = DEST + f'valid_florestas_{nome}_{etapa}'
         desc = f'WS_IPAM_CARBONO_valid_florestas_{nome}_{etapa}'
         t = ee.batch.Export.table.toAsset(collection=fc, description=desc, assetId=aid)
-        h = sa.submit(t, batch=lote, priority=PRIORIDADE)
-        print('ENVIADA', desc, getattr(h, 'id', h), flush=True)
+        t.start()
+        print('ENVIADA', desc, t.id, flush=True)
 
 
 def baixar(etapa, so=('ifn', 'gedi')):

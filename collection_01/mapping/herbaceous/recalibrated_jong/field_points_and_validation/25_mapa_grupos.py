@@ -16,9 +16,8 @@ F['fonte'] = F.fonte.fillna(F.sitio_id.str.split(':').str[0])
 # FF = base do projeto Fogo FAPESP: cada sítio é um trabalho de campo próprio
 F['trabalho'] = np.where(F.fonte == 'FF', 'FF:' + F.sitio_id.str.split(':').str[1], F.fonte)
 
-LOCAL = {3: 'Boa Vista (RR)', 5: 'Monte Alegre (PA), várzea', 7: 'Maracanã (PA)', 19: 'Norte do Pantanal (MT)',
-         21: 'PN das Emas (GO)', 22: 'Jalapão (TO)', 26: 'Chapada das Mesas (MA)', 27: 'Campanha / Fronteira Oeste (RS)',
-         28: 'Taim (RS)', 29: 'Encruzilhada do Sul (RS)', 30: 'Campos Gerais (PR)', 32: 'Itirapina (SP)', 34: 'Serra da Canastra (MG)'}
+# nome do lugar de cada grupo (colunas g150, local); fica na pasta restrita, com os dados de campo
+LOCAL = pd.read_csv(os.path.join(R, '01_dados', 'restrito', '25_locais_grupos.csv'), encoding='utf-8').set_index('g150').local
 BIOMAS = ['Amazônia', 'Cerrado', 'Mata Atlântica', 'Pampa', 'Pantanal']  # ordem fixa -> cor fixa
 COR = dict(zip(BIOMAS, ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac']))
 

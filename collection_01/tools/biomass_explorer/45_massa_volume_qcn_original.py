@@ -1,4 +1,4 @@
-"""Massa e volume: troca a QCN retificada pela original nos 9 lugares × 25 pixels (só a original no site, decisão de 12/12/2026).
+"""Massa e volume: troca a QCN retificada pela original nos 9 lugares × 25 pixels.
 Antes confere se a leitura reproduz os valores retificados que já estavam no arquivo. Só leitura no GEE. Uso: <pasta massa-volume>"""
 import json, sys, ee
 ee.Initialize(project='mapbiomas-brazil')

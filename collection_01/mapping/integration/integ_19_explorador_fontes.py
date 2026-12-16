@@ -5,11 +5,10 @@ UF × bioma × BAP × classe Col. 11 × fonte. Como a banda fonte_{ano} guarda d
   - o integrado (somando as fontes);
   - cada dado de entrada como entrou na integração (filtrando o código da fonte).
 Códigos (integ_01.COD): 1 Amazônia, 2 Cerrado, 3 Caatinga, 4 Mata Atlântica, 5 Pampa (GT florestal), 10 BAP,
-20 Jong CD, 21 Jong Bagé, 30 LAPIG uGPP, 40 Embrapa, 90 zero por regra, 0 sem valor;
+20 Jong recalibrado, 21 Jong original, 30 LAPIG uGPP, 40 Embrapa, 90 zero por regra, 0 sem valor;
 + 100 × preenchido (2 passado, 3 futuro no _ft01; 4 vizinhança, 5 mediana no _ft02).
 
 Colunas: ano, etapa, uf_cod, uf_sigla, bioma_cod (IBGE), bioma, bap, classe_c11, fonte, area_ha, area_valor_ha, carbono_tC.
-Envio: mbsa, lote WS_IPAM_CARBONO_explorador_fontes_v1, prioridade 100, sem _rm.
 
 Uso:
   python integ_19_explorador_fontes.py --teste                       # DF, 2025, base (não exporta)
@@ -32,8 +31,6 @@ M, I1, COL11, PROJ = E18.M, E18.I1, E18.COL11, E18.PROJ
 INTEG = E18.INTEG
 ORIGEM = {'base': E18.BASE, 'ft01': E18.BASE + '_ft01', 'ft02': E18.FT02}
 DEST = I1.R + 'public_final_assets/_trabalho/estatisticas_explorador_fontes/'
-LOTE = 'WS_IPAM_CARBONO_explorador_fontes_v1'
-PRIORIDADE = 100   # nunca abaixo de 100 na mbsa (fila global)
 ANOS = [2025, 2013] + list(range(2014, 2025))
 OUT = os.path.join(AQUI, '..', 'figuras', 'estatisticas_explorador_fontes')
 LOG = os.path.join(OUT, 'export_log.csv')
@@ -79,15 +76,8 @@ def nome(etapa, y):
 
 
 def enviar(etapa, anos):
-    import mbsa
-    from mbsa.errors import NotFound
     origem = ORIGEM[etapa]
     assert I1.existe(origem), f'{origem} ainda não existe'
-    sa = mbsa.Client()
-    try:
-        lote = sa.get_batch(name=LOTE)
-    except NotFound:
-        lote = sa.batch(LOTE, tags=['ipam', 'carbono', 'explorador'])
     if not I1.existe(DEST.rstrip('/')):
         ee.data.createAsset({'type': 'FOLDER'}, DEST.rstrip('/'))
     os.makedirs(OUT, exist_ok=True)
@@ -95,7 +85,7 @@ def enviar(etapa, anos):
     with open(LOG, 'a', newline='', encoding='utf-8') as fh:
         w = csv.writer(fh)
         if novo:
-            w.writerow(['item', 'task_id', 'lote', 'asset', 'enviado_em'])
+            w.writerow(['item', 'task_id', 'asset', 'enviado_em'])
         for y in anos:
             item = nome(etapa, y)
             if I1.existe(DEST + item):
@@ -103,9 +93,9 @@ def enviar(etapa, anos):
             fc = tabela(origem, y, etapa).select(COLS).set('origem', origem)
             task = ee.batch.Export.table.toAsset(collection=fc, description=f'WS_IPAM_CARBONO_{item}',
                                                  assetId=DEST + item)
-            tid = sa.submit(task, batch=lote, priority=PRIORIDADE).id
-            w.writerow([item, tid, lote.id, DEST + item, dt.datetime.now().isoformat(timespec='seconds')]); fh.flush()
-            print('ENVIADO', item, tid, flush=True)
+            task.start()
+            w.writerow([item, task.id, DEST + item, dt.datetime.now().isoformat(timespec='seconds')]); fh.flush()
+            print('ENVIADO', item, task.id, flush=True)
 
 
 def baixar(etapa):

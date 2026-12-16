@@ -94,7 +94,7 @@ def candidatos(tr, te):
     f2 = te.ln_eli.values + cf[0] * te.x.values + np.array([ib.get(b, np.mean(cf[1:])) for b in te.bioma])
     return {'N0': n0, 'N1': n1, 'E0': te.ln_eli.values, 'E1': e1, 'E2': e2, 'E3': e3, 'H1': h1, 'F1': f1, 'F2': f2}
 
-NOMES = {'N0': 'mediana do bioma (nulo)', 'N1': 'mediana bioma×tipo gsyn', 'E0': 'Jong (Bagé)', 'E1': 'Jong + intercepto bioma',
+NOMES = {'N0': 'mediana do bioma (nulo)', 'N1': 'mediana bioma×tipo gsyn', 'E0': 'Jong original', 'E1': 'Jong + intercepto bioma',
          'E2': 'Jong + intercepto bioma×tipo', 'E3': '4 coeficientes Brasil', 'H1': 'híbrido nível tipo × sazonalidade Jong',
          'F1': 'mediana + fogo', 'F2': 'Jong + bioma + fogo'}
 

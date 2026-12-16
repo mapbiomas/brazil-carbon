@@ -9,18 +9,18 @@ Não reexporta nada.
    razão média v2/v1 na cana entre 0,60 e 0,75 e na silvicultura entre 0,45 e 1,0 (grupos com ≥ 100 ha).
 4. Passou: propriedades conferido=true (+ data e script) no asset e arquivo 03_saidas/agri_v2_conferido.ok.
    Reprovou: 03_saidas/agri_v2_conferencia_REPROVADA.txt, código 2.
-Log: 03_saidas/agri_04_vigia_v2.log; tabela: 03_saidas/agri_04_conferir_v2.csv
+Log: 03_saidas/agri_04_conferir_v2.log; tabela: 03_saidas/agri_04_conferir_v2.csv
 """
 import ee, csv, io, os, sys, time, datetime, hashlib, google.oauth2.credentials
 from google.auth.transport.requests import AuthorizedSession
 
 if len(sys.argv) < 2:
-    sys.exit('uso: agri_04_vigia_conferir_v2.py TASK_ID')
+    sys.exit('uso: agri_04_conferir_v2.py TASK_ID')
 TASK_ID = sys.argv[1]
 AQUI = os.path.abspath(__file__)
 SAIDA = os.path.join(os.path.dirname(AQUI), '..', '03_saidas')
 os.makedirs(SAIDA, exist_ok=True)
-LOG = os.path.join(SAIDA, 'agri_04_vigia_v2.log')
+LOG = os.path.join(SAIDA, 'agri_04_conferir_v2.log')
 SCRIPT = 'mapbiomas-carbono/collection_00/02_codigo/' + os.path.basename(AQUI)
 SHA1 = hashlib.sha1(open(AQUI, 'rb').read()).hexdigest()
 

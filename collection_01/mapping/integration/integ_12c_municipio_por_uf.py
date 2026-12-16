@@ -1,7 +1,7 @@
 """Tabela por município 2013/2025 dividida por UF (a nacional excedeu o tempo de cálculo do Earth Engine).
 Mesmo grafo e mesma chave de integ_12 (município·10⁸ + UF·10⁶ + bioma·10⁵ + BAP·10⁴ + classe·10² + fonte), mas uma task por
 UF: região = limite da UF (bounds) e pixels mascarados para a UF. 27 tabelas prelim_nac_mun_{versao}_{ano}_uf{CD_UF}.
-  --exportar VERSAO ANO     envia as 27 pela mbsa, prioridade 98 (pula as que já existem)
+  --exportar VERSAO ANO     envia as 27 (pula as que já existem)
   --baixar                  junta as UFs prontas de cada versão × ano (e a nacional, se existir) em numeros_30m.csv
 """
 import argparse, csv, os, sys, urllib.request
@@ -49,8 +49,6 @@ def existe(a):
 
 
 def exportar(var, y):
-    import mbsa
-    sa = mbsa.Client(); lote = sa.get_batch(name=M.LOTE)
     log = list(csv.DictReader(open(LOG, encoding='utf-8'))) if os.path.exists(LOG) else []
     for uf in UFS:
         n = nome(var, y, uf)
@@ -58,9 +56,9 @@ def exportar(var, y):
             continue
         task = ee.batch.Export.table.toAsset(collection=tabela_uf(var, y, uf), description=f'WS_IPAM_CARBONO_{n}',
                                              assetId=f'{M.DEST}/{n}')
-        h = sa.submit(task, batch=lote, priority=98)
-        log.append(dict(item=n, task_id=h.id, via='mbsa', lote=lote.id, asset=f'{M.DEST}/{n}', enviado_em=M.agora()))
-        print(M.agora(), 'ENVIADA', n, h.id, flush=True)
+        task.start()
+        log.append(dict(item=n, task_id=task.id, asset=f'{M.DEST}/{n}', enviado_em=M.agora()))
+        print(M.agora(), 'ENVIADA', n, task.id, flush=True)
         M.gravar_csv(log, LOG)
 
 

@@ -2,15 +2,15 @@
 
 Modelos (validação cruzada espacial LOGO 150 km; o grupo testado nunca entra no ajuste):
   0  Mediana do estrato (bioma + Úmido)       sem satélite (referência)
-  1  Jong (Bagé)                              E0, clamp 3000 kg MS/ha, × 0,5 (produto v5; sem ajuste: não usa a base)
-  2  Jong (CD) — bioma + Úmido (atual)        ln B = a′ + β·ln E0 por estrato, pooling parcial, λ aninhado
-     alternativas de estrato do Jong (CD):     bioma | grassyn | grassyn + Úmido | Brasil único
+  1  Jong original                              E0, clamp 3000 kg MS/ha, × 0,5 (produto v5; sem ajuste: não usa a base)
+  2  Jong recalibrado — bioma + Úmido (atual)        ln B = a′ + β·ln E0 por estrato, pooling parcial, λ aninhado
+     alternativas de estrato do Jong recalibrado:     bioma | grassyn | grassyn + Úmido | Brasil único
   +  BAP herbáceo (GT Pantanal)               mapa da equipe do Pantanal amostrado nas unidades (gee/34c), só no Pantanal
-Tudo em t C/ha. Observado = biomassa medida × 0,47. O Jong (Bagé) usa o fator 0,5 do modelo original: +6,4% de nível embutido.
+Tudo em t C/ha. Observado = biomassa medida × 0,47. O Jong original usa o fator 0,5 do modelo original: +6,4% de nível embutido.
 Duas métricas:
   fator típico  = exp( raiz( média( (ln prev − ln obs)² ) ) )  ; previsão em ln sem Duan (como a escada do ATBD)
   Pontius       MD = média(prev − obs); quantidade = |MD|; alocação = MAD − |MD| ; previsão com Duan (como o mapa)
-Ressalvas: E0 da unidade = média das cenas do mês da coleta (pixel-mês); o clamp do Bagé é aplicado nessa média
+Ressalvas: E0 da unidade = média das cenas do mês da coleta (pixel-mês); o clamp do Jong original é aplicado nessa média
 (no mapa é por cena) e o mapa usa a média da estação. Unidade agregada = sítio × ano × mês.
 Saídas: 03_saidas/35_erros_v5/{35_previsoes.csv, 35_metricas.csv}
 """
@@ -29,13 +29,13 @@ BP = pd.read_csv(os.path.join(R, '03_saidas', '34c_bap_unidades.csv'))
 d = d.merge(G[['chave', 'grassyn']], on='chave', how='left').merge(BP[['chave', 'bap_tC']], on='chave', how='left')
 assert len(d) == 198 and d.grassyn.notna().all()
 um = d.estrato.eq('Úmido')
-EST = {'Jong (CD) · bioma + Úmido (atual)': d.estrato, 'Jong (CD) · bioma': d.bioma,
-       'Jong (CD) · grassyn': d.grassyn, 'Jong (CD) · grassyn + Úmido': d.grassyn.where(~um, 'Úmido'),
-       'Jong (CD) · Brasil único': pd.Series('Brasil', index=d.index)}
+EST = {'Jong recalibrado · bioma + Úmido (atual)': d.estrato, 'Jong recalibrado · bioma': d.bioma,
+       'Jong recalibrado · grassyn': d.grassyn, 'Jong recalibrado · grassyn + Úmido': d.grassyn.where(~um, 'Úmido'),
+       'Jong recalibrado · Brasil único': pd.Series('Brasil', index=d.index)}
 for i, (k, s) in enumerate(EST.items()):
     d[f'_e{i}'] = s.values
 COL = {k: f'_e{i}' for i, k in enumerate(EST)}
-MED, BAGE, BAPK = 'Mediana do estrato (sem satélite)', 'Jong (Bagé)', 'BAP herbáceo (GT Pantanal)'
+MED, BAGE, BAPK = 'Mediana do estrato (sem satélite)', 'Jong original', 'BAP herbáceo (GT Pantanal)'
 
 LN = {k: np.full(len(d), np.nan) for k in [MED] + list(EST)}   # ln(kg MS/ha), sem Duan
 TC = {k: np.full(len(d), np.nan) for k in [MED] + list(EST)}   # t C/ha, com Duan

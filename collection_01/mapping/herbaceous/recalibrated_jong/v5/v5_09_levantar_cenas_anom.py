@@ -1,9 +1,9 @@
 """Levantamento das cenas HLS anômalas por carta (2013–2026), para saber quais cartas v5 já prontas sem o filtro precisam ser refeitas.
 Critério igual ao filtro do v5_00 (ANOM_*): > 10% dos pixels válidos da carta com E0 bruto > 20.000 kg MS/ha.
 Universo: L30 + S30, nuvem < 80 (cobre os dois fluxos), meses de set a abr (todas as estações), set/2013 a abr/2026.
-Tabelas pela conta própria (estatística, não imagem), em 10 partes: {PASTA}/levantamento_anom/parte_K.
+Tabelas em 10 partes: {PASTA}/levantamento_anom/parte_K.
   --enviar   dispara as 10 tasks (WS_IPAM_herbaceas_v5_levantamento_anom_K)
-  --baixar   junta as partes em 03_saidas/33_v5_cenas_anom.csv e cruza com os logs -> 33_v5_cartas_refazer.csv
+  --baixar   junta as partes em 03_saidas/33_v5_cenas_anom.csv e cruza com as cartas exportadas -> 33_v5_cartas_refazer.csv
 """
 import os, sys
 import ee
@@ -30,10 +30,6 @@ def anom_carta(f):
 
 
 def enviar():
-    """pela mbsa, no lote WS_IPAM_herbaceas_v5_levantamento."""
-    import mbsa
-    sa = mbsa.Client()
-    lote_ = C.lote_mbsa(sa, 'WS_IPAM_herbaceas_v5_levantamento')
     C.cria(DEST, 'FOLDER')
     cartas = C.lista_cartas()
     for k in range(PARTES):
@@ -43,7 +39,7 @@ def enviar():
         if C.existe(aid):
             print('já existe', aid); continue
         t = ee.batch.Export.table.toAsset(collection=fc, description=f'WS_IPAM_herbaceas_v5_levantamento_anom_{k}', assetId=aid)
-        h = sa.submit(t, batch=lote_); print('enviada (mbsa)', k, len(lote), 'cartas', h.id, flush=True)
+        t.start(); print('enviada', k, len(lote), 'cartas', t.id, flush=True)
 
 
 def baixar():
@@ -56,11 +52,9 @@ def baixar():
     afet = set(A.carta)
     out = []
     for fl in ['jong_bage', 'jong_cd']:
-        L = C.Agendador(fl, None, {}, None).le_log()
-        ok = L[L.estado == 'SUCCEEDED']
-        for c, g in ok.groupby('carta'):
+        for c, asset in C.Exportador(fl).prontas().items():
             if c in afet:
-                out.append(dict(fluxo=fl, carta=c, assets=' | '.join(sorted(set(g.asset))),
+                out.append(dict(fluxo=fl, carta=c, assets=asset,
                                 cenas=len(A[A.carta == c]), datas=', '.join(sorted(set(A[A.carta == c].data)))))
     R = pd.DataFrame(out)
     R.to_csv(os.path.join(C.S, '33_v5_cartas_refazer.csv'), index=False, encoding='utf-8')

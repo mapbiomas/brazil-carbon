@@ -1,6 +1,6 @@
 """Superado pela versão com HLS e média da estação (../v5/). Mantido como histórico; não exportar com este script.
 
-Jong (Bagé) revisado: herbáceas da Mata Atlântica e do Pampa para a integração v1.
+Jong original revisado: herbáceas da Mata Atlântica e do Pampa para a integração v1.
 
 Receita: README atual de `herbaceas_geral.js` (Eliana Fonseca, UFRGS; doi 10.13140/RG.2.2.27192.30723),
 versão de 10/12/2026.

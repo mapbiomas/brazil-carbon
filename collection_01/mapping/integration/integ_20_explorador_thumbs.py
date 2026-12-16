@@ -26,7 +26,7 @@ _BIO26 = ee.FeatureCollection(I1.AUX + "biomas_ibge_2026")
 
 
 def _herb_v5(a):
-    """Herbáceas como entram na integração: Jong Bagé na Mata Atlântica e no Pampa, Jong CD no resto (cartas v5)."""
+    """Herbáceas como entram na integração: Jong original na Mata Atlântica e no Pampa, Jong recalibrado no resto (cartas v5)."""
     cd, bg = I1.banda(I1.HERB_CD, a), I1.banda(I1.HERB_BAGE, a)
     mp = ee.Image(0).paint(_BIO26.filter(ee.Filter.inList("NM_BIOMA", ["Mata Atlântica", "Pampa"])), 1).eq(1)
     return cd.where(mp, bg).updateMask(cd.mask().gt(0).And(mp.Not()).Or(bg.mask().gt(0).And(mp)))

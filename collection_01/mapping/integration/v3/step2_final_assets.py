@@ -33,6 +33,6 @@ if __name__ == '__main__':
     for suffix, (_, unit, decode, pyramid) in PRODUCTS.items():
         image = ee.Image.cat([product(suffix, *maps[y], y) for y in YEARS]).setDefaultProjection(CRS, TRANSFORM).set({
             'collection': 1, 'version': 3, 'unit': unit, 'decode': decode, 'years': '2013-2025', 'theme': 'aboveground biomass carbon',
-            'changes': 'V3: Pantanal biome, full delivery of the Pantanal team also in pasture, mosaic of uses, water and areas without '
-                       'vegetation; agriculture and all other areas equal to V2'})
+            'changes': 'Pantanal biome, full delivery of the Pantanal team also in pasture, mosaic of uses, water and areas without '
+                       'vegetation; agriculture and all other areas unchanged'})
         export(image, FINAL_V3 + suffix + '_v3', pyramid)

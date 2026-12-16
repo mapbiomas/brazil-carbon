@@ -4,7 +4,7 @@ Fontes (bandas bYYYY ou prefixo_bYYYY, t C/ha float32):
   Mediana por estrato       BRASIL_v4/mediana_brasil
   Jong recalibrado (3b)   BRASIL_v4/eq_3b_brasil       (se ainda não existir: coleção BRASIL_v4/dois_testes, bandas eq3b_bYYYY)
   NDVI + estrato            BRASIL_v4/ndvi_bioma_brasil  (idem, bandas ndvi_bYYYY)
-  Jong (Bagé) original    BRASIL_v3/eliana_original_brasil (se ainda não existir: coleção BRASIL_v3/tres_testes, eliana_bYYYY)
+  Jong original    BRASIL_v3/eliana_original_brasil (se ainda não existir: coleção BRASIL_v3/tres_testes, eliana_bYYYY)
 A coleção de cartas e o mosaico nacional têm os mesmos pixels; usar a coleção só adianta as estatísticas.
 Área de campo do ano = classes 7, 11, 12, 50, 77, 84 da Col. 11; classe 29 zerada (fora da área, reportada à parte).
 Média t C/ha = carbono dos pixels com valor ÷ área deles; total = média × área de campo do bioma. Biomas: IBGE 2026.
@@ -30,11 +30,11 @@ CAMPO = [7, 11, 12, 50, 77, 84]
 VERS = {'mediana': ('Mediana por estrato', f'{V4}/mediana_brasil', None, None),
         'eq3b': ('Jong recalibrado (3b)', f'{V4}/eq_3b_brasil', f'{V4}/dois_testes', 'eq3b'),
         'ndvi': ('NDVI + estrato', f'{V4}/ndvi_bioma_brasil', f'{V4}/dois_testes', 'ndvi'),
-        'eliana': ('Jong (Bagé) original', f'{V3}/eliana_original_brasil', f'{V3}/tres_testes', 'eliana')}
+        'eliana': ('Jong original', f'{V3}/eliana_original_brasil', f'{V3}/tres_testes', 'eliana')}
 BIOMAS_N = {1: 'Amazônia', 2: 'Caatinga', 3: 'Cerrado', 4: 'Mata Atlântica', 5: 'Pampa', 6: 'Pantanal'}
 
 ap = argparse.ArgumentParser()
-for f in ['rapido', 'enviar', 'baixar', 'figuras', 'mover-mbsa']:
+for f in ['rapido', 'enviar', 'baixar', 'figuras']:
     ap.add_argument('--' + f, action='store_true')
 a = ap.parse_args()
 ee.Initialize(project='mapbiomas-brazil')
@@ -128,37 +128,17 @@ if a.rapido:
         R.to_csv(CSV, index=False, encoding='utf-8')
     sys.exit(0)
 
-if a.mover_mbsa:
-    # anos ainda parados (READY) na conta própria: cancela lá e envia pelo mbsa.
-    # Os que já estão RUNNING na conta continuam.
-    import mbsa
-    sa = mbsa.Client()
-    na_conta = {t['description']: t for t in ee.data.getTaskList() if t['state'] in ('READY', 'RUNNING')}
-    for y in ANOS:
-        aid = f'{TAB}_{y}'; nome = f'WS_IPAM_herbaceas_v4_estatisticas_{y}'
-        if existe(aid):
-            print('já existe', aid); continue
-        t = na_conta.get(nome)
-        if t and t['state'] == 'RUNNING':
-            print('rodando na conta, fica', y); continue
-        if t:
-            ee.data.cancelTask(t['id']); print('cancelada na conta (estava parada)', y, flush=True)
-        task = ee.batch.Export.table.toAsset(collection=ee.FeatureCollection([reduz(y, 30)]), description=nome, assetId=aid)
-        h = sa.submit(task); print('enviada mbsa', y, h.id, flush=True)
-    sys.exit(0)
-
 if a.enviar:
-    # tabelas de estatística exportadas direto pelo Earth Engine (earthengine-api).
-    # Pula ano com asset pronto ou com task READY/RUNNING de mesmo nome na conta (não duplica).
+    # pula o ano com asset pronto ou com task de mesmo nome ainda aberta
     ativas = {t['description'] for t in ee.data.getTaskList() if t['state'] in ('READY', 'RUNNING')}
     for y in ANOS:
         aid = f'{TAB}_{y}'; nome = f'WS_IPAM_herbaceas_v4_estatisticas_{y}'
         if existe(aid):
             print('já existe', aid); continue
         if nome in ativas:
-            print('já rodando na conta', nome); continue
+            print('task já aberta', nome); continue
         t = ee.batch.Export.table.toAsset(collection=ee.FeatureCollection([reduz(y, 30)]), description=nome, assetId=aid)
-        t.start(); print('enviada (conta própria)', y, t.id, flush=True)
+        t.start(); print('enviada', y, t.id, flush=True)
     sys.exit(0)
 
 if a.baixar:
@@ -172,7 +152,7 @@ if a.figuras:
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
     R = pd.read_csv(CSV, encoding='utf-8')
     cores = {'Mediana por estrato': '#7a7a7a', 'Jong recalibrado (3b)': '#1b7a3a', 'NDVI + estrato': '#5568b8',
-             'Jong (Bagé) original': '#c0562f'}
+             'Jong original': '#c0562f'}
     ordem = ['Amazônia', 'Caatinga', 'Cerrado', 'Mata Atlântica', 'Pampa', 'Pantanal']
     for met, rot, nome in [('total_MtC', 'milhões de t C', 'linhas_total_MtC'), ('media_tC_ha', 't C/ha', 'linhas_media_tCha')]:
         fig = plt.figure(figsize=(13, 5.2))

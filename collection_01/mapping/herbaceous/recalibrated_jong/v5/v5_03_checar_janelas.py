@@ -1,7 +1,7 @@
 """v5_03: teste em janelas pequenas (~11 x 11 km, interior de cada bioma), sem exportar nada.
 
 Compara, no mesmo ano e nos pixels de campo do ano (7/11/12/50/77/84 da Col. 11):
-  Jong (Bagé) v5 | Jong (CD) v5 mensal (a) | Jong (CD) v5 estação (b) | v4 eq_3b_brasil | v3 eliana_original_brasil
+  Jong original v5 | Jong recalibrado v5 mensal (a) | Jong recalibrado v5 estação (b) | v4 eq_3b_brasil | v3 eliana_original_brasil
 e conta as cenas HLS da estação na janela. Saída: 03_saidas/33_v5_checar_janelas.csv.
 
 Uso: py v5_03_checar_janelas.py [--anos 2016,2020,2024]
@@ -41,10 +41,10 @@ for y in anos:
         g = ee.Geometry.Rectangle([x - 0.05, yy - 0.05, x + 0.05, yy + 0.05])
         bs = ([bioma], bioma)  # janela no interior do bioma
         campo = C.COL11.select(f'classification_{y}').remap(CAMPO, [1] * len(CAMPO), 0).eq(1)
-        img = ee.Image.cat(BAGE.imagem(g, biomas=bs).select(f'b{y}').rename('bage'),
-                           CD.imagem(g, biomas=bs, modo='mensal').select(f'b{y}').rename('cd_mensal'),
-                           CD.imagem(g, biomas=bs, modo='estacao').select(f'b{y}').rename('cd_estacao'),
-                           V4.select(f'b{y}').rename('v4_eq3b'), V3.select(f'b{y}').rename('v3_eliana')).updateMask(campo)
+        img = ee.Image.cat(BAGE.imagem(g, biomas=bs).select(f'b{y}').rename('original'),
+                           CD.imagem(g, biomas=bs, modo='mensal').select(f'b{y}').rename('recal_mensal'),
+                           CD.imagem(g, biomas=bs, modo='estacao').select(f'b{y}').rename('recal_estacao'),
+                           V4.select(f'b{y}').rename('v4_eq3b'), V3.select(f'b{y}').rename('v3_original')).updateMask(campo)
         try:
             r = img.reduceRegion(R, g, 30, maxPixels=1e9, tileScale=4).getInfo()
         except Exception as e:
@@ -52,7 +52,7 @@ for y in anos:
         ini, fim = C.periodo(y, C.ESTACAO[bioma])
         n80 = C.hls_e0(g, ini, fim, 80).size().getInfo()
         n40 = C.hls_e0(g, ini, fim, 40).size().getInfo()
-        for k in ['bage', 'cd_mensal', 'cd_estacao', 'v4_eq3b', 'v3_eliana']:
+        for k in ['original', 'recal_mensal', 'recal_estacao', 'v4_eq3b', 'v3_original']:
             linhas.append(dict(ano=y, bioma=bioma, janela=nome, estacao=C.ESTACAO[bioma], produto=k,
                                n_px=r.get(f'{k}_count'), media=r.get(f'{k}_mean'), p5=r.get(f'{k}_p5'),
                                p50=r.get(f'{k}_p50'), p95=r.get(f'{k}_p95'), max=r.get(f'{k}_max'),

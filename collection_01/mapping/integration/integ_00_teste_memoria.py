@@ -1,6 +1,6 @@
 ﻿"""Teste em memória da beta_v1_0 e da _ft01, em janelas pequenas. Não salva nada no GEE.
 
-Usa o Jong (CD) v4 como substituto das herbáceas (teste anterior à v5). Para cada janela e ano, mostra:
+Usa o Jong recalibrado v4 como substituto das herbáceas (teste anterior à v5). Para cada janela e ano, mostra:
 quantos pixels caíram em cada fonte, quantos ficaram sem dado na beta e quantos o _ft01 preencheu.
 Uso: py integ_00_teste_memoria.py [--anos 2013 2020 2025]
 """

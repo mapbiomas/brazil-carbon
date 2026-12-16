@@ -54,7 +54,7 @@ def m_bioma_classe(tr,te):
     mu=tr.groupby(['bioma','classe']).ln.mean(); k=list(zip(te.bioma,te.classe))
     b=m_bioma(tr,te); return np.array([mu.get(kk,bb) for kk,bb in zip(k,b)])
 res=[]
-for nome,pr in [('média do bioma (nulo)',lgo(m_bioma)),('média bioma×classe MapBiomas',lgo(m_bioma_classe)),('v0_2 atual',np.log(U.v02)),('v0_1 Jong (Bagé), réplica',np.log(U.v01))]:
+for nome,pr in [('média do bioma (nulo)',lgo(m_bioma)),('média bioma×classe MapBiomas',lgo(m_bioma_classe)),('v0_2 atual',np.log(U.v02)),('v0_1 Jong original, réplica',np.log(U.v01))]:
     e=U.ln-pr; ok=np.isfinite(e)
     for b in ['todos']+sorted(U.bioma.unique()):
         m=ok&((U.bioma==b) if b!='todos' else True)

@@ -4,7 +4,7 @@ Entradas (extraídas das planilhas enviadas pela Embrapa; não estão no reposit
 - cana_0.csv: planilha municipal de cana da Embrapa (Hernandes et al. 2026), col. A = código IBGE, col. C = Cveg
   (AGB+BGB+DOM, Mg C/ha), 3.640 municípios + linha "Brasil".
 - silv_agb_municipio.csv: reprodução do Apêndice A de Batista et al. 2025, com a Cveg
-  da planilha municipal de silvicultura da Embrapa (renan2013/2022) e a fração AGB/Cveg de cada município (frac2013/2022).
+  da planilha municipal de silvicultura da Embrapa (cveg2013/2022) e a fração AGB/Cveg de cada município (frac2013/2022).
 - ibge_mun_2025.csv: CD_MUN e SIGLA_UF de projects/ee-ipam/assets/IBGE/IBGE_BR_Municipios_2025.
 
 Regras:
@@ -33,8 +33,8 @@ c = c[c.iloc[:, 0].str.fullmatch(r'\d{7}', na=False)]
 cana = pd.Series(c.iloc[:, 2].astype(float).values * F_CANA, index=c.iloc[:, 0].values, name='cana')
 
 s = pd.read_csv(os.path.join(SC, 'silv_agb_municipio.csv'), dtype={'cod': str}).set_index('cod')
-silv13 = (s.renan2013 * s.frac2013).rename('silv2013')
-silv22 = (s.renan2022 * s.frac2022).rename('silv2022')
+silv13 = (s.cveg2013 * s.frac2013).rename('silv2013')
+silv22 = (s.cveg2022 * s.frac2022).rename('silv2022')
 
 t = mun.join(cana).join(silv13).join(silv22)
 for col in ('cana', 'silv2013', 'silv2022'):
