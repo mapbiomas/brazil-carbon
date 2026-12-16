@@ -94,7 +94,7 @@ def reduz(y, escala):
 
 
 def pct(y, escala=120):
-    """p50/p99/máx por bioma de cada versão, só nos pixels de campo do ano (para achar explosões)."""
+    """p50/p99/máx por bioma de cada versão, só nos pixels de campo do ano (para localizar valores extremos)."""
     c = COL11.select(f'classification_{y}')
     campo = c.remap(CAMPO, [1] * len(CAMPO), 0)
     vs = list(VERS)

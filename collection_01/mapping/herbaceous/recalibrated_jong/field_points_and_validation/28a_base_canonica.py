@@ -1,8 +1,8 @@
 """Base canônica de pontos (v4), usada na calibração e na validação.
 
 Regras:
-  Exclusões duras: avaliação da medição, carga de combustível (inclui serapilheira), coordenada de sede/estação, tratamento com adubo/corte,
-                   ressalvas do 12a (ex-buffel, valor de regressão/derivado, acúmulo), sem ano/mês/valor, antes de 1985.
+  Ficam fora: medições fora dos critérios de seleção, carga de combustível (inclui serapilheira), coordenada de sede/estação, tratamento com adubo/corte,
+                   casos excluídos no 12a (área antes plantada com capim-buffel, valor derivado de regressão, acúmulo), sem ano/mês/valor, antes de 1985.
   Espectro: HLS mês exato (ano >= 2013) > Landsat-Roy mês exato > Landsat-Roy ±1 mês (R2, R3).
   Pixel: janela 3×3 Col. 11 com >= 8/9 em classes aceitas:
     R1 11, 12, 50 (+ 7, 77, 29, que estão na máscara do mapa; R8 = 29)

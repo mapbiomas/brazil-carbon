@@ -4,7 +4,7 @@ Scripts that prepare the field measurements of herbaceous biomass, recalibrate t
 
 The target variable is standing aboveground herbaceous biomass, live and dead, in dry matter. Roots are excluded. Some sources do not state whether litter was included; `15_garantia_unidades.py` records this for each measurement.
 
-Main selection rules: known year and month, coordinates of the plot, no fertilized or mown treatments, a clear image in the month of sampling (for Landsat, one month before or after is accepted), and at least 8 of the 9 pixels around the plot in accepted classes. The rules that apply to specific sources are read from a table in the restricted folder by `selecao_fontes.py`.
+Main selection rules: known year and month, coordinates of the plot, no fertilized or mown treatments, no fuel-load measurements (they include litter), a clear image in the month of sampling (for Landsat, one month before or after is accepted), and at least 8 of the 9 pixels around the plot in accepted classes. The rules that apply to specific sources are read from a table in the restricted folder by `selecao_fontes.py`.
 
 The current maps use the output of two scripts:
 
@@ -34,7 +34,7 @@ In the validation, all sites of one group are left out at a time, the model is f
 | Term | Meaning |
 |---|---|
 | E0 | biomass estimated by the Jong model with its original coefficients |
-| N0 | reference without satellite data: the median of the biome or stratum |
+| N0 | reference without satellite data: the median of the biome or stratum (the mean, in `03` and `04`) |
 | 3b | Jong recalibrated per stratum: ln B = a′ + β·ln E0 |
 | CD | Carbon Data, the base of field measurements compiled for MapBiomas Carbon |
 | unidade | calibration unit: site × year × month |
@@ -44,3 +44,4 @@ In the validation, all sites of one group are left out at a time, the model is f
 | Duan | smearing estimator, which corrects the return from logarithm to biomass |
 | escada, degrau | sequence of models, from the simplest to the most complex, and each step of it |
 | FF | Fogo FAPESP dataset |
+| gsyn, grassyn | grassland types of the GrassSyn map (Overbeck et al. 2022) |

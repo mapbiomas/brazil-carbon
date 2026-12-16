@@ -41,8 +41,8 @@ av = pd.read_csv(os.path.join(DR, 'avaliacao.csv'))[['id', 'aval']]
 P = P.merge(av, on='id', how='left')
 txt = (P.metodo.fillna('') + ' ' + P.obs.fillna('') + ' ' + P.sitio.fillna('')).str.lower()
 PQ = SF.codigos('coordenada_sede')
-P['m_inval'] = P.aval.eq('invalido')
-P['m_cafe'] = P.fonte.str.contains('|'.join(SF.codigos('carga_combustivel')), na=False)
+P['m_criterio'] = P.aval.eq('invalido')
+P['m_carga'] = P.fonte.str.contains('|'.join(SF.codigos('carga_combustivel')), na=False)
 P['m_sede'] = P.fonte.isin(PQ) | txt.str.contains('coordenada aproximada do parque')
 P['m_trat'] = txt.str.contains('adub|fertiliz|roçad|ceifa|nitrog')
 P['m_classe'] = ~pd.to_numeric(P.classe, errors='coerce').isin([11, 12, 4])
@@ -51,8 +51,8 @@ def etapa(r):
     if pd.isna(r.ano) or pd.isna(r.mes) or pd.isna(r.bio): return '1 sem ano/mês ou valor'
     if r.ano < 1985: return '2 antes de 1985 (sem Landsat)'
     if r.chave not in set(A.chave) and not r.novo:
-        if r.m_inval: return '5a fora dos critérios de seleção'
-        if r.m_cafe: return '5b carga de combustível (inclui serapilheira)'
+        if r.m_criterio: return '5a fora dos critérios de seleção'
+        if r.m_carga: return '5b carga de combustível (inclui serapilheira)'
         if r.m_sede: return '5c coordenada da sede/estação, não da parcela'
         if r.m_trat: return '5d tratamento com adubo/corte'
         if r.m_classe: return '5e classe antiga fora de 11/12/4 (pastagem, água, floresta...)'

@@ -32,7 +32,7 @@ Biomes follow the IBGE 2026 boundaries. Coastal pixels outside these boundaries 
 | [`original_jong/`](original_jong/) | the author's code, unmodified copy; origin in `ORIGIN.md` |
 | [`recalibrated_jong/v5/`](recalibrated_jong/v5/) | current maps, processed in Google Earth Engine by 1:250,000 map sheet (549 sheets). `v5_00_e0_comum.py`, `v5_01_jong_bage.py` and `v5_02_jong_cd.py` define the maps; the other scripts manage exports and checks |
 | [`recalibrated_jong/field_points_and_validation/`](recalibrated_jong/field_points_and_validation/) | preparation of the field data, recalibration and leave-one-group-out spatial cross-validation, with sites within 150 km of each other grouped together |
-| [`recalibrated_jong/gee_point_extraction/`](recalibrated_jong/gee_point_extraction/) | extraction of reflectance time series at the field sites |
+| [`recalibrated_jong/gee_point_extraction/`](recalibrated_jong/gee_point_extraction/) | extraction of reflectance time series, land cover, canopy cover and fire history at the field sites, plus auxiliary scripts for map sheets and exports |
 | [`recalibrated_jong/previous_versions_v3_v4/`](recalibrated_jong/previous_versions_v3_v4/), [`recalibrated_jong/jong_bage_landsat_superseded/`](recalibrated_jong/jong_bage_landsat_superseded/) | earlier versions, kept as history |
 | [`pantanal_bap/`](pantanal_bap/) | herbaceous stratum of the Pantanal team |
 

@@ -4,7 +4,7 @@
   3 refazer_F      cartas afetadas por cena anômala E exportadas sem o filtro -> reexporta em {PASTA}/{F}_f (sufixo _f),
                    pela mbsa em lote; NÃO apaga nada (o nacional usa a refeita no lugar da antiga)
   4 nacional_F     mosaico (cartas sem as substituídas + refeitas) -> {PASTA}/{F}_brasil, lote WS_IPAM_herbaceas_v5_nacional
-  5 comparacao     v5_04 --enviar (lote) -> espera tabelas -> --baixar, --figuras; v5_12 (validação por bioma)
+  5 comparacao     v5_04 --enviar (lote) -> espera tabelas -> --baixar, --figuras; v5_12 (validação por bioma); feita em v5_15
   6 resumo         03_saidas/33_v5/RESUMO_AGENDADOR.md
 Falha numa etapa: registra e para só aquela etapa (e as que dependem dela). Exclusão: nenhuma (só os agendadores apagam o
 par original/_rm). Estado: 03_saidas/33_v5_agendador_estado.json; log: 33_v5_agendador.log.
@@ -285,7 +285,7 @@ def passo(E):
         if not (r == 'ok' or r.startswith('pulado')):
             continue   # refazer falhou: nacional desse fluxo para
         # 4 nacional. O Bagé sai só como mosaico MA/Pampa (jong_bage_ma_pampa);
-        # o nacional completo do Bagé e as 368 cartas pausadas ficam para depois da integração e das estatísticas.
+        # o nacional completo do Bagé e a comparação v4 × v5 são feitos em v5_15_nacional_bage_comparacao.py.
         if F == 'jong_bage':
             exporta_com_rm(E, 'ma_pampa_jong_bage', AID_MA_PAMPA, 'WS_IPAM_herbaceas_v5_jong_bage_ma_pampa',
                            lambda: monta_ma_pampa(E))
@@ -293,9 +293,9 @@ def passo(E):
             exporta_com_rm(E, f'nacional_{F}', f'{C.PASTA}/{F}_brasil', f'WS_IPAM_herbaceas_v5_{F}_brasil',
                            lambda: monta_cd(E))
 
-    # 5 comparação: adiada (precisa do nacional do Bagé, que ficou para depois da integração)
+    # 5 comparação: precisa do nacional do Bagé, feito em v5_15
     if E.get('nacional_jong_cd') == 'ok' and E.get('ma_pampa_jong_bage') == 'ok':
-        E['comparacao'] = 'adiada: nacional do Bagé fica para depois da integração e das estatísticas'
+        E['comparacao'] = 'adiada: feita em v5_15'
     elif False:
         cmp_ = E.get('comparacao', '')
         if cmp_ == '':

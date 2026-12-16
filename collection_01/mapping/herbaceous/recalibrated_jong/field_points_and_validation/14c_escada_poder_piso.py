@@ -3,7 +3,7 @@ Organiza a avaliação na escada do projeto e completa a revisão:
  1. ESCADA: nulo (bioma) -> degrau 1 E0 Jong (Bagé) -> degrau 2 global (um só conjunto de coeficientes p/ o Brasil)
     -> degrau 3 grassyn UFRGS (tipos de campo do GrassSyn, Overbeck et al. 2022; coluna `tipo`), com pooling parcial.
     Cada degrau é comparado ao nulo E ao degrau anterior, grupo a grupo (permutação exata de sinais).
- 2. Sensibilidades de garantia (15_garantia_unidades.py): sem a base FF (Fogo FAPESP); só unidades verdes; sem Bagé.
+ 2. Sensibilidades de garantia (15_garantia_unidades.py): sem a base FF (Fogo FAPESP) e sem Bagé, para ver o peso de cada base no resultado; só unidades verdes.
  3. Permutação dos espectros (substitui o bloco F do 14b).
  4. Poder do critério principal por simulação (12 grupos reais).
  5. Piso de erro POR UNIDADE (réplicas/√n) + incerteza de compartimento (serapilheira não informada).
@@ -111,7 +111,7 @@ if __name__ == '__main__':
     print(E.to_string(index=False))
     X = pd.concat(exs); print(X.groupby('esquema')[['_beta_global', '_beta_dentro']].agg(['median', 'min', 'max']).round(2).to_string())
 
-    # --------------------------------------------- 3. permutação dos espectros (conserto do bloco F)
+    # --------------------------------------------- 3. permutação dos espectros (substitui o bloco F do 14b)
     perm = []
     cols_sp = ['red', 'swir1', 'swir2', 'ln_eli']
     for it in range(300):

@@ -15,11 +15,11 @@ d['inv']=d.Invasive_species_name.fillna('NA').str.strip()
 n0=len(d); log=[('linhas',n0)]
 d=d[d.bio.notna()]; log.append(('com biomassa total',len(d)))
 for r in SF.linhas('cerrado_valor_repetido').itertuples(): d=d[~(d.fonte.eq(r.fonte_codigo)&d.bio.round(1).eq(float(r.detalhe)))]
-log.append(('sem valores repetidos idênticos',len(d)))
+log.append(('após retirar repetições',len(d)))
 d=d[d.lat.notna()&d.lon.notna()]; log.append(('com coordenada',len(d)))
 bad=pd.Series(False,index=d.index)
 for r in SF.linhas('cerrado_coordenada').itertuples(): bad|=d.Site.str.contains(r.fonte_codigo)&(d.lat>float(r.detalhe))
-log.append(('coordenada incompatível com o local descrito (fora)',int(bad.sum())))
+log.append(('coordenada não confirmada (fora desta análise)',int(bad.sum())))
 d=d[~bad]
 d=d[d.mes.notna()]; log.append(('com mês',len(d)))
 # sobreposição com a base de 599

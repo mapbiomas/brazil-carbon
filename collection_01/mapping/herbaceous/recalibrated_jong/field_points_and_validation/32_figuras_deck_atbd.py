@@ -29,7 +29,7 @@ f2 = lambda v: f'{v:.2f}'.replace('.', ',')
 f1 = lambda v: f'{v:.1f}'.replace('.', ',')
 salva = lambda fig, nome, **k: (fig.savefig(os.path.join(O, nome), bbox_inches='tight', facecolor='white', **k), plt.close(fig), print(nome))
 
-# ---------------- escada da recalibração (só degraus da Jong) ----------------
+# ---------------- escada da recalibração (só degraus do Jong) ----------------
 M = pd.read_csv(os.path.join(S, '28_metricas_v4.csv'))
 SEL = [('1 E0 fiel', '1 · Jong (Bagé)\n(coeficientes publicados)', '#ec4647'),
        ('2a Brasil: nível', '2a · Brasil: só nível', '#c9a3a3'),
@@ -108,7 +108,7 @@ for s in ['top', 'right']: ax.spines[s].set_visible(False)
 ax.legend(frameon=False, loc='upper left', fontsize=10)
 salva(fig, 'cerrado_jong.png')
 
-# ---------------- Bagé (sítio da tese), curva da Jong ----------------
+# ---------------- Bagé (sítio da tese), curva do Jong ----------------
 U = pd.read_csv(os.path.join(S, 'unidades.csv')); U['uid'] = ['U%03d' % i for i in range(len(U))]
 X = pd.read_csv(os.path.join(DR, 'extracao_mensal_86.csv'))
 d = U.merge(X[['uid', 'bio_eliana']], on='uid')

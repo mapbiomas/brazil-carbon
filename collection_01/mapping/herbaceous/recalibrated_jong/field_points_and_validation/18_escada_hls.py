@@ -11,7 +11,7 @@ Escada (todas comparadas ao N0 = mediana do ln por bioma, e ao degrau anterior):
 Bases: (A) só HLS (ano >= 2013) ; (B) HLS >= 2013 + Landsat-Roy < 2013 (sem cena HLS no mês -> Landsat-Roy, marcado).
        (C, sensibilidade) "pixel verdadeiro": base 599 reagrupada por coordenada de medição (ver nota no RESUMO).
 Unidades e filtros = v2 (janela 0, n_cenas >= 1, pureza >= 8/9, sem úmidos, só BR). LOGO 150 km. IC por bootstrap de grupos.
-Saídas: 03_saidas/18_*.csv, 18_*.png, 18_coeficientes.csv, 18_RESUMO.md resume estas tabelas.
+Saídas: 03_saidas/18_*.csv, 18_*.png, 18_coeficientes.csv. O arquivo 18_RESUMO.md resume estas tabelas.
 """
 import os, re, json, itertools, warnings, numpy as np, pandas as pd
 warnings.filterwarnings('ignore')

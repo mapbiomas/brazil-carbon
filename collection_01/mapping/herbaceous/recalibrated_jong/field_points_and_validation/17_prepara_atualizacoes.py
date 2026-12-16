@@ -9,7 +9,7 @@ Entradas
 Por que _CONSOLIDADO e não só a 14_base_auditoria: a 14_base_auditoria guarda UNIDADES (mediana de ln(t/ha) por
 sítio × ano × mês, já filtradas por cena Landsat e pureza), não medições; o dados.js é por medição. As medições novas
 são as linhas do _CONSOLIDADO que passam pelas mesmas regras do 12a_preparar_ampliada.py (usável, mês 1-12,
-1985-2025, fora das ressalvas), só Brasil (fontes VIZ_* de países vizinhos ficam fora: não têm bioma brasileiro).
+1985-2025, dentro dos critérios do 12a), só Brasil (fontes VIZ_* de países vizinhos ficam fora: não têm bioma brasileiro).
 
 Regra de correspondência com o dados.js: fonte + lat/lon (3 casas) + ano + mês + (dia igual OU bio igual a 2 casas).
 
