@@ -1,12 +1,12 @@
 """Amostra os mapas PUBLICADOS de herbáceas (e de comparação) nos pontos de campo da página.
 
-Decisão do usuário (08/12/2026): a página mostra o que o mapa realmente diz em cada ponto, com o mesmo
+Decisão da equipe (08/12/2026): a página mostra o que o mapa realmente diz em cada ponto, com o mesmo
 critério para pontos antigos e novos. Os valores antigos do dados.js (gerados por montar_pontos_campo.py,
 que aplicava as fórmulas às bandas no ponto, sem máscara) são substituídos.
 
 Mapas (t C/ha) -> convertidos para t MS/ha dividindo por 0,47 (mesmo fator dos mapas):
   v0_0  HERBACEAS/BRASIL_v0_0-mediana_bioma        (carbono_campo, por ano)
-  v0_1  HERBACEAS/BRASIL_v1                         (Eliana original, por bioma × ano)
+  v0_1  HERBACEAS/BRASIL_v1                         (Jong original, por bioma × ano)
   v0_2  HERBACEAS/BRASIL_v0_2-eliana_recal          (Eliana recalibrada, por bioma × ano)
   lapig public_final_assets/pastagem_lapig_v3/pastagem_c_aereo_lapig_v3   (c_aereo_YYYY)
   bapm  COLLECTION_00/BAP_ENTREGA/BAP_carbono_herbaceo_v1                 (agb_carbon_YYYY)

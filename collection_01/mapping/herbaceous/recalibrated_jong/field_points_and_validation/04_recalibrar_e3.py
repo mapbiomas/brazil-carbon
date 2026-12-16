@@ -1,5 +1,5 @@
 """E3: ln B = a + b·red + c·swir1 + d·swir2, os 4 coeficientes ajustados com o Brasil (+ Duan).
-Candidato registrado em PRE_REGISTRO_fase2_3.md antes de ver o resultado.
+Candidato definido antes de ver o resultado.
 Mesma unidade, filtros e validação deixando um grupo de 150 km de fora do 03_recalibrar.py.
 Compara com E0, E1 e N0 nos mesmos pixel-mês. Saída: 03_saidas/recalibracao_e3.csv e coeficientes_e3.csv.
 """

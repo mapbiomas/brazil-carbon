@@ -1,4 +1,4 @@
-"""Nacional do Bagé + comparação v4 × v5 (ordem do usuário 11/12/2026 manhã: "pode disparar", "pela mbsa").
+"""Nacional do Bagé + comparação v4 × v5.
 Ciclos de 10 min:
   1 nacional_jong_bage  549 cartas (493 refeitas de jong_bage_f) -> BRASIL_v5/jong_bage_brasil, lote mbsa
                         WS_IPAM_herbaceas_v5_nacional, prioridade 60; redundância _rm também pela mbsa (prioridade 80)
@@ -8,7 +8,7 @@ Estado: 03_saidas/33_v5_nacional_bage_estado.json; log: 03_saidas/33_v5_nacional
 """
 import json, os, time, traceback
 import v5_00_e0_comum as C
-import v5_11_madrugada as M
+import v5_11_agendador as M
 
 M.RM_VIA = 'mbsa'
 M.LOG = os.path.join(C.S, '33_v5_nacional_bage.log')

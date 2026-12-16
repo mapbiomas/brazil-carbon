@@ -1,4 +1,4 @@
-"""Classifica TODAS as fontes (base antiga de 599 medições + candidatos do deep research) em:
+"""Classifica TODAS as fontes (base antiga de 599 medições + candidatos do levantamento bibliográfico) em:
   PONTO          medição localizada e datada (coord + ano + MÊS + biomassa): serve para calibrar/validar contra satélite.
   PONTO SEM MÊS  coord + ano, mas só média de estação/ano: serve como referência de nível por sítio (teste anual futuro).
   REFERÊNCIA     sem coordenada, média regional/por formação, desenho experimental que o pixel não representa,
@@ -25,7 +25,7 @@ ref_b = {f.get('fonte', f.get('codigo', '')): f for f in js['fontes']} if isinst
 # ---------- candidatos ----------
 A = pd.read_csv(os.path.join(C, '_CONSOLIDADO.csv'))
 A['bioma'] = A.bioma.str.replace(r'\s*\(.*\)', '', regex=True).str.strip()
-A['origem'] = 'deep research / downloads'
+A['origem'] = 'levantamento bibliográfico'
 A['excl'] = A.excluida.fillna(False).astype(bool) | A.dup_entre_agentes.fillna(False).astype(bool) | A.dup_base_atual.fillna(False).astype(bool)
 A['bio_ok'] = A.bio_t_ha > 0
 # o que entrou no teste: unidades pixel-mês candidatas
@@ -73,13 +73,13 @@ F['motivo'] = F.apply(motivo, axis=1)
 LIDAS = [
     ('MA_DINIZ2022_ITATIAIA', 'Mata Atlântica', 'Diniz 2022, dissertação UFRRJ', 'só solo pós-queima; sem biomassa aérea'),
     ('PAN_POTT1988_PASTAGENS', 'Pantanal', 'Pott 1988, Embrapa CPAP Documentos 7', 'revisão florística e forrageira; sem biomassa'),
-    ('PAMPA_SANTO2023_9SITIOS', 'Pampa', 'Santo 2023, dissertação UFRGS', 'equações altura×massa e médias por agrupamento; dados por sítio só sob pedido'),
+    ('PAMPA_SANTO2023_9SITIOS', 'Pampa', 'Santo 2023, dissertação UFRGS', 'equações altura×massa e médias por agrupamento; sem valor por sítio'),
     ('PAMPA_SILVEIRA2026_TESE', 'Pampa', 'Silveira 2026, tese UFRGS', 'só cobertura, altura e % morto; sem massa colhida'),
-    ('PAMPA_FERREIRA2020_PELD', 'Pampa', 'Ferreira et al. 2020, PLoS ONE (PELD Campos Sulinos)', 'só tamanhos de efeito; dados brutos sob pedido'),
+    ('PAMPA_FERREIRA2020_PELD', 'Pampa', 'Ferreira et al. 2020, PLoS ONE (PELD Campos Sulinos)', 'só tamanhos de efeito; sem valor por sítio'),
     ('AMZ_PPBIO_RR_RAIZES', 'Amazônia', 'PPBio Roraima menger.428.1/429.1', 'biomassa de raízes, não aérea'),
     ('IFN_SFB_HERBACEAS', 'vários', 'Inventário Florestal Nacional (SNIF)', 'só classe de cobertura herbácea; sem biomassa'),
 ]
-F = pd.concat([F, pd.DataFrame([dict(origem='deep research / downloads', fonte_codigo=a, bioma=b, referencia=c, medicoes=0, ponto=0, ponto_sem_mes=0,
+F = pd.concat([F, pd.DataFrame([dict(origem='levantamento bibliográfico', fonte_codigo=a, bioma=b, referencia=c, medicoes=0, ponto=0, ponto_sem_mes=0,
                                      referencia_n=0, coord_baixa=0, no_teste_principal=0, classe='REFERÊNCIA', motivo=d) for a, b, c, d in LIDAS])], ignore_index=True)
 ordem = {'PONTO': 0, 'PONTO SEM MÊS': 1, 'REFERÊNCIA': 2}
 F = F.sort_values(['classe', 'bioma', 'fonte_codigo'], key=lambda s: s.map(ordem) if s.name == 'classe' else s)

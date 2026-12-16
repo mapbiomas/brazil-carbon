@@ -1,8 +1,8 @@
-"""[EXPLORATÓRIO — escada de modelos com HLS, 09/12/2026. NÃO substitui o teste pré-registrado v2.]
+"""[Exploratório: escada de modelos com HLS, 09/12/2026. Não substitui o teste principal.]
 
 BASE do Brasil = equação da Eliana com os coeficientes dela + HLS (espaço ETM+ via Roy 2016) + carbono = 0,47 × MS (IPCC).
 Escada (todas comparadas ao N0 = mediana do ln por bioma, e ao degrau anterior):
-  1   E0 Eliana fiel
+  1   E0 Jong (Bagé)
   2a  Brasil: só nível (1 parâmetro)       2b  Brasil: a + β·lnE0       2c  Brasil: 4 coeficientes (red, swir1, swir2)
   3a  bioma: intercepto por bioma          3b  bioma: a + β·lnE0 por bioma, pooling parcial (λ aninhado)
   3c  bioma: 4 coeficientes por bioma, pooling parcial (λ aninhado)
@@ -30,7 +30,7 @@ GA = pd.read_csv(os.path.join(S, 'garantia_unidades_medicoes.csv'))
 ordem = {'verde': 0, 'amarelo': 1, 'amarelo forte': 2}
 GA['cor'] = GA.garantia.str.split(':').str[0].str.strip()
 U['cor'] = U.uid.map(GA.groupby('uid').cor.agg(lambda s: max(s, key=lambda c: ordem.get(c, 1))))
-U['fidelis'] = U.uid.map(GA.groupby('uid').fonte_codigo.agg(lambda s: s.astype(str).str.contains('Fidelis').any())).fillna(False).astype(bool)
+U['fonte_ff'] = U.uid.map(GA.groupby('uid').fonte_codigo.agg(lambda s: s.astype(str).str.startswith('FOGO_FAPESP').any())).fillna(False).astype(bool)
 U['bage'] = U.sitio_id.str.startswith('FONSECA_2004')
 U = U[U.f_principal_BR].copy()
 U = U.drop(columns=[c for c in ['bio_eliana', 'red', 'swir1', 'swir2', 'n_cenas', 'janela', 'ln_eli', 'ndti'] if c in U])
@@ -86,13 +86,13 @@ M['bio'] = M.bio.astype(float)
 M = M.dropna(subset=['ano', 'mes']); M['ano'] = M.ano.astype(int); M['mes'] = M.mes.astype(int)
 pur = pd.read_csv(os.path.join(DR, 'extracao_mensal_599.csv'))[['uid', 'pureza']].rename(columns={'uid': 'id'})
 M = M.merge(pur, on='id', how='left')
-ub = U[U.origem == 'base'][['sitio_id', 'ano', 'mes', 'g150', 'bioma', 'cor', 'fidelis', 'bage', 'tipo']]
+ub = U[U.origem == 'base'][['sitio_id', 'ano', 'mes', 'g150', 'bioma', 'cor', 'fonte_ff', 'bage', 'tipo']]
 M = M.merge(ub, on=['sitio_id', 'ano', 'mes'], suffixes=('_m', ''))
 M['latr'] = M.lat.astype(float).round(4); M['lonr'] = M.lon.astype(float).round(4)
 M = M[M.pureza >= 8 / 9 - 1e-9]
 PX = (M.groupby(['sitio_id', 'latr', 'lonr', 'ano', 'mes'])
         .agg(y=('bio', lambda v: np.log(np.median(v) * 1000)), n=('bio', 'size'), g150=('g150', 'first'), bioma=('bioma', 'first'),
-             cor=('cor', 'first'), fidelis=('fidelis', 'first'), bage=('bage', 'first'), tipo=('tipo', 'first')).reset_index())
+             cor=('cor', 'first'), fonte_ff=('fonte_ff', 'first'), bage=('bage', 'first'), tipo=('tipo', 'first')).reset_index())
 def px_espectro(d):
     out = []
     for _, r in d.iterrows():
@@ -279,7 +279,7 @@ if __name__ == '__main__':
     print('Base B (HLS+Landsat-Roy):', len(Bb), 'unid.,', Bb.g150.nunique(), 'grupos |', Bb.sensor.value_counts().to_dict(), '| multi_pixel', int(Bb.multi_pixel.sum()))
     print('Base C (pixel verdadeiro):', len(C), 'unid.,', C.g150.nunique(), 'grupos')
     BASES = [('A só HLS', A), ('B HLS+Landsat-Roy', Bb),
-             ('B sem Fidelis', Bb[~Bb.fidelis.astype(bool)]), ('B só verdes', Bb[Bb.cor == 'verde']), ('B sem Bagé', Bb[~Bb.bage.astype(bool)]),
+             ('B sem a base FF', Bb[~Bb.fonte_ff.astype(bool)]), ('B só verdes', Bb[Bb.cor == 'verde']), ('B sem Bagé', Bb[~Bb.bage.astype(bool)]),
              ('A só verdes', A[A.cor == 'verde']), ('C pixel verdadeiro', C)]
     MET, BIO, EST, INF, PRED = [], [], [], [], {}
     for rot, d in BASES:

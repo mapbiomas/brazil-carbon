@@ -1,4 +1,4 @@
-"""Degrau 3 (PRE_REGISTRO): fogo como covariável de mapa. x = ln(1 + anos_sem_fogo) do MapBiomas Fogo col. 5.1.
+"""Degrau 3: fogo como covariável de mapa. x = ln(1 + anos_sem_fogo) do MapBiomas Fogo col. 5.1.
 F1: mediana do bioma + β·(x − x̄_bioma)   |   F2: Eliana + intercepto bioma + β·x (+Duan)   |   N0 mediana do bioma.
 Saídas: 03_saidas/degrau3_fogo.csv, degrau3_coeficientes.csv
 """

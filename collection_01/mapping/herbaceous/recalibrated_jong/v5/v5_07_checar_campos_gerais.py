@@ -1,5 +1,5 @@
 """Checagem em memória (sem export) da explosão do v4 eq_3b_brasil na Mata Atlântica em 2025, janela dos Campos Gerais (PR).
-Aviso da sessão de integração (10/12/2026). Compara v4 × v5 (Jong CD, Jong Bagé) e o E0 de entrada (com e sem o teto por cena).
+Checagem pedida na integração (10/12/2026). Compara v4 × v5 (Jong CD, Jong Bagé) e o E0 de entrada (com e sem o teto por cena).
 Saída: 03_saidas/33_v5_campos_gerais.csv
 """
 import os

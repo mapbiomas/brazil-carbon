@@ -1,4 +1,4 @@
-﻿"""Validação v2 (PRE_REGISTRO_validacao_v2.md). Saídas em 03_saidas/validacao_v2_*.csv
+﻿"""Validação v2. Saídas em 03_saidas/validacao_v2_*.csv
 """
 import os, json, re, numpy as np, pandas as pd
 from scipy import stats
@@ -27,7 +27,7 @@ d0['umido'] = 0; d0['origem'] = 'base'; d0['pais'] = 'BR'
 
 # base ampliada (12a_preparar_ampliada.py): `py 10_validacao_v2.py ampliada`
 import sys
-VIZ = len(sys.argv) > 1 and sys.argv[1] == 'vizinhos'       # base ampliada + países vizinhos (PRE_REGISTRO_adendo_vizinhos.md)
+VIZ = len(sys.argv) > 1 and sys.argv[1] == 'vizinhos'       # base ampliada + países vizinhos
 AMPL = VIZ or (len(sys.argv) > 1 and sys.argv[1] == 'ampliada')
 SUFX = '_vizinhos' if VIZ else '_ampliada' if AMPL else ''
 if AMPL:
@@ -168,7 +168,7 @@ if AMPL:
         FILTROS = {'principal sem úmidos (só BR)': br[(br.pureza >= 8 / 9 - 1e-9) & (br.umido == 0)],
                    'sens. + vizinhos sem úmidos': base[(base.pureza >= 8 / 9 - 1e-9) & (base.umido == 0)],
                    'sens. + vizinhos incl. savana sem úmidos': base[(base.pureza_c4 >= 8 / 9 - 1e-9) & (base.umido == 0)],
-                   # decisão do usuário (08/12): Calabozo cai em "mosaico agricultura/pastagem" no MapBiomas VE, provável erro de
+                   # decisão da equipe (08/12): Calabozo cai em "mosaico agricultura/pastagem" no MapBiomas VE, provável erro de
                    # classificação da savana da Estación Biológica; entra sem o filtro de pureza, só nesta sensibilidade (fora do pré-registro)
                    'sens. + vizinhos + Calabozo sem pureza': base[((base.pureza >= 8 / 9 - 1e-9) | base.sitio_id.astype(str).str.contains('CALABOZO')) & (base.umido == 0)]}
     pd.DataFrame([dict(filtro=k, origem=o, bioma=b, n=len(g), sitios=g.sitio_id.nunique(), g150=g.g150.nunique())

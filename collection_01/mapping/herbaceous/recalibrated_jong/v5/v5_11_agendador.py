@@ -1,13 +1,13 @@
-"""Vigia da madrugada (10→11/12/2026). OK do usuário para seguir sem esperar por ele. Roda em ciclos de 10 min:
+"""Agendador das etapas da v5 (rodou na noite de 10→11/12/2026). Roda em ciclos de 10 min:
   1 levantamento   espera as 10 tabelas de cenas anômalas (lote mbsa) -> v5_09 --baixar
   2 cartas_F       cada fluxo com as 549 cartas prontas (os agendadores rodam à parte, com --sem-nacional)
   3 refazer_F      cartas afetadas por cena anômala E exportadas sem o filtro -> reexporta em {PASTA}/{F}_f (sufixo _f),
                    pela mbsa em lote; NÃO apaga nada (o nacional usa a refeita no lugar da antiga)
   4 nacional_F     mosaico (cartas sem as substituídas + refeitas) -> {PASTA}/{F}_brasil, lote WS_IPAM_herbaceas_v5_nacional
   5 comparacao     v5_04 --enviar (lote) -> espera tabelas -> --baixar, --figuras; v5_12 (validação por bioma)
-  6 resumo         03_saidas/33_v5/RESUMO_MADRUGADA.md
+  6 resumo         03_saidas/33_v5/RESUMO_AGENDADOR.md
 Falha numa etapa: registra e para só aquela etapa (e as que dependem dela). Exclusão: nenhuma (só os agendadores apagam o
-par original/_rm, regra autorizada). Estado: 03_saidas/33_v5_madrugada_estado.json; log: 33_v5_madrugada.log.
+par original/_rm). Estado: 03_saidas/33_v5_agendador_estado.json; log: 33_v5_agendador.log.
 """
 import json, os, subprocess, sys, time, traceback
 import ee
@@ -16,8 +16,8 @@ import v5_00_e0_comum as C
 
 PY = sys.executable
 D = os.path.dirname(os.path.abspath(__file__))
-EST = os.path.join(C.S, '33_v5_madrugada_estado.json')
-LOG = os.path.join(C.S, '33_v5_madrugada.log')
+EST = os.path.join(C.S, '33_v5_agendador_estado.json')
+LOG = os.path.join(C.S, '33_v5_agendador.log')
 SCRIPT = {'jong_bage': 'v5_01_jong_bage.py', 'jong_cd': 'v5_02_jong_cd.py'}
 FLUXOS = list(SCRIPT)
 ANOS = list(range(2013, 2026))
@@ -78,7 +78,7 @@ AID_MA_PAMPA = f'{C.PASTA}/jong_bage_ma_pampa'
 
 RM_QUEUED_MIN = 45     # QUEUED por mais que isso -> cópia _rm
 RM_RUNNING_MIN = 270   # RUNNING por mais que isso -> cópia _rm (v4 nacionais: 1h35-3h00 na mbsa; 1,5 x 3h)
-RM_VIA = 'conta'       # via da cópia _rm; o v5_15 troca para 'mbsa' (pedido do usuário 11/12: nacional do Bagé pela mbsa)
+RM_VIA = 'conta'       # via da cópia _rm; o v5_15 troca para 'mbsa' (pedido da equipe 11/12: nacional do Bagé pela mbsa)
 
 
 def _min_desde(iso):
@@ -230,7 +230,7 @@ def passo(E):
         partes = [C.existe(f'{C.PASTA}/levantamento_anom/parte_{k}') for k in range(10)]
         cnt = lote_counts('WS_IPAM_herbaceas_v5_levantamento')
         if all(partes):
-            rc = roda(['v5_09_levantar_cenas_anom.py', '--baixar'], '33_v5_madrugada_saidas.log')
+            rc = roda(['v5_09_levantar_cenas_anom.py', '--baixar'], '33_v5_agendador_saidas.log')
             E['levantamento'] = 'ok' if rc == 0 else 'falhou'
             log('levantamento', E['levantamento'], 'rc', rc)
         elif cnt.get('FAILED'):
@@ -284,7 +284,7 @@ def passo(E):
             continue
         if not (r == 'ok' or r.startswith('pulado')):
             continue   # refazer falhou: nacional desse fluxo para
-        # 4 nacional. Decisão do usuário 11/12 ~00h30: o Bagé sai só como mosaico MA/Pampa (jong_bage_ma_pampa);
+        # 4 nacional. O Bagé sai só como mosaico MA/Pampa (jong_bage_ma_pampa);
         # o nacional completo do Bagé e as 368 cartas pausadas ficam para depois da integração e das estatísticas.
         if F == 'jong_bage':
             exporta_com_rm(E, 'ma_pampa_jong_bage', AID_MA_PAMPA, 'WS_IPAM_herbaceas_v5_jong_bage_ma_pampa',
@@ -299,15 +299,15 @@ def passo(E):
     elif False:
         cmp_ = E.get('comparacao', '')
         if cmp_ == '':
-            rc = roda(['v5_04_comparar_v4_v5.py', '--enviar'], '33_v5_madrugada_saidas.log')
+            rc = roda(['v5_04_comparar_v4_v5.py', '--enviar'], '33_v5_agendador_saidas.log')
             E['comparacao'] = 'tabelas' if rc == 0 else f'falhou: enviar rc {rc}'; log('comparação enviar rc', rc)
         elif cmp_ == 'tabelas':
             falta = [y for y in ANOS for x in (f'{C.PASTA}/estatisticas_{y}', f'{C.PASTA}/p99_{y}') if not C.existe(x)]
             cnt = lote_counts('WS_IPAM_herbaceas_v5_estatisticas')
             if not falta:
-                rc1 = roda(['v5_04_comparar_v4_v5.py', '--baixar'], '33_v5_madrugada_saidas.log')
-                rc2 = roda(['v5_04_comparar_v4_v5.py', '--figuras'], '33_v5_madrugada_saidas.log')
-                rc3 = roda(['v5_12_validar_mapas.py'], '33_v5_madrugada_saidas.log')
+                rc1 = roda(['v5_04_comparar_v4_v5.py', '--baixar'], '33_v5_agendador_saidas.log')
+                rc2 = roda(['v5_04_comparar_v4_v5.py', '--figuras'], '33_v5_agendador_saidas.log')
+                rc3 = roda(['v5_12_validar_mapas.py'], '33_v5_agendador_saidas.log')
                 E['comparacao'] = 'ok' if rc1 == rc2 == rc3 == 0 else f'parcial: baixar {rc1} figuras {rc2} validação {rc3}'
                 log('comparação', E['comparacao'])
             elif cnt.get('FAILED'):
@@ -322,7 +322,7 @@ def passo(E):
 
 
 def resumo(E):
-    L = ['# Herbáceas v5: madrugada de 10→11/12/2026', '', f'Gerado em {C.agora()}.', '', '| Etapa | Situação |', '|---|---|']
+    L = ['# Herbáceas v5: agendador', '', f'Gerado em {C.agora()}.', '', '| Etapa | Situação |', '|---|---|']
     for k in ['levantamento'] + [f'{e}_{F}' for F in FLUXOS for e in ('cartas', 'refazer', 'nacional')] + \
              ['ma_pampa_jong_bage', 'comparacao']:
         L.append(f'| {k} | {E.get(k, "não chegou")} |')
@@ -333,8 +333,8 @@ def resumo(E):
     L += [f'- Bagé MA/Pampa: `{AID_MA_PAMPA}`; cartas Bagé pausadas: `03_saidas/33_v5_refazer_jong_bage_pausadas.txt`']
     L += ['- tabelas: `03_saidas/33_v5/` (comparacao_v4_v5_por_bioma.csv, estatisticas_v4_v5.csv, p99_bioma_ano.csv, '
           'validacao_cv_logo_por_bioma.csv, validacao_mapas_por_bioma.csv, figuras *.png)',
-          '- cenas anômalas: `03_saidas/33_v5_cenas_anom.csv`; log do vigia: `03_saidas/33_v5_madrugada.log`']
-    open(os.path.join(C.S, '33_v5', 'RESUMO_MADRUGADA.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+          '- cenas anômalas: `03_saidas/33_v5_cenas_anom.csv`; log do agendador: `03_saidas/33_v5_agendador.log`']
+    open(os.path.join(C.S, '33_v5', 'RESUMO_AGENDADOR.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 
 
 def terminou(E):
@@ -344,7 +344,7 @@ def terminou(E):
 
 if __name__ == '__main__':
     os.makedirs(os.path.join(C.S, '33_v5'), exist_ok=True)
-    log('vigia iniciado')
+    log('agendador iniciado')
     while True:
         E = le()
         try:
@@ -353,5 +353,5 @@ if __name__ == '__main__':
             log('ERRO no ciclo (segue no próximo):', type(e).__name__, str(e)[:300]); log(traceback.format_exc()[-800:])
         grava(E); resumo(E)
         if terminou(E):
-            log('vigia terminou:', E.get('comparacao')); break
+            log('agendador terminou:', E.get('comparacao')); break
         time.sleep(600)

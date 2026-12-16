@@ -1,7 +1,7 @@
 """04 v4: gatilho pós-export das herbáceas v4 (voltas de 10 min). Espera:
   - todas as cartas de 20_cartas_lista.txt com SUCCEEDED em 28_export_log.csv (teste dois_testes)
   - BRASIL_v4/mediana_brasil existir
-  - a Eliana fiel (BRASIL_v3/eliana_original_brasil ou, na falta, a coleção tres_testes, que já está completa)
+  - o Jong (Bagé) (BRASIL_v3/eliana_original_brasil ou, na falta, a coleção tres_testes, que já está completa)
 Então: 03_estatisticas_v4.py --enviar, espera as 13 tabelas, --baixar, --figuras, grava 03_saidas/22_v4_PRONTO.txt.
 Log: 03_saidas/22_v4_gatilho.log. Não toca no v3.
 """

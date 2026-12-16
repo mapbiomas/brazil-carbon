@@ -1,5 +1,5 @@
-"""SUPERADO em 10/12/2026: a Eliana confirmou que usa a MÉDIA, e o usuário decidiu usar o HLS.
-Ver `herbacias_recalibracao/herbaceas_eliana_recal/PLANO_V5_HERBACEAS.md`. Não exportar com este script.
+"""SUPERADO em 10/12/2026: a Eliana confirmou que usa a MÉDIA, e a equipe decidiu usar o HLS.
+Não exportar com este script.
 
 Jong (Bagé) revisado: herbáceas da Mata Atlântica e do Pampa para a integração v1.
 
