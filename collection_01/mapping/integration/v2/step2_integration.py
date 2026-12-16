@@ -20,7 +20,7 @@ def biome(name):
 
 
 def herbaceous_map(collection):
-    """Mosaic with one image per sheet; the sheet redone with the scene filter (_f) replaces the original one."""
+    """Mosaic with one image per map sheet; the sheet redone with the scene filter (_f) replaces the original one."""
     first = ee.ImageCollection(ee.ImageCollection(collection).distinct('carta'))
     redone = ee.ImageCollection(ee.ImageCollection(collection + '_f').distinct('carta'))
     kept = first.filter(ee.Filter.inList('carta', redone.aggregate_array('carta')).Not())
