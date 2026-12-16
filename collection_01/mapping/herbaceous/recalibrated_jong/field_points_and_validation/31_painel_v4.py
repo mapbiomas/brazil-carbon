@@ -1,4 +1,4 @@
-"""31: monta (SÓ LOCAL) a atualização v4 do painel GitHub Pages e a tabela para a plataforma. Não publica nada.
+"""31: monta, em pasta local, a atualização v4 do painel GitHub Pages e a tabela para a plataforma.
 
 Lê o que existir e regenera tudo a cada execução:
   01_dados/restrito/28_base_canonica_{pontos,unidades}.csv  -> só contagens agregadas (nenhuma coordenada sai daqui)
@@ -28,8 +28,8 @@ OUT = os.environ.get('HERB_PAINEL_OUT', os.path.join(S, 'para_subir', 'painel_v4
 PAG = os.path.join(OUT, 'docs', 'explorador-biomassa', 'herbaceas')
 LOG = os.path.join(S, '31_painel_v4.log')
 
-NOME_EST = {'Eliana original (fiel)': 'Bagé-HLS (v3)', 'Mediana por estrato': 'CD·mediana',
-            'Eliana recalibrada (3b)': 'CD·Bagé recalibrada', 'NDVI + estrato': 'CD·NDVI'}
+NOME_EST = {'Jong (Bagé) original': 'Bagé-HLS (v3)', 'Mediana por estrato': 'CD·mediana',
+            'Jong recalibrado (3b)': 'CD·Bagé recalibrada', 'NDVI + estrato': 'CD·NDVI'}
 NOME_MET = {'1 E0 fiel': 'Bagé', 'N0': 'CD·mediana', '3b bioma: a+β·E0 (pp)': 'CD·Bagé recalibrada',
             '4 ndvi+bioma': 'CD·NDVI'}
 ORDEM = ['Bagé', 'Bagé-HLS (v3)', 'CD·mediana', 'CD·Bagé recalibrada', 'CD·NDVI']
@@ -98,7 +98,7 @@ def secao(base, tot, M, C, Est, E):
     hoje = dt.datetime.now().strftime('%d/%m/%Y %H:%M')
     a('<!-- v4:inicio (gerado por 02_codigo/31_painel_v4.py; não editar à mão) -->')
     a('<section class="prosa v4" id="v4-carbon-data">')
-    a('<h2>v4: equações calibradas na base Carbon Data (09/12)</h2>')
+    a('<h2>v4: equações calibradas na base Carbon Data</h2>')
     a(f'<p>A v4 recalibra a equação de Bagé (Fonseca, UFRGS) na <strong>base Carbon Data</strong>: {tot["medicoes"]} medições de biomassa herbácea, '
       f'{tot["unidades"]} unidades (sítio × ano × mês) e {tot["grupos"]} grupos espaciais. O erro é medido deixando um grupo inteiro de fora '
       '(validação LOGO) e resumido como fator típico (1 = acerto; 2 = erra pela metade ou pelo dobro). Gerado em ' + hoje + '.</p>')
@@ -202,14 +202,14 @@ def gera(html_atual):
         .to_csv(os.path.join(OUT, 'plataforma', 'herbaceas_v4_metricas_logo.csv'), index=False, encoding='utf-8')
     C.to_csv(os.path.join(OUT, 'plataforma', 'herbaceas_v4_coeficientes.csv'), index=False, encoding='utf-8')
     # MUDANCAS.md
-    m = ['# Atualização v4 preparada (rascunho local, NÃO publicado)', '',
-         f'Gerado por `02_codigo/31_painel_v4.py` em {dt.datetime.now():%d/%m/%Y %H:%M}. Nada foi enviado.', '',
-         '## GitHub Pages (wallyboy22/carboncal_2-0, branch main)',
+    m = ['# Atualização v4 preparada', '',
+         f'Gerado por `02_codigo/31_painel_v4.py` em {dt.datetime.now():%d/%m/%Y %H:%M}.', '',
+         '## GitHub Pages',
          '- `docs/explorador-biomassa/herbaceas/index.html`: nova seção "v4: equações calibradas na base Carbon Data" antes dos KPIs '
          '(base por bioma, erro LOGO, erro por estrato, coeficientes, estoque nacional). Resto da página intacto.',
          '- novo `docs/explorador-biomassa/herbaceas/v4/dados_v4.js` (só agregados, sem coordenadas)',
          f'- figuras novas em `v4/`: {", ".join(copiadas) if copiadas else "nenhuma ainda (aguardando 22_v4)"}',
-         '- `pontos/dados.js` NÃO muda aqui (o rascunho com 832 pontos continua separado em `para_subir/dados_novo.js`).', '',
+         '- `pontos/dados.js` não muda aqui (a versão com 832 pontos fica em `para_subir/dados_novo.js`).', '',
          '## Plataforma', '- `plataforma/*.csv`: estatísticas nacionais (se prontas), métricas LOGO e coeficientes, com os nomes do deck.', '',
          '## Estado das estatísticas nacionais',
          '- v4: ' + ('prontas' if E is not None else 'aguardando `03_saidas/22_v4/estatisticas_v4.csv`'),

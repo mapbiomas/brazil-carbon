@@ -1,5 +1,5 @@
-"""[09/12/2026] Funil: dos 832 pontos de campo até as 65 medições da base F (calibração do export v3).
-Cada ponto recebe a etapa em que caiu. Pontos novos = busca de 08–09/12 (ids a partir de AMZ-146, CAA-019,
+"""Funil: dos 832 pontos de campo até as 65 medições da base F (calibração do export v3).
+Cada ponto recebe a etapa em que caiu. Pontos novos = segunda busca (ids a partir de AMZ-146, CAA-019,
 CER-272, MA-021, PAM-063, PAN-084).
 Saídas: 03_saidas/26_funil_pontos.csv (um ponto por linha), 26_funil_resumo.csv
 """
@@ -70,7 +70,7 @@ P[['id', 'bioma', 'sitio_id', 'fonte', 'ano', 'mes', 'lat', 'lon', 'classe', 'no
 res = P.pivot_table(index='etapa', columns='bioma', values='id', aggfunc='count', fill_value=0, margins=True, margins_name='Total')
 resn = P[P.novo].pivot_table(index='etapa', columns='bioma', values='id', aggfunc='count', fill_value=0, margins=True, margins_name='Total')
 pd.set_option('display.width', 250)
-print('== todos'); print(res.to_string()); print('== só novos (busca 08–09/12)'); print(resn.to_string())
+print('== todos'); print(res.to_string()); print('== só novos (segunda busca)'); print(resn.to_string())
 pd.concat({'todos': res, 'novos': resn}).to_csv(os.path.join(S, '26_funil_resumo.csv'), encoding='utf-8-sig')
 # na classe 4 com pureza ok (base E) mas fora de F
 print(E[~E.chave.isin(F.chave)].groupby('bioma').size())

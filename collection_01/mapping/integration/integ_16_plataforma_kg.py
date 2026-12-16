@@ -1,4 +1,4 @@
-"""Versões da integração para a plataforma MapBiomas, 11/12/2026.
+"""Versões da integração para a plataforma MapBiomas.
 
 A partir do asset final salvo `carbono_agb_integrado_beta_v1_0_ft02` (float32, t C/ha):
 

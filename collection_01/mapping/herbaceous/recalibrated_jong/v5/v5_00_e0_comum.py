@@ -3,12 +3,12 @@
 O que fica aqui, igual para os dois fluxos:
 - HLS L30 + S30 v002, Fmask bits 0-3 = 0 (cirrus, nuvem, adjacente, sombra), filtro CLOUD_COVERAGE por cena;
 - harmonização Roy 2016 invertida, OLI -> ETM+ (mesmos slopes/itcps da v3/v4);
-- E0 = equação da Eliana por cena: exp(5,8195 + 26,1616·red + 21,6240·swir1 − 48,9521·swir2), kg MS/ha;
+- E0 = modelo Jong (Fonseca, 2004) por cena: exp(5,8195 + 26,1616·red + 21,6240·swir1 − 48,9521·swir2), kg MS/ha;
   teto opcional por cena (clamp(0, teto)): o Jong (Bagé) usa 3000 como o herbaceas_geral.js; o Jong (CD) não usa;
 - estação de crescimento por bioma (tabela do herbaceas_geral.js); a banda bYYYY leva o ano de início da estação;
 - máscara: união 2013-2025 das classes 7/11/12/29/50/77/84 da Col. 11; grade da Col. 11; float32; t C/ha (C = 0,47·MS);
-- agendador mbsa por carta (549), com redundância _rm de tasks lentas. Diferença da v4: NADA é apagado
-  (duplicata só vai para o log de alertas; a decisão de apagar fica com a equipe). Sem fallback pela conta própria.
+- agendador mbsa por carta (549), com redundância _rm de tasks lentas. Do par original × _rm fica a que terminou
+  primeiro; outra duplicata só vai para o log de alertas. Sem fallback pela conta própria.
 
 Pixel fora dos biomas IBGE 2026 (faixa costeira): usa a estação do bioma dominante da carta (aproxima "bioma mais próximo").
 """
@@ -57,7 +57,7 @@ BANDAS_L30 = ['B2', 'B4', 'B5', 'B6', 'B7']
 BANDAS_S30 = ['B2', 'B4', 'B8A', 'B11', 'B12']
 
 
-# Cena anômala (decisão da equipe, 10/12/2026, depois da cena L30 de 18/10/2025 nos Campos Gerais, que o Fmask não pegou):
+# Cena anômala (nuvem ou sombra que sobra depois da máscara Fmask; ex.: L30 de 18/10/2025 nos Campos Gerais):
 # descarta a cena inteira se mais de ANOM_FRAC dos pixels válidos dela, dentro da região, têm E0 bruto > ANOM_KG.
 ANOM_KG = 20000     # kg MS/ha = o teto por cena do CD (9,4 t C/ha); nenhuma unidade de campo passa disso
 ANOM_FRAC = 0.10
@@ -329,7 +329,7 @@ class Agendador:
 
     def trata_lentas(self, sa, L):
         """lenta (RUNNING >> mediana) -> cópia _rm pelo mbsa. Quando uma versão exporta, cancela as outras abertas.
-        Se as duas exportarem, a segunda vira DUPLICATA no log e no alerta; NÃO é apagada (pedir OK à equipe)."""
+        Se as duas exportarem, a segunda vira DUPLICATA no log; só é apagada no par original × _rm."""
         lim, ref = self.limite_lenta(L)
         agora_utc = pd.Timestamp.now(tz='UTC')
         for c, g in L.groupby('carta'):
@@ -346,8 +346,8 @@ class Agendador:
                 for i, r in oks.iterrows():
                     if i != fica.name and r.asset != fica.asset:
                         L.at[i, 'estado'] = 'DUPLICATA'
-                        # par original × _rm da mesma carta (nossa redundância): apaga a que
-                        # terminou depois sem pedir OK (10/12/2026). Qualquer outro caso: só alerta, não apaga.
+                        # par original × _rm da mesma carta (redundância): apaga a que
+                        # terminou depois. Qualquer outro caso: só alerta, não apaga.
                         par = {r.asset, fica.asset} == {self.asset_de(c), self.asset_de(c) + '_rm'}
                         if par and existe(r.asset):
                             try:
@@ -478,7 +478,7 @@ class Agendador:
         a = self.a
         sa = mbsa.Client()
         cria(PASTA, 'FOLDER'); cria(self.col, 'IMAGE_COLLECTION')
-        # --max 0 = modo só conta Wallace: nenhum envio pela mbsa (nem _rm nem nacional)
+        # --max 0 = modo só conta própria: nenhum envio pela mbsa (nem _rm nem nacional)
         self.lote = None if (a.max == 0 or a.status) else lote_mbsa(sa, f'WS_IPAM_herbaceas_v5_{self.fluxo}_cartas')
         if a.nacional:
             self.nacional(sa); return

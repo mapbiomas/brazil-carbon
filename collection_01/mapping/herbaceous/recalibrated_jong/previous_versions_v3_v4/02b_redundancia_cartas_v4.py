@@ -46,7 +46,7 @@ def task(c, suf):
     return t
 
 
-VIAS = [('_rm', 'mbsa')]  # tudo pelo mbsa (pedido 09/12); conta própria ('_rc', 'conta') desligada
+VIAS = [('_rm', 'mbsa')]  # tudo pelo mbsa; conta própria ('_rc', 'conta') desligada
 JA = {}  # cópias já enviadas em execuções anteriores (lidas do próprio log)
 LOG_R = os.path.join(S, '28b_redundancia.log')
 for f in [LOG_R, LOG_R + '.1']:

@@ -1,6 +1,6 @@
 """Cobertura lenhosa (dossel >= 2 m) e histórico da classe MapBiomas nos 832 pontos de campo.
 
-Teste da hipótese "a Caatinga está mal classificada como savana": ver 03_saidas/19_CRITERIO_caatinga_dossel.md.
+Mede o dossel nos pontos da Caatinga em classe savânica; critério em 03_saidas/19_CRITERIO_caatinga_dossel.md.
 Só leitura no GEE (getInfo); nenhum export. Projeto mapbiomas-brazil.
 Saída: 03_saidas/19_dossel_pontos.csv (uma linha por local único).
 """

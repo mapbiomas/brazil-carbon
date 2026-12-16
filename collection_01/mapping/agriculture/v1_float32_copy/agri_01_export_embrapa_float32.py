@@ -1,4 +1,4 @@
-"""Cópia float32 do carbono agrícola Embrapa (integração v1, 10/12/2026).
+"""Cópia float32 do carbono agrícola Embrapa (integração v1).
 
 Origem DOUBLE (13 bandas carbon_stock_2013..2025, t C/ha) -> entregas/agricultura_brasil_embrapa_v1
 com bandas b2013..b2025 em float32. Sem mudar valores, máscara nem grade (crs/crsTransform da origem).

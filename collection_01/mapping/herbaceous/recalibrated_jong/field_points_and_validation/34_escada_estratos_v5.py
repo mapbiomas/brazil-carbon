@@ -1,4 +1,4 @@
-"""[10/12/2026] Opções de estrato para o Jong (CD) v5, antes do export.
+"""Opções de estrato para o Jong (CD) v5, antes do export.
 
 Mesma base canônica v4 (198 unidades, 27 grupos), mesmo LOGO de 150 km, mesmo ajuste do 18_escada_hls.py
 (pen_fit: ln B = a′ + β·ln E0 com pooling parcial, λ aninhado por LOGO interno). Só muda o ESTRATO:

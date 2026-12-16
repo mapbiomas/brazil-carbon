@@ -1,5 +1,5 @@
-"""[08/12/2026] Escada e coeficientes só com pontos em classes campestres nativas (Col. 11).
-Decisão da equipe: a regressão não inclui classes que não sejam campestres nativas.
+"""Escada e coeficientes só com pontos em classes campestres nativas (Col. 11).
+A regressão usa só classes campestres nativas.
 Base F = unidades da base E (18c) com pureza (11 + 12 + 50) / n_tot >= 8/9 na janela 3x3.
   Classe 4 (savânica), 15 (pastagem) e 33 (água) não contam como campo.
   Classe 29 (afloramento) não aparece nas janelas dos pontos; entra só na máscara e é zerada na integração.

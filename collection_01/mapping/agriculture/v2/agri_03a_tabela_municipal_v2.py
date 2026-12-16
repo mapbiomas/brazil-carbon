@@ -1,13 +1,13 @@
 """Tabela municipal da agricultura v2 (só AGB), base do agri_03b.
 
-Entradas (10/12/2026, extraídas das planilhas enviadas pela Embrapa; não estão no repositório):
+Entradas (extraídas das planilhas enviadas pela Embrapa; não estão no repositório):
 - cana_0.csv: planilha municipal de cana da Embrapa (Hernandes et al. 2026), col. A = código IBGE, col. C = Cveg
   (AGB+BGB+DOM, Mg C/ha), 3.640 municípios + linha "Brasil".
 - silv_agb_municipio.csv: reprodução do Apêndice A de Batista et al. 2025, com a Cveg
   da planilha municipal de silvicultura da Embrapa (renan2013/2022) e a fração AGB/Cveg de cada município (frac2013/2022).
 - ibge_mun_2025.csv: CD_MUN e SIGLA_UF de projects/ee-ipam/assets/IBGE/IBGE_BR_Municipios_2025.
 
-Regras (definidas pela equipe em 10/12/2026):
+Regras:
 - Cana AGB = Cveg × 0,676. Hernandes eq. 1 (Cveg total 13,0 Mg C/ha); parte aérea com fator C uniforme 0,47
   (igual ao resto da agricultura); 0,5 = estoque médio ao longo do ciclo (metade do pico): 0,5 × 0,47 × (colmo 25,8 + folha seca 7,7 +
   ponteiro 3,9 t MS/ha) = 8,79 → 8,79 / 13,0 = 0,676. (Com os teores medidos do artigo seria 8,50/13,0 = 0,654.)

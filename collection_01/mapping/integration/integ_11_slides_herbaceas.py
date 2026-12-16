@@ -1,4 +1,4 @@
-"""Dois slides NOVOS sobre os campos nativos (10/12/2026). Não altera os slides de herbáceas existentes.
+"""Dois slides sobre os campos nativos.
 
 1. slide_herb_pontos.png: mapa das medições de campo (base canônica v4, só as que entram), com os grupos de 150 km,
    os ecossistemas campestres (GrassSyn) e o limite dos biomas IBGE 2026; ao lado, em 4 passos, como a equação da

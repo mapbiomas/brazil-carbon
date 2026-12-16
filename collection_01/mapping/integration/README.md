@@ -10,7 +10,7 @@ In each pixel and year, the Collection 11 class and the IBGE 2026 biome determin
 | Native herbaceous vegetation | Jong model (Fonseca, 2004), in two versions by the MapBiomas Carbon team | [`../herbaceous/`](../herbaceous/) |
 | Pantanal | woody and herbaceous maps of the Pantanal team | [`../forest/pantanal_bap/`](../forest/pantanal_bap/), [`../../docs/pantanal_bap/`](../../docs/pantanal_bap/) |
 | Pasture | LAPIG pasture biomass (version 5); where it is empty, Global Pasture Watch uGPP converted with the LAPIG formula | [`../pasture/`](../pasture/), [`../pasture_mosaic_ugpp/`](../pasture_mosaic_ugpp/) |
-| Mosaic of uses | Global Pasture Watch uGPP, converted with the LAPIG formula | [`../pasture_mosaic_ugpp/`](../pasture_mosaic_ugpp/) |
+| Mosaic of uses | Global Pasture Watch uGPP, converted with the LAPIG formula | [`../pasture/`](../pasture/), [`../pasture_mosaic_ugpp/`](../pasture_mosaic_ugpp/) |
 | Agriculture | Embrapa municipal data for sugarcane and forest plantation; IPCC 2019 Tier 1 values for temporary and perennial crops | [`../agriculture/`](../agriculture/) |
 
 ## Scripts of the first release

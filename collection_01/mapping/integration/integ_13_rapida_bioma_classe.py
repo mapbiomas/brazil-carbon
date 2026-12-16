@@ -1,5 +1,5 @@
-"""Tabelas rápidas 2013 × 2025 por bioma × classe × fonte, com os FILTROS EM MEMÓRIA (11/12/2026,
-para os "grandes números" da reunião). PRELIMINAR: filtros calculados em memória, montado com os nacionais v5.
+"""Tabelas rápidas 2013 × 2025 por bioma × classe × fonte, com os filtros em memória.
+Preliminar: montado com os nacionais v5.
 
 6 tabelas = 2 versões (principal = beta_v1_0, alt_jongcd) × 3 etapas:
   base = integ_01.montar (nacionais v5, agricultura v2)

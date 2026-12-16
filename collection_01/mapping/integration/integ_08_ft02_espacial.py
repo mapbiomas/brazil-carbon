@@ -1,8 +1,8 @@
-"""_ft02: filtro espacial sobre o _ft01 (proposta em 10/12/2026; na cadeia de export desde 11/12).
+"""_ft02: filtro espacial sobre o _ft01.
 
 Só mexe nos pixels que continuam sem valor depois do gapfill temporal, numa classe que deveria ter carbono
 (floresta, herbácea, pastagem e mosaico, agricultura). Nunca sobrescreve valor existente.
-Para cada ano: o pixel recebe a MEDIANA DOS VIZINHOS DA MESMA CLASSE da Col. 11 naquele ano, em janelas
+Para cada ano: o pixel recebe a mediana dos vizinhos da mesma classe da Col. 11 naquele ano, em janelas
 crescentes 3×3 → 5×5 → 9×9 → 17×17 → 33×33 pixels (≈ 1 km). A primeira janela que tem vizinho da mesma classe
 com valor decide. O que sobra fica sem dado (o último recurso, a mediana da classe no bioma × ano, é opcional:
 ver o teste).

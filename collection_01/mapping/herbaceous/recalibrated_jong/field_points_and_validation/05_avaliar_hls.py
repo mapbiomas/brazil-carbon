@@ -1,8 +1,8 @@
-"""Avaliação da equação da Eliana com HLS (E0-HLS) — sem recalibração.
+"""Avaliação do modelo Jong com HLS (E0-HLS), sem recalibração.
 1) Ponte: HLS (Roy e cru) × Landsat original nos mesmos pontos e meses (ambos com cena no mês exato).
 2) Campo: E0-HLS e E0-Landsat × observado, contra o nulo (mediana/média do bioma, validação deixando grupo de 150 km de fora),
    na mesma unidade pixel-mês (unidades.csv), só anos >= 2013.
-3) Tabela ponto a ponto para a reunião.
+3) Tabela ponto a ponto.
 Saídas em 03_saidas/: hls_ponte.csv, hls_avaliacao.csv, hls_ponto_a_ponto.csv
 """
 import os, numpy as np, pandas as pd

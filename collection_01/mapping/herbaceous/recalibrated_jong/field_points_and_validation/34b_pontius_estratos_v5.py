@@ -1,4 +1,4 @@
-"""[10/12/2026] Opções de estrato do Jong (CD) v5 avaliadas por Pontius (quantidade + alocação), mesma validação do 34.
+"""Opções de estrato do Jong (CD) v5 avaliadas por Pontius (quantidade + alocação), mesma validação do 34.
 
 Base canônica v4 (198 unidades, 27 grupos), LOGO 150 km, ln B = a′ + β·ln E0 com pooling parcial e λ aninhado
 (pen_fit do 18_escada_hls.py), Duan por estrato no treino (como no mapa). Unidade t C/ha (C = 0,47·MS).

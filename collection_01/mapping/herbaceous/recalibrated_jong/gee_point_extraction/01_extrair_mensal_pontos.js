@@ -1,5 +1,5 @@
 // =========================================================================
-// Recalibração Eliana — extração MENSAL nos pontos de campo
+// Recalibração do Jong: extração mensal nos pontos de campo
 // Reproduz o pré-processamento do original (brazil-carbon v00
 // anpp_grasland_pampa.js): Landsat 5/7/8/9 C02 L2, máscara QA, OLI
 // harmonizado (Roy 2016), CLOUD_COVER < 40, biomassa por CENA e média
@@ -100,7 +100,7 @@ Export.table.toDrive({collection: res, description: 'WS_IPAM_herbaceas_extracao_
   fileFormat: 'CSV', selectors: ['uid','sitio_id','bioma','ano','mes','bio_eliana','red','swir1','swir2',
   'n_cenas','janela','pureza','pureza_c4','gsyn']});
 
-// ---------- 4. Checagem antes de tudo: Bagé (tese da Eliana) ----------
+// ---------- 4. Checagem antes de tudo: Bagé (Fonseca, 2004) ----------
 // Esperado se a reprodução estiver certa: subir de out→mar
 // (campo: 0,62–0,94 t/ha em out–jan; 1,84–3,0 t/ha em mar).
 var bage = res.filter(ee.Filter.stringStartsWith('sitio_id', 'FONSECA_2004_TESE'));

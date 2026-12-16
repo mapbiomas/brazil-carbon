@@ -2,9 +2,9 @@
 
 Fontes (bandas bYYYY ou prefixo_bYYYY, t C/ha float32):
   Mediana por estrato       BRASIL_v4/mediana_brasil
-  Eliana recalibrada (3b)   BRASIL_v4/eq_3b_brasil       (se ainda não existir: coleção BRASIL_v4/dois_testes, bandas eq3b_bYYYY)
+  Jong recalibrado (3b)   BRASIL_v4/eq_3b_brasil       (se ainda não existir: coleção BRASIL_v4/dois_testes, bandas eq3b_bYYYY)
   NDVI + estrato            BRASIL_v4/ndvi_bioma_brasil  (idem, bandas ndvi_bYYYY)
-  Eliana original (fiel)    BRASIL_v3/eliana_original_brasil (se ainda não existir: coleção BRASIL_v3/tres_testes, eliana_bYYYY)
+  Jong (Bagé) original    BRASIL_v3/eliana_original_brasil (se ainda não existir: coleção BRASIL_v3/tres_testes, eliana_bYYYY)
 A coleção de cartas e o mosaico nacional têm os mesmos pixels; usar a coleção só adianta as estatísticas.
 Área de campo do ano = classes 7, 11, 12, 50, 77, 84 da Col. 11; classe 29 zerada (fora da área, reportada à parte).
 Média t C/ha = carbono dos pixels com valor ÷ área deles; total = média × área de campo do bioma. Biomas: IBGE 2026.
@@ -28,9 +28,9 @@ ANOS = list(range(2013, 2026))
 CAMPO = [7, 11, 12, 50, 77, 84]
 # chave: (nome, asset nacional, coleção de cartas, prefixo na coleção)
 VERS = {'mediana': ('Mediana por estrato', f'{V4}/mediana_brasil', None, None),
-        'eq3b': ('Eliana recalibrada (3b)', f'{V4}/eq_3b_brasil', f'{V4}/dois_testes', 'eq3b'),
+        'eq3b': ('Jong recalibrado (3b)', f'{V4}/eq_3b_brasil', f'{V4}/dois_testes', 'eq3b'),
         'ndvi': ('NDVI + estrato', f'{V4}/ndvi_bioma_brasil', f'{V4}/dois_testes', 'ndvi'),
-        'eliana': ('Eliana original (fiel)', f'{V3}/eliana_original_brasil', f'{V3}/tres_testes', 'eliana')}
+        'eliana': ('Jong (Bagé) original', f'{V3}/eliana_original_brasil', f'{V3}/tres_testes', 'eliana')}
 BIOMAS_N = {1: 'Amazônia', 2: 'Caatinga', 3: 'Cerrado', 4: 'Mata Atlântica', 5: 'Pampa', 6: 'Pantanal'}
 
 ap = argparse.ArgumentParser()
@@ -129,8 +129,8 @@ if a.rapido:
     sys.exit(0)
 
 if a.mover_mbsa:
-    # 09/12 17h: mbsa com vaga de novo. Anos ainda PARADOS (READY) na conta própria -> cancela lá e manda pelo mbsa.
-    # Os que já estão RUNNING na conta continuam (regra: não mexer no que já roda).
+    # anos ainda parados (READY) na conta própria: cancela lá e envia pelo mbsa.
+    # Os que já estão RUNNING na conta continuam.
     import mbsa
     sa = mbsa.Client()
     na_conta = {t['description']: t for t in ee.data.getTaskList() if t['state'] in ('READY', 'RUNNING')}
@@ -148,7 +148,7 @@ if a.mover_mbsa:
     sys.exit(0)
 
 if a.enviar:
-    # 09/12: fila do mbsa cheia -> regra da equipe: tabelas de estatística pela conta própria (earthengine-api direto).
+    # tabelas de estatística exportadas direto pelo Earth Engine (earthengine-api).
     # Pula ano com asset pronto ou com task READY/RUNNING de mesmo nome na conta (não duplica).
     ativas = {t['description'] for t in ee.data.getTaskList() if t['state'] in ('READY', 'RUNNING')}
     for y in ANOS:
@@ -171,8 +171,8 @@ if a.baixar:
 if a.figuras:
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
     R = pd.read_csv(CSV, encoding='utf-8')
-    cores = {'Mediana por estrato': '#7a7a7a', 'Eliana recalibrada (3b)': '#1b7a3a', 'NDVI + estrato': '#5568b8',
-             'Eliana original (fiel)': '#c0562f'}
+    cores = {'Mediana por estrato': '#7a7a7a', 'Jong recalibrado (3b)': '#1b7a3a', 'NDVI + estrato': '#5568b8',
+             'Jong (Bagé) original': '#c0562f'}
     ordem = ['Amazônia', 'Caatinga', 'Cerrado', 'Mata Atlântica', 'Pampa', 'Pantanal']
     for met, rot, nome in [('total_MtC', 'milhões de t C', 'linhas_total_MtC'), ('media_tC_ha', 't C/ha', 'linhas_media_tCha')]:
         fig = plt.figure(figsize=(13, 5.2))

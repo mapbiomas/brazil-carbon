@@ -1,4 +1,4 @@
-"""Recalibração da equação da Eliana a partir da extração mensal do GEE.
+"""Recalibração do modelo Jong a partir da extração mensal do GEE.
 Entrada: 01_dados/restrito/extracao_mensal_86.csv (export do gee/01_extrair_mensal_pontos.js)
          03_saidas/unidades.csv (campo por pixel-mês, grupos de 150 km)
 Critério definido antes de ver o resultado:
@@ -42,7 +42,7 @@ def roda(d,rot):
             k=list(zip(*[te[c] for c in chave])) if len(chave)>1 else te.bioma
             return np.array([mu.get(kk,base.get(b,tr.ln_campo.mean())) for kk,b in zip(k,te.bioma)])
         return fn
-    P={'E0 Eliana original sem teto':np.log(d.bio_eliana).values,
+    P={'E0 Jong (Bagé) sem teto':np.log(d.bio_eliana).values,
        'E1 espectral fixo + intercepto bioma':lgo(inter(['bioma'])),
        'E2 espectral fixo + intercepto bioma×gsyn':lgo(inter(['bioma','gsyn'])),
        'N0 média do bioma':lgo(nulo(['bioma'])),

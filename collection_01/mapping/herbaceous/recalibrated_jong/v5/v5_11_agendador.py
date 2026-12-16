@@ -1,4 +1,4 @@
-"""Agendador das etapas da v5 (rodou na noite de 10→11/12/2026). Roda em ciclos de 10 min:
+"""Agendador das etapas da v5. Roda em ciclos de 10 min:
   1 levantamento   espera as 10 tabelas de cenas anômalas (lote mbsa) -> v5_09 --baixar
   2 cartas_F       cada fluxo com as 549 cartas prontas (os agendadores rodam à parte, com --sem-nacional)
   3 refazer_F      cartas afetadas por cena anômala E exportadas sem o filtro -> reexporta em {PASTA}/{F}_f (sufixo _f),
@@ -104,7 +104,7 @@ def _cancela(via, tid):
 
 def exporta_com_rm(E, k, aid, desc, monta):
     """Export único (nacional/mosaico) com o protocolo de redundância das cartas:
-    original pela mbsa (lote nacional); QUEUED > 45 min ou RUNNING > 270 min -> cópia {aid}_rm pela conta Wallace
+    original pela mbsa (lote nacional); QUEUED > 45 min ou RUNNING > 270 min -> cópia {aid}_rm pela conta própria
     (se a conta recusar, pela mbsa no mesmo lote). A primeira que terminar vale: a outra é cancelada (nunca antes);
     se as duas exportarem, apaga a _rm; se só a _rm exportou, renomeia para o nome padrão."""
     st = E.get(k, '')

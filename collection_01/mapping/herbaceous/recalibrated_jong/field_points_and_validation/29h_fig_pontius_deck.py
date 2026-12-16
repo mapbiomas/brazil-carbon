@@ -15,12 +15,12 @@ CSV = R / "03_saidas" / "30_pontius" / "30_pontius_metricas.csv"
 OUT = R / "03_saidas" / "29_deck_v4" / "pontius_deck.png"
 
 NOMES = {
-    "Eliana original": "Bagé",
-    "Eliana corrigida (3b)": "CD·Bagé",
+    "Jong (Bagé)": "Bagé",
+    "Jong recalibrado (3b)": "CD·Bagé",
     "NDVI + estrato": "CD·NDVI",
     "Mediana do estrato": "CD·mediana",
 }
-ORDEM = ["Bagé", "CD·Bagé", "CD·mediana"]  # CD·NDVI fora do slide (pedido de 10/12)
+ORDEM = ["Bagé", "CD·Bagé", "CD·mediana"]  # CD·NDVI não entra na figura
 COR = {"Bagé": "#e04a4a", "CD·Bagé": "#ef7d2d", "CD·NDVI": "#2f7fd6", "CD·mediana": "#8c8c8c"}
 CLARO = {"Bagé": "#f5bcbc", "CD·Bagé": "#f9d2b4", "CD·NDVI": "#bcd6f3", "CD·mediana": "#d6d6d6"}
 

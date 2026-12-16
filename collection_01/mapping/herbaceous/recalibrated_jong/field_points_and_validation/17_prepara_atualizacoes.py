@@ -1,4 +1,4 @@
-"""Prepara (NÃO publica) a atualização da página de pontos de campo e a planilha de avaliação.
+"""Prepara a atualização da página de pontos de campo e a planilha de avaliação.
 
 Entradas
 - 01_dados/restrito/dados.js            -> página atual (599 pontos, 38 fontes); nada dele é alterado
@@ -125,7 +125,7 @@ for k in dict.fromkeys(N.fonte_codigo):
         continue
     t = T.loc[k] if k in T.index else pd.Series(dtype=object)
     fontes[k] = {'ref': txt(t.get('referencia')) or txt(ref_cons.get(k)), 'titulo': txt(t.get('titulo_curto')),
-                 'link': txt(t.get('link')) or txt(link_cons.get(k)), 'familia': 'Novas fontes (busca 2026, rascunho)',
+                 'link': txt(t.get('link')) or txt(link_cons.get(k)), 'familia': 'Novas fontes (busca 2026)',
                  'pub': '', 'autor': '', 'resumo': txt(t.get('resumo')), 'por_que': txt(t.get('destaque')), 'por_que_inf': False}
     novas_f.append(k)
 
@@ -133,7 +133,7 @@ PC2 = {'campos': campos, 'pontos': PC['pontos'] + novos, 'fontes': fontes}
 for k in PC:
     if k not in PC2:
         PC2[k] = PC[k]  # 'erros' (métricas por bioma das versões) mantido como está: calculado só com os 599 antigos
-cab = '// gerado por 02_codigo/17_prepara_atualizacoes.py — rascunho local, não publicado'
+cab = '// gerado por 02_codigo/17_prepara_atualizacoes.py'
 js = cab + '\nwindow.PC = ' + json.dumps(PC2, ensure_ascii=False, separators=(',', ':')) + ';\n'
 (OUT / 'dados_novo.js').write_text(js, encoding='utf-8')
 

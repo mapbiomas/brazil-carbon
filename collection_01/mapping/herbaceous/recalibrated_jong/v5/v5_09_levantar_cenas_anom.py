@@ -1,7 +1,7 @@
 """Levantamento das cenas HLS anômalas por carta (2013–2026), para saber quais cartas v5 já prontas sem o filtro precisam ser refeitas.
 Critério igual ao filtro do v5_00 (ANOM_*): > 10% dos pixels válidos da carta com E0 bruto > 20.000 kg MS/ha.
 Universo: L30 + S30, nuvem < 80 (cobre os dois fluxos), meses de set a abr (todas as estações), set/2013 a abr/2026.
-Tabelas pela conta Wallace (estatística, não imagem), em 10 partes: {PASTA}/levantamento_anom/parte_K.
+Tabelas pela conta própria (estatística, não imagem), em 10 partes: {PASTA}/levantamento_anom/parte_K.
   --enviar   dispara as 10 tasks (WS_IPAM_herbaceas_v5_levantamento_anom_K)
   --baixar   junta as partes em 03_saidas/33_v5_cenas_anom.csv e cruza com os logs -> 33_v5_cartas_refazer.csv
 """
@@ -30,7 +30,7 @@ def anom_carta(f):
 
 
 def enviar():
-    """pela mbsa, no lote WS_IPAM_herbaceas_v5_levantamento (a conta Wallace fica livre para urgências)."""
+    """pela mbsa, no lote WS_IPAM_herbaceas_v5_levantamento."""
     import mbsa
     sa = mbsa.Client()
     lote_ = C.lote_mbsa(sa, 'WS_IPAM_herbaceas_v5_levantamento')

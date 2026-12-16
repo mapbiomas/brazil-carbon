@@ -1,4 +1,4 @@
-"""Gráfico do andamento dos exports v5 por carta: concluídas / rodando / na fila, separado por via (mbsa × conta do Wallace).
+"""Gráfico do andamento dos exports v5 por carta: concluídas / rodando / na fila, separado por via (mbsa × conta própria).
 Lê 03_saidas/33_v5_export_log_jong_{bage,cd}.csv (atualizados pelos agendadores a cada 10 min). Saída: 03_saidas/33_v5_progresso.png
 """
 import os, datetime as dt
@@ -55,7 +55,7 @@ for s_ in ['top', 'right', 'left']:
     ax.spines[s_].set_visible(False)
 ax.tick_params(axis='y', length=0)
 h = [plt.Rectangle((0, 0), 1, 1, color=c) for *_, c in SEG] + [plt.Rectangle((0, 0), 1, 1, color='#e3e3e3')]
-lab = [f'{"mbsa" if v == "mbsa" else "conta Wallace"} · {g}' for v, g, _ in SEG] + ['ainda não enviada']
+lab = [f'{"mbsa" if v == "mbsa" else "conta própria"} · {g}' for v, g, _ in SEG] + ['ainda não enviada']
 ax.legend(h, lab, ncol=4, frameon=False, fontsize=8.5, loc='upper center', bbox_to_anchor=(0.5, -0.32))
 quando = max(a for a in atual if pd.notna(a))
 ax.set_title(f'Exports v5 por carta · log atualizado às {quando:%H:%M} de {quando:%d/%m}', loc='left', fontsize=11, color='#14261C')

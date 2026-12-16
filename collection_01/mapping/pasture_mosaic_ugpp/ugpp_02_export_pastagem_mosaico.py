@@ -1,4 +1,4 @@
-"""Export único (10/12/2026): carbono aéreo (t C/ha) de pastagem (15) e mosaico de usos (21)
+"""Export único: carbono aéreo (t C/ha) de pastagem (15) e mosaico de usos (21)
 a partir do uGPP do Global Pasture Watch, fórmula do LAPIG v4, Brasil todo, 2013–2025.
 
 C_aereo = K × uGPP,  K = 0,00495 (anpp_c / uGPP) × 0,35 (tau_ab) = 0,0017325

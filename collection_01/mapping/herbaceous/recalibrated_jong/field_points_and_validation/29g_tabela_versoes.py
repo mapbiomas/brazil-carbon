@@ -1,7 +1,7 @@
-"""[09/12/2026] Tabela v2 × v3 (Bagé-HLS) × v4 (Carbon Data) para o deck.
+"""Tabela v2 × v3 (Bagé-HLS) × v4 (Carbon Data) para o deck.
 v3: 02_codigo/gee/02_export_herbaceas_v3.py e 03_saidas/18d_escada_metricas.csv (base 'F nativas (11/12/50)').
 v4: 02_codigo/gee/02_export_herbaceas_v4.py e 03_saidas/28_metricas_v4.csv.
-v2: não há mapa nacional v2 no projeto (lá, v2 = protocolo de validação de 08/12) -> 'a confirmar'.
+v2: não há mapa nacional v2 no projeto (v2 = protocolo de validação) -> 'a confirmar'.
 Saída: 03_saidas/29_deck_v4/versoes_tabela.png
 """
 import os

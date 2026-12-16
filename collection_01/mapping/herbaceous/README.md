@@ -36,7 +36,7 @@ Biomes follow the IBGE 2026 boundaries. Coastal pixels outside these boundaries 
 | [`recalibrated_jong/previous_versions_v3_v4/`](recalibrated_jong/previous_versions_v3_v4/), [`recalibrated_jong/jong_bage_landsat_superseded/`](recalibrated_jong/jong_bage_landsat_superseded/) | earlier versions, kept as history |
 | [`pantanal_bap/`](pantanal_bap/) | herbaceous stratum of the Pantanal team |
 
-Script names and code comments are in Portuguese.
+Script names and code comments are in Portuguese. The scripts were written for a working folder with `01_dados/` (inputs) and `03_saidas/` (outputs) next to the code folder `02_codigo/`. These folders are not in the repository, so the paths need adjusting before running. They include `03_saidas/28_coeficientes_v4.csv`, the Jong (Carbon Data) coefficients written by `28b_coeficientes_v4.py` and read by the v5 scripts.
 
 ## Field data and credits
 

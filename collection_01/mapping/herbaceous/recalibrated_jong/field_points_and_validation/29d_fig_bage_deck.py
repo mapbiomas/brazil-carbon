@@ -1,4 +1,4 @@
-"""Figura de Bagé do deck, com rótulos sem o nome da autora (mesma lógica da fig3 de 00_reuniao_0912/fig_reuniao.py).
+"""Figura do sítio de Bagé para apresentação.
 Saída: 03_saidas/29_deck_v4/bage.png
 """
 import os

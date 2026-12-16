@@ -3,7 +3,7 @@
 Máscara frouxa = pixel que, em algum ano de 2013 a 2025 (Col. 11), foi
   classe 7 (savana alagada, beta), 11 (campo alagado/pantanoso), 12 (campo), 29 (afloramento rochoso, zerado na integração)
   50 (restinga herbácea), 77 (formação herbáceo-arbustiva, antiga 13) ou 84 (marisma).
-  Classes 4 e 15 ficam fora (decisão de 08/12/2026; só entram para comparar com outras predições).
+  Classes 4 e 15 ficam fora (só entram para comparar com outras predições).
 Área aproximada: soma de pixelArea amostrada na escala ESC (sem export; getInfo em lotes).
 Saída: 03_saidas/20_cartas_interesse.csv
 """

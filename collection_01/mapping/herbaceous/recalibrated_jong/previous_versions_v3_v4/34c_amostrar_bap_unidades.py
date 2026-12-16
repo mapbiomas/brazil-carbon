@@ -1,4 +1,4 @@
-"""[10/12/2026] Amostra o BAP herbáceo (entrega do GT Pantanal) nas 198 unidades da base canônica v4. Só leitura, sem export.
+"""Amostra o BAP herbáceo (entrega do GT Pantanal) nas 198 unidades da base canônica v4. Só leitura, sem export.
 
 Asset: COLLECTION_00/BAP_ENTREGA/BAP_carbono_herbaceo_v1, banda agb_carbon_YYYY (t C/ha), pixel de 30 m no ponto.
 Ano: o da medição, limitado a 2013-2025 (marca em obs). Também marca se a unidade cai dentro do limite da BAP

@@ -1,4 +1,4 @@
-"""[EXPLORATÓRIO — 09/12/2026] Escada (funções do 18) em bases com pureza recalculada pela Col. 11 (classes_3x3_unidades.csv, denominador n_tot)
+"""Exploratório. Escada (funções do 18) em bases com pureza recalculada pela Col. 11 (classes_3x3_unidades.csv, denominador n_tot)
 e COM campos úmidos/alagáveis (a predição precisa cobrir campo úmido).
 Classes que contam como campo na janela 3×3:
   sempre: 11, 12, 50, 4

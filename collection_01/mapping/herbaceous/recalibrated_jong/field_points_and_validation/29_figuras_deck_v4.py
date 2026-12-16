@@ -1,4 +1,4 @@
-"""[09/12/2026] Figuras do deck v4 (base canônica 28a, coeficientes 28b).
+"""Figuras do deck v4 (base canônica 28a, coeficientes 28b).
 Todos os mapas com o limite IBGE 2026 em linha; nos de grupos, a mancha do gsyn.
 Saídas em 03_saidas/29_deck_v4/:
   mapa_grupos.png, tabela_estratos.png, mapa_funil.png, escada_v4.png, dossel_v4.png, grupos_tabela.csv

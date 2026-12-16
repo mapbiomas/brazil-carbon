@@ -1,4 +1,4 @@
-"""[09/12/2026] Mapa dos grupos de validação (LOGO 150 km) da base F nativas (11/12/50), usada no export v3.
+"""Mapa dos grupos de validação (LOGO 150 km) da base F nativas (11/12/50), usada no export v3.
 Cada sítio ganha um raio de 150 km; sítios cujos raios se encadeiam formam um grupo (ligação simples).
 Um ponto novo FORA das manchas forma um grupo independente novo.
 Saídas: 03_saidas/25_mapa_grupos.png, 25_grupos_tabela.csv, 25_grupos_tabela.png

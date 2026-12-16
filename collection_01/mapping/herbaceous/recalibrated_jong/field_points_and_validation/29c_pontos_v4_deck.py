@@ -1,4 +1,4 @@
-"""[09/12/2026] Deck v4, parte 2.
+"""Deck v4, parte 2.
 (1) Mapas das 994 medições (por bioma e por rodada) com limite IBGE 2026 e gsyn -> mapa_994.png, mapa_rodadas.png
 (2) Ponto a ponto na base v4 (28a), previsões LOGO 150 km do mesmo pipeline do 28b:
     ponto_a_ponto_v4.png, cerrado_v4.png, tabela_estrato_v4.png, 29c_por_estrato_v4.csv, 29c_previsoes_v4.csv

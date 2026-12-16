@@ -1,5 +1,5 @@
 """Degrau 3: fogo como covariável de mapa. x = ln(1 + anos_sem_fogo) do MapBiomas Fogo col. 5.1.
-F1: mediana do bioma + β·(x − x̄_bioma)   |   F2: Eliana + intercepto bioma + β·x (+Duan)   |   N0 mediana do bioma.
+F1: mediana do bioma + β·(x − x̄_bioma)   |   F2: Jong + intercepto bioma + β·x (+Duan)   |   N0 mediana do bioma.
 Saídas: 03_saidas/degrau3_fogo.csv, degrau3_coeficientes.csv
 """
 import os, numpy as np, pandas as pd
@@ -15,7 +15,7 @@ d0['ln_campo'] = d0.ln + np.log(1000); d0['x'] = np.log1p(d0.anos_sem_fogo); d0[
 
 def roda(d, rot):
     d = d.reset_index(drop=True); n = len(d)
-    P = {k: np.full(n, np.nan) for k in ['N0 mediana bioma', 'F1 mediana bioma + fogo', 'F2 Eliana + intercepto bioma + fogo']}
+    P = {k: np.full(n, np.nan) for k in ['N0 mediana bioma', 'F1 mediana bioma + fogo', 'F2 Jong + intercepto bioma + fogo']}
     for g in d.g.unique():
         te = (d.g == g).values; tr = d[~te]; t = d[te]
         mb = tr.groupby('bioma').ln_campo.median(); glob = tr.ln_campo.median()
@@ -26,12 +26,12 @@ def roda(d, rot):
         f1 = n0 + beta * (t.x.values - np.array([xb.get(b, tr.x.mean()) for b in t.bioma]))
         bios = sorted(tr.bioma.unique())
         A = np.column_stack([tr.ln_eli.values, tr.x.values] + [(tr.bioma == b).astype(float).values for b in bios])
-        y = tr.ln_campo.values - tr.ln_eli.values                     # Eliana fixa com coeficiente 1 (offset)
+        y = tr.ln_campo.values - tr.ln_eli.values                     # ln do Jong com coeficiente fixo em 1 (offset)
         coef, *_ = np.linalg.lstsq(A[:, 1:], y, rcond=None)
         res = y - A[:, 1:] @ coef; duan = np.log(np.mean(np.exp(res)))
         ib = dict(zip(bios, coef[1:])); b2 = coef[0]
         f2 = t.ln_eli.values + b2 * t.x.values + np.array([ib.get(b, np.mean(coef[1:])) for b in t.bioma]) + duan
-        P['N0 mediana bioma'][te] = n0; P['F1 mediana bioma + fogo'][te] = f1; P['F2 Eliana + intercepto bioma + fogo'][te] = f2
+        P['N0 mediana bioma'][te] = n0; P['F1 mediana bioma + fogo'][te] = f1; P['F2 Jong + intercepto bioma + fogo'][te] = f2
     out = []
     for k, p in P.items():
         for bm in ['todos'] + sorted(d.bioma.unique()):

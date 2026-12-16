@@ -1,6 +1,6 @@
 """02 v4: export nacional por carta 1:250.000 das herbáceas v4, via mbsa (MapBiomas Super Accounts).
 
-Base de calibração: canônica v4 (02_codigo/28a_base_canonica.py, regras R1–R9 de 09/12/2026); coeficientes em
+Base de calibração: canônica v4 (02_codigo/28a_base_canonica.py, regras R1–R9); coeficientes em
 03_saidas/28_coeficientes_v4.csv (28b), por ESTRATO = bioma IBGE 2026 ou 'Úmido' (pixels 7/11 do ano), Duan por estrato.
 Testes exportados (uma task por carta, 26 bandas, HLS lido uma vez -> coleção dois_testes):
   eq3b_bYYYY   exp(a_estrato + b_estrato * ln E0_mês) * Duan, média anual dos meses
@@ -33,7 +33,7 @@ TESTES = ['eq_3b', 'ndvi_bioma']  # o Jong (Bagé) não muda: usa o do v3
 BASE_COEF = 'v4 canônica'
 PASTA = 'projects/mapbiomas-brazil/assets/CARBON/MAPPING/HERBACEAS/BRASIL_v4'
 ANOS = list(range(2013, 2026))
-CLASSES = [7, 11, 12, 29, 50, 77, 84]  # máscara frouxa (lista final 08/12/2026): 7 savana alagada, 77 = antiga 13, 84 marisma; 29 zerada na integração; 4, 15, 32 fora
+CLASSES = [7, 11, 12, 29, 50, 77, 84]  # máscara frouxa (lista final): 7 savana alagada, 77 = antiga 13, 84 marisma; 29 zerada na integração; 4, 15, 32 fora
 FC = 0.47
 ESCALA = 100  # uint16 = t C/ha * 100
 FINAIS = {'SUCCEEDED', 'FAILED', 'CANCELLED', 'CANCELED', 'DUPLICATA_EXCLUIDA'}

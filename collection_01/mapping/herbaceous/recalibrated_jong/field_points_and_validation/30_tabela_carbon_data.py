@@ -1,4 +1,4 @@
-"""[09/12/2026] Tabela para o Carbon Data: trabalhos que entram na base v4 (28a) e seus pontos.
+"""Tabela para o Carbon Data: trabalhos que entram na base v4 (28a) e seus pontos.
 Aba 'trabalhos': 1 linha por trabalho, com referência, páginas, resumo, autores, contato (e-mail publicado), onde achar, acesso,
   e o que entrou na base (pontos, medições, biomas, anos, onde no texto estão os dados).
 Aba 'pontos': lat/lon de cada ponto que entra (id, sítio, data, biomassa).

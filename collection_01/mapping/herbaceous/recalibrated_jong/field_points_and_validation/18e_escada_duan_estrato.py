@@ -1,4 +1,4 @@
-"""[EXPLORATÓRIO — 09/12/2026] Escada com a correção: (1) úmido vira estrato próprio (bioma × úmido) em todos os modelos por bioma;
+"""Exploratório. Escada com a correção: (1) úmido vira estrato próprio (bioma × úmido) em todos os modelos por bioma;
 (2) retransformação (Duan) calculada POR ESTRATO no treino, em vez de um fator único.
 Base E da 18c, LOGO 150 km. Compara nível previsto (t MS/ha) com o observado por estrato, para cada degrau.
 Também dá o nível ajustado com todos os dados (o que o mapa exportado mostraria).

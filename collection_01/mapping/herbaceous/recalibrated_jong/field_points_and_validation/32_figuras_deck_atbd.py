@@ -1,4 +1,4 @@
-"""[10/12/2026] Figuras do deck-base do ATBD (herbáceas nativas, Jong Carbon Data).
+"""Figuras do deck-base do ATBD (herbáceas nativas, Jong Carbon Data).
 
 Cópias adaptadas de 29_figuras_deck_v4.py (escada), 29c_pontos_v4_deck.py (ponto a ponto, tabela por estrato, Cerrado),
 29d_fig_bage_deck.py (Bagé), 29f_tabela_equacoes_v4.py (coeficientes), 29g_tabela_versoes.py (versões),
@@ -186,7 +186,7 @@ salva(fig, 'versoes_jong.png', dpi=220)
 
 # ---------------- Pontius ----------------
 P = pd.read_csv(os.path.join(S, '30_pontius', '30_pontius_metricas.csv'), encoding='utf-8')
-P['m'] = P.modelo.map({'Eliana original': J, 'Eliana corrigida (3b)': JCD, 'Mediana do estrato': MED})
+P['m'] = P.modelo.map({'Jong (Bagé)': J, 'Jong recalibrado (3b)': JCD, 'Mediana do estrato': MED})
 P = P[P.m.notna()]
 ORDEM = [J, JCD, MED]
 CLARO = {J: '#f5bcbc', JCD: '#f9d2b4', MED: '#d6d6d6'}

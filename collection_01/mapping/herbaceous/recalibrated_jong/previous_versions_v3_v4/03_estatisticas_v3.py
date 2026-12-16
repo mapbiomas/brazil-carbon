@@ -24,7 +24,7 @@ PASTA = 'projects/mapbiomas-brazil/assets/CARBON/MAPPING/HERBACEAS/BRASIL_v3'
 TAB = f'{PASTA}/estatisticas'
 ANOS = list(range(2013, 2026))
 CAMPO = [7, 11, 12, 50, 77, 84]
-VERS = {'eliana': 'Eliana original', 'eq3b': 'Eliana recalibrada por bioma (3b)', 'ndvi': 'NDVI + bioma'}
+VERS = {'eliana': 'Jong (Bagé)', 'eq3b': 'Jong recalibrado por bioma (3b)', 'ndvi': 'NDVI + bioma'}
 BIOMAS_N = {1: 'Amazônia', 2: 'Caatinga', 3: 'Cerrado', 4: 'Mata Atlântica', 5: 'Pampa', 6: 'Pantanal'}
 
 ap = argparse.ArgumentParser()
@@ -104,7 +104,7 @@ if a.rapido:
     sys.exit(0)
 
 if a.enviar:
-    # 09/12: fila do mbsa cheia -> regra da equipe: tabelas de estatística pela conta própria (earthengine-api direto).
+    # tabelas de estatística exportadas direto pelo Earth Engine (earthengine-api).
     # Pula ano com asset pronto ou com task READY/RUNNING de mesmo nome na conta (não duplica).
     ativas = {t['description'] for t in ee.data.getTaskList() if t['state'] in ('READY', 'RUNNING')}
     for y in ANOS:
@@ -129,7 +129,7 @@ if a.figuras:
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
     os.makedirs(FIG, exist_ok=True)
     R = pd.read_csv(CSV, encoding='utf-8')
-    cores = {'Eliana original': '#c0562f', 'Eliana recalibrada por bioma (3b)': '#1b7a3a', 'NDVI + bioma': '#5568b8'}
+    cores = {'Jong (Bagé)': '#c0562f', 'Jong recalibrado por bioma (3b)': '#1b7a3a', 'NDVI + bioma': '#5568b8'}
     ordem = ['Amazônia', 'Caatinga', 'Cerrado', 'Mata Atlântica', 'Pampa', 'Pantanal']
     for met, rot, nome in [('total_MtC', 'milhões de t C', 'linhas_total_MtC'), ('media_tC_ha', 't C/ha', 'linhas_media_tCha')]:
         fig = plt.figure(figsize=(13, 5.2))

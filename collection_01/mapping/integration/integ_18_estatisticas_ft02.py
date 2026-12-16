@@ -1,4 +1,4 @@
-"""Estatísticas completas do _ft02 salvo, 11/12/2026. NÃO envia nada sem --enviar.
+"""Estatísticas completas do _ft02 salvo. Não envia nada sem --enviar.
 
 Duas tabelas por ano (2013–2025 → 26 tasks), cada recorte numa coluna própria:
   A  WS_IPAM_CARBONO_estat_ft02_uf_{ano}   UF × bioma × BAP × classe Col. 11

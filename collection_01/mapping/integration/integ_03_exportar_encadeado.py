@@ -1,4 +1,4 @@
-"""Export encadeado da integração v1: versão-base → conferência → _ft01 (10/12/2026).
+"""Export encadeado da integração v1: versão-base → conferência → _ft01.
 
 Para cada variante das herbáceas da Mata Atlântica e do Pampa (herb_ma_pampa = jong_bage | jong_cd):
   1. exporta a versão-base (integ_01.montar) para integrado/<nome>;
@@ -29,7 +29,7 @@ import integ_02_ft01_gapfill as I2
 DEST = I1.R + 'public_final_assets/integrado/'
 LOTE = 'WS_IPAM_CARBONO_integracao_v1'
 LOG = os.path.join(AQUI, '..', 'logs', 'integ_03_exportar.csv')
-# nomes (10/12/2026): a regra atual leva o nome-base
+# nomes: a regra atual leva o nome-base
 NOMES = {'jong_bage': 'carbono_agb_integrado_beta_v1_0', 'jong_cd': 'carbono_agb_integrado_beta_v1_0_alt_jongcd'}
 AGB_MAX = 1000.0        # t C/ha: limite de sanidade
 COB_MIN = 0.90          # fração mínima de pixels com valor, por bioma × grupo (com n ≥ 50 na amostra)

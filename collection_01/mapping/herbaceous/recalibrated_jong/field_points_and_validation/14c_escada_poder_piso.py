@@ -1,10 +1,10 @@
-"""[Exploratório, 08/12/2026. Não substitui o teste principal.]
+"""Exploratório. Não substitui o teste principal.
 Organiza a avaliação na escada do projeto e completa a revisão:
  1. ESCADA: nulo (bioma) -> degrau 1 E0 Jong (Bagé) -> degrau 2 global (um só conjunto de coeficientes p/ o Brasil)
     -> degrau 3 grassyn UFRGS (tipos de campo do GrassSyn, Overbeck et al. 2022; coluna `tipo`), com pooling parcial.
     Cada degrau é comparado ao nulo E ao degrau anterior, grupo a grupo (permutação exata de sinais).
  2. Sensibilidades de garantia (15_garantia_unidades.py): sem a base FF (Fogo FAPESP); só unidades verdes; sem Bagé.
- 3. Permutação dos espectros (conserto do bloco F do 14b).
+ 3. Permutação dos espectros (substitui o bloco F do 14b).
  4. Poder do critério principal por simulação (12 grupos reais).
  5. Piso de erro POR UNIDADE (réplicas/√n) + incerteza de compartimento (serapilheira não informada).
  6. Variograma dos resíduos (sítio) com envelope de permutação.

@@ -1,4 +1,4 @@
-"""[09/12/2026] Mapa provisório 2024 da Bagé-HLS (v3) para o deck, a partir do asset já exportado BRASIL_v3/tres_testes
+"""Mapa provisório 2024 da Bagé-HLS (v3) para o deck, a partir do asset já exportado BRASIL_v3/tres_testes
 (banda eliana_b2024, t C/ha). Só cálculo interativo (getThumbURL); nenhuma task.
 Saída: 03_saidas/29_deck_v4/mapa_bage_hls_v3_2024.png
 Uso: py 29e_mapa_bage_hls_v3.py [--pct]   (--pct só imprime percentis para escolher a escala)
