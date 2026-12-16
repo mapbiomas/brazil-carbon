@@ -59,10 +59,10 @@ CRS, TRANSFORM = GRID['crs'], GRID['transform']
 UGPP_CARBON = WORK + 'ugpp_aboveground_carbon_tha'            # step 1
 BASE = WORK + 'integration_base'                              # step 2, t C/ha
 FT01 = WORK + 'integration_ft01'                              # step 3, t C/ha
-FT02 = WORK + 'integration_ft02'                              # step 3, kg C/ha, one image per sheet
+FT02 = WORK + 'integration_ft02'                              # step 3, kg C/ha, one image per map sheet
 MEANS_1KM = WORK + 'integration_ft03_means_1km'               # step 3, t C/ha, one image per year
 FILL_1KM = WORK + 'integration_ft03_fill_1km'                 # step 3, kg C/ha, one image per year
-FT03 = WORK + 'integration_ft03'                              # step 3, kg C/ha, one image per sheet
+FT03 = WORK + 'integration_ft03'                              # step 3, kg C/ha, one image per map sheet
 FINAL = WORK + NAME                                           # step 4, + suffix + '_v1'
 
 

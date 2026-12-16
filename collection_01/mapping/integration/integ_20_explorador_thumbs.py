@@ -1,5 +1,5 @@
 """Miniaturas do explorador para a integração v1 e as entradas como entram nela.
-Adaptado de carboncal_2-0/explorador-biomassa-fonte/mapas_thumbs.py (mesma escala v2.3, recortes e contornos);
+Usa a mesma escala, os mesmos recortes e os mesmos contornos das outras páginas do explorador;
 só leitura no GEE (getThumbURL). Saída: ../figuras/explorador_mapas/<camada>/<recorte>_<ano>.png + indice.json (só destas camadas).
 Uso: py integ_20_explorador_thumbs.py tudo [camada ...] | pares [camada ...]
 """
