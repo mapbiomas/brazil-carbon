@@ -9,7 +9,7 @@ Regras usadas pelos scripts desta pasta:
   fora_texto            detalhe = expressão regular procurada no texto da medição
   umido                 início do código das fontes de campo úmido ou várzea
   calibracao_jong       início do código dos dados de calibração do modelo Jong
-  coluna_antiga         fonte_codigo = nome de coluna das tabelas extraídas antes de 16/12/2026; detalhe = nome atual
+  coluna_antiga         fonte_codigo = nome de coluna das tabelas antigas; detalhe = nome atual
   maior_fonte           início do código da fonte com mais medições, para o teste sem ela
   sitio_sem_pureza      sítio de savana que entra sem o filtro de pureza numa análise de sensibilidade
   contexto              fonte lida para contexto, sem medição de biomassa por sítio; detalhe = o que ela mede

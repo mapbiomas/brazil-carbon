@@ -26,7 +26,7 @@ The other scripts follow the order of the work:
 | `25`–`27b` | map of the spatial groups, count of points kept at each step, test of a larger base |
 | `34`, `35` | choice of strata and errors of the v5 models |
 
-Of the 50 units of the wet stratum, 44 come from one floodplain area in Pará, in Amazônia.
+Of the 50 measurements of the wet stratum, 44 come from a single study.
 
 In the validation, all sites of one group are left out at a time, the model is fitted to the others and then compared with the group left out.
 
