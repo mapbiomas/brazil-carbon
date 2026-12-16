@@ -1,7 +1,7 @@
 """Rodada sem município da tabela preliminar 2013/2025.
 Mesmo grafo e mesmos limites de integ_12 (ee-ipam/ORIGINAIS/IBGE + BAP da equipe Pantanal), com o município zerado na
 chave: colunas uf_cod, bioma_cod, bap, classe_c11, fonte_cod.
-  --exportar   envia 4 tabelas prelim_nac_{versao}_{ano}_sem_municipio pela mbsa, prioridade 98
+  --exportar   envia 4 tabelas prelim_nac_{versao}_{ano}_sem_municipio
   --baixar     baixa e escreve numeros_30m_sem_municipio.csv + RESUMO_30m_sem_municipio.md
 """
 import argparse, csv, os, sys, urllib.request
@@ -22,13 +22,6 @@ def nome(var, y):
 
 
 def exportar():
-    import mbsa
-    from mbsa.errors import NotFound
-    sa = mbsa.Client()
-    try:
-        lote = sa.get_batch(name=M.LOTE)
-    except NotFound:
-        lote = sa.batch(M.LOTE, tags=['ipam', 'carbono', 'preliminar_2013_2025'])
     log = []
     for var in M.VERS:
         for y in M.ANOS:
@@ -36,9 +29,9 @@ def exportar():
             fc = M.tabela(var, y, 30).map(lambda f: f.set('marca', M.MARCA, 'uf_fonte', M.UF_ASSET, 'bioma_fonte', M.BIO_ASSET,
                                                           'bap_fonte', M.BAP_ASSET + ' (FEATURE_ID 3)')).select(COLS)
             task = ee.batch.Export.table.toAsset(collection=fc, description=f'WS_IPAM_CARBONO_{n}', assetId=f'{M.DEST}/{n}')
-            h = sa.submit(task, batch=lote, priority=98)
-            log.append(dict(item=n, task_id=h.id, via='mbsa', lote=lote.id, asset=f'{M.DEST}/{n}', enviado_em=M.agora()))
-            print(M.agora(), 'ENVIADA', n, h.id, flush=True)
+            task.start()
+            log.append(dict(item=n, task_id=task.id, asset=f'{M.DEST}/{n}', enviado_em=M.agora()))
+            print(M.agora(), 'ENVIADA', n, task.id, flush=True)
     M.gravar_csv(log, LOG)
 
 

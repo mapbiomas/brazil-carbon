@@ -13,10 +13,11 @@ A partir do asset final salvo `carbono_agb_integrado_beta_v1_0_ft02` (float32, t
 - Pirâmide: kg → 'mean'; kg_classe → 'sample' (média de valores codificados não tem sentido).
 - Conferência do máximo REAL (sem pirâmide): uma tabela exportada em 30 m com, por ano, o máximo de t C/ha do _ft02,
   o máximo da classe onde há carbono, e a contagem de pixels acima do limite do int32 (deve ser 0).
-- Envio pela mbsa, lote WS_IPAM_CARBONO_integracao_v1, prioridade 99, sem _rm automática.
 
 Uso:  --teste            monta os grafos num recorte a partir de um asset que já existe (a base) e confere a decodificação
-      --enviar ORIGEM    envia os 2 exports e a tabela de máximo (só depois do _ft02 conferido)
+      --enviar ORIGEM    envia as 4 imagens inteiras (kg, kg × classe, t, t × classe) e as tabelas de conferência
+                         (só depois do _ft02 conferido)
+      --relatorio NOME   resumo em Markdown, quando as tabelas estiverem prontas
 """
 import os
 import sys
@@ -30,9 +31,6 @@ import integ_01_beta_v1_0 as I1  # noqa: E402
 
 DEST = I1.R + 'public_final_assets/integrado/'
 TAB = I1.R + 'public_final_assets/_trabalho/conferencia_integracao/'
-LOTE = 'WS_IPAM_CARBONO_integracao_v1'
-PRIORIDADE = 100   # com 99 a task ficava atrás da fila global
-TABELAS = False   # só imagens; tabelas de máximo/arredondamento à parte
 ANOS = I1.ANOS
 COL11 = I1.COL11
 PROJ = COL11.projection().getInfo()
@@ -140,50 +138,30 @@ def t_int(origem, tipo):
         'mascara': 'pixels sem valor de carbono no _ft02 ficam mascarados; sem corte (clamp) de valores'})
 
 
-def _lote(sa):
-    from mbsa.errors import NotFound
-    try:
-        return sa.get_batch(name=LOTE)
-    except NotFound:
-        return sa.batch(LOTE, tags=['ipam', 'carbono', 'integracao_v1'])
-
-
-def enviar(origem):
-    """Envia os 2 exports e a tabela do máximo. Devolve [(item, task_id, lote_id, asset)]."""
-    import mbsa
-    sa = mbsa.Client()
-    lote = _lote(sa)
+def enviar(origem, tipo_t='uint16'):
+    """Envia as versões inteiras e as tabelas de conferência. Pula o que já existe. Devolve [(item, task_id, asset)]."""
     nome = origem.split('/')[-1]
     out = []
-    for suf, img, pir in (('_kg', kg(origem), 'mean'), ('_kg_classe', kg_classe(origem), 'sample')):
+    for suf, img, pir in (('_kg', kg(origem), 'mean'), ('_kg_classe', kg_classe(origem), 'sample'),
+                          ('_t_int', t_int(origem, tipo_t), 'mean'), ('_t_classe', t_classe(origem), 'sample')):
         item = nome + suf
         if I1.existe(DEST + item):
-            out.append((item, '', '', DEST + item)); continue
+            print('já existe', item); continue
         task = ee.batch.Export.image.toAsset(
             image=img, description=f'WS_IPAM_CARBONO_{item}', assetId=DEST + item, region=COL11.geometry(),
             crs=PROJ['crs'], crsTransform=PROJ['transform'], maxPixels=1e13, pyramidingPolicy={'.default': pir})
-        out.append((item, sa.submit(task, batch=lote, priority=PRIORIDADE).id, lote.id, DEST + item))
+        task.start()
+        out.append((item, task.id, DEST + item))
     if not I1.existe(TAB.rstrip('/')):
-        ee.data.createAsset({'type': 'FOLDER'}, TAB.rstrip('/'))     
+        ee.data.createAsset({'type': 'FOLDER'}, TAB.rstrip('/'))
     for suf, fc in (('_maximo_30m', tabela_maximo(origem)), ('_arredondamento_30m', tabela_arredondamento(origem))):
         item = nome + suf
-        if not I1.existe(TAB + item):
-            task = ee.batch.Export.table.toAsset(collection=fc, description=f'WS_IPAM_CARBONO_{item}',
-                                                 assetId=TAB + item)
-            out.append((item, sa.submit(task, batch=lote, priority=PRIORIDADE).id, lote.id, TAB + item))
+        if I1.existe(TAB + item):
+            print('já existe', item); continue
+        task = ee.batch.Export.table.toAsset(collection=fc, description=f'WS_IPAM_CARBONO_{item}', assetId=TAB + item)
+        task.start()
+        out.append((item, task.id, TAB + item))
     return out
-
-
-def enviar_t_int(origem, tipo):
-    import mbsa
-    sa = mbsa.Client()
-    lote = _lote(sa)
-    item = origem.split('/')[-1] + '_t_int'
-    task = ee.batch.Export.image.toAsset(
-        image=t_int(origem, tipo), description=f'WS_IPAM_CARBONO_{item}', assetId=DEST + item,
-        region=COL11.geometry(), crs=PROJ['crs'], crsTransform=PROJ['transform'], maxPixels=1e13,
-        pyramidingPolicy={'.default': 'mean'})
-    return item, sa.submit(task, batch=lote, priority=PRIORIDADE).id, lote.id, DEST + item
 
 
 def ler_maximo(nome):
@@ -229,59 +207,6 @@ def relatorio(nome, tipo_t):
     arq = os.path.join(AQUI, '..', 'figuras', 'plataforma', 'RESUMO_plataforma.md')
     open(arq, 'w', encoding='utf-8').write('\n'.join(m))
     return arq
-
-
-def plataforma(nome, linhas, log):
-    """Passo seguinte ao _ft02 conferido. Usa o log do integ_03. Devolve 'andando', 'fim' ou 'falhou'."""
-    import integ_03_exportar_encadeado as X
-    ft2 = nome + '_ft02'
-    c = X.registro(linhas, ft2 + '#conferido')
-    if c is None or c['estado'] != 'OK':
-        return 'falhou' if c is not None else 'andando'
-    itens = [ft2 + s for s in (('_kg', '_kg_classe', '_maximo_30m', '_arredondamento_30m') if TABELAS else ('_kg', '_kg_classe'))]
-    if X.registro(linhas, itens[0]) is None:
-        for item, tid, lid, asset in enviar(DEST + ft2):
-            linhas.append(dict(item=item, task_id=tid, via='mbsa', lote=lid, estado='QUEUED' if tid else 'SUCCEEDED',
-                               asset=asset, enviado_em=X.agora(), atualizado_em=X.agora(),
-                               erro='' if tid else 'asset já existia; não reenviado'))
-            log('PLATAFORMA enviado', item, tid)
-        X.gravar_log(linhas)
-        return 'andando'
-    res = acompanhar_pares(nome, linhas, log)
-    regs = [X.registro(linhas, i) for i in itens] + [X.registro(linhas, ft2 + '_t_classe'), X.registro(linhas, ft2 + '_t_int')]
-    for r in regs:
-        if r is not None and r['item'] in res and res[r['item']] == 'SUCCEEDED':
-            r['estado'] = 'SUCCEEDED'
-    X.gravar_log(linhas)
-    if any(res.get(i) == 'falhou' for i in itens + [ft2 + '_t_int', ft2 + '_t_classe']):
-        log('PLATAFORMA parou:', [(r['item'], r['estado'], r.get('erro')) for r in regs if r is not None])
-        return 'falhou'
-    mx = X.registro(linhas, ft2 + '_maximo_30m')
-    if TABELAS and mx['estado'] == 'SUCCEEDED' and regs[-1] is None:
-        top = max(round(p.get('agb_max') or 0) for p in ler_maximo(ft2))
-        n255 = sum(p.get('n_acima_255', 0) for p in ler_maximo(ft2))
-        tipo = 'uint8' if top <= 255 else 'uint16'
-        item, tid, lid, asset = enviar_t_int(DEST + ft2, tipo)
-        linhas.append(dict(item=item, task_id=tid, via='mbsa', lote=lid, estado='QUEUED', asset=asset,
-                           enviado_em=X.agora(), atualizado_em=X.agora(),
-                           erro=f'tipo {tipo}; máx arredondado {top}; px > 255 (soma dos anos) {n255}'))
-        X.gravar_log(linhas)
-        log('PLATAFORMA enviado', item, tid, tipo, 'máx', top, 'px>255', n255)
-        return 'andando'
-    if not all(r is not None and r['estado'] == 'SUCCEEDED' for r in regs):
-        return 'andando'
-    if X.registro(linhas, ft2 + '#plataforma') is None:
-        ok, erros, _ = conferir(DEST + ft2 + '_kg', DEST + ft2 + '_kg_classe', TAB + ft2 + '_maximo_30m' if TABELAS else None)
-        tipo = regs[-1]['erro'].split(';')[0].replace('tipo ', '')
-        bt = ee.Image(DEST + ft2 + '_t_int').getInfo()['bands']
-        if len(bt) != len(ANOS):
-            erros.append(f'_t_int com {len(bt)} bandas')
-        arq = relatorio(ft2, tipo) if TABELAS else 'sem tabelas (só imagens)'
-        linhas.append(dict(item=ft2 + '#plataforma', estado='OK' if not erros else 'FALHOU', asset=DEST + ft2,
-                           atualizado_em=X.agora(), erro='; '.join(erros) + f' | relatório {arq}'))
-        X.gravar_log(linhas)
-        log('PLATAFORMA conferência:', 'OK' if not erros else erros, '| relatório', arq)
-    return 'fim'
 
 
 def conferir(asset_kg, asset_kgc, tabela):
@@ -346,67 +271,5 @@ if __name__ == '__main__':
     elif '--enviar' in sys.argv:
         for x in enviar(sys.argv[sys.argv.index('--enviar') + 1]):
             print('ENVIADO', *x)
-
-
-# Assets públicos: só a principal; nunca _alt_jongcd nem _trabalho/.
-PUBLICAR = True
-PUBLICOS = ['', '_ft01', '_ft02', '_ft02_kg', '_ft02_kg_classe', '_ft02_t_int', '_ft02_t_classe']
-
-
-def publicar(nome, linhas, log):
-    import integ_03_exportar_encadeado as X
-    if not PUBLICAR:
-        return
-    mudou = False
-    for s in PUBLICOS:
-        a = DEST + nome + s
-        if 'alt_jongcd' in a or '_trabalho' in a or X.registro(linhas, nome + s + '#publico') or not X.existe(a):
-            continue
-        ee.data.setAssetAcl(a, {'all_users_can_read': True})
-        linhas.append(dict(item=nome + s + '#publico', estado='OK', asset=a, atualizado_em=X.agora(),
-                           erro='all_users_can_read = True'))
-        log('PÚBLICO', a); mudou = True
-    if mudou:
-        X.gravar_log(linhas)
-
-
-def acompanhar_pares(nome, linhas, log):
-    """Todo ciclo (não só depois do _ft02 conferido): resolve os pares mbsa × conta (_rm) do _ft02 e das 3 versões,
-    para cancelar cedo a via que perdeu. Regra de sempre do integ_03.acompanhar (vale a primeira; apaga a que terminou
-    depois; renomeia a _rm vencedora)."""
-    import integ_03_exportar_encadeado as X
-    ft2 = nome + '_ft02'
-    out = {}
-    for item in (ft2, ft2 + '_kg', ft2 + '_kg_classe', ft2 + '_t_int', ft2 + '_t_classe'):
-        if X.registro(linhas, item) is None:
-            continue
-        try:
-            out[item] = X.acompanhar('jong_bage', 'plataforma', item, None, linhas)
-        except Exception as e:  # noqa: BLE001
-            log('erro ao acompanhar par', item, e)
-    return out
-
-
-def cancela_fila_do_par(nome, linhas, log):
-    """Num par mbsa × conta (_rm), assim que um começar a RODAR, cancela o outro se ainda estiver
-    na fila (QUEUED/READY), para não gastar CPU em dobro. Se os dois já rodam, vale a regra de sempre (o primeiro a
-    terminar). Só ids registrados no log (prefixo WS_IPAM_CARBONO_)."""
-    import integ_03_exportar_encadeado as X
-    ft2 = nome + '_ft02'
-    for item in (nome + '_ft01', ft2, ft2 + '_kg', ft2 + '_kg_classe', ft2 + '_t_int', ft2 + '_t_classe'):
-        r, rr = X.registro(linhas, item), X.registro(linhas, item + '_rm')
-        if r is None or rr is None or r['estado'] in X.FINAIS or rr['estado'] in X.FINAIS:
-            continue
-        try:
-            X.atualizar_estado(r, item); X.atualizar_estado(rr, item + '_rm')
-            # na mbsa, DISPATCHED = já entregue a uma conta do pool para rodar: conta como RUNNING
-            roda = lambda x: x['estado'] in ('RUNNING', 'DISPATCHED')  # noqa: E731
-            if (roda(r) and rr['estado'] == 'QUEUED') or (roda(rr) and r['estado'] == 'QUEUED'):
-                fila = r if r['estado'] == 'QUEUED' else rr
-                X.cancelar(fila)
-                fila['estado'], fila['atualizado_em'] = 'CANCELLED', X.agora()
-                fila['erro'] = 'cancelada na fila: a outra via começou a rodar'
-                log('PAR', item, ': cancelada na fila', fila['item'], fila['via'], fila['task_id'])
-        except Exception as e:  # noqa: BLE001
-            log('erro ao checar par', item, e)
-    X.gravar_log(linhas)
+    elif '--relatorio' in sys.argv:
+        print(relatorio(sys.argv[sys.argv.index('--relatorio') + 1], 'uint16'))

@@ -1,23 +1,20 @@
-"""Export encadeado da integração v1: versão-base → conferência → _ft01.
+"""Export da integração v1 em três etapas, com a conferência de cada asset salvo.
 
 Para cada variante das herbáceas da Mata Atlântica e do Pampa (herb_ma_pampa = jong_bage | jong_cd):
-  1. exporta a versão-base (integ_01.montar) para integrado/<nome>;
-  2. acompanha a task; quando der SUCCEEDED, confere o asset salvo:
-       26 bandas (agb_2013..2025 float32, fonte_2013..2025 inteiro), nenhum valor negativo,
-       nenhum valor acima de AGB_MAX, cobertura por bioma × grupo (amostra em 30 m) ≥ COB_MIN;
-  3. se a conferência passa, dispara na hora o _ft01 (integ_02.preencher) LENDO O ASSET SALVO, para
-     integrado/<nome>_ft01; se falha, para tudo, não dispara e grava o motivo no log;
-  4. acompanha o _ft01 e confere de novo.
-O processo termina quando as duas cadeias acabam (ou falham). Rodar em segundo plano.
+  base   versão sem filtros (integ_01.montar)            -> integrado/<nome>
+  ft01   gapfill temporal lido do asset base salvo       -> integrado/<nome>_ft01
+  ft02   filtro espacial lido do asset _ft01 salvo       -> integrado/<nome>_ft02
+Antes de exportar ft01 e ft02, o asset de origem é conferido: 26 bandas (agb_2013..2025 float32, fonte_2013..2025
+inteiro), nenhum valor negativo, nenhum valor acima de AGB_MAX e cobertura por bioma × grupo (amostra em 30 m).
+Se houver erro, a etapa seguinte não é exportada. Cobertura abaixo de COB_MIN só gera aviso, porque é o que os filtros corrigem.
 
 Uso:
-  python integ_03_exportar_encadeado.py                                    (só mostra o plano; nomes em NOMES)
-  python integ_03_exportar_encadeado.py --disparar [--via conta|mbsa] [--nomes variante=nome ...]
-  python integ_03_exportar_encadeado.py --conferir <asset>                                  (só a conferência)
-Via padrão: conta GEE do projeto (2 exports nacionais únicos);
---via mbsa usa o lote WS_IPAM_CARBONO_integracao_v1. Retoma pelo log se for reiniciado.
+  python integ_03_exportar_encadeado.py                                  (só mostra o plano; nomes em NOMES)
+  python integ_03_exportar_encadeado.py --exportar base|ft01|ft02 [--nomes variante=nome ...]
+  python integ_03_exportar_encadeado.py --conferir <asset>               (só a conferência)
+Esperar o export de uma etapa terminar antes de rodar a seguinte.
 """
-import os, sys, csv, time, json, hashlib, argparse, datetime
+import os, sys, json, hashlib, argparse, datetime
 import ee
 
 ee.Initialize(project='mapbiomas-brazil')
@@ -27,55 +24,17 @@ import integ_01_beta_v1_0 as I1
 import integ_02_ft01_gapfill as I2
 
 DEST = I1.R + 'public_final_assets/integrado/'
-LOTE = 'WS_IPAM_CARBONO_integracao_v1'
-LOG = os.path.join(AQUI, '..', 'logs', 'integ_03_exportar.csv')
 # nomes: a regra atual leva o nome-base
 NOMES = {'jong_bage': 'carbono_agb_integrado_beta_v1_0', 'jong_cd': 'carbono_agb_integrado_beta_v1_0_alt_jongcd'}
 AGB_MAX = 1000.0        # t C/ha: limite de sanidade
 COB_MIN = 0.90          # fração mínima de pixels com valor, por bioma × grupo (com n ≥ 50 na amostra)
 ANOS_COB = [2013, 2020, 2025]
 PONTOS = 6000           # pontos aleatórios, 1000 por bioma, para a cobertura (lidos em 30 m; ~2 min por ano)
-ESPERA = 300            # s entre consultas
-FINAIS = {'SUCCEEDED', 'FAILED', 'CANCELLED'}
 BIOMAS = ['Amazônia', 'Caatinga', 'Cerrado', 'Mata Atlântica', 'Pampa', 'Pantanal']
 NOME_GRUPO = {1: 'floresta', 2: 'herbácea', 3: 'pastagem', 4: 'agricultura', 5: 'zero'}
 
 COL11 = I1.COL11
 PROJ = COL11.projection().getInfo()
-
-
-def agora():
-    return datetime.datetime.now().isoformat(timespec='seconds')
-
-
-# ---------------------------------------------------------------- log
-
-CAMPOS = ['item', 'task_id', 'via', 'lote', 'estado', 'asset', 'enviado_em', 'iniciado_em', 'atualizado_em',
-          'terminado_em', 'erro']
-
-
-def ler_log():
-    if not os.path.exists(LOG):
-        return []
-    with open(LOG, encoding='utf-8') as f:
-        return list(csv.DictReader(f))
-
-
-def gravar_log(linhas):
-    os.makedirs(os.path.dirname(LOG), exist_ok=True)
-    tmp = LOG + '.tmp'
-    with open(tmp, 'w', newline='', encoding='utf-8') as f:
-        w = csv.DictWriter(f, CAMPOS)
-        w.writeheader()
-        w.writerows(linhas)
-    os.replace(tmp, LOG)
-
-
-def registro(linhas, item):
-    for l in reversed(linhas):
-        if l['item'] == item:
-            return l
-    return None
 
 
 # ---------------------------------------------------------------- export
@@ -110,41 +69,14 @@ def imagem(variante, etapa, base_asset=None):
     return ee.Image.cat(agb, fon).set(props(variante, etapa, base_asset))
 
 
-# prioridade na mbsa (0–9999, maior passa na frente; teto da política = 100). Ordem:
-# integração base > _ft01 > estatísticas (98) > nacionais das herbáceas (abaixo de 98).
-PRIORIDADE = {'base': 100, 'ft01': 100, 'ft02': 100}   # com 99 a task ficava atrás da fila global
-RM_AUTOMATICA = False   # nenhuma _rm automática; o agendador só avisa a lenta
-
-
-def enviar(img, nome, via, etapa='base'):
-    desc = f'WS_IPAM_CARBONO_{nome}'
+def enviar(img, nome):
     piramide = {'.default': 'mean'}
     piramide.update({f'fonte_{y}': 'mode' for y in I1.ANOS})
     task = ee.batch.Export.image.toAsset(
-        image=img, description=desc, assetId=DEST + nome, region=COL11.geometry(),
+        image=img, description=f'WS_IPAM_CARBONO_{nome}', assetId=DEST + nome, region=COL11.geometry(),
         crs=PROJ['crs'], crsTransform=PROJ['transform'], maxPixels=1e13, pyramidingPolicy=piramide)
-    if via == 'mbsa':
-        import mbsa
-        from mbsa.errors import NotFound
-        sa = mbsa.Client()
-        try:
-            lote = sa.get_batch(name=LOTE)
-        except NotFound:
-            lote = sa.batch(LOTE, tags=['ipam', 'carbono', 'integracao_v1'])
-        h = sa.submit(task, batch=lote, priority=PRIORIDADE.get(etapa, 100))
-        return h.id, lote.id
     task.start()
-    return task.id, ''
-
-
-def estado(tid, via):
-    if via == 'mbsa':
-        import mbsa
-        return mbsa.Client().task(tid).status()['state']
-    s = ee.data.getTaskStatus(tid)[0]
-    m = {'COMPLETED': 'SUCCEEDED', 'READY': 'QUEUED', 'PENDING': 'QUEUED', 'UNSUBMITTED': 'QUEUED',
-         'CANCEL_REQUESTED': 'CANCELLED', 'CANCELLED': 'CANCELLED'}
-    return m.get(s['state'], s['state']), s.get('error_message', '')
+    return task.id
 
 
 def existe(a):
@@ -189,7 +121,7 @@ def pontos_amostra():
 
 
 def conferir(asset):
-    """Devolve (ok, erros, relatorio). Na cadeia, `asset` é o id do asset salvo; aceita ee.Image para teste."""
+    """Devolve (ok, erros, relatorio). `asset` é o id do asset salvo; aceita ee.Image para teste."""
     img = ee.Image(asset)
     erros, rel = [], {}
     info = img.getInfo() if isinstance(asset, str) else {
@@ -249,211 +181,33 @@ def imprimir_conferencia(asset, ok, erros, rel):
         print('  ERRO:', e)
 
 
-# ---------------------------------------------------------------- cadeia
+# ---------------------------------------------------------------- etapas
 
-TENTATIVAS = {}
-
-
-def conferir_com_retentativa(asset, maximo=3):
-    """Erro do EE (ex.: tempo esgotado) conta como tentativa; na 3ª vira reprovação, sem disparar nada."""
-    try:
-        return conferir(asset)
-    except Exception as e:                       # noqa: BLE001
-        TENTATIVAS[asset] = TENTATIVAS.get(asset, 0) + 1
-        print(agora(), f'conferência de {asset} deu erro ({TENTATIVAS[asset]}/{maximo}):', e, flush=True)
-        if TENTATIVAS[asset] >= maximo:
-            return False, [f'conferência não rodou após {maximo} tentativas: {e}'], {}
-        raise
+ETAPAS = {'base': ('', None), 'ft01': ('_ft01', ''), 'ft02': ('_ft02', '_ft01')}   # sufixo de saída, sufixo da origem
 
 
-def pode_enviar(via):
-    """Conta GEE do projeto: só as que estão rodando + 1 na espera. Conta as WS_IPAM_ em espera."""
-    if via != 'conta':
-        return True
-    espera = [t for t in ee.data.getTaskList()
-              if t.get('description', '').startswith('WS_IPAM_') and t.get('state') in ('READY', 'UNSUBMITTED')]
-    if espera:
-        print(agora(), f'conta com {len(espera)} task(s) WS_IPAM_ na espera; envio no próximo ciclo', flush=True)
-    return not espera
-
-# ---------------------------------------------------------------- redundância (_rm)
-# Redundância: task em QUEUED > 45 min ou RUNNING bem acima do esperado → cópia _rm
-# pela outra via (mbsa ↔ conta), lote WS_IPAM_CARBONO_integracao_v1. A primeira que terminar vale; a outra é cancelada
-# só depois disso. Se as duas exportarem, apaga a que terminou depois (só o par exato nome × nome_rm) e, se ficou a _rm, renomeia para o nome padrão. _ft01 e estatísticas leem o nome padrão.
-RM_QUEUED_MIN = 45
-RM_RUNNING_H = 6        # sem referência de duração de um nacional integrado; ~2× o que se espera (2–4 h)
-
-
-def _ts(s):
-    return datetime.datetime.fromisoformat(s) if s else None
-
-
-def atualizar_estado(r, rotulo):
-    if r['estado'] in FINAIS:
+def exportar(variante, nome, etapa):
+    """Confere o asset de origem (se houver) e exporta uma etapa. Não sobrescreve asset existente."""
+    suf, suf_origem = ETAPAS[etapa]
+    item = nome + suf
+    if existe(DEST + item):
+        print('já existe', DEST + item)
         return
-    st = estado(r['task_id'], r['via'])
-    est, err = st if isinstance(st, tuple) else (st, '')
-    if est != r['estado']:
-        print(agora(), rotulo, r['estado'], '→', est, err, flush=True)
-        if est == 'RUNNING' and not r.get('iniciado_em'):
-            r['iniciado_em'] = agora()
-        r['estado'], r['erro'], r['atualizado_em'] = est, err, agora()
-        if est in FINAIS:
-            r['terminado_em'] = agora()
-
-
-def cancelar(r):
-    """Só ids registrados por este script (descrição WS_IPAM_CARBONO_...)."""
-    if r['via'] == 'mbsa':
-        import mbsa
-        mbsa.Client().task(r['task_id']).cancel()
-    else:
-        ee.data.cancelTask(r['task_id'])
-    print(agora(), 'cancelada (a outra versão já exportou):', r['item'], r['task_id'], flush=True)
-
-
-def precisa_rm(r):
-    # _rm só quando a task está RUNNING muito além do normal,
-    # como o trata_lentas da v5. Fila (QUEUED) NUNCA dispara cópia: só gasta fila e CPU.
-    t = datetime.datetime.now()
-    ini = _ts(r.get('iniciado_em'))
-    if r['estado'] == 'RUNNING' and ini and t - ini > datetime.timedelta(hours=RM_RUNNING_H):
-        return f'RUNNING há mais de {RM_RUNNING_H} h'
-    return None
-
-
-def acompanhar(variante, etapa, item, base, linhas):
-    """Original + eventual _rm. Devolve 'SUCCEEDED' (asset no nome padrão), 'andando' ou 'falhou'."""
-    r, rr = registro(linhas, item), registro(linhas, item + '_rm')
-    padrao, copia = DEST + item, DEST + item + '_rm'
-    if registro(linhas, item + '#redundancia'):
-        return 'SUCCEEDED' if existe(padrao) else 'falhou'
-    if r['estado'] == 'SUCCEEDED' and rr is None:
-        return 'SUCCEEDED'
-    atualizar_estado(r, item)
-    if rr is not None:
-        atualizar_estado(rr, item + '_rm')
-    gravar_log(linhas)
-    ok = [x for x in (r, rr) if x is not None and x['estado'] == 'SUCCEEDED']
-    abertas = [x for x in (r, rr) if x is not None and x['estado'] not in FINAIS]
-    if ok:
-        vale = min(ok, key=lambda x: x.get('terminado_em') or x['atualizado_em'])
-        for x in abertas:                         # só agora a outra pode ser cancelada
-            try:
-                cancelar(x)
-            except Exception as e:                # noqa: BLE001
-                print(agora(), 'erro ao cancelar', x['item'], e, flush=True)
-        if abertas:
-            return 'andando'                      # espera a cancelada fechar antes de mexer nos assets
-        if rr is None:
-            return 'SUCCEEDED'
-        acoes = []
-        if len(ok) == 2:                          # as duas exportaram: apaga a que terminou depois (par exato)
-            apagar = copia if vale is r else padrao
-            assert {apagar, vale['asset']} == {padrao, copia}
-            if existe(apagar):
-                ee.data.deleteAsset(apagar)
-                acoes.append(f'apagada a duplicata que terminou depois: {apagar}')
-        if vale is rr and existe(copia) and not existe(padrao):
-            ee.data.renameAsset(copia, padrao)
-            acoes.append(f'renomeada {copia} → {padrao}')
-        if not existe(padrao):
-            print(agora(), 'ATENÇÃO: nome padrão ausente depois da redundância', padrao, flush=True)
-            return 'andando'
-        r['estado'] = 'SUCCEEDED'
-        linhas.append(dict(item=item + '#redundancia', estado='OK', asset=padrao, atualizado_em=agora(),
-                           erro=f"valeu {vale['item']} ({vale['via']}); " + '; '.join(acoes)))
-        gravar_log(linhas)
-        print(agora(), 'redundância resolvida:', item, '; '.join(acoes) or 'nada a apagar', flush=True)
-        return 'SUCCEEDED'
-    if abertas:
-        if rr is None:
-            motivo = precisa_rm(r)
-            if motivo and not RM_AUTOMATICA:
-                print(agora(), 'LENTA (candidata a _rm, não enviada sem OK):', item, '—', motivo, flush=True)
-            elif motivo:
-                via_rm = 'mbsa'                   # redundância sempre pela mbsa (como no trata_lentas)
-                try:
-                    img = imagem(variante, etapa, DEST + base if base else None)   # base = asset de origem
-                    tid, lote = enviar(img, item + '_rm', via_rm, etapa)
-                    linhas.append(dict(item=item + '_rm', task_id=tid, via=via_rm, lote=lote, estado='QUEUED',
-                                       asset=copia, enviado_em=agora(), atualizado_em=agora(), erro=f'redundância: {motivo}'))
-                    gravar_log(linhas)
-                    print(agora(), 'ENVIADA _rm', item, tid, via_rm, '—', motivo, flush=True)
-                except Exception as e:            # noqa: BLE001  ex.: pool da mbsa sem escrita no destino
-                    print(agora(), 'não consegui enviar a _rm de', item, ':', e, flush=True)
-        return 'andando'
-    return 'falhou'                               # todas terminaram sem sucesso
-
-
-def cadeia(variante, nome, via, linhas):
-    """Avança a cadeia de uma variante um passo. Devolve 'fim', 'falhou' ou 'andando'."""
-    # base → _ft01 (lê a base salva) → _ft02 (lê o _ft01 salvo). Cada etapa só sai depois
-    # que a anterior exportou e passou na conferência. As estatísticas do explorador correm em paralelo (35_...py).
-    ft1, ft2 = nome + '_ft01', nome + '_ft02'
-    etapas = (('base', nome, None), ('ft01', ft1, nome), ('ft02', ft2, ft1))
-    for etapa, item, origem in etapas:
-        r = registro(linhas, item)
-        if r is None:
-            if origem:
-                c = registro(linhas, origem + '#conferido')
-                if c is None:
-                    ok, erros, rel = conferir_com_retentativa(DEST + origem)
-                    imprimir_conferencia(DEST + origem, ok, erros, rel)
-                    # cobertura baixa antes de um filtro é o que o filtro existe para corrigir: só avisa.
-                    # Bandas, tipo, negativo e valor acima do limite continuam barrando.
-                    trava = [e for e in erros if not e.startswith('cobertura')]
-                    c = dict(item=origem + '#conferido', estado='FALHOU' if trava else 'OK', asset=DEST + origem,
-                             atualizado_em=agora(), erro='; '.join(trava) + ('' if trava else
-                                                                              ('aviso: ' + '; '.join(erros) if erros else '')))
-                    linhas.append(c)
-                    gravar_log(linhas)
-                if c['estado'] != 'OK':
-                    linhas.append(dict(item=item, estado='NAO_DISPARADO', asset=DEST + item, atualizado_em=agora(),
-                                       erro=f'conferência de {origem} falhou: ' + (c.get('erro') or '')))
-                    gravar_log(linhas)
-                    return 'falhou'
-            if existe(DEST + item):
-                linhas.append(dict(item=item, estado='SUCCEEDED', asset=DEST + item, atualizado_em=agora(),
-                                   erro='asset já existia; não reenviado'))
-                gravar_log(linhas)
-                continue
-            v = via
-            if via == 'auto':    # conta GEE do projeto e mbsa em paralelo: a conta se estiver livre, senão a mbsa
-                conta_ocupada = any(l.get('via') == 'conta' and l['estado'] not in FINAIS | {'NAO_DISPARADO', 'OK', 'FALHOU'}
-                                    for l in linhas)
-                v = 'mbsa' if conta_ocupada or not pode_enviar('conta') else 'conta'
-            elif not pode_enviar(via):
-                return 'andando'
-            img = imagem(variante, etapa, DEST + origem if origem else None)
-            tid, lote = enviar(img, item, v, etapa)
-            print(agora(), 'ENVIADO', item, tid, v)
-            linhas.append(dict(item=item, task_id=tid, via=v, lote=lote, estado='QUEUED', asset=DEST + item,
-                               enviado_em=agora(), atualizado_em=agora(), erro=''))
-            gravar_log(linhas)
-            return 'andando'
-        if r['estado'] == 'NAO_DISPARADO':
-            return 'falhou'
-        res = acompanhar(variante, etapa, item, origem, linhas)
-        if res == 'andando':
-            return 'andando'
-        if res != 'SUCCEEDED':
-            print(agora(), 'PAROU', item, r['estado'], r['erro'])
-            return 'falhou'
-    if not registro(linhas, ft2 + '#conferido'):
-        ok, erros, rel = conferir_com_retentativa(DEST + ft2)
-        imprimir_conferencia(DEST + ft2, ok, erros, rel)
-        linhas.append(dict(item=ft2 + '#conferido', estado='OK' if ok else 'FALHOU', asset=DEST + ft2,
-                           atualizado_em=agora(), erro='; '.join(erros)))
-        gravar_log(linhas)
-    return 'fim'
+    origem = None
+    if suf_origem is not None:
+        origem = DEST + nome + suf_origem
+        ok, erros, rel = conferir(origem)
+        imprimir_conferencia(origem, ok, erros, rel)
+        if [e for e in erros if not e.startswith('cobertura')]:
+            print('NÃO EXPORTADO:', item)
+            return
+    print('ENVIADO', item, enviar(imagem(variante, etapa, origem), item))
 
 
 def principal():
     ap = argparse.ArgumentParser()
     ap.add_argument('--nomes', nargs='+', default=[], help='variante=nome, ex.: jong_bage=carbono_agb_integrado_...')
-    ap.add_argument('--via', choices=['conta', 'mbsa'], default='conta')
-    ap.add_argument('--disparar', action='store_true')
+    ap.add_argument('--exportar', choices=list(ETAPAS))
     ap.add_argument('--conferir')
     a = ap.parse_args()
     if a.conferir:
@@ -464,29 +218,16 @@ def principal():
     for v in nomes:
         assert v in I1.HERB_MA_PAMPA, v
     falta = [n for n, p in I1.entradas() if not (p and existe(p))]
-    print('plano:', {v: (DEST + n, DEST + n + '_ft01') for v, n in nomes.items()}, 'via', a.via)
+    print('plano:', {v: [DEST + n + s for s, _ in ETAPAS.values()] for v, n in nomes.items()})
     print('entradas que faltam:', falta or 'nenhuma')
-    if not a.disparar:
+    if not a.exportar:
         return
     if falta:
-        sys.exit('ENTRADAS FALTANDO — não disparo.')
+        sys.exit('ENTRADAS FALTANDO: nada foi exportado.')
     if not existe(DEST.rstrip('/')):
         sys.exit(f'PASTA {DEST} NÃO EXISTE.')
-    linhas = ler_log()
-    situ = {}
-    while True:
-        for v, n in nomes.items():
-            if situ.get(v) in ('fim', 'falhou'):
-                continue
-            try:
-                situ[v] = cadeia(v, n, a.via, linhas)
-            except ee.EEException as e:          # erro transitório: tenta no próximo ciclo
-                print(agora(), 'erro EE', v, e)
-        if all(situ.get(v) in ('fim', 'falhou') for v in nomes):
-            break
-        time.sleep(ESPERA)
-    print('\nRESUMO:', situ)
-    sys.exit(0 if all(s == 'fim' for s in situ.values()) else 1)
+    for v, n in nomes.items():
+        exportar(v, n, a.exportar)
 
 
 if __name__ == '__main__':

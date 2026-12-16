@@ -463,7 +463,7 @@ small.tg {{ color: var(--muted); font-size: .7rem; }}
 </style>
 </head>
 <body>
-<script src="../topo.js?v=24" data-pagina="legenda"></script>
+<script src="../topo.js?v=26" data-pagina="legenda"></script>
 <main class="wrap">
   <div class="cabeca">
     <p class="sobre">{SOBRE}</p>
@@ -544,7 +544,7 @@ window.PAL_ANC = {json.dumps(PAL)}; window.ESTUDO_BASE = "estudo/"; window.FX_EX
 '''
 import subprocess
 _head = HTML[:HTML.index('<body>')]
-RESUMO = (_head + '<body>\n<script src="../../topo.js?v=24" data-pagina="legenda"></script>\n<main class="wrap" style="max-width:980px">\n'
+RESUMO = (_head + '<body>\n<script src="../../topo.js?v=26" data-pagina="legenda"></script>\n<main class="wrap" style="max-width:980px">\n'
           + f'  <div class="cabeca"><p class="sobre">{SOBRE}</p><h1>{NAV3}</h1><p class="lead">{TIT}</p></div>\n'
           + f'  <nav class="indice"><a href="../">{NAV2}</a><a href="../painel/">{NAV4}</a><a href="./" aria-current="page">{NAV3}</a><a href="../oficial/">{NAV1D}</a></nav>\n'
           + ARTIGO.replace('src="estudo/img/', 'src="../estudo/img/').replace('href="estudo/codigo/', 'href="../estudo/codigo/')
@@ -570,7 +570,7 @@ if (LEG / 'faixas').exists():
 # legenda atual (versão publicada no main) vai para legenda/oficial/, com o link para o estudo
 rel = (LEG / 'index.html').relative_to(SITE.parents[4]).as_posix()
 orig = subprocess.run(['git', '-C', str(SITE.parents[4]), 'show', '4d6c443:' + rel], capture_output=True, text=True, encoding='utf8', check=True).stdout
-orig = re.sub(r'src="\.\./topo\.js\?v=\d+"', 'src="../../topo.js?v=24"', orig)
+orig = re.sub(r'src="\.\./topo\.js\?v=\d+"', 'src="../../topo.js?v=26"', orig)
 orig = orig.replace('<nav class="indice" aria-label="Seções da página">', f'<nav class="indice" aria-label="Seções da página">\n    <a href="../">{NAV2}</a>\n    <a href="../painel/">{NAV4}</a>\n    <a href="../resumo/">{NAV3}</a>', 1)
 orig = orig.replace('<a href="#oficial">Legenda oficial</a>', f'<a href="#oficial" aria-current="page">{NAV1D}</a>', 1)
 orig = orig.replace('  <div id="recebida"', f'  <div class="em-disc" style="background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:.92rem"><b>{DISC_B}</b> <span>{DISC_T}</span> <a href="../" style="color:inherit;font-weight:600">{DISC_A}</a></div>\n  <div id="recebida"', 1)

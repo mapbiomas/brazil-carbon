@@ -60,7 +60,7 @@ def export():
     print('started', OUTPUT)
 
 
-WINDOWS = {   # centre of windows of 0.1 degree, outside the Pantanal biome
+WINDOWS = {   # center of windows of 0.1 degree, outside the Pantanal biome
     'Cerrado': (-50, -15), 'Caatinga': (-39, -9), 'Mata Atlântica': (-47, -22), 'Pampa': (-54, -30), 'Amazônia': (-48.35, -6.15)}
 
 

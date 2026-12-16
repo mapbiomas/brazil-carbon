@@ -34,10 +34,10 @@ The groups follow the published source code. Filled pixels outside pasture: 74,9
 | Pampa (-54, -30) | 415,152 | 69,821 | 69 | 0 | 0.0007 |
 | Pantanal (-57, -18) | 415,152 | 22,518 | 0 | 0 | 0.0000 |
 | Coast, Paraná (-48.5, -25.5) | 415,152 | 4,389 | 51 | 0 | 0.0008 |
-| Many gaps, São Paulo/Minas Gerais (-47.55, -20.15) | 415,152 | 110,532 | 12 | 0 | 0.0008 |
-| Many gaps and coast, Ceará (-37.75, -4.45) | 249,618 | 5,847 | 9 | 0 | 0.0006 |
-| Gaps in pasture, Tocantins/Pará (-48.35, -6.15) | 415,152 | 244,248 | 5,530 | 0 | 0.0008 |
-| Gaps in pasture and coast, Florianópolis (-48.45, -27.55) | 379,821 | 38,249 | 1,845 | 34 | 0.8772 |
+| Many filled pixels, São Paulo/Minas Gerais (-47.55, -20.15) | 415,152 | 110,532 | 12 | 0 | 0.0008 |
+| Many filled pixels and coast, Ceará (-37.75, -4.45) | 249,618 | 5,847 | 9 | 0 | 0.0006 |
+| Filled pasture pixels, Tocantins/Pará (-48.35, -6.15) | 415,152 | 244,248 | 5,530 | 0 | 0.0008 |
+| Filled pasture pixels and coast, Florianópolis (-48.45, -27.55) | 379,821 | 38,249 | 1,845 | 34 | 0.8772 |
 
 ## By step
 

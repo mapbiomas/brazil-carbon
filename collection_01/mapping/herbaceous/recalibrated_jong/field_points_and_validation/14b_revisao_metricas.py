@@ -1,5 +1,5 @@
 """Exploratório. Não substitui o teste principal.
-Usa a base reconstruída por 14a_base_auditoria.py (idêntica à de 10_validacao_v2.py modo vizinhos; confere N0 1,83 / E0 6,28 / E3 1,17).
+Usa a base reconstruída por 14a_base_auditoria.py (idêntica à de 10_validacao_v2.py modo vizinhos).
 
 Blocos:
  A. composição da amostra (pesos por grupo, sítio, fonte)
@@ -11,18 +11,19 @@ Blocos:
 Saídas: 03_saidas/14_*.csv
 """
 import os, sys, itertools, warnings, numpy as np, pandas as pd
+import selecao_fontes as SF
 from scipy import stats
 warnings.filterwarnings('ignore')
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(D, '..'); S = os.path.join(R, '03_saidas'); DR = os.path.join(R, '01_dados', 'restrito')
 rng = np.random.default_rng(20261208)
-B = pd.read_csv(os.path.join(DR, '14_base_auditoria.csv'))
+B = SF.ler(os.path.join(DR, '14_base_auditoria.csv'))
 B['fonte_'] = B.sitio_id.str.split(':').str[0]
 B['ndti'] = (B.swir1 - B.swir2) / (B.swir1 + B.swir2)
-M12 = pd.concat([pd.read_csv(os.path.join(DR, f)) for f in os.listdir(DR) if f.startswith('extracao_12meses_')], ignore_index=True)
+M12 = pd.concat([SF.ler(os.path.join(DR, f)) for f in os.listdir(DR) if f.startswith('extracao_12meses_')], ignore_index=True)
 for c in ['lat', 'lon']: M12[c + 'r'] = M12[c].round(4)
-an = M12.groupby(['latr', 'lonr', 'ano']).bio_eliana.agg(['mean', 'max']).rename(columns={'mean': 'eli_ano', 'max': 'eli_max'})
+an = M12.groupby(['latr', 'lonr', 'ano']).bio_jong.agg(['mean', 'max']).rename(columns={'mean': 'jong_ano', 'max': 'jong_max'})
 B = B.merge(an, left_on=['latr', 'lonr', 'ano'], right_index=True, how='left')
-B['ln_eli_ano'] = np.log(B.eli_ano)
+B['ln_jong_ano'] = np.log(B.jong_ano)
 
 def ft(e): return float(np.exp(np.sqrt(np.mean(np.square(e)))))
 
@@ -55,7 +56,7 @@ def ridge_nested(tr, cols, gcol):
 
 def hier_intercepto(r, bioma, grupo):
     """intercepto por bioma com pooling parcial (Bayes empírico, método dos momentos, grupo = réplica independente).
-    r = resíduo (y ou y - ln_eli). devolve dict bioma -> intercepto encolhido e a média global."""
+    r = resíduo (y ou y - ln_jong). devolve dict bioma -> intercepto encolhido e a média global."""
     gm = pd.DataFrame({'r': r, 'b': bioma, 'g': grupo}).groupby(['b', 'g']).r.mean().reset_index()
     mu = gm.r.mean()
     bm = gm.groupby('b').r.agg(['mean', 'size', 'var'])
@@ -73,15 +74,15 @@ def candidatos(tr, te, gcol):
     out['N0m'] = np.array([ma.get(b, tr.y.mean()) for b in te.bioma])           # média do ln (coerente com RMSE)
     hb, mu = hier_intercepto(tr.y.values, tr.bioma.values, tr[gcol].values)
     out['NH'] = np.array([hb.get(b, mu) for b in te.bioma])                      # pooling parcial por bioma
-    out['E0'] = te.ln_eli.values
-    r = tr.y - tr.ln_eli; rb = r.groupby(tr.bioma).mean()
-    out['E1'] = te.ln_eli.values + np.array([rb.get(b, r.mean()) for b in te.bioma])
+    out['E0'] = te.ln_jong.values
+    r = tr.y - tr.ln_jong; rb = r.groupby(tr.bioma).mean()
+    out['E1'] = te.ln_jong.values + np.array([rb.get(b, r.mean()) for b in te.bioma])
     A = np.column_stack([np.ones(len(tr)), tr.red, tr.swir1, tr.swir2]); c3, *_ = np.linalg.lstsq(A, tr.y.values, rcond=None)
     out['E3'] = np.column_stack([np.ones(len(te)), te.red, te.swir1, te.swir2]) @ c3
     # E1β: intercepto por bioma + inclinação comum estimada (calibração de inclinação)
-    bios = sorted(tr.bioma.unique()); Xd = np.column_stack([tr.ln_eli.values] + [(tr.bioma == b).astype(float).values for b in bios])
+    bios = sorted(tr.bioma.unique()); Xd = np.column_stack([tr.ln_jong.values] + [(tr.bioma == b).astype(float).values for b in bios])
     cb, *_ = np.linalg.lstsq(Xd, tr.y.values, rcond=None); ib = dict(zip(bios, cb[1:]))
-    out['E1b'] = cb[0] * te.ln_eli.values + np.array([ib.get(b, np.mean(cb[1:])) for b in te.bioma])
+    out['E1b'] = cb[0] * te.ln_jong.values + np.array([ib.get(b, np.mean(cb[1:])) for b in te.bioma])
     out['_beta'] = cb[0]
     # E3 hierárquico: intercepto por bioma encolhido + 3 bandas com ridge (λ aninhado)
     f, lam = ridge_nested(tr, ['red', 'swir1', 'swir2'], gcol)
@@ -91,15 +92,15 @@ def candidatos(tr, te, gcol):
     cn, *_ = np.linalg.lstsq(Xn, tr.y.values, rcond=None); inn = dict(zip(bios, cn[1:]))
     out['ND'] = cn[0] * te.ndti.values + np.array([inn.get(b, np.mean(cn[1:])) for b in te.bioma])
     # produtividade anual (média dos 12 meses do Jong no ano) + bioma, inclinação comum
-    q = tr[np.isfinite(tr.ln_eli_ano)]
-    bq = sorted(q.bioma.unique()); Xa = np.column_stack([q.ln_eli_ano.values] + [(q.bioma == b).astype(float).values for b in bq])
+    q = tr[np.isfinite(tr.ln_jong_ano)]
+    bq = sorted(q.bioma.unique()); Xa = np.column_stack([q.ln_jong_ano.values] + [(q.bioma == b).astype(float).values for b in bq])
     ca, *_ = np.linalg.lstsq(Xa, q.y.values, rcond=None); ia = dict(zip(bq, ca[1:]))
-    out['EA'] = ca[0] * te.ln_eli_ano.values + np.array([ia.get(b, np.mean(ca[1:])) for b in te.bioma])
+    out['EA'] = ca[0] * te.ln_jong_ano.values + np.array([ia.get(b, np.mean(ca[1:])) for b in te.bioma])
     return out
 
 MODS = ['N0', 'N0m', 'NH', 'E0', 'E1', 'E3', 'E1b', 'E3r', 'ND', 'EA']
 NOMES = {'N0': 'mediana do ln por bioma (nulo)', 'N0m': 'média do ln por bioma', 'NH': 'média do ln por bioma com pooling parcial',
-         'E0': 'Jong (Bagé)', 'E1': 'Jong + intercepto bioma (inclinação 1)', 'E3': '4 coeficientes (MQO)',
+         'E0': 'Jong original', 'E1': 'Jong + intercepto bioma (inclinação 1)', 'E3': '4 coeficientes (MQO)',
          'E1b': 'Jong com intercepto bioma + inclinação estimada', 'E3r': 'mediana bioma + ridge nas 3 bandas (λ aninhado)',
          'ND': 'NDTI (SWIR1-SWIR2)/(SWIR1+SWIR2) + bioma', 'EA': 'Jong média anual (12 meses) + bioma'}
 
@@ -168,10 +169,10 @@ def tha(d, P_ln, gcol, rot):
         res['N0m_bask'][te] = res['N0m_geo'][te] * np.exp(s2 / 2)
         res['N0m_duan'][te] = res['N0m_geo'][te] * np.mean(np.exp(rmea))
         res['N_arit'][te] = f(ari, bt, yt.mean())
-        r = tr.y - tr.ln_eli; rb = r.groupby(tr.bioma).mean(); re1 = r - tr.bioma.map(rb)
-        res['E1_sem'][te] = np.exp(d.ln_eli[te].values + f(rb, bt, r.mean())) / 1000
+        r = tr.y - tr.ln_jong; rb = r.groupby(tr.bioma).mean(); re1 = r - tr.bioma.map(rb)
+        res['E1_sem'][te] = np.exp(d.ln_jong[te].values + f(rb, bt, r.mean())) / 1000
         res['E1_duan'][te] = res['E1_sem'][te] * np.mean(np.exp(re1))
-        res['E0'][te] = np.exp(d.ln_eli[te].values) / 1000
+        res['E0'][te] = np.exp(d.ln_jong[te].values) / 1000
     out = []
     gg = d[gcol].values
     for k, p in res.items():
@@ -210,15 +211,15 @@ if __name__ == '__main__':
     pa = d0[d0.bioma == 'Pampa'].reset_index(drop=True)
     for rot, gcol in [('Pampa: LOGO 50 km', 'g50'), ('Pampa: deixa-uma-fonte', 'fonte_')]:
         d, P, e = cv(pa, gcol); rows += metr(d, P, gcol, rot, nboot=500)
-    # sem Bagé (dados de calibração do modelo original: não são independentes para o E0 no Pampa)
-    nb = d0[~d0.sitio_id.str.startswith('FONSECA_2004')].reset_index(drop=True)
-    d, P, e = cv(nb, 'g150'); rows += metr(d, P, 'g150', 'sem Bagé (calibração do Jong) 150 km', nboot=500)
+    # sem os dados de calibração do modelo original, que não são independentes para o E0 no Pampa
+    nb = d0[~d0.sitio_id.str.startswith(tuple(SF.codigos('calibracao_jong')))].reset_index(drop=True)
+    d, P, e = cv(nb, 'g150'); rows += metr(d, P, 'g150', 'sem os dados de calibração do Jong, 150 km', nboot=500)
     pnb = nb[nb.bioma == 'Pampa']
-    print('\nE0 no Pampa: com Bagé ft=%.2f viés=%.2f ; só Bagé ft=%.2f viés=%.2f ; sem Bagé ft=%.2f viés=%.2f' % (
-        ft(d0[d0.bioma == 'Pampa'].y - d0[d0.bioma == 'Pampa'].ln_eli), (d0[d0.bioma == 'Pampa'].ln_eli - d0[d0.bioma == 'Pampa'].y).mean(),
-        ft(d0[d0.sitio_id.str.startswith('FONSECA')].y - d0[d0.sitio_id.str.startswith('FONSECA')].ln_eli),
-        (d0[d0.sitio_id.str.startswith('FONSECA')].ln_eli - d0[d0.sitio_id.str.startswith('FONSECA')].y).mean(),
-        ft(pnb.y - pnb.ln_eli), (pnb.ln_eli - pnb.y).mean()))
+    print('\nE0 no Pampa: todos ft=%.2f viés=%.2f ; só calibração do Jong ft=%.2f viés=%.2f ; sem calibração do Jong ft=%.2f viés=%.2f' % (
+        ft(d0[d0.bioma == 'Pampa'].y - d0[d0.bioma == 'Pampa'].ln_jong), (d0[d0.bioma == 'Pampa'].ln_jong - d0[d0.bioma == 'Pampa'].y).mean(),
+        ft(d0[d0.sitio_id.str.startswith(tuple(SF.codigos('calibracao_jong')))].y - d0[d0.sitio_id.str.startswith(tuple(SF.codigos('calibracao_jong')))].ln_jong),
+        (d0[d0.sitio_id.str.startswith(tuple(SF.codigos('calibracao_jong')))].ln_jong - d0[d0.sitio_id.str.startswith(tuple(SF.codigos('calibracao_jong')))].y).mean(),
+        ft(pnb.y - pnb.ln_jong), (pnb.ln_jong - pnb.y).mean()))
 
     M = pd.DataFrame(rows); M.to_csv(os.path.join(S, '14_metricas_revisao.csv'), index=False)
     T = pd.DataFrame(th); T.to_csv(os.path.join(S, '14_metricas_tha.csv'), index=False)
@@ -232,7 +233,7 @@ if __name__ == '__main__':
     perm = []
     for it in range(200):
         dp = d0.copy(); idx = rng.permutation(len(dp))
-        for c in ['red', 'swir1', 'swir2', 'ln_eli', 'ndti', 'ln_eli_ano']: dp[c] = d0[c].values[idx]
+        for c in ['red', 'swir1', 'swir2', 'ln_jong', 'ndti', 'ln_jong_ano']: dp[c] = d0[c].values[idx]
         d, P, _ = cv(dp, 'g150'); e0 = d.y - P['N0']
         perm.append({k: ft(d.y - P[k]) / ft(e0) for k in ['E1', 'E3', 'E1b', 'E3r', 'ND']})
     PM = pd.DataFrame(perm)

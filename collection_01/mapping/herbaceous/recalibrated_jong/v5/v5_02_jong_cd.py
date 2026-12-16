@@ -1,4 +1,4 @@
-"""v5_02: fluxo 2, Jong (Carbon Data), degrau 2 da escada. O degrau 1 (E0) recalibrado na base Carbon Data.
+"""v5_02: fluxo 2, Jong recalibrado, degrau 2 da escada. O degrau 1 (E0) recalibrado com as medições de campo reunidas pelo MapBiomas Carbono.
 
   E0        o mesmo do módulo comum, CLOUD_COVERAGE < 40 (igual à calibração v4: os coeficientes v4 valem);
             clamp(0, 20000) kg MS/ha por cena (= 9,4 t C/ha): só corta E0 acima de tudo o que a calibração viu
@@ -15,7 +15,8 @@ Saída: BRASIL_v5/jong_cd (cartas) e BRASIL_v5/jong_cd_brasil (13 bandas b2013..
 
 Uso:
   py v5_02_jong_cd.py --enviar --carta SF-23-V-A [--modo mensal|estacao]
-  py v5_02_jong_cd.py --agendar | --status | --nacional
+  py v5_02_jong_cd.py --enviar      (as 549 cartas; pula as que já existem)
+  py v5_02_jong_cd.py --nacional    (mosaico das cartas, depois que todas terminarem)
 """
 import os, sys
 import ee
@@ -87,7 +88,7 @@ def imagem(geom, carta=None, biomas=None, modo=None):
     return ee.Image.cat(bandas).updateMask(C.mascara_frouxa()).clip(geom)
 
 
-PROPS = {'fluxo': 'Jong (Carbon Data)', 'degrau': 2, 'versao': 'v5', 'unidade': 't C/ha', 'fator_C': C.FC,
+PROPS = {'fluxo': 'Jong recalibrado', 'degrau': 2, 'versao': 'v5', 'unidade': 't C/ha', 'fator_C': C.FC,
          'teto_kg_MS_ha_por_cena': TETO_E0, 'nuvem_max': NUVEM,
          'preenchimento': f'estação {",".join(sorted(GRUPOS_PREENCHE))}: pixel sem cena < {NUVEM} usa < {NUVEM_PREENCHE}',
          'modo': MODO,
@@ -99,8 +100,4 @@ PROPS = {'fluxo': 'Jong (Carbon Data)', 'degrau': 2, 'versao': 'v5', 'unidade': 
          'mascara': 'uniao 2013-2025 classes ' + '/'.join(map(str, C.CLASSES)) + ' Col11'}
 
 if __name__ == '__main__':
-    a = C.argumentos(__doc__)
-    if a.enviar or a.agendar or a.status or a.nacional:
-        C.Agendador(FLUXO, lambda g, c: imagem(g, c), PROPS, a).roda()
-    else:
-        print(__doc__)
+    C.roda(__doc__, FLUXO, lambda g, c: imagem(g, c), PROPS)

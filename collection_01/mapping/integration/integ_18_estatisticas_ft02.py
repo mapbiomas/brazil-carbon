@@ -12,9 +12,7 @@ Limites: UF, bioma e município de projects/ee-ipam/assets/ORIGINAIS/IBGE/; BAP 
 (FEATURE_ID 3), a mesma de antes (tudo importado do integ_12). Grade e escala: 30 m na projeção da Col. 11.
 Cálculo: dentro de cada task, um reduceRegion por UF (map sobre as 27 UFs, cada uma mascarada pela própria UF), o que
 reparte o trabalho e evita o "Computation timed out" de uma tabela municipal nacional única.
-Saída: assets de tabela em public_final_assets/_trabalho/estatisticas_ft02/ (não Drive: o asset fica junto dos outros,
-a mbsa só exporta para asset, e o CSV sai com --baixar).
-Envio: mbsa, lote WS_IPAM_CARBONO_estatisticas_ft02, prioridade 100, sem _rm.
+Saída: assets de tabela em public_final_assets/_trabalho/estatisticas_ft02/ (o CSV sai com --baixar).
 
 Uso:
   python integ_18_estatisticas_ft02.py --teste                 # DF, 2025, sobre a BASE salva (não exporta nada)
@@ -40,8 +38,6 @@ INTEG = I1.R + 'public_final_assets/integrado/'
 FT02 = INTEG + 'carbono_agb_integrado_beta_v1_0_ft02'
 BASE = INTEG + 'carbono_agb_integrado_beta_v1_0'
 DEST = I1.R + 'public_final_assets/_trabalho/estatisticas_ft02/'
-LOTE = 'WS_IPAM_CARBONO_estatisticas_ft02'
-PRIORIDADE = 100
 ANOS = [2025, 2013] + list(range(2014, 2025))   # ordem de envio: 2025 e 2013 primeiro
 OUT = os.path.join(AQUI, '..', 'figuras', 'estatisticas_ft02')
 LOG = os.path.join(OUT, 'export_log.csv')
@@ -106,15 +102,8 @@ def agora():
 
 
 def enviar(anos, niveis, mem=False):
-    import mbsa
-    from mbsa.errors import NotFound
     assert mem or I1.existe(FT02), f'{FT02} ainda não existe'
     origem = ft02_memoria() if mem else FT02
-    sa = mbsa.Client()
-    try:
-        lote = sa.get_batch(name=LOTE)
-    except NotFound:
-        lote = sa.batch(LOTE, tags=['ipam', 'carbono', 'estatisticas_ft02'])
     if not I1.existe(DEST.rstrip('/')):
         ee.data.createAsset({'type': 'FOLDER'}, DEST.rstrip('/'))
     os.makedirs(OUT, exist_ok=True)
@@ -122,7 +111,7 @@ def enviar(anos, niveis, mem=False):
     with open(LOG, 'a', newline='', encoding='utf-8') as fh:
         w = csv.writer(fh)
         if novo:
-            w.writerow(['item', 'task_id', 'lote', 'asset', 'enviado_em'])
+            w.writerow(['item', 'task_id', 'asset', 'enviado_em'])
         for y in anos:
             for n in niveis:
                 item = nome(n, y, mem)
@@ -133,9 +122,9 @@ def enviar(anos, niveis, mem=False):
                 fc = tabela(origem, y, n).select(cols).set('origem', 'ft02_memoria (base + ft01 + ft02 em memória)' if mem else FT02)
                 task = ee.batch.Export.table.toAsset(collection=fc,
                                                      description=f'WS_IPAM_CARBONO_{item}', assetId=DEST + item)
-                tid = sa.submit(task, batch=lote, priority=PRIORIDADE).id
-                w.writerow([item, tid, lote.id, DEST + item, agora()]); fh.flush()
-                print('ENVIADO', item, tid)
+                task.start()
+                w.writerow([item, task.id, DEST + item, agora()]); fh.flush()
+                print('ENVIADO', item, task.id)
 
 
 def baixar():

@@ -1,4 +1,4 @@
-"""Garantia de unidade e compartimento das medições que entram no teste (validação v2).
+"""Conferência de unidade e compartimento das medições que entram no teste (validação v2).
 
 Referência (o que o modelo Jong prevê): forragem disponível = biomassa aérea herbácea em pé,
 massa seca (MS), kg MS/ha (Fonseca 2004/2005, Bagé-RS, corte em campo nativo pastejado).
@@ -10,8 +10,8 @@ Para cada medição das unidades pixel-mês do filtro principal (e dos vizinhos)
   2. faixa plausível (0,05–30 t MS/ha);
   3. compartimento: aérea em pé com/sem serapilheira, só viva, raiz (erro);
   4. massa seca declarada ou presumida.
-Saídas: 03_saidas/garantia_unidades_medicoes.csv, 03_saidas/garantia_unidades_resumo.csv e
-03_saidas/garantia_unidades.md.
+Saídas: 03_saidas/conferencia_unidades_medicoes.csv, 03_saidas/conferencia_unidades_resumo.csv e
+03_saidas/conferencia_unidades.md.
 """
 import os, re, json, glob, numpy as np, pandas as pd
 import selecao_fontes as SF
@@ -87,17 +87,17 @@ M['compartimento'] = np.select(
 M['massa_seca'] = np.where(low(M.bio_unidade).str.contains('ms|seca|dry') | t.str.contains(r'massa seca|matéria seca|\bms\b|estufa|°c|dry (matter|mass|weight)|seca(da|gem)|oven'),
                            'declarada', 'presumida')
 M['corte'] = np.where(t.str.contains(r'rente ao solo|nível do solo|ao solo|ground level|à superfície|clipp|cort'), 'corte direto', 'não descrito')
-# semáforo por medição
-M['garantia'] = np.select(
+# resultado da conferência por medição
+M['conferencia'] = np.select(
     [~M.ok_conversao | ~M.ok_faixa | (M.compartimento == 'ERRO: inclui raiz'),
      ~M.ok_soma_viva_morta | (M.compartimento == 'aérea em pé + serapilheira'),
      (M.massa_seca == 'declarada') & (M.corte == 'corte direto')],
-    ['vermelho: unidade ou compartimento fora do padrão do teste',
-     'amarelo forte: compartimento diferente do total em pé (viva+morta diferente do total ou com serapilheira)',
-     'verde: MS declarada e corte direto'],
-    'amarelo: MS presumida ou método não descrito')
+    ['a revisar: unidade ou compartimento fora do padrão do teste',
+     'compartimento: viva + morta diferente do total, ou com serapilheira',
+     'completa: massa seca declarada e corte direto'],
+    'parcial: massa seca presumida ou método não descrito')
 
-M.to_csv(os.path.join(S, 'garantia_unidades_medicoes.csv'), index=False, encoding='utf-8-sig')
+M.to_csv(os.path.join(S, 'conferencia_unidades_medicoes.csv'), index=False, encoding='utf-8-sig')
 
 # conferência: mediana das medições reproduz o ln da unidade?
 chk = M.groupby('uid').agg(ln=('ln', 'first'), lnm=('bio_t_ha', lambda v: np.log(v).median()))
@@ -109,7 +109,7 @@ for te, g in M.groupby('teste'):
     for c in ['compartimento', 'massa_seca', 'corte']:
         for k, v in g[c].value_counts().items():
             linhas.append(dict(teste=te, aspecto=c, valor=k, medicoes=v, unidades=g[g[c] == k].uid.nunique()))
-Rz = pd.DataFrame(linhas); Rz.to_csv(os.path.join(S, 'garantia_unidades_resumo.csv'), index=False, encoding='utf-8-sig')
+Rz = pd.DataFrame(linhas); Rz.to_csv(os.path.join(S, 'conferencia_unidades_resumo.csv'), index=False, encoding='utf-8-sig')
 
 def tab(df):
     h = '| ' + ' | '.join(df.columns) + ' |\n|' + '---|' * len(df.columns) + '\n'
@@ -117,9 +117,9 @@ def tab(df):
 
 pr = M[M.teste == 'principal (BR)']
 u_pr = pr.uid.nunique()
-md = f"""# Garantia de unidade e compartimento
+md = f"""# Conferência de unidade e compartimento
 
-Gerado por `02_codigo/15_garantia_unidades.py`. O arquivo é regerado a cada rodada.
+Gerado por `02_codigo/15_conferencia_unidades.py`. O arquivo é regerado a cada rodada.
 
 ## O que estamos medindo
 
@@ -144,11 +144,11 @@ Cadeia de unidades: unidade original da fonte → fator conferido → t MS/ha �
 | A mediana das medições reproduz o valor da unidade | {n_un_ok}/{chk.shape[0]} unidades (todos os testes) |
 | Alguma medição com raiz | {int((pr.compartimento == 'ERRO: inclui raiz').sum())} |
 
-### Semáforo de garantia (teste principal)
+### Resultado da conferência (teste principal)
 
-Uma unidade herda a pior cor entre as suas medições.
+Cada unidade fica com a categoria menos completa entre as suas medições.
 
-{tab(pr.assign(o=pr.garantia.str.split(':').str[0].map({'verde': 0, 'amarelo': 1, 'amarelo forte': 2, 'vermelho': 3})).sort_values('o').groupby('uid').garantia.last().value_counts().rename_axis('garantia').reset_index(name='unidades'))}
+{tab(pr.assign(o=pr.conferencia.str.split(':').str[0].map({'completa': 0, 'parcial': 1, 'compartimento': 2, 'a revisar': 3})).sort_values('o').groupby('uid').conferencia.last().value_counts().rename_axis('conferencia').reset_index(name='unidades'))}
 
 
 ### Compartimento (teste principal)
@@ -167,12 +167,12 @@ Uma unidade herda a pior cor entre as suas medições.
 
 {tab(M[~M.ok_conversao | ~M.ok_faixa | (M.compartimento == 'ERRO: inclui raiz')][['teste', 'ano', 'mes', 'bio_valor', 'bio_unidade', 'bio_t_ha', 'compartimento']].drop_duplicates().head(40)) if (~M.ok_conversao | ~M.ok_faixa).any() else 'Nenhuma medição com problema de conversão ou de faixa.'}
 
-Limites desta garantia:
-- **Base v1 (dados.js):** essas medições já foram convertidas para t/ha na compilação original, e a unidade original não ficou registrada linha a linha. Aqui só conferimos a faixa e a soma viva + morta; a conversão foi conferida na época, fonte a fonte.
+Limites desta conferência:
+- Base v1 (dados.js): essas medições já foram convertidas para t/ha na compilação original, e a unidade original não ficou registrada linha a linha. Aqui só conferimos a faixa e a soma viva + morta; a conversão foi conferida na época, fonte a fonte.
 
-Detalhe por medição: `03_saidas/garantia_unidades_medicoes.csv`.
+Detalhe por medição: `03_saidas/conferencia_unidades_medicoes.csv`.
 
 "Serapilheira não informada" quer dizer que a fonte não diz se incluiu a palha solta. O valor continua sendo biomassa aérea em pé, mas pode vir um pouco acima. A tabela do compartimento mostra quantas unidades estão nessa situação.
 """
-open(os.path.join(S, 'garantia_unidades.md'), 'w', encoding='utf-8').write(md)
+open(os.path.join(S, 'conferencia_unidades.md'), 'w', encoding='utf-8').write(md)
 print(md)

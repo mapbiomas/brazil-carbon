@@ -20,8 +20,14 @@ The MapBiomas Carbon team produced two versions of the map with it:
 
 | Name | What it is | Carbon factor |
 |---|---|---|
-| Jong (Bagé) | the model with its original coefficients, applied to HLS reflectance (Landsat and Sentinel-2) converted to ETM+ equivalents following Roy et al. (2016), averaged over each biome's growing-season scenes, with each scene capped at 3,000 kg DM/ha as in the author's code | 0.5 |
-| Jong (Carbon Data) | the same model recalibrated per biome, with a separate stratum for wet areas (classes 7 and 11), against field measurements compiled for MapBiomas Carbon (ln B = a′ + β·ln Jong), back-transformed with Duan's smearing estimator | 0.47 |
+| Original Jong | the model with the coefficients of Fonseca (2004), calibrated in Bagé, in the Campanha gaúcha (Pampa), applied to HLS reflectance (Landsat and Sentinel-2) converted to ETM+ equivalents following Roy et al. (2016), averaged over each biome's growing-season scenes, with each scene capped at 3,000 kg DM/ha as in the author's code | 0.5 |
+| Recalibrated Jong | the same model with coefficients per biome fitted to the field points by the MapBiomas Carbon team, with a separate stratum for wet areas (classes 7 and 11), (ln B = a′ + β·ln Jong), back-transformed with Duan's smearing estimator | 0.47 |
+
+The original Jong map is ours and is produced in [`recalibrated_jong/v5/`](recalibrated_jong/v5/). It is not the folder [`original_jong/`](original_jong/), which holds the author's code. In asset and file names the two maps appear as `jong_bage` (original) and `jong_cd` (recalibrated).
+
+The recalibrated Jong is used in Amazônia, Cerrado and Caatinga. The Pampa uses the original Jong because the model was developed there. Mata Atlântica also uses it, as a conservative choice: its field data come from a single spatial group, so the recalibration cannot be validated there. Its southern grasslands were assumed to be similar to those of the Pampa, which still needs testing.
+
+Scenes enter the average when the cloud cover given in the HLS metadata is below 80% (original Jong) or below 40% (recalibrated Jong; scenes up to 80% only fill Caatinga pixels left without a scene). Pixels flagged as cirrus, cloud, adjacent to cloud or cloud shadow (Fmask bits 0 to 3) are removed. A scene is also dropped from a whole map sheet when more than 10% of its valid pixels have estimates above 20,000 kg DM/ha, a sign of undetected cloud.
 
 Biomes follow the IBGE 2026 boundaries. Coastal pixels outside these boundaries are assigned the growing season of the predominant biome in their map sheet. The ATBD and the [herbaceous page of the explorer](https://mapbiomas.github.io/brazil-carbon/collection_01/tools/biomass_explorer/site/explorador-biomassa/herbaceas/) describe which version is used in each biome and how each compares with the field data. In the Pantanal, the herbaceous map comes from the Pantanal team ([`pantanal_bap/`](pantanal_bap/)).
 
@@ -36,7 +42,7 @@ Biomes follow the IBGE 2026 boundaries. Coastal pixels outside these boundaries 
 | [`recalibrated_jong/previous_versions_v3_v4/`](recalibrated_jong/previous_versions_v3_v4/), [`recalibrated_jong/jong_bage_landsat_superseded/`](recalibrated_jong/jong_bage_landsat_superseded/) | earlier versions, kept as history |
 | [`pantanal_bap/`](pantanal_bap/) | herbaceous stratum of the Pantanal team |
 
-Script names and code comments are in Portuguese. The scripts were written for a working folder with `01_dados/` (inputs) and `03_saidas/` (outputs) next to the code folder `02_codigo/`. These folders are not in the repository, so the paths need adjusting before running. The one file published from them is [`03_saidas/28_coeficientes_v4.csv`](03_saidas/28_coeficientes_v4.csv), the Jong (Carbon Data) coefficients per stratum, written by `28b_coeficientes_v4.py` and read by `v5_02_jong_cd.py`.
+Script names and code comments are in Portuguese. The scripts were written for a working folder with `01_dados/` (inputs) and `03_saidas/` (outputs) next to the code folder `02_codigo/`. These folders are not in the repository, so the paths need adjusting before running. The one file published from them is [`03_saidas/28_coeficientes_v4.csv`](03_saidas/28_coeficientes_v4.csv), the recalibrated Jong coefficients per stratum, written by `28b_coeficientes_v4.py` and read by `v5_02_jong_cd.py`.
 
 ## Field data and credits
 

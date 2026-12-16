@@ -14,7 +14,7 @@ from step1_pantanal import CHANGED, INSIDE, in_classes, pantanal, v2_year
 from step2_final_assets import PRODUCTS, band, final_year, product
 
 HALF = 0.05   # degrees
-WINDOWS = {   # centre: longitude, latitude
+WINDOWS = {   # center: longitude, latitude
     'Pantanal, south': (-57, -18), 'Pantanal, north': (-56.6, -16.6), 'Pantanal, east': (-55.6, -19.2), 'Pantanal, north-west': (-57.8, -16.4),
     'Pantanal, plateau limit': (-55, -18.3), 'BAP plateau, outside the biome': (-54.6, -17.2),
     'Pantanal, gaps 1': (-58.35, -16.15), 'Pantanal, gaps 2': (-57.65, -16.15), 'Pantanal, gaps 3': (-58.55, -16.35),

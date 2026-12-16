@@ -3,23 +3,24 @@ N0 mediana do bioma | N1 mediana bioma×tipo | E2 Jong + intercepto bioma×tipo 
 Validação deixando um grupo de 150 km de fora. Saídas: 03_saidas/degrau2_grassyn.csv e degrau2_ponto_a_ponto.csv
 """
 import os, numpy as np, pandas as pd
+import selecao_fontes as SF
 from scipy import stats
 
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(D, '..')
-U = pd.read_csv(os.path.join(R, '03_saidas', 'unidades.csv')); U['uid'] = ['U%03d' % i for i in range(len(U))]
-X = pd.read_csv(os.path.join(R, '01_dados', 'restrito', 'extracao_mensal_86.csv'))
-P86 = pd.read_csv(os.path.join(R, '01_dados', 'restrito', 'pontos_gee_86.csv'))[['uid', 'lat', 'lon']]
-G = pd.read_csv(os.path.join(R, '01_dados', 'restrito', 'gsyn_pontos_599.csv'))
-M12 = pd.read_csv(os.path.join(R, '01_dados', 'restrito', 'extracao_12meses_86.csv'))
+U = SF.ler(os.path.join(R, '03_saidas', 'unidades.csv')); U['uid'] = ['U%03d' % i for i in range(len(U))]
+X = SF.ler(os.path.join(R, '01_dados', 'restrito', 'extracao_mensal_86.csv'))
+P86 = SF.ler(os.path.join(R, '01_dados', 'restrito', 'pontos_gee_86.csv'))[['uid', 'lat', 'lon']]
+G = SF.ler(os.path.join(R, '01_dados', 'restrito', 'gsyn_pontos_599.csv'))
+M12 = SF.ler(os.path.join(R, '01_dados', 'restrito', 'extracao_12meses_86.csv'))
 
 tipo = G.groupby('sitio_id').grasssyn.agg(lambda s: s.mode().iloc[0]).rename('tipo')
-d0 = (U.merge(X[['uid', 'bio_eliana', 'n_cenas', 'janela', 'pureza', 'pureza_c4']], on='uid')
+d0 = (U.merge(X[['uid', 'bio_jong', 'n_cenas', 'janela', 'pureza', 'pureza_c4']], on='uid')
       .merge(P86, on='uid').merge(tipo, left_on='sitio_id', right_index=True, how='left'))
 d0['tipo'] = d0.tipo.fillna('fora_do_mapa')
 for c in ['lat', 'lon']: d0[c + 'r'] = d0[c].round(4); M12[c + 'r'] = M12[c].round(4)
-media_ano = M12.groupby(['latr', 'lonr', 'ano']).bio_eliana.mean().rename('bio_media_ano')
+media_ano = M12.groupby(['latr', 'lonr', 'ano']).bio_jong.mean().rename('bio_media_ano')
 d0 = d0.merge(media_ano, left_on=['latr', 'lonr', 'ano'], right_index=True, how='left')
-d0['razao_saz'] = d0.bio_eliana / d0.bio_media_ano
+d0['razao_saz'] = d0.bio_jong / d0.bio_media_ano
 d0['ln_campo'] = d0.ln + np.log(1000)
 
 
@@ -32,9 +33,9 @@ def roda(d, rot):
         mbt = tr.groupby(['bioma', 'tipo']).ln_campo.median()
         n0 = np.array([mb.get(b, glob) for b in t.bioma])
         n1 = np.array([mbt.get((b, k), mb.get(b, glob)) for b, k in zip(t.bioma, t.tipo)])
-        res = tr.ln_campo - np.log(tr.bio_eliana); rb = res.groupby(tr.bioma).mean(); rbt = res.groupby([tr.bioma, tr.tipo]).mean()
+        res = tr.ln_campo - np.log(tr.bio_jong); rb = res.groupby(tr.bioma).mean(); rbt = res.groupby([tr.bioma, tr.tipo]).mean()
         duan = np.log(np.mean(np.exp(res - res.groupby([tr.bioma, tr.tipo]).transform('mean'))))
-        e2 = np.log(t.bio_eliana.values) + np.array([rbt.get((b, k), rb.get(b, res.mean())) for b, k in zip(t.bioma, t.tipo)]) + duan
+        e2 = np.log(t.bio_jong.values) + np.array([rbt.get((b, k), rb.get(b, res.mean())) for b, k in zip(t.bioma, t.tipo)]) + duan
         P['N0 mediana bioma'][te] = n0; P['N1 mediana bioma×tipo'][te] = n1; P['E2 Jong + intercepto bioma×tipo'][te] = e2
         P['H1 nível bioma×tipo × sazonalidade Jong'][te] = n1 + np.log(t.razao_saz.values)
     out = []

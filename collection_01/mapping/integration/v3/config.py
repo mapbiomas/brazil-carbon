@@ -13,7 +13,7 @@ sys.path.append(_V2)      # the steps of ../v2 are imported from their own folde
 GROUP_PASTURE, GROUP_ZERO = GROUPS[3], GROUPS[5]          # [15, 21] and the classes without vegetation (water included)
 CHANGED = GROUP_PASTURE + GROUP_ZERO                      # classes whose source changes inside the Pantanal biome
 
-# ---- finished maps. The official addresses never change name, so the property `version` tells what is in them
+# ---- finished maps. The official asset IDs never change name, so the property `version` tells what is in them
 OFFICIAL = MAPPING + 'public_final_assets/'
 PLACES = {   # version: addresses where it may be, {} = suffix
     2: [OFFICIAL + NAME + '{}_v1', OFFICIAL + 'v2_ate_20261214/' + NAME + '{}_v1'],

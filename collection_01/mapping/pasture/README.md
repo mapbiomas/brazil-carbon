@@ -5,7 +5,7 @@ Annual maps for Brazil, 2013 to 2025, 30 m, t C/ha, used in MapBiomas Carbon, Co
 Code: [`pasture_mosaic_carbon.py`](pasture_mosaic_carbon.py). It works on its own (Python, `earthengine-api`).
 
 In the previous release these values applied to the whole country. In the current release they apply to every biome except the Pantanal, where
-classes 15 and 21 come from the maps of the Pantanal team (see [Pantanal biome](#pantanal-biome)). The official asset IDs have held the current release since 14 December 2026.
+classes 15 and 21 come from the maps of the Pantanal team (see [Pantanal biome](#pantanal-biome)). The official asset IDs hold the current release. The terms first, previous and current release are explained in the [collection README](../../README.md#releases).
 
 ## Which source in each class
 

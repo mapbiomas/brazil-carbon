@@ -4,13 +4,14 @@ Mesma unidade, filtros e validação deixando um grupo de 150 km de fora do 03_r
 Compara com E0, E1 e N0 nos mesmos pixel-mês. Saída: 03_saidas/recalibracao_e3.csv e coeficientes_e3.csv.
 """
 import os, numpy as np, pandas as pd
+import selecao_fontes as SF
 from scipy import stats
 
 D = os.path.dirname(os.path.abspath(__file__))
-X = pd.read_csv(os.path.join(D, '..', '01_dados', 'restrito', 'extracao_mensal_86.csv'))
-U = pd.read_csv(os.path.join(D, '..', '03_saidas', 'unidades.csv'))
+X = SF.ler(os.path.join(D, '..', '01_dados', 'restrito', 'extracao_mensal_86.csv'))
+U = SF.ler(os.path.join(D, '..', '03_saidas', 'unidades.csv'))
 U['uid'] = ['U%03d' % i for i in range(len(U))]
-d0 = U.merge(X[['uid', 'bio_eliana', 'red', 'swir1', 'swir2', 'n_cenas', 'janela', 'pureza', 'pureza_c4']], on='uid')
+d0 = U.merge(X[['uid', 'bio_jong', 'red', 'swir1', 'swir2', 'n_cenas', 'janela', 'pureza', 'pureza_c4']], on='uid')
 d0['ln_campo'] = d0.ln + np.log(1000)          # t/ha -> kg/ha
 d0['espec'] = 26.1616 * d0.red + 21.6240 * d0.swir1 - 48.9521 * d0.swir2
 COEF0 = np.array([5.8195, 26.1616, 21.6240, -48.9521])
@@ -44,7 +45,7 @@ def roda(d, rot):
     def n0(tr, te):
         mu = tr.groupby('bioma').ln_campo.mean()
         return np.array([mu.get(b, tr.ln_campo.mean()) for b in te.bioma])
-    P = {'E0 Jong (Bagé) sem teto': np.log(d.bio_eliana).values,
+    P = {'E0 Jong original sem teto': np.log(d.bio_jong).values,
          'E1 espectral fixo + intercepto bioma': lgo(e1),
          'E3 4 coeficientes Brasil': lgo(e3),
          'N0 média do bioma': lgo(n0)}
@@ -73,4 +74,4 @@ R = pd.concat(res); C = pd.DataFrame(coefs)
 R.to_csv(os.path.join(D, '..', '03_saidas', 'recalibracao_e3.csv'), index=False)
 C.to_csv(os.path.join(D, '..', '03_saidas', 'coeficientes_e3.csv'), index=False)
 pd.set_option('display.width', 200)
-print(R.to_string(index=False)); print(); print('Jong (Bagé):', COEF0); print(C.round(3).to_string(index=False))
+print(R.to_string(index=False)); print(); print('Jong original:', COEF0); print(C.round(3).to_string(index=False))

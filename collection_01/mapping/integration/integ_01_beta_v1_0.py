@@ -3,16 +3,16 @@
 Regra (ATBD da integração, seção 3). Em cada pixel e ano, a classe
 da Col. 11 daquele ano e o bioma IBGE 2026 escolhem a fonte:
   floresta   3, 4, 5, 6, 49               GT do bioma, sem LandTrendr
-  herbácea   7, 11, 12, 29, 50, 77, 84     Jong (CD) v5 em Amazônia, Cerrado e Caatinga;
-                                          Jong (Bagé) v5 em Mata Atlântica e Pampa
+  herbácea   7, 11, 12, 29, 50, 77, 84     Jong recalibrado v5 em Amazônia, Cerrado e Caatinga;
+                                          Jong original v5 em Mata Atlântica e Pampa
   pastagem   15, 21                       LAPIG recalculado do uGPP
   agricult.  9, 20, 35, 39, 40, 41, 46, 47, 48, 62   Embrapa
   zero       23, 24, 25, 30, 31, 32, 33, 75          0
   BAP        dentro do limite da BAP (FEATURE_ID 3), só nas classes nativas: BAP florestal + herbáceo, somados.
 Onde a fonte não tem valor, o pixel fica sem dado (fonte 0). O gapfill é a _ft01 (integ_02).
 
-Saída: agb_YYYY em float32 (t C/ha) e fonte_YYYY em uint8. As herbáceas são as da v5. O teste
-em memória com herb_teste=True usa o Jong (CD) v4 em todas as herbáceas.
+Saída: agb_YYYY em float32 (t C/ha) e fonte_YYYY em inteiro. As herbáceas são as da v5. O teste
+em memória com herb_teste=True usa o Jong recalibrado v4 em todas as herbáceas.
 
 Uso:
   py integ_01_beta_v1_0.py --faltando      lista as entradas que ainda não existem
@@ -28,18 +28,18 @@ ANOS = list(range(2013, 2026))
 
 # (asset, padrão da banda)
 FLORESTA = {
-    'Amazônia': (EPI + 'amazonia_carbono_eba_sdarv_v1_interp', 'carbono_{y}'),        # TODO congelar em entregas/
-    'Cerrado': (EPI + 'cerrado_carbono_ifn_sdarv_v1', 'carbono_{y}'),                   # TODO congelar em entregas/
+    'Amazônia': (EPI + 'amazonia_carbono_eba_sdarv_v1_interp', 'carbono_{y}'),
+    'Cerrado': (EPI + 'cerrado_carbono_ifn_sdarv_v1', 'carbono_{y}'),
     'Caatinga': (E + 'florestal_caatinga_gt_v1', 'b{y}'),
-    'Mata Atlântica': (R + 'COLLECTION_00/MATAATLANTICA_FOREST/GENERAL/IFN030m_MA_v3_carbono', 'agb_carbon_{y}'),  # TODO
-    'Pampa': (R + 'COLLECTION_00/PAMPA_FOREST/GENERAL/IFN030m_PAMPA_v3_carbono', 'agb_carbon_{y}'),               # TODO
+    'Mata Atlântica': (R + 'COLLECTION_00/MATAATLANTICA_FOREST/GENERAL/IFN030m_MA_v3_carbono', 'agb_carbon_{y}'),
+    'Pampa': (R + 'COLLECTION_00/PAMPA_FOREST/GENERAL/IFN030m_PAMPA_v3_carbono', 'agb_carbon_{y}'),
 }
 # Herbáceas v5: lidas direto das cartas, sem esperar os mosaicos nacionais.
 # 'cartas:{F}' = mosaico de HERBACEAS/BRASIL_v5/{F} (originais) + {F}_f (refeitas com filtro de cena, têm precedência);
-# uma imagem por carta (distinct 'carta': original × _rm da redundância da v5 vira uma só).
+# uma imagem por carta (distinct 'carta', caso a coleção tenha duas da mesma carta).
 PASTA_V5 = R + 'HERBACEAS/BRASIL_v5/'
-HERB_CD = ('cartas:jong_cd', 'b{y}')         # Jong (Carbon Data) v5
-HERB_BAGE = ('cartas:jong_bage', 'b{y}')     # Jong (Bagé) v5 (só entra em MA e Pampa)
+HERB_CD = ('cartas:jong_cd', 'b{y}')         # Jong recalibrado v5
+HERB_BAGE = ('cartas:jong_bage', 'b{y}')     # Jong original v5 (só entra em MA e Pampa)
 HERB_CD_NAC = (PASTA_V5 + 'jong_cd_brasil', 'b{y}')       # nacionais: não usados nesta rodada
 HERB_BAGE_NAC = (PASTA_V5 + 'jong_bage_brasil', 'b{y}')
 HERB_FONTE = 'cartas v5 (mosaico direto)'
@@ -56,7 +56,7 @@ C_FLOR, C_HERB, C_PAST = [3, 4, 5, 6, 49], [7, 11, 12, 29, 50, 77, 84], [15, 21]
 C_AGRI = [9, 20, 35, 39, 40, 41, 46, 47, 48, 62]
 C_ZERO = [23, 24, 25, 30, 31, 32, 33, 75]
 COD = {'Amazônia': 1, 'Cerrado': 2, 'Caatinga': 3, 'Mata Atlântica': 4, 'Pampa': 5,
-       'BAP': 10, 'Jong CD': 20, 'Jong Bagé': 21, 'LAPIG uGPP': 30, 'Embrapa': 40, 'zero': 90}
+       'BAP': 10, 'Jong recalibrado': 20, 'Jong original': 21, 'LAPIG uGPP': 30, 'Embrapa': 40, 'zero': 90}
 
 COL11 = ee.Image('projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_coverage_v3')
 
@@ -93,7 +93,7 @@ def imagem_fonte(p):
 def entradas(herb_teste=False):
     hcd, hbg = (HERB_V4, HERB_V4) if herb_teste else (HERB_CD, HERB_BAGE)
     L = [('floresta ' + b, v) for b, v in FLORESTA.items()] + [
-        ('herb Jong CD', hcd), ('herb Jong Bagé', hbg), ('BAP florestal', BAP_FL), ('BAP herbáceo', BAP_HB),
+        ('herb Jong recalibrado', hcd), ('herb Jong original', hbg), ('BAP florestal', BAP_FL), ('BAP herbáceo', BAP_HB),
         ('pastagem/mosaico', PAST), ('agricultura', AGRI)]
     return [(n, v[0] if v else None) for n, v in L]
 
@@ -108,13 +108,13 @@ HERB_MA_PAMPA = ('jong_bage', 'jong_cd')   # regra atual × alternativa
 def montar_ano(y, herb_teste=False, herb_ma_pampa='jong_bage'):
     """Devolve (agb_y, fonte_y) da beta_v1_0 para o ano y, em memória.
 
-    herb_ma_pampa: 'jong_bage' (regra atual) ou 'jong_cd' (alternativa: Jong CD também na Mata Atlântica e no Pampa).
+    herb_ma_pampa: 'jong_bage' (regra atual) ou 'jong_cd' (alternativa: Jong recalibrado também na Mata Atlântica e no Pampa).
     """
     assert herb_ma_pampa in HERB_MA_PAMPA, herb_ma_pampa
     hcd, hbg = (HERB_V4, HERB_V4) if herb_teste else (HERB_CD, HERB_BAGE)
-    cod_ma_pampa = COD['Jong Bagé']
+    cod_ma_pampa = COD['Jong original']
     if herb_ma_pampa == 'jong_cd':
-        hbg, cod_ma_pampa = hcd, COD['Jong CD']
+        hbg, cod_ma_pampa = hcd, COD['Jong recalibrado']
     biomas = ee.FeatureCollection(AUX + 'biomas_ibge_2026')
     bap = ee.Image(0).paint(ee.FeatureCollection(AUX + 'bap_pantanal_planalto')
                             .filter(ee.Filter.eq('FEATURE_ID', 3)), 1).eq(1)
@@ -140,7 +140,7 @@ def montar_ano(y, herb_teste=False, herb_ma_pampa='jong_bage'):
         por(em(C_FLOR).And(no_bioma(b)).And(fora_bap), banda(f, y), COD[b])
     if hcd:
         for b in ['Amazônia', 'Cerrado', 'Caatinga']:
-            por(em(C_HERB).And(no_bioma(b)).And(fora_bap), banda(hcd, y), COD['Jong CD'])
+            por(em(C_HERB).And(no_bioma(b)).And(fora_bap), banda(hcd, y), COD['Jong recalibrado'])
     if hbg:
         for b in ['Mata Atlântica', 'Pampa']:
             por(em(C_HERB).And(no_bioma(b)).And(fora_bap), banda(hbg, y), cod_ma_pampa)

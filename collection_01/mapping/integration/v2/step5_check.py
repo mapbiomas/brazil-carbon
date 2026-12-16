@@ -7,7 +7,7 @@ from config import *
 from step4_final_assets import PRODUCTS, band
 
 WINDOWS = {'Amazônia': (-55, -5), 'Cerrado': (-50, -15), 'Caatinga': (-39, -9), 'Mata Atlântica': (-47, -22), 'Pampa': (-54, -30),
-           'Pantanal': (-57, -18), 'coast': (-48.5, -25.5), 'many gaps': (-37.75, -4.45)}   # centre: longitude, latitude
+           'Pantanal': (-57, -18), 'coast': (-48.5, -25.5), 'many filled pixels': (-37.75, -4.45)}   # center: longitude, latitude
 
 
 def compare(mine, published, suffix, year, window):

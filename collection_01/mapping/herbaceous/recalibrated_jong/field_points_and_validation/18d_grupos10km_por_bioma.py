@@ -1,4 +1,4 @@
-﻿"""Exploratório. Pergunta: 150 km ou 10 km? E quanto a versão corrigida (3b) difere do Jong (Bagé) por bioma.
+﻿"""Exploratório. Pergunta: 150 km ou 10 km? E quanto o Jong recalibrado (3b) difere do Jong original por bioma.
 Base E da 18c (Col.11, +4, +15 pela regra, +33 úmido, sem filtro de úmido). Agrupamento single-linkage a 10 km vs 150 km.
 Saídas: 03_saidas/18d_*.csv, 18d_log.txt
 """
@@ -25,8 +25,8 @@ for nome, d in [('E', E), ('E sem úmidos', E[~E.umido_any].reset_index(drop=Tru
         mt = pd.DataFrame(m.metricas(d, P, f'{nome} | {g}', gcol=g, nboot=1000)); MET.append(mt)
         if nome == 'E' and g == 'g150':
             PE = d[['uid', 'bioma', 'umido_any', 'y', 'lnE0', 'g150']].copy()
-            PE['obs'] = np.exp(d.y) / 1000; PE['eliana'] = np.exp(d.lnE0) / 1000
-            PE['corrigida_3b'] = PT['3b bioma: a+β·E0 (pp)']; PE['media_bioma'] = PT['N0 média aritmética']  # PT já em t/ha
+            PE['obs'] = np.exp(d.y) / 1000; PE['original'] = np.exp(d.lnE0) / 1000
+            PE['recalibrado_3b'] = PT['3b bioma: a+β·E0 (pp)']; PE['media_bioma'] = PT['N0 média aritmética']  # PT já em t/ha
             PRED.append(PE)
         print('ok', nome, g, flush=True)
 MT = pd.concat(MET); MT.to_csv(os.path.join(S, '18d_metricas_10_vs_150km.csv'), index=False)
@@ -36,9 +36,9 @@ print(MT[MT.degrau.isin(ks)][['base', 'degrau', 'n', 'grupos', 'fator_unid', 'ra
 
 PE = PRED[0]; PE.to_csv(os.path.join(m.DR, '18d_previsoes_E.csv'), index=False)
 PE['estrato'] = PE.bioma + np.where(PE.umido_any, ' (úmido)', '')
-T = PE.groupby('estrato').agg(n=('obs', 'size'), grupos=('g150', 'nunique'), obs_tMS=('obs', 'mean'), eliana_tMS=('eliana', 'mean'),
-                              corrigida_tMS=('corrigida_3b', 'mean'), media_bioma_tMS=('media_bioma', 'mean'))
-T['eliana_vs_obs_pct'] = 100 * (T.eliana_tMS / T.obs_tMS - 1); T['corrigida_vs_obs_pct'] = 100 * (T.corrigida_tMS / T.obs_tMS - 1)
-T['corrigida_sobre_eliana_x'] = T.corrigida_tMS / T.eliana_tMS
+T = PE.groupby('estrato').agg(n=('obs', 'size'), grupos=('g150', 'nunique'), obs_tMS=('obs', 'mean'), original_tMS=('original', 'mean'),
+                              recalibrado_tMS=('recalibrado_3b', 'mean'), media_bioma_tMS=('media_bioma', 'mean'))
+T['original_vs_obs_pct'] = 100 * (T.original_tMS / T.obs_tMS - 1); T['recalibrado_vs_obs_pct'] = 100 * (T.recalibrado_tMS / T.obs_tMS - 1)
+T['recalibrado_sobre_original_x'] = T.recalibrado_tMS / T.original_tMS
 T.round(2).to_csv(os.path.join(S, '18d_por_estrato_tMS.csv')); print(T.round(2).to_string())
 

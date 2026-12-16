@@ -29,8 +29,8 @@ FOREST = {   # biome: (asset, band, source code)
     'Pampa': (MAPPING + 'COLLECTION_00/PAMPA_FOREST/GENERAL/IFN030m_PAMPA_v3_carbono', 'agb_carbon_{}', 5),
 }
 HERBACEOUS = {   # source code: (collection of sheets, biomes). Sheets in <collection>_f replace the same sheet in <collection>
-    20: (MAPPING + 'HERBACEAS/BRASIL_v5/jong_cd', ['Amazônia', 'Cerrado', 'Caatinga']),   # Jong (Carbon Data)
-    21: (MAPPING + 'HERBACEAS/BRASIL_v5/jong_bage', ['Mata Atlântica', 'Pampa']),         # Jong (Bagé)
+    20: (MAPPING + 'HERBACEAS/BRASIL_v5/jong_cd', ['Amazônia', 'Cerrado', 'Caatinga']),   # Jong recalibrado
+    21: (MAPPING + 'HERBACEAS/BRASIL_v5/jong_bage', ['Mata Atlântica', 'Pampa']),         # Jong original
 }
 PARAGUAY_FOREST = MAPPING + 'COLLECTION_00/BAP_ENTREGA/BAP_carbono_florestal_v1'          # agb_carbon_{year}
 PARAGUAY_HERBACEOUS = MAPPING + 'COLLECTION_00/BAP_ENTREGA/BAP_carbono_herbaceo_v1'       # agb_carbon_{year}
@@ -59,10 +59,10 @@ CRS, TRANSFORM = GRID['crs'], GRID['transform']
 UGPP_CARBON = WORK + 'ugpp_aboveground_carbon_tha'            # step 1
 BASE = WORK + 'integration_base'                              # step 2, t C/ha
 FT01 = WORK + 'integration_ft01'                              # step 3, t C/ha
-FT02 = WORK + 'integration_ft02'                              # step 3, kg C/ha, one image per sheet
+FT02 = WORK + 'integration_ft02'                              # step 3, kg C/ha, one image per map sheet
 MEANS_1KM = WORK + 'integration_ft03_means_1km'               # step 3, t C/ha, one image per year
 FILL_1KM = WORK + 'integration_ft03_fill_1km'                 # step 3, kg C/ha, one image per year
-FT03 = WORK + 'integration_ft03'                              # step 3, kg C/ha, one image per sheet
+FT03 = WORK + 'integration_ft03'                              # step 3, kg C/ha, one image per map sheet
 FINAL = WORK + NAME                                           # step 4, + suffix + '_v1'
 
 

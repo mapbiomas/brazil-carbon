@@ -1,12 +1,14 @@
 """Números e mapas preliminares de 2013 e 2025 da integração v1.
 
 Preliminar: sem filtros _ft01/_ft02, montado em memória com os nacionais v5 das herbáceas
-(jong_cd_brasil; Bagé = jong_bage_ma_pampa), agricultura v2.
-Duas versões: principal (Bagé em MA/Pampa) e alt_jongcd (Jong CD também em MA/Pampa).
+(Jong recalibrado = jong_cd_brasil; Jong original = jong_bage_ma_pampa), agricultura v2.
+jong_bage_ma_pampa é o mosaico das cartas do Jong original só na Mata Atlântica e no Pampa, os dois biomas em que ele é usado;
+jong_bage_brasil, citado em outros scripts, é o mesmo mapa no Brasil inteiro.
+Duas versões: principal (Jong original em MA/Pampa) e alt_jongcd (Jong recalibrado também em MA/Pampa).
 
 Redução igual à do explorador (35_explorador_estatisticas.py): bioma IBGE 2026 × classe Col. 11 × fonte, Σ ha e Σ t C.
   --previa    getInfo a 1 km (prévia, escala grossa) + miniaturas getThumbURL (2013, 2025, 2025−2013)
-  --exportar  4 tabelas a 30 m (Export.table.toAsset; mbsa, prioridade 98; conta se a mbsa recusar)
+  --exportar  4 tabelas a 30 m (Export.table.toAsset)
   --baixar    junta as tabelas de 30 m prontas e refaz o resumo
 Saída: integracao_v1/figuras/preliminar_2013_2025/
 """
@@ -26,17 +28,16 @@ I1.HERB_BAGE = (I1.PASTA_V5 + 'jong_bage_ma_pampa', 'b{y}')
 OUT = os.path.join(AQUI, '..', 'figuras', 'preliminar_2013_2025')
 PFA = I1.R + 'public_final_assets/'
 DEST = PFA + '_trabalho/preliminar_2013_2025'
-LOTE = 'WS_IPAM_CARBONO_preliminar_2013_2025'
 LOG = os.path.join(OUT, 'export_log.csv')
 ANOS = [2013, 2025]
 VERS_TODAS = {'principal': 'jong_bage', 'alt_jongcd': 'jong_cd'}
-VERS = {'principal': 'jong_bage'}   # alt_jongcd pausada; fica para depois
+VERS = {'principal': 'jong_bage'}   # só a principal é exportada
 MARCA = 'preliminar: sem filtros _ft01/_ft02, montado com os nacionais v5'
 BIOMAS = {1: 'Amazônia', 2: 'Caatinga', 3: 'Cerrado', 4: 'Mata Atlântica', 5: 'Pampa', 6: 'Pantanal'}
 GRUPO = {**{c: 'floresta' for c in I1.C_FLOR}, **{c: 'herbácea' for c in I1.C_HERB}, **{c: 'pastagem/mosaico' for c in I1.C_PAST},
          **{c: 'agricultura' for c in I1.C_AGRI}, **{c: 'sem vegetação' for c in I1.C_ZERO}}
 FONTES = {0: 'sem valor', 1: 'GT Amazônia', 2: 'GT Cerrado', 3: 'GT Caatinga', 4: 'GT Mata Atlântica', 5: 'GT Pampa',
-          10: 'BAP', 20: 'Jong (CD)', 21: 'Jong (Bagé)', 30: 'LAPIG uGPP', 40: 'Embrapa', 90: 'zero'}
+          10: 'BAP', 20: 'Jong recalibrado', 21: 'Jong original', 30: 'LAPIG uGPP', 40: 'Embrapa', 90: 'zero'}
 PAL_CORES = ['D9D9D4', 'FFF5B8', 'F3DF7E', 'D6D27A', 'B2C47F', '98B98D', '7FA99B', '5F9590',
              '40807F', '2C6A70', '2C5A63', '2F444A', '3B332E']          # paleta oficial (cinza = 0)
 PAL_LIM = [0, 0.25, 0.5, 0.75, 1, 2, 5, 10, 25, 50, 100, 150]
@@ -128,7 +129,7 @@ def resumo(arq_csv, titulo, arq_md):
     m = [f'# {titulo}', '', f'**{MARCA.capitalize()}.** Escala da redução: {esc} m'
          + (' (prévia, escala grossa: área e totais aproximados).' if esc > 30 else ' (nativa).'),
          f'Gerado em {agora()} por `integracao_v1/codigo/integ_12_preliminar_2013_2025.py`.', '',
-         'Versões: **principal** = Jong (Bagé) na Mata Atlântica e no Pampa; **alt_jongcd** = Jong (CD) também lá.', '']
+         'Versões: **principal** = Jong original na Mata Atlântica e no Pampa; **alt_jongcd** = Jong recalibrado também lá.', '']
 
     def tab(df, linhas_idx, nome):
         p = df.pivot_table(index=linhas_idx, columns=['versao', 'ano'], values='carbono_tC', aggfunc='sum', fill_value=0) / 1e9
@@ -204,21 +205,8 @@ def mapas():
 # ------------------------------------------------------------------ 30 m (único caminho dos números)
 
 def exportar():
-    """Cancela as tabelas antigas sem UF (só as deste log, prefixo WS_IPAM_CARBONO_prelim_) e envia as novas com UF."""
-    import mbsa
-    from mbsa.errors import NotFound
-    sa = mbsa.Client()
+    """Envia uma tabela por versão e ano, com município e UF na chave."""
     antigas = list(csv.DictReader(open(LOG, encoding='utf-8'))) if os.path.exists(LOG) else []
-    for l in antigas:
-        if l['item'].startswith('prelim_nac_') and not l['item'].startswith('prelim_nac_mun_') and l['via'] == 'mbsa':
-            st = sa.task(l['task_id']).status()['state']
-            if st not in ('SUCCEEDED', 'FAILED', 'CANCELLED'):
-                sa.task(l['task_id']).cancel()
-                print(agora(), 'cancelada (sem UF):', l['item'], l['task_id'], st, flush=True)
-    try:
-        lote = sa.get_batch(name=LOTE)
-    except NotFound:
-        lote = sa.batch(LOTE, tags=['ipam', 'carbono', 'preliminar_2013_2025'])
     log = []
     for var in VERS:
         for y in ANOS:
@@ -226,15 +214,10 @@ def exportar():
             fc = tabela(var, y, 30).map(lambda f: f.set('marca', MARCA, 'uf_fonte', UF_ASSET, 'bap_fonte', BAP_ASSET + ' (FEATURE_ID 3)', 'bioma_fonte', BIO_ASSET, 'mun_fonte', MUN_ASSET))
             task = ee.batch.Export.table.toAsset(collection=fc, description=f'WS_IPAM_CARBONO_{nome}',
                                                  assetId=f'{DEST}/{nome}')
-            try:
-                h = sa.submit(task, batch=lote, priority=98); tid, via = h.id, 'mbsa'
-            except Exception as e:   # noqa: BLE001
-                print(agora(), 'mbsa recusou', nome, e, '→ conta', flush=True)
-                task.start(); tid, via = task.id, 'conta'
-            log.append(dict(item=nome, task_id=tid, via=via, lote=lote.id if via == 'mbsa' else '', asset=f'{DEST}/{nome}',
-                            enviado_em=agora()))
-            print(agora(), 'ENVIADA', nome, tid, via, flush=True)
-    gravar_csv(antigas + log, LOG)
+            task.start()
+            log.append(dict(item=nome, task_id=task.id, asset=f'{DEST}/{nome}', enviado_em=agora()))
+            print(agora(), 'ENVIADA', nome, task.id, flush=True)
+    gravar_csv([{k: l.get(k, '') for k in ('item', 'task_id', 'asset', 'enviado_em')} for l in antigas + log], LOG)
 
 
 def baixar():

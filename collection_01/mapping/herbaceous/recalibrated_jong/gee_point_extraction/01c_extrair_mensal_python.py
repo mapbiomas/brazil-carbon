@@ -9,6 +9,9 @@ Saída: 01_dados/restrito/extracao_mensal_86.csv (ou extracao_bage.csv com --so-
 import argparse, os
 import ee
 import pandas as pd
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'field_points_and_validation'))
+import selecao_fontes as SF  # noqa: E402
 
 D = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.join(D, '..', '..')
@@ -24,7 +27,7 @@ ee.Initialize(project=a.projeto)
 
 P = pd.read_csv(os.path.join(RAIZ, '01_dados', 'restrito', a.pontos), encoding='utf-8')
 if a.so_bage:
-    P = P[P.sitio_id.str.startswith('FONSECA_2004_TESE')]
+    P = P[P.sitio_id.str.startswith(tuple(SF.codigos('calibracao_jong')))]
 if 'uid' not in P.columns:
     P = P.rename(columns={'id': 'uid'})
 P = P.dropna(subset=['ano', 'mes', 'lat', 'lon'])
@@ -58,7 +61,7 @@ def add_bio(img):
     img = ee.Image(img)
     bio = img.expression('exp(5.8195 + 26.1616 * red + 21.6240 * swir1 - 48.9521 * swir2)',
                          {'red': img.select('red'), 'swir1': img.select('swir1'),
-                          'swir2': img.select('swir2')}).rename('bio_eliana')
+                          'swir2': img.select('swir2')}).rename('bio_jong')
     return img.addBands(bio)
 
 
@@ -72,7 +75,7 @@ def landsat(geom, ini, fim):
             .map(add_bio))
 
 
-BANDAS = ['bio_eliana', 'red', 'swir1', 'swir2']
+BANDAS = ['bio_jong', 'red', 'swir1', 'swir2']
 
 
 def composto(geom, ano, mes, folga):
@@ -87,7 +90,7 @@ def extrai(ft):
     g = ft.geometry()
     ano = ee.Number(ft.get('ano')).int()
     mes = ee.Number(ft.get('mes')).int()
-    vazio = ee.Dictionary({'bio_eliana': None, 'red': None, 'swir1': None, 'swir2': None, 'n_cenas': 0})
+    vazio = ee.Dictionary({'bio_jong': None, 'red': None, 'swir1': None, 'swir2': None, 'n_cenas': 0})
     r0 = composto(g, ano, mes, 0).reduceRegion(ee.Reducer.first(), g, 30)
     r1 = composto(g, ano, mes, 1).reduceRegion(ee.Reducer.first(), g, 30)
     nc0 = r0.get('n_cenas', 0)
@@ -114,5 +117,5 @@ X = P.merge(X, on='uid', how='left')
 X['gsyn'] = pd.NA
 nome = a.saida if a.saida else 'extracao_bage.csv' if a.so_bage else 'extracao_mensal_' + a.pontos.replace('pontos_gee_', '')
 X.to_csv(os.path.join(RAIZ, '01_dados', 'restrito', nome), index=False, encoding='utf-8')
-print(X[['uid', 'sitio_id', 'ano', 'mes', 'bio_eliana', 'n_cenas', 'janela', 'pureza']].to_string(index=False))
+print(X[['uid', 'sitio_id', 'ano', 'mes', 'bio_jong', 'n_cenas', 'janela', 'pureza']].to_string(index=False))
 

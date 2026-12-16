@@ -11,9 +11,11 @@ Carbon in aboveground biomass of the agricultural classes of Collection 11, in t
 
 Cveg is the total vegetation carbon of the Embrapa data (aboveground, belowground and dead organic matter). Lmean is the aboveground carbon stock averaged over the crop cycle.
 
-These values are approximations. The sugarcane and forest plantation values are municipal means that do not follow stand age, harvest or renewal, so recently harvested or young areas are overestimated and areas close to harvest are underestimated. The temporary-crop value is the same for soybean, rice, cotton and other temporary crops, for one or two harvests per year, and approximates standing biomass near harvest. The perennial value is the same for coffee, citrus, oil palm and other perennial crops, whose carbon stocks differ widely. Straw and other crop residues left on the field are dead organic matter and are not included.
+These values are approximations. The sugarcane and forest plantation values are municipal means that do not follow stand age, harvest or renewal, so recently harvested or young areas are overestimated and areas close to harvest are underestimated. The temporary-crop value is the same for soybean, rice, cotton and other temporary crops, for one or two harvests per year, and approximates standing biomass near harvest. The perennial value is the same for coffee, citrus, oil palm and other perennial crops, whose carbon stocks differ widely. The sugarcane share (0.676) is a single national partition applied to all municipalities; it uses the carbon fraction of 0.47 for consistency with the other classes, and the contents measured by Hernandes et al. (2026) would give 0.654. Sugarcane is semi-perennial and is treated apart from the temporary and perennial classes. Changes between years in sugarcane yield are not represented. In forest plantation, changes between years come from the municipal data, not from harvest or regrowth.
 
-A municipality without a value receives the mean of its state, or the national mean if the state has none; these values are gap-filled estimates. Pixels outside any municipal polygon receive the national mean.
+Straw and other crop residues left on the field are dead organic matter and are not included.
+
+A municipality without a value receives the mean of the municipalities of its state, not weighted by area, or the national mean if the state has none; these values are gap-filled estimates. Pixels outside any municipal polygon receive the national mean.
 
 ## Folders
 
@@ -21,9 +23,9 @@ A municipality without a value receives the mean of its state, or the national m
 |---|---|---|
 | `v2/` | `agri_03a_tabela_municipal_v2.py` | builds the municipal table (sugarcane, forest plantation 2013 and 2022, state fill) from the Embrapa spreadsheets |
 | `v2/` | `agri_03b_export_agricultura_v2_agb.py` | produces the map in Google Earth Engine (`teste` only samples; `exportar` launches the export) |
-| `v2/` | `agri_04_vigia_conferir_v2.py` | waits for the export (takes the task ID as argument) and checks the asset: bands, type, sums by biome and comparison with the first Embrapa delivery |
+| `v2/` | `agri_04_conferir_v2.py` | waits for the export (takes the task ID as argument) and checks the asset: bands, type, sums by biome and comparison with the first Embrapa delivery |
 | `v1_float32_copy/` | `agri_01_export_embrapa_float32.py`, `agri_02_conferir_copia_float32.py` | float32 copy of the first Embrapa delivery, and its check |
-| `figures/` | `agri_05_slide_medias_mapa.py`, `agri_06_figura_mapa_slide.py` | means by class and 2025 map for presentations |
+| `figures/` | `agri_05_medias_mapa.py`, `agri_06_figura_mapa.py` | means by class and 2025 map |
 
 ## Assets
 
@@ -33,6 +35,12 @@ A municipality without a value receives the mean of its state, or the national m
 Bands `b2013`–`b2025`, float32, t C/ha, Collection 11 grid.
 
 The agricultural classes are read from `coverage_v1` of Collection 11, while the integration reads `coverage_v3`. In a random sample of up to 15,000 points between 62°W and 40°W, 33°S and 2°S, in 2013, 2020 and 2025, no agricultural pixel had a different class in the two versions.
+
+## References
+
+- Hernandes et al. (2026). Carbon Stocks in Sugarcane Biomass and Their Implications on Land Use Change CO₂ Balance in Brazil. *GCB Bioenergy* 18(8), e70160. https://doi.org/10.1111/gcbb.70160
+- Batista et al. (2025). Carbon stocks and CO₂ emissions uncertainties associated with agricultural land use change in Brazil. *Journal of Cleaner Production*. https://doi.org/10.1016/j.jclepro.2025.146494
+- IPCC (2019). *2019 Refinement to the 2006 IPCC Guidelines for National Greenhouse Gas Inventories*, Vol. 4, Ch. 5, Cropland.
 
 ## Data not included
 

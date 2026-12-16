@@ -1,9 +1,8 @@
 """Superado pela versão com HLS e média da estação (../v5/). Mantido como histórico; não exportar com este script.
 
-Jong (Bagé) revisado: herbáceas da Mata Atlântica e do Pampa para a integração v1.
+Jong original revisado: herbáceas da Mata Atlântica e do Pampa para a integração v1.
 
-Receita: README atual de `herbaceas_geral.js` (Eliana Fonseca, UFRGS; doi 10.13140/RG.2.2.27192.30723),
-versão de 10/12/2026.
+Receita: README atual de `herbaceas_geral.js` (Eliana Fonseca, UFRGS; doi 10.13140/RG.2.2.27192.30723).
 - Landsat C2 L2 L5/L7/L8/L9; CLOUD_COVER < 80; QA_PIXEL bits 1-4 = 0; SR = DN * 0.0000275 - 0.2.
 - OLI (L8/L9) -> ETM+ por Roy 2016 invertido; L5/L7 sem ajuste.
 - biomassa = exp(5.8195 + 26.1616*red + 21.6240*swir1 - 48.9521*swir2), clamp(0, 4000) ligado,
@@ -20,7 +19,7 @@ Diferenças em relação ao script, por regra da integração v1:
 
 Uso:
   py jongbage_01_herbaceo_ma_pampa.py --checar             compara com o v3 em 4 janelas (2020), sem exportar
-  py jongbage_01_herbaceo_ma_pampa.py --enviar [--conta]   26 tasks (2 biomas x 13 anos) para _trabalho/
+  py jongbage_01_herbaceo_ma_pampa.py --enviar             26 tasks (2 biomas x 13 anos) para _trabalho/
 """
 import argparse
 import ee

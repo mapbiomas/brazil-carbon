@@ -1,4 +1,4 @@
-"""02: export nacional por carta 1:250.000 dos testes de herbáceas v3, via mbsa (MapBiomas Super Accounts).
+"""02: export nacional por carta 1:250.000 dos testes de herbáceas v3.
 
 Três testes, cada um numa ImageCollection própria (não misturar):
   eliana_original  equação da tese, biomassa por cena -> média do mês -> média anual dos meses
@@ -9,46 +9,34 @@ Coeficientes: 03_saidas/18d_coeficientes.csv, base 'F nativas (11/12/50)'; bioma
 Saída: 13 bandas b2013..b2025, float32 em t C/ha (C = 0,47 * MS; nunca double), mascarada pela união 2013-2025 das
 classes 7/11/12/29/50/77/84 da Col. 11. Grade da Col. 11 (EPSG:4326, ~30 m).
 Destino: projects/mapbiomas-brazil/assets/CARBON/MAPPING/HERBACEAS/BRASIL_v3/<teste>/<teste>_<carta>
-Tasks: WS_IPAM_herbaceas_v3_<teste>_<carta>. Log: 03_saidas/21_export_log.csv.
+Tasks: WS_IPAM_herbaceas_v3_<teste>_<carta>.
 
 Uso:
   py 02_export_herbaceas_v3.py --checar --carta SF-23-V-A        valores numa área pequena, sem enviar
   py 02_export_herbaceas_v3.py --enviar --carta SF-23-V-A        envia 1 carta (os 3 testes)
-  py 02_export_herbaceas_v3.py --enviar --max 300                envia até 300 tasks pendentes
-  py 02_export_herbaceas_v3.py --agendar                         laço: atualiza estados, reenvia falhas, enche a fila
-  py 02_export_herbaceas_v3.py --status                          resumo do log
+  py 02_export_herbaceas_v3.py --enviar                          envia todas as cartas que ainda não existem
+  py 02_export_herbaceas_v3.py --nacional                        mosaicos nacionais, depois das cartas
 """
-import argparse, csv, datetime as dt, os, sys, time
+import argparse, datetime as dt, os, sys
 import ee
 import pandas as pd
 
 D = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.normpath(os.path.join(D, '..', '..'))
 S = os.path.join(RAIZ, '03_saidas')
-LOG = os.path.join(S, '21_export_log.csv')
-CAMPOS = ['carta', 'teste', 'task_id', 'estado', 'tentativa', 'asset', 'enviado_em', 'atualizado_em', 'erro']
 TESTES = ['eliana_original', 'eq_3b', 'ndvi_bioma']
 BASE_COEF = 'F nativas (11/12/50)'
 PASTA = 'projects/mapbiomas-brazil/assets/CARBON/MAPPING/HERBACEAS/BRASIL_v3'
 ANOS = list(range(2013, 2026))
 CLASSES = [7, 11, 12, 29, 50, 77, 84]  # máscara frouxa (lista final): 7 savana alagada, 77 = antiga 13, 84 marisma; 4, 15, 32 fora
 FC = 0.47
-ESCALA = 100  # uint16 = t C/ha * 100
-FINAIS = {'SUCCEEDED', 'FAILED', 'CANCELLED', 'CANCELED'}
-MAX_TENT = 3
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--teste', choices=TESTES + ['todos', 'tres_testes'], default='todos')
 ap.add_argument('--carta')
 ap.add_argument('--checar', action='store_true')
 ap.add_argument('--enviar', action='store_true')
-ap.add_argument('--max', type=int, default=10 ** 6)
-ap.add_argument('--agendar', action='store_true')
-ap.add_argument('--status', action='store_true')
 ap.add_argument('--nacional', action='store_true', help='depois das cartas: 1 imagem multibanda nacional por teste (mosaic da coleção)')
-ap.add_argument('--excluir', default='', help='cartas separadas por vírgula a não enviar agora')
-ap.add_argument('--folga',type=int, default=20, help='vagas da fila mbsa deixadas livres')
-ap.add_argument('--intervalo', type=int, default=600, help='segundos entre voltas do --agendar')
 a = ap.parse_args()
 
 ee.Initialize(project='mapbiomas-brazil')
@@ -197,91 +185,9 @@ def task_de(teste, carta):
         pyramidingPolicy={'.default': 'mean'})
 
 
-# ------------------------------------------------------------------ log
-def le_log():
-    if not os.path.exists(LOG):
-        return pd.DataFrame(columns=CAMPOS)
-    return pd.read_csv(LOG, dtype=str, encoding='utf-8').fillna('')
-
-
-def grava_log(L):
-    L[CAMPOS].to_csv(LOG + '.tmp', index=False, encoding='utf-8', quoting=csv.QUOTE_MINIMAL)
-    os.replace(LOG + '.tmp', LOG)
-
-
-def agora():
-    return dt.datetime.now().isoformat(timespec='seconds')
-
-
-def atualiza(sa, L):
-    for i, r in L.iterrows():
-        if r.task_id and r.estado not in FINAIS:
-            try:
-                st = sa.task(r.task_id).status()
-                L.at[i, 'estado'] = st.get('state', r.estado)
-                L.at[i, 'erro'] = str(st.get('errorMessage') or '')[:300]
-                L.at[i, 'atualizado_em'] = agora()
-            except Exception as e:
-                print('status falhou', r.task_id, e)
-    return L
-
-
-def pendentes(L, cartas, testes):
-    """(teste, carta) ainda sem sucesso e sem task em andamento, dentro do limite de tentativas."""
-    feitos = {}
-    for _, r in L.iterrows():
-        feitos.setdefault((r.teste, r.carta), []).append(r)
-    out = []
-    for t in testes:
-        for c in cartas:
-            hist = feitos.get((t, c), [])
-            if any(h.estado == 'SUCCEEDED' for h in hist):
-                continue
-            if any(h.estado not in FINAIS for h in hist):
-                continue  # em andamento
-            if len(hist) >= MAX_TENT:
-                continue
-            out.append((t, c, len(hist) + 1))
-    return out
-
-
-def envia(sa, L, lista, n):
-    enviados = 0
-    for t, c, tent in lista:
-        if enviados >= n:
-            break
-        aid = asset_de(t, c)
-        if existe(aid):
-            L.loc[len(L)] = dict(carta=c, teste=t, task_id='', estado='SUCCEEDED', tentativa=str(tent), asset=aid,
-                                 enviado_em='', atualizado_em=agora(), erro='asset já existia')
-            continue
-        try:
-            h = sa.submit(task_de(t, c))
-            L.loc[len(L)] = dict(carta=c, teste=t, task_id=h.id if hasattr(h, 'id') else str(h), estado='QUEUED',
-                                 tentativa=str(tent), asset=aid, enviado_em=agora(), atualizado_em=agora(), erro='')
-            enviados += 1
-            print('enviada', t, c, 'tentativa', tent, flush=True)
-        except Exception as e:
-            print('ERRO ao enviar', t, c, type(e).__name__, e, flush=True)
-            if 'permiss' in str(e).lower() or 'Nenhuma conta' in str(e):
-                grava_log(L); sys.exit('destino sem permissão de escrita para o pool')
-        if enviados % 20 == 0:
-            grava_log(L)
-    grava_log(L)
-    return enviados
-
-
-def resumo(L):
-    if len(L) == 0:
-        print('log vazio'); return
-    ult = L.groupby(['teste', 'carta']).tail(1)
-    print(ult.groupby(['teste', 'estado']).size().unstack(fill_value=0).to_string())
-
-
 # ------------------------------------------------------------------ main
 testes = TESTES if a.teste == 'todos' else [a.teste]
 cartas = [a.carta] if a.carta else [l.strip() for l in open(os.path.join(S, '20_cartas_lista.txt'), encoding='utf-8') if l.strip()]
-cartas = [c for c in cartas if c not in set(filter(None, a.excluir.split(',')))]
 
 if a.checar:
     c = cartas[0]
@@ -296,8 +202,6 @@ if a.checar:
     sys.exit(0)
 
 if a.nacional:
-    import mbsa
-    sa = mbsa.Client()
     regiao = BIOMAS.geometry().bounds()
     # com --teste tres_testes: 1 coleção de 39 bandas -> 3 imagens nacionais separadas (uma por teste, bandas bYYYY)
     PREF = {'eliana_original': 'eliana', 'eq_3b': 'eq3b', 'ndvi_bioma': 'ndvi'}
@@ -317,40 +221,15 @@ if a.nacional:
         task = ee.batch.Export.image.toAsset(image=img, description=f'WS_IPAM_herbaceas_v3_{t}_brasil', assetId=aid,
                                              region=regiao, crs='EPSG:4326', crsTransform=CRS_T, maxPixels=1e13,
                                              pyramidingPolicy={f'b{y}': 'mean' for y in ANOS})
-        h = sa.submit(task)
-        print('enviada nacional', t, n, 'cartas ->', aid, h.id, flush=True)
+        task.start()
+        print('enviada nacional', t, n, 'cartas ->', aid, task.id, flush=True)
     sys.exit(0)
 
-if a.status and not (a.enviar or a.agendar):
-    import mbsa
-    sa = mbsa.Client(); L = atualiza(sa, le_log()); grava_log(L); resumo(L); sys.exit(0)
-
-if a.enviar or a.agendar:
-    import mbsa
-    sa = mbsa.Client()
+if a.enviar:
     cria_pastas()
-    L = le_log()
-    while True:
-        L = atualiza(sa, L); grava_log(L)
-        lim = sa.limits()
-        vagas = int(lim['policy']['maxQueued']) - int(lim.get('open', 0)) - a.folga
-        lista = pendentes(L, cartas, testes)
-        n = max(0, min(vagas, a.max))
-        print(agora(), '| abertas', lim.get('open'), '| vagas', vagas, '| pendentes', len(lista), '| envio agora', min(n, len(lista)), flush=True)
-        if lista and n:
-            envia(sa, L, lista, n)
-        resumo(L)
-        if not a.agendar:
-            break
-        ult = L.groupby(['teste', 'carta']).tail(1) if len(L) else L
-        em_and = (~ult.estado.isin(FINAIS)).sum() if len(ult) else 0
-        if not pendentes(L, cartas, testes) and em_and == 0:
-            print('fim: nada pendente nem em andamento', flush=True)
-            falhas = ult[ult.estado != 'SUCCEEDED']
-            if len(falhas) == 0 and not a.carta and not a.excluir:
-                import subprocess
-                subprocess.run([sys.executable, '-W', 'ignore', os.path.abspath(__file__), '--nacional', '--teste', a.teste])
-            else:
-                print('mosaico nacional NÃO disparado: falhas', len(falhas), '| cartas excluídas:', a.excluir, flush=True)
-            break
-        time.sleep(a.intervalo)
+    for t in testes:
+        for c in cartas:
+            if existe(asset_de(t, c)):  # nunca sobrescreve
+                print('já existe', t, c); continue
+            task = task_de(t, c); task.start()
+            print('enviada', t, c, task.id, flush=True)

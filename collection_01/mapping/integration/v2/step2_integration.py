@@ -2,7 +2,7 @@
 
 In each pixel and year, the Collection 11 class and the IBGE biome choose one single source:
   forest            forest map of the biome
-  herbaceous        Jong (Carbon Data) in Amazônia, Cerrado and Caatinga; Jong (Bagé) in Mata Atlântica and Pampa
+  herbaceous        Jong recalibrado in Amazônia, Cerrado and Caatinga; Jong original in Mata Atlântica and Pampa
   native classes inside the Bacia do Alto Paraguai   forest + herbaceous maps of the Pantanal team, summed
   pasture, mosaic   converted uGPP (step 1; LAPIG v5 enters in step 4)
   agriculture       Embrapa
@@ -20,7 +20,7 @@ def biome(name):
 
 
 def herbaceous_map(collection):
-    """Mosaic with one image per sheet; the sheet redone with the scene filter (_f) replaces the original one."""
+    """Mosaic with one image per map sheet; the sheet redone with the scene filter (_f) replaces the original one."""
     first = ee.ImageCollection(ee.ImageCollection(collection).distinct('carta'))
     redone = ee.ImageCollection(ee.ImageCollection(collection + '_f').distinct('carta'))
     kept = first.filter(ee.Filter.inList('carta', redone.aggregate_array('carta')).Not())

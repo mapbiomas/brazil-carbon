@@ -9,19 +9,20 @@ Bases: E (BR, sem filtro de úmido) ; E sem Caatinga ; E só úmidos (estrato pr
 Saídas: 03_saidas/18c_*.csv, 18_obs_prev_E*.png, 18_barras_E*.png, 18_calor_E*.png
 """
 import os, re, importlib.util, numpy as np, pandas as pd
+import selecao_fontes as SF
 D = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location('m18b', os.path.join(D, '18b_escada_classe4.py')); mb = importlib.util.module_from_spec(spec); spec.loader.exec_module(mb)
 m = mb.m; S, DR = m.S, m.DR
 
-U = pd.read_csv(os.path.join(DR, '14_base_auditoria.csv'))
+U = SF.ler(os.path.join(DR, '14_base_auditoria.csv'))
 U = U[U.pais == 'BR'].copy()
-U['cor'] = U.uid.map(m.GA.groupby('uid').cor.agg(lambda s: max(s, key=lambda c: m.ordem.get(c, 1))))
-U['bage'] = U.sitio_id.str.startswith('FONSECA_2004')
+U['conf'] = U.uid.map(m.GA.groupby('uid').conf.agg(lambda s: max(s, key=lambda c: m.ordem.get(c, 1))))
+U['bage'] = U.sitio_id.str.startswith(tuple(SF.codigos('calibracao_jong')))
 U['fis_txt'] = U.fis.fillna('').astype(str) + '|' + U.sitio_id.map(mb.fc).fillna('').astype(str)
 U['fis_campo'] = U.fis_txt.apply(lambda t: bool(mb.CAMPO.search(t)) and not mb.NAO.search(t))
 UMI = re.compile(r'úmid|umid|alag|inund|várzea|varzea|hidróf|hidrof|turfo|brejo|banhado|floodplain|macróf|vereda', re.I)
 U['umido_any'] = (U.umido == 1) | U.fis_txt.str.contains(UMI)
-K = pd.read_csv(os.path.join(DR, 'classes_3x3_unidades.csv'))
+K = SF.ler(os.path.join(DR, 'classes_3x3_unidades.csv'))
 for c in ['n_c11', 'n_c12', 'n_c50', 'n_c4', 'n_c15', 'n_c33', 'n_c3']:
     if c not in K: K[c] = 0
 U = U.merge(K, on='uid', how='left')
@@ -30,7 +31,7 @@ num = U.n_c11 + U.n_c12 + U.n_c50 + U.n_c4 + U.n_c15 * (pant | U.fis_campo) + U.
 U['pureza_E'] = np.where(U.n_tot > 0, num / U.n_tot, np.nan)
 U['pureza_11'] = np.where(U.n_tot > 0, (U.n_c11 + U.n_c12 + U.n_c50) / U.n_tot, np.nan)
 U = U[U.pureza_E >= 8 / 9 - 1e-9].copy()
-U = U.drop(columns=[c for c in ['bio_eliana', 'red', 'swir1', 'swir2', 'n_cenas', 'janela', 'ln_eli', 'ndti'] if c in U])
+U = U.drop(columns=[c for c in ['bio_jong', 'red', 'swir1', 'swir2', 'n_cenas', 'janela', 'ln_jong', 'ndti'] if c in U])
 
 uh, ul = m.anexa(U, m.HLS), m.anexa(U, m.LS)
 uh, ul = uh.set_index('uid'), ul.set_index('uid')
@@ -42,7 +43,7 @@ for uid, r in ul.iterrows():
         q = r.copy(); q['sensor'] = 'Landsat-Roy' if r.ano < 2013 else 'Landsat-Roy (sem HLS no mês)'
     else: continue
     q['uid'] = uid; rows.append(q)
-E = m.prep(pd.DataFrame(rows)); E['fonte_ff'] = False
+E = m.prep(pd.DataFrame(rows)); E['maior_fonte'] = False
 E['umido_any'] = E.umido_any.astype(bool)
 BASES = [('E', 'E Col.11 +4 +15 +33úmido, com úmidos', E), ('E_semCaat', 'E sem Caatinga', E[E.bioma != 'Caatinga']),
          ('E_umidos', 'E só úmidos/alagáveis', E[E.umido_any]), ('E_secos', 'E sem úmidos (comparação)', E[~E.umido_any])]
@@ -50,7 +51,7 @@ BASES = [('E', 'E Col.11 +4 +15 +33úmido, com úmidos', E), ('E_semCaat', 'E se
 if __name__ == '__main__':
     pd.set_option('display.width', 250); pd.set_option('display.max_columns', 30)
     # registro das unidades úmidas (todas as BR da 14_base, antes da pureza)
-    T = pd.read_csv(os.path.join(DR, '14_base_auditoria.csv')).merge(K, on='uid', how='left')
+    T = SF.ler(os.path.join(DR, '14_base_auditoria.csv')).merge(K, on='uid', how='left')
     T = T[T.pais == 'BR']
     print('unidades BR com umido=1 na 14_base:', int((T.umido == 1).sum()), '| com água (n_c33>0):', int(((T.umido == 1) & (T.n_c33 > 0)).sum()))
     print('Composição E:'); print(E.groupby(['bioma', 'umido_any']).agg(n=('y', 'size'), grupos=('g150', 'nunique'), sitios=('sitio_id', 'nunique'),

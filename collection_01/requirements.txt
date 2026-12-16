@@ -1,0 +1,14 @@
+earthengine-api
+numpy
+pandas
+scipy
+matplotlib
+geopandas
+shapely
+pyogrio
+statsmodels
+scikit-learn
+Pillow
+requests
+google-auth
+openpyxl

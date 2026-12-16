@@ -1,5 +1,5 @@
 ﻿"""Figura de agricultura: mapa MapBiomas Col. 11 (2025) em 4 grupos + limite dos biomas IBGE 2026 + legenda.
-Entrada: 03_saidas/figuras/agri_mapa_2025_bruto.png (agri_05). Saída: 03_saidas/figuras/agri_mapa_2025_slide.png
+Entrada: 03_saidas/figuras/agri_mapa_2025_bruto.png (agri_05). Saída: 03_saidas/figuras/agri_mapa_2025_figura.png
 """
 import os
 import numpy as np
@@ -27,7 +27,7 @@ itens = [Patch(color='#e974ed', label='Lavouras temporárias'),
 fig.legend(handles=itens, loc='upper center', bbox_to_anchor=(0.5, 0.27), frameon=False, fontsize=9,
            handlelength=1.4, labelspacing=0.6, ncol=2, columnspacing=1.2)
 fig.text(0.5, 0.115, 'MapBiomas Coleção 11 · ano de 2025', fontsize=8, color='#666666', ha='center')
-out = os.path.join(F, 'agri_mapa_2025_slide.png')
+out = os.path.join(F, 'agri_mapa_2025_figura.png')
 fig.savefig(out, facecolor='white', bbox_inches='tight', pad_inches=0.05)
 print(out)
 

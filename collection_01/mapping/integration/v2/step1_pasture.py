@@ -5,7 +5,7 @@
              of class 15 that LAPIG v5 leaves empty.
 
 The converted uGPP has values for both classes, so it is the layer that enters the integration (step 2) and that feeds the
-gap filters (step 3). LAPIG v5 is laid on top in step 4. Pixels filled by the filters therefore come from uGPP.
+gap filters (step 3). LAPIG v5 is overlaid in step 4. Pixels filled by the filters therefore come from uGPP.
 
 Run: python step1_pasture.py     exports UGPP_CARBON (float32, bands b2013 ... b2025)
 """

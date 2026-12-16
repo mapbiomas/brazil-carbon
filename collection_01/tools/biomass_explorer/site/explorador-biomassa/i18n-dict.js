@@ -130,14 +130,14 @@ window.MBI18N_DICT = {
 "$t1, $2"
 ],
 "Amazônia": [
-"Amazon",
-"Amazonía"
+"Amazônia",
+"Amazônia"
 ],
 "Caatinga": "=",
 "Cerrado": "=",
 "Mata Atlântica": [
-"Atlantic Forest",
-"Mata Atlántica"
+"Mata Atlântica",
+"Mata Atlântica"
 ],
 "Pampa": "=",
 "Pantanal": "=",
@@ -150,8 +150,8 @@ window.MBI18N_DICT = {
 "Línea de costa"
 ],
 "Mata Atlântica e Pampa": [
-"Atlantic Forest and Pampa",
-"Mata Atlántica y Pampa"
+"Mata Atlântica and Pampa",
+"Mata Atlântica y Pampa"
 ],
 "Acre": "=",
 "Alagoas": "=",
@@ -1971,10 +1971,6 @@ window.MBI18N_DICT = {
 "({0}) The trend of the series comes from the loss of grassland area (Cerrado from {1} to {2} Mha), not from carbon per hectare",
 "({0}) La tendencia de las series viene de la pérdida de área de campo (Cerrado de {1} a {2} Mha), no del carbono por hectárea"
 ],
-"({0}) No erro relativo com peso igual por bioma, a regional (v{1}_{2}) erra por um fator típico de {3}, a mediana do bioma (v{4}_{5}) por {6} e a Eliana recalibrada (v{7}_{8}) por {9}": [
-"({0}) In relative error with equal weight per biome, the regional one (v{1}_{2}) misses by a typical factor of {3}, the biome median (v{4}_{5}) by {6} and the recalibrated Eliana (v{7}_{8}) by {9}",
-"({0}) En el error relativo con igual peso por bioma, la regional (v{1}_{2}) yerra por un factor típico de {3}, la mediana del bioma (v{4}_{5}) por {6} y la Eliana recalibrada (v{7}_{8}) por {9}"
-],
 "({0}) Os biomas pequenos ainda são frágeis": [
 "({0}) The small biomes are still fragile",
 "({0}) Los biomas pequeños todavía son frágiles"
@@ -2082,8 +2078,8 @@ window.MBI18N_DICT = {
 ", por ahora solo la Caatinga)"
 ],
 ", que fica acima do campo na Mata Atlântica ({0}× (+{1}%))": [
-", which is above the field in the Atlantic Forest ({0}× (+{1}%))",
-", que queda por encima del campo en la Mata Atlántica ({0}× (+{1}%))"
+", which is above the field in the Mata Atlântica ({0}× (+{1}%))",
+", que queda por encima del campo en la Mata Atlântica ({0}× (+{1}%))"
 ],
 ", único modelo que supera a constante única no Brasil (erro por sítio de {0} contra {1} kg/ha)": [
 ", the only model that beats the single constant in Brazil (per-site error of {0} vs {1} kg/ha)",
@@ -2135,8 +2131,8 @@ window.MBI18N_DICT = {
 "La ESA sobreestima ampliamente, sobre todo en la Caatinga y el Nordeste"
 ],
 "A Mata Atlântica tem {0} campos altos sem pastejo ({1}–{2} t/ha)": [
-"The Atlantic Forest has {0} tall ungrazed grasslands ({1}–{2} t/ha)",
-"La Mata Atlántica tiene {0} campos altos sin pastoreo ({1}–{2} t/ha)"
+"The Mata Atlântica has {0} tall ungrazed grasslands ({1}–{2} t/ha)",
+"La Mata Atlântica tiene {0} campos altos sin pastoreo ({1}–{2} t/ha)"
 ],
 "A pastagem do Brasil": [
 "Pasture in Brazil",
@@ -2190,17 +2186,9 @@ window.MBI18N_DICT = {
 "The difference between the maps is small next to GEDI noise, and none clearly beats the biome mean in error",
 "La diferencia entre los mapas es pequeña frente al ruido del GEDI, y ninguno gana con holgura a la media del bioma en el error"
 ],
-"A diferença vem do Pampa, onde a regional usa a equação da Eliana": [
-"The difference comes from the Pampa, where the regional one uses Eliana's equation",
-"La diferencia viene del Pampa, donde la regional usa la ecuación de Eliana"
-],
 "A diferença é de método e de calibração, não um erro de soma": [
 "The difference is in method and calibration, not a summing error",
 "La diferencia es de método y calibración, no un error de suma"
-],
-"A equação da Eliana funciona onde foi feita": [
-"Eliana's equation works where it was made",
-"La ecuación de Eliana funciona donde fue hecha"
 ],
 "A equação original do Pampa ({0} kg/ha) fica fora da escala": [
 "The original Pampa equation ({0} kg/ha) is off the scale",
@@ -2381,8 +2369,8 @@ window.MBI18N_DICT = {
 "Alto contraste"
 ],
 "Amazônia {0}× (+{1}%": [
-"Amazon {0}× (+{1}%",
-"Amazonía {0}× (+{1}%"
+"Amazônia {0}× (+{1}%",
+"Amazônia {0}× (+{1}%"
 ],
 "Ano mais próximo da medição": [
 "Year closest to the measurement",
@@ -2547,10 +2535,6 @@ window.MBI18N_DICT = {
 "Bases alternativas (candidatas)": [
 "Alternative bases (candidates)",
 "Bases alternativas (candidatas)"
-],
-"Bibliografia aberta (Canastra/UFU {0}, Le Stradic et al. {1}, Tombador, Jalapão, Seger et al. {2}–{3}, tese de Fonseca {4}–{5}, Conrado et al. {6}, Calabozo {7} e outros) e base Fogo FAPESP ({8} sítios, {9} unidades": [
-"Open literature (Canastra/UFU {0}, Le Stradic et al. {1}, Tombador, Jalapão, Seger et al. {2}–{3}, Fonseca thesis {4}–{5}, Conrado et al. {6}, Calabozo {7} and others) and the Fogo FAPESP base ({8} sites, {9} units",
-"Bibliografía abierta (Canastra/UFU {0}, Le Stradic et al. {1}, Tombador, Jalapão, Seger et al. {2}–{3}, tesis de Fonseca {4}–{5}, Conrado et al. {6}, Calabozo {7} y otros) y base Fogo FAPESP ({8} sitios, {9} unidades"
 ],
 "Biomassa (t/ha) usa as mesmas cores, com as quebras ÷ {0}": [
 "Biomass (t/ha) uses the same colors, with breaks ÷ {0}",
@@ -2951,8 +2935,8 @@ window.MBI18N_DICT = {
 ],
 "Cerrado {0}× (−{1}%": "=",
 "Cerrado {0}×, campos e savanas da Amazônia {1}×, Pantanal {2}×, campos gerais do Paraná ~{3}×": [
-"Cerrado {0}×, Amazon grasslands and savannas {1}×, Pantanal {2}×, Paraná campos gerais ~{3}×",
-"Cerrado {0}×, campos y sabanas de la Amazonía {1}×, Pantanal {2}×, campos gerais de Paraná ~{3}×"
+"Cerrado {0}×, Amazônia grasslands and savannas {1}×, Pantanal {2}×, Paraná campos gerais ~{3}×",
+"Cerrado {0}×, campos y sabanas de la Amazônia {1}×, Pantanal {2}×, campos gerais de Paraná ~{3}×"
 ],
 "Cerrado, valores da base Fogo FAPESP": [
 "Cerrado, values from the Fogo FAPESP base",
@@ -3006,10 +2990,6 @@ window.MBI18N_DICT = {
 "Com o local antigo, o erro era de {0} (+{1}%)": [
 "With the old location, the error was {0} (+{1}%)",
 "Con la ubicación antigua, el error era de {0} (+{1}%)"
-],
-"Com os locais corrigidos, a forma da Eliana recalibrada erra {0} kg/ha, contra {1} da constante (+{2}%)": [
-"With the corrected locations, the recalibrated Eliana form misses by {0} kg/ha, vs {1} for the constant (+{2}%)",
-"Con las ubicaciones corregidas, la forma de Eliana recalibrada yerra {0} kg/ha, contra {1} de la constante (+{2}%)"
 ],
 "Com os {0} sítios": [
 "With the {0} sites",
@@ -3087,10 +3067,6 @@ window.MBI18N_DICT = {
 "Against the NFI",
 "Contra el IFN"
 ],
-"Coordenadas aproximadas na tese de Fonseca (estação de Bagé) e no Tombador/Zupo": [
-"Approximate coordinates in the Fonseca thesis (Bagé station) and at Tombador/Zupo",
-"Coordenadas aproximadas en la tesis de Fonseca (estación de Bagé) y en Tombador/Zupo"
-],
 "Cor da classe até {0} t C/ha": [
 "Class color up to {0} t C/ha",
 "Color de la clase hasta {0} t C/ha"
@@ -3146,10 +3122,6 @@ window.MBI18N_DICT = {
 "C{0} constante (mediana do Cerrado)": [
 "C{0} constant (Cerrado median)",
 "C{0} constante (mediana del Cerrado)"
-],
-"C{0} equação da Eliana (v{1})": [
-"C{0} Eliana's equation (v{1})",
-"C{0} ecuación de Eliana (v{1})"
 ],
 "C{0} floresta aleatória (espectral + fogo + classe)": [
 "C{0} random forest (spectral + fire + class)",
@@ -3366,8 +3338,8 @@ window.MBI18N_DICT = {
 "ESA {0} m)": "=",
 "Ecology Letters": "=",
 "Ela erra {0}× (+{1}%) no Cerrado, menos que qualquer mapa que não usou o IFN, e empata com o integrado na Mata Atlântica ({2}× (+{3}%))": [
-"It misses by {0}× (+{1}%) in the Cerrado, less than any map that did not use the NFI, and ties with the integrated map in the Atlantic Forest ({2}× (+{3}%))",
-"Yerra {0}× (+{1}%) en el Cerrado, menos que cualquier mapa que no usó el IFN, y empata con el integrado en la Mata Atlántica ({2}× (+{3}%))"
+"It misses by {0}× (+{1}%) in the Cerrado, less than any map that did not use the NFI, and ties with the integrated map in the Mata Atlântica ({2}× (+{3}%))",
+"Yerra {0}× (+{1}%) en el Cerrado, menos que cualquier mapa que no usó el IFN, y empata con el integrado en la Mata Atlântica ({2}× (+{3}%))"
 ],
 "Elefantes não têm modelo {0}D": [
 "Elephants have no {0}D model",
@@ -3376,18 +3348,6 @@ window.MBI18N_DICT = {
 "Eles se alternam por bioma, e nenhum acerta a variação entre sítios dentro de um bioma (correlação próxima de zero no Cerrado)": [
 "They alternate by biome, and none gets the variation between sites within a biome right (correlation close to zero in the Cerrado)",
 "Se alternan por bioma, y ninguno acierta la variación entre sitios dentro de un bioma (correlación cercana a cero en el Cerrado)"
-],
-"Eliana recalibrada": [
-"Recalibrated Eliana",
-"Eliana recalibrada"
-],
-"Eliana recalibrada, local antigo": [
-"Recalibrated Eliana, old location",
-"Eliana recalibrada, ubicación antigua"
-],
-"Eliana recalibrada, parcelas": [
-"Recalibrated Eliana, plots",
-"Eliana recalibrada, parcelas"
 ],
 "Ema": [
 "Rhea",
@@ -3437,10 +3397,6 @@ window.MBI18N_DICT = {
 "Equação (mediana)": [
 "Equation (median)",
 "Ecuación (mediana)"
-],
-"Equação da Eliana": [
-"Eliana's equation",
-"Ecuación de Eliana"
 ],
 "Equação do Pampa no Cerrado ({0}/{1})": [
 "Pampa equation in the Cerrado ({0}/{1})",
@@ -3599,16 +3555,16 @@ window.MBI18N_DICT = {
 "Fisonomía que domina entre las UAs de cada celda de ~{0} km, en la Col. {1} del año de la medición"
 ],
 "Floresta amazônica": [
-"Amazon forest",
+"Amazônia forest",
 "Bosque amazónico"
 ],
 "Floresta amazônica de terra firme": [
-"Amazon upland (terra firme) forest",
+"Amazônia upland (terra firme) forest",
 "Bosque amazónico de tierra firme"
 ],
 "Floresta da Mata Atlântica": [
-"Atlantic Forest forest",
-"Bosque de la Mata Atlántica"
+"Mata Atlântica forest",
+"Bosque de la Mata Atlântica"
 ],
 "Floresta no Cerrado": [
 "Forest in the Cerrado",
@@ -3675,14 +3631,6 @@ window.MBI18N_DICT = {
 "Outside the Cerrado and Caatinga, there are few savanna plots (indicative)",
 "Fuera del Cerrado y la Caatinga, hay pocas UAs de sabana (indicativo)"
 ],
-"Fora do Pampa ela erra o nível": [
-"Outside the Pampa it misses the level",
-"Fuera del Pampa yerra el nivel"
-],
-"Forma da Eliana no Cerrado": [
-"Eliana's form in the Cerrado",
-"Forma de Eliana en el Cerrado"
-],
 "Fração de carbono na biomassa seca": [
 "Carbon fraction of dry biomass",
 "Fracción de carbono en la biomasa seca"
@@ -3701,12 +3649,12 @@ window.MBI18N_DICT = {
 "GT Agricultura y silvicultura"
 ],
 "GT Amazônia (EBA v{0})": [
-"Amazon GT (EBA v{0})",
-"GT Amazonía (EBA v{0})"
+"Amazônia GT (EBA v{0})",
+"GT Amazônia (EBA v{0})"
 ],
 "GT Amazônia EBA v{0} (nova, sem estatística)": [
-"Amazon GT EBA v{0} (new, no statistics)",
-"GT Amazonía EBA v{0} (nueva, sin estadística)"
+"Amazônia GT EBA v{0} (new, no statistics)",
+"GT Amazônia EBA v{0} (nueva, sin estadística)"
 ],
 "GT Caatinga": [
 "Caatinga GT",
@@ -3739,10 +3687,6 @@ window.MBI18N_DICT = {
 "GT Cerrado": [
 "Cerrado GT",
 "GT Cerrado"
-],
-"GT Cerrado (Celso)": [
-"Cerrado GT (Celso)",
-"GT Cerrado (Celso)"
 ],
 "GT Cerrado (IFN v{0})": [
 "Cerrado GT (NFI v{0})",
@@ -3793,8 +3737,8 @@ window.MBI18N_DICT = {
 "GT Pantanal BAP herbáceo"
 ],
 "GT Pantanal na Bacia do Alto Paraguai (Pantanal e planalto": [
-"Pantanal GT in the Upper Paraguay Basin (Pantanal and plateau",
-"GT Pantanal en la Cuenca del Alto Paraguay (Pantanal y planalto"
+"Pantanal GT in the Bacia do Alto Paraguai (Pantanal and plateau",
+"GT Pantanal en la Bacia do Alto Paraguai (Pantanal y planalto"
 ],
 "GT campestre do Pampa": [
 "Pampa grassland GT",
@@ -3857,13 +3801,13 @@ window.MBI18N_DICT = {
 "Herbaceous v{0}",
 "Herbáceas v{0}"
 ],
-"Herbáceas v{0} · Jong (Carbon Data)": [
-"Herbaceous v{0} · Jong (Carbon Data)",
-"Herbáceas v{0} · Jong (Carbon Data)"
+"Herbáceas v{0} · Jong recalibrado": [
+"Herbaceous v{0} · recalibrated Jong",
+"Herbáceas v{0} · Jong recalibrado"
 ],
-"Herbáceas v{0} · Jong (Bagé)": [
-"Herbaceous v{0} · Jong (Bagé)",
-"Herbáceas v{0} · Jong (Bagé)"
+"Herbáceas v{0} · Jong original": [
+"Herbaceous v{0} · original Jong",
+"Herbáceas v{0} · Jong original"
 ],
 "Hoje a API só tem": [
 "Today the API only has",
@@ -4005,8 +3949,6 @@ window.MBI18N_DICT = {
 "Window of {0} by {1} pixels of {2} m around the point",
 "Ventana de {0} por {1} píxeles de {2} m alrededor del punto"
 ],
-"Jong (Carbon Data)": "=",
-"Jong (Bagé)": "=",
 "Juntamos": [
 "We combined",
 "Juntamos"
@@ -4186,10 +4128,6 @@ window.MBI18N_DICT = {
 "Mediana de campo (kg/ha)": [
 "Field median (kg/ha)",
 "Mediana de campo (kg/ha)"
-],
-"Mediana de campo dos sítios contra o valor do Cerrado (constante), o modelo espectral do Cerrado e a equação da Eliana": [
-"Field median of the sites against the Cerrado value (constant), the Cerrado spectral model and Eliana's equation",
-"Mediana de campo de los sitios contra el valor del Cerrado (constante), el modelo espectral del Cerrado y la ecuación de Eliana"
 ],
 "Mediana de campo e da equação, razão campo/equação e correlação de Spearman entre sítios": [
 "Field and equation medians, field/equation ratio and Spearman correlation between sites",
@@ -4371,10 +4309,6 @@ window.MBI18N_DICT = {
 "In the test plots, which were not used in training, it misses by {0}× (+{1}%), vs {2}× (+{3}%) for ESA, which filled the Caatinga in the integrated v{4}_{5}",
 "En las UAs de prueba, que no entraron en el entrenamiento, yerra {0}× (+{1}%), contra {2}× (+{3}%) de la ESA, que llenaba la Caatinga en el integrado v{4}_{5}"
 ],
-"Nas {0} áreas da tese (Bagé, nov e jan) dá ~{1} kg/ha contra {2}–{3} medidos": [
-"In the {0} thesis areas (Bagé, Nov and Jan) it gives ~{1} kg/ha vs {2}–{3} measured",
-"En las {0} áreas de la tesis (Bagé, nov y ene) da ~{1} kg/ha contra {2}–{3} medidos"
-],
 "Nenhum registro e nenhuma coordenada": [
 "No record and no coordinate",
 "Ningún registro y ninguna coordenada"
@@ -4394,10 +4328,6 @@ window.MBI18N_DICT = {
 "Nenhuma referência com dado neste recorte": [
 "No reference with data in this area",
 "Ninguna referencia con datos en este recorte"
-],
-"Nenhuma versão da forma da Eliana, nem as extensões (tempo desde o fogo, frações NPV/GV/Solo, chuva), supera a constante": [
-"No version of Eliana's form, nor the extensions (time since fire, NPV/GV/Soil fractions, rain), beats the constant",
-"Ninguna versión de la forma de Eliana, ni las extensiones (tiempo desde el fuego, fracciones NPV/GV/Suelo, lluvia), supera la constante"
 ],
 "Nesta linha": [
 "In this row",
@@ -4420,8 +4350,8 @@ window.MBI18N_DICT = {
 "En Brasil, en {0}, los calibrados suman {1}–{2} Gt C, contra {3} Gt C de la v{4} y {5} Gt C de LAPIG (fórmula antigua)"
 ],
 "No Cerrado e na Amazônia, a pastagem e o campo nativo ficam na mesma faixa": [
-"In the Cerrado and the Amazon, pasture and native grassland are in the same range",
-"En el Cerrado y la Amazonía, la pastura y el campo nativo quedan en la misma franja"
+"In the Cerrado and Amazônia, pasture and native grassland are in the same range",
+"En el Cerrado y la Amazônia, la pastura y el campo nativo quedan en la misma franja"
 ],
 "No Cerrado o integrado usa a entrega do GT, treinada com essas parcelas": [
 "In the Cerrado the integrated map uses the GT delivery, trained with these plots",
@@ -4434,14 +4364,6 @@ window.MBI18N_DICT = {
 "No Cerrado, o integrado usa a Predição Cerrado LT v{0}_{1} do GT (IFN com LandTrendr)": [
 "In the Cerrado, the integrated map uses the GT's Cerrado Prediction LT v{0}_{1} (NFI with LandTrendr)",
 "En el Cerrado, el integrado usa la Predicción Cerrado LT v{0}_{1} del GT (IFN con LandTrendr)"
-],
-"No Pampa, a Eliana Fonseca mediu a biomassa dos campos e ajustou ao Landsat um modelo simples": [
-"In the Pampa, Eliana Fonseca measured grassland biomass and fitted a simple model to Landsat",
-"En el Pampa, Eliana Fonseca midió la biomasa de los campos y ajustó a Landsat un modelo simple"
-],
-"No Pampa, as {0} estâncias usadas pela Eliana para calibrar a equação ficam num mesmo grupo, e o sítio de Santa Maria fica em outro": [
-"In the Pampa, the {0} ranches used by Eliana to calibrate the equation are in one group, and the Santa Maria site in another",
-"En el Pampa, las {0} estancias usadas por Eliana para calibrar la ecuación quedan en un mismo grupo, y el sitio de Santa Maria en otro"
 ],
 "No ar de verdade, o gás se mistura e se espalha pela atmosfera inteira": [
 "In real air, the gas mixes and spreads through the whole atmosphere",
@@ -4456,8 +4378,8 @@ window.MBI18N_DICT = {
 "En el tiempo"
 ],
 "No v{0}_{1}_pre o excesso que sobra fica na transição Amazônia–Cerrado do Maranhão e do Pará, onde o integrado ainda usa a ESA": [
-"In v{0}_{1}_pre the remaining excess is in the Amazon–Cerrado transition of Maranhão and Pará, where the integrated map still uses ESA",
-"En el v{0}_{1}_pre el exceso que queda está en la transición Amazonía–Cerrado de Maranhão y Pará, donde el integrado todavía usa la ESA"
+"In v{0}_{1}_pre the remaining excess is in the Amazônia–Cerrado transition of Maranhão and Pará, where the integrated map still uses ESA",
+"En el v{0}_{1}_pre el exceso que queda está en la transición Amazônia–Cerrado de Maranhão y Pará, donde el integrado todavía usa la ESA"
 ],
 "Nos outros biomas é extrapolação (Cerrado ~{0}× abaixo)": [
 "In the other biomes it is extrapolation (Cerrado ~{0}× below)",
@@ -4466,10 +4388,6 @@ window.MBI18N_DICT = {
 "Nos {0} sítios em que a predição tem valor, ela erra por um fator de {1}, contra {2} da v{3}_{4}": [
 "At the {0} sites where the prediction has a value, it misses by a factor of {1}, vs {2} for v{3}_{4}",
 "En los {0} sitios donde la predicción tiene valor, yerra por un factor de {1}, contra {2} de la v{3}_{4}"
-],
-"Num deles, a coordenada da planilha estava a ~{0} km das parcelas": [
-"In one of them, the spreadsheet coordinate was ~{0} km from the plots",
-"En uno de ellos, la coordenada de la planilla estaba a ~{0} km de las parcelas"
 ],
 "Num mapa de exemplo": [
 "On an example map",
@@ -4568,8 +4486,8 @@ window.MBI18N_DICT = {
 "El grupo de la Caatinga entregó carbono también para las clases de campo {0} y {1}, con un modelo calibrado en las parcelas del Inventario Forestal Nacional"
 ],
 "O herbáceo da Bacia do Alto Paraguai, da equipe do Pantanal, passa a valer dentro da bacia": [
-"The Upper Paraguay Basin herbaceous layer, from the Pantanal team, now applies inside the basin",
-"El herbáceo de la Cuenca del Alto Paraguay, del equipo del Pantanal, pasa a valer dentro de la cuenca"
+"The Bacia do Alto Paraguai herbaceous layer, from the Pantanal team, now applies inside the basin",
+"El herbáceo de la Bacia do Alto Paraguai, del equipo del Pantanal, pasa a valer dentro de la cuenca"
 ],
 "O integrado e as referências públicas do MapBiomas Carbono": [
 "The integrated map and the public references of MapBiomas Carbono",
@@ -4689,8 +4607,8 @@ window.MBI18N_DICT = {
 "Ometto et al. {0} (imagen única)"
 ],
 "Ometto et al. {0}, AGB da Amazônia": [
-"Ometto et al. {0}, Amazon AGB",
-"Ometto et al. {0}, AGB de la Amazonía"
+"Ometto et al. {0}, Amazônia AGB",
+"Ometto et al. {0}, AGB de la Amazônia"
 ],
 "Ometto {0}": "=",
 "Onde estão as medições de campo": [
@@ -4718,8 +4636,8 @@ window.MBI18N_DICT = {
 "Los mapas de entrada muestran cada dato como fue entregado"
 ],
 "Os mapas só ganham dela com folga na Amazônia ({0}× (+{1}%) contra {2}× (+{3}%) de Ometto) e na Caatinga, com a entrega do GT": [
-"The maps only clearly beat it in the Amazon ({0}× (+{1}%) vs {2}× (+{3}%) for Ometto) and in the Caatinga, with the GT delivery",
-"Los mapas solo le ganan con holgura en la Amazonía ({0}× (+{1}%) contra {2}× (+{3}%) de Ometto) y en la Caatinga, con la entrega del GT"
+"The maps only clearly beat it in Amazônia ({0}× (+{1}%) vs {2}× (+{3}%) for Ometto) and in the Caatinga, with the GT delivery",
+"Los mapas solo le ganan con holgura en la Amazônia ({0}× (+{1}%) contra {2}× (+{3}%) de Ometto) y en la Caatinga, con la entrega del GT"
 ],
 "Os modelos com \"{0} dias antes da coleta\" não dão mapa anual e servem só de comparação": [
 "Models with \"{0} days before sampling\" do not give an annual map and serve only for comparison",
@@ -4772,10 +4690,6 @@ window.MBI18N_DICT = {
 "Em cada ano, a classe da Col. {0} escolhe o grupo e a fonte de cada pixel": [
 "Each year, the Col. {0} class picks the group and source of each pixel",
 "Cada año, la clase de la Col. {0} elige el grupo y la fuente de cada píxel"
-],
-"Em cada ponto extraímos o Landsat a {0} m com o mesmo pré-processamento da v{1} e calculamos o que a equação da Eliana daria ali": [
-"At each point we extracted Landsat at {0} m with the same preprocessing as v{1} and computed what Eliana's equation would give there",
-"En cada punto extrajimos Landsat a {0} m con el mismo preprocesamiento de la v{1} y calculamos lo que la ecuación de Eliana daría allí"
 ],
 "Em cima, o carbono": [
 "On top, the carbon",
@@ -4849,22 +4763,14 @@ window.MBI18N_DICT = {
 "Alternative palettes",
 "Paletas alternativas"
 ],
-"Pampa com a equação da Eliana": [
-"Pampa with Eliana's equation",
-"Pampa con la ecuación de Eliana"
-],
-"Pampa com a equação da Eliana (validada)": [
-"Pampa with Eliana's equation (validated)",
-"Pampa con la ecuación de Eliana (validada)"
-],
 "Pantanal (BAP)": "=",
 "Pantanal com valor próprio (~{0} t/ha)": [
 "Pantanal with its own value (~{0} t/ha)",
 "Pantanal con valor propio (~{0} t/ha)"
 ],
 "Pantanal e Mata Atlântica se apoiam em um ou dois lugares": [
-"Pantanal and Atlantic Forest rely on one or two places",
-"Pantanal y Mata Atlántica se apoyan en uno o dos lugares"
+"Pantanal and Mata Atlântica rely on one or two places",
+"Pantanal y Mata Atlântica se apoyan en uno o dos lugares"
 ],
 "Para avançar": [
 "To move forward",
@@ -5295,8 +5201,8 @@ window.MBI18N_DICT = {
 "Silvicultura (% del C) ↓"
 ],
 "Silvicultura (Mata Atlântica)": [
-"Forest plantation (Atlantic Forest)",
-"Silvicultura (Mata Atlántica)"
+"Forest plantation (Mata Atlântica)",
+"Silvicultura (Mata Atlântica)"
 ],
 "Simples e ligada à marca, mas com {0} classes os passos ficam curtos": [
 "Simple and tied to the brand, but with {0} classes the steps get short",
@@ -5767,11 +5673,11 @@ window.MBI18N_DICT = {
 "Área ↓"
 ],
 "Árvore da Mata Atlântica": [
-"Atlantic Forest tree",
-"Árbol de la Mata Atlántica"
+"Mata Atlântica tree",
+"Árbol de la Mata Atlântica"
 ],
 "Árvore de dossel amazônica": [
-"Amazon canopy tree",
+"Amazônia canopy tree",
 "Árbol de dosel amazónico"
 ],
 "Árvore do sub-bosque": [
@@ -6012,8 +5918,8 @@ window.MBI18N_DICT = {
 "$t1, $t2"
 ],
 "a BAP passa do bioma Pantanal, então aparece também no Cerrado e na Amazônia), Campos do Pampa (": [
-"the BAP extends beyond the Pantanal biome, so it also appears in the Cerrado and the Amazon), Pampa Grasslands (",
-"la BAP pasa del bioma Pantanal, así que aparece también en el Cerrado y la Amazonía), Campos del Pampa ("
+"the BAP extends beyond the Pantanal biome, so it also appears in the Cerrado and Amazônia), Pampa Grasslands (",
+"la BAP pasa del bioma Pantanal, así que aparece también en el Cerrado y la Amazônia), Campos del Pampa ("
 ],
 "a ESA CCI v{0} dá {1} e {2} t C/ha nas mesmas classes": [
 "ESA CCI v{0} gives {1} and {2} t C/ha in the same classes",
@@ -6032,8 +5938,8 @@ window.MBI18N_DICT = {
 "la constante es la más simple"
 ],
 "a da Amazônia usa o LiDAR do EBA": [
-"the Amazon one uses EBA LiDAR",
-"la de la Amazonía usa el LiDAR del EBA"
+"Amazônia one uses EBA LiDAR",
+"la de la Amazônia usa el LiDAR del EBA"
 ],
 "a da densidade sai dela ÷ ha": [
 "the density one comes from it ÷ ha",
@@ -6368,12 +6274,12 @@ window.MBI18N_DICT = {
 "campo ÷ previsto ({0}"
 ],
 "campos da Mata Atlântica sem valor confiável (um sítio, {0} t/ha)": [
-"Atlantic Forest grasslands without a reliable value (one site, {0} t/ha)",
-"campos de la Mata Atlántica sin valor confiable (un sitio, {0} t/ha)"
+"Mata Atlântica grasslands without a reliable value (one site, {0} t/ha)",
+"campos de la Mata Atlântica sin valor confiable (un sitio, {0} t/ha)"
 ],
 "campos e savanas da Amazônia com o valor do Cerrado (~{0} t/ha medidos)": [
-"Amazon grasslands and savannas with the Cerrado value (~{0} t/ha measured)",
-"campos y sabanas de la Amazonía con el valor del Cerrado (~{0} t/ha medidos)"
+"Amazônia grasslands and savannas with the Cerrado value (~{0} t/ha measured)",
+"campos y sabanas de la Amazônia con el valor del Cerrado (~{0} t/ha medidos)"
 ],
 "cana cai cerca de {0}%, silvicultura cerca de {1}% e perenes {2}% (de {3} para {4} t C/ha)": [
 "sugar cane drops about {0}%, forest plantation about {1}% and perennials {2}% (from {3} to {4} t C/ha)",
@@ -6436,8 +6342,8 @@ window.MBI18N_DICT = {
 "carbono boscoso"
 ],
 "carbono florestal + herbáceo da Bacia do Alto Paraguai (Pantanal e planalto), {0} m, t C/ha": [
-"forest + herbaceous carbon of the Upper Paraguay Basin (Pantanal and plateau), {0} m, t C/ha",
-"carbono boscoso + herbáceo de la Cuenca del Alto Paraguay (Pantanal y planalto), {0} m, t C/ha"
+"forest + herbaceous carbon of the Bacia do Alto Paraguai (Pantanal and plateau), {0} m, t C/ha",
+"carbono boscoso + herbáceo de la Bacia do Alto Paraguai (Pantanal y planalto), {0} m, t C/ha"
 ],
 "carbono florestal da BAP, {0} m, t C/ha": [
 "BAP forest carbon, {0} m, t C/ha",
@@ -6755,18 +6661,6 @@ window.MBI18N_DICT = {
 "LAPIG deliveries for Collection {0} (",
 "entregas de LAPIG para la Colección {0} ("
 ],
-"equação da Eliana": [
-"Eliana's equation",
-"ecuación de Eliana"
-],
-"equação da Eliana (original)": [
-"Eliana's equation (original)",
-"ecuación de Eliana (original)"
-],
-"equação original da Eliana (Fonseca, UFRGS), calibrada no Pampa, que é a v{0} já exportada": [
-"Eliana's original equation (Fonseca, UFRGS), calibrated in the Pampa, which is the already exported v{0}",
-"ecuación original de Eliana (Fonseca, UFRGS), calibrada en el Pampa, que es la v{0} ya exportada"
-],
 "equação única do Brasil": [
 "single equation for Brazil",
 "ecuación única de Brasil"
@@ -6869,9 +6763,9 @@ window.MBI18N_DICT = {
 "random forest with {0} trees",
 "bosque aleatorio con {0} árboles"
 ],
-"floresta dos GTs (Amazônia EBA v{0}, Cerrado IFN v{1}, Caatinga v{2}, Mata Atlântica e Pampa IFN v{3}), herbáceas v{4} (Jong Bagé na Mata Atlântica e no Pampa, Jong CD no resto), BAP no Pantanal": [
-"forest from the GTs (Amazon EBA v{0}, Cerrado NFI v{1}, Caatinga v{2}, Atlantic Forest and Pampa NFI v{3}), herbaceous v{4} (Jong Bagé in the Atlantic Forest and Pampa, Jong CD elsewhere), BAP in the Pantanal",
-"bosque de los GT (Amazonía EBA v{0}, Cerrado IFN v{1}, Caatinga v{2}, Mata Atlántica y Pampa IFN v{3}), herbáceas v{4} (Jong Bagé en la Mata Atlántica y el Pampa, Jong CD en el resto), BAP en el Pantanal"
+"floresta dos GTs (Amazônia EBA v{0}, Cerrado IFN v{1}, Caatinga v{2}, Mata Atlântica e Pampa IFN v{3}), herbáceas v{4} (Jong original na Mata Atlântica e no Pampa, Jong recalibrado no resto), BAP no Pantanal": [
+"forest from the GTs (Amazônia EBA v{0}, Cerrado NFI v{1}, Caatinga v{2}, Mata Atlântica and Pampa NFI v{3}), herbaceous v{4} (original Jong in the Mata Atlântica and Pampa, recalibrated Jong elsewhere), BAP in the Pantanal",
+"bosque de los GT (Amazônia EBA v{0}, Cerrado IFN v{1}, Caatinga v{2}, Mata Atlântica y Pampa IFN v{3}), herbáceas v{4} (Jong original en la Mata Atlântica y el Pampa, Jong recalibrado en el resto), BAP en el Pantanal"
 ],
 "florestal, herbáceo e o total do pixel": [
 "forest, herbaceous and the pixel total",
@@ -6914,8 +6808,8 @@ window.MBI18N_DICT = {
 "fondo de las páginas"
 ],
 "ganhar sítios com coordenada e data no Pampa e na Mata Atlântica": [
-"gain sites with coordinates and dates in the Pampa and the Atlantic Forest",
-"ganar sitios con coordenada y fecha en el Pampa y la Mata Atlántica"
+"gain sites with coordinates and dates in the Pampa and the Mata Atlântica",
+"ganar sitios con coordenada y fecha en el Pampa y la Mata Atlântica"
 ],
 "guarda o código da fonte de cada pixel (quadro “De onde vem o carbono do integrado”)": [
 "stores each pixel's source code (panel “Where the integrated map's carbon comes from”)",
@@ -7074,8 +6968,8 @@ window.MBI18N_DICT = {
 "mínimo de {0} UAs)"
 ],
 "na Amazônia, {0} das {1} medições vêm de uma parcela só, e no Pantanal todas vêm da Fazenda Nhumirim": [
-"in the Amazon, {0} of the {1} measurements come from a single plot, and in the Pantanal all come from Fazenda Nhumirim",
-"en la Amazonía, {0} de las {1} mediciones vienen de una sola parcela, y en el Pantanal todas vienen de la Hacienda Nhumirim"
+"in Amazônia, {0} of the {1} measurements come from a single plot, and in the Pantanal all come from Fazenda Nhumirim",
+"en la Amazônia, {0} de las {1} mediciones vienen de una sola parcela, y en el Pantanal todas vienen de la Hacienda Nhumirim"
 ],
 "na Caatinga ela superestima (campo ÷ equação": [
 "in the Caatinga it overestimates (field ÷ equation",
@@ -7114,8 +7008,8 @@ window.MBI18N_DICT = {
 "en lugar de una entrega del GT que aún falta"
 ],
 "no meio, as entregas dos GTs de cada bioma (Amazônia EBA v{0}, Caatinga, Cerrado v{1} e BAP no Pantanal), que tiram também o excesso da Amazônia": [
-"in the middle, the GT deliveries of each biome (Amazon EBA v{0}, Caatinga, Cerrado v{1} and BAP in the Pantanal), which also remove the Amazon excess",
-"en el medio, las entregas de los GT de cada bioma (Amazonía EBA v{0}, Caatinga, Cerrado v{1} y BAP en el Pantanal), que quitan también el exceso de la Amazonía"
+"in the middle, the GT deliveries of each biome (Amazônia EBA v{0}, Caatinga, Cerrado v{1} and BAP in the Pantanal), which also remove Amazônia excess",
+"en el medio, las entregas de los GT de cada bioma (Amazônia EBA v{0}, Caatinga, Cerrado v{1} y BAP en el Pantanal), que quitan también el exceso de la Amazônia"
 ],
 "no máximo −{0}%": [
 "at most −{0}%",
@@ -7155,8 +7049,8 @@ window.MBI18N_DICT = {
 "el GT Caatinga queda {0}× (+{1}%) contra el IFN y {2}× (−{3}%"
 ],
 "o LAPIG (fórmula antiga) e os produtos espectrais enviados pelas equipes do Pantanal, do Pampa, do Cerrado, da Caatinga e da Mata Atlântica (método a confirmar com cada equipe)": [
-"LAPIG (old formula) and the spectral products sent by the Pantanal, Pampa, Cerrado, Caatinga and Atlantic Forest teams (method to be confirmed with each team)",
-"LAPIG (fórmula antigua) y los productos espectrales enviados por los equipos del Pantanal, del Pampa, del Cerrado, de la Caatinga y de la Mata Atlántica (método a confirmar con cada equipo)"
+"LAPIG (old formula) and the spectral products sent by the Pantanal, Pampa, Cerrado, Caatinga and Mata Atlântica teams (method to be confirmed with each team)",
+"LAPIG (fórmula antigua) y los productos espectrales enviados por los equipos del Pantanal, del Pampa, del Cerrado, de la Caatinga y de la Mata Atlântica (método a confirmar con cada equipo)"
 ],
 "o carbono aéreo do LAPIG uGPP v{0} (": [
 "LAPIG uGPP v{0} aboveground carbon (",
@@ -7234,10 +7128,6 @@ window.MBI18N_DICT = {
 "the total and the area-weighted total",
 "el total y el total ponderado por el área"
 ],
-"obter as coordenadas das {0} unidades de Bagé": [
-"obtain the coordinates of the {0} Bagé units",
-"obtener las coordenadas de las {0} unidades de Bagé"
-],
 "onde a entrega do GT ainda falta, entra uma fonte provisória (ESA, IFN + EBA, GPP)": [
 "where the GT delivery is still missing, a provisional source enters (ESA, NFI + EBA, GPP)",
 "donde la entrega del GT aún falta, entra una fuente provisoria (ESA, IFN + EBA, GPP)"
@@ -7265,8 +7155,8 @@ window.MBI18N_DICT = {
 "los mapas ganan en el patrón (r)"
 ],
 "os modelos do Cerrado e da Amazônia usam altura de dossel como preditor, e a ESA calibra com lidar orbital": [
-"the Cerrado and Amazon models use canopy height as a predictor, and ESA calibrates with spaceborne lidar",
-"los modelos del Cerrado y la Amazonía usan altura del dosel como predictor, y la ESA calibra con lidar orbital"
+"the Cerrado and Amazônia models use canopy height as a predictor, and ESA calibrates with spaceborne lidar",
+"los modelos del Cerrado y la Amazônia usan altura del dosel como predictor, y la ESA calibra con lidar orbital"
 ],
 "os números": [
 "the numbers",
@@ -7512,8 +7402,8 @@ window.MBI18N_DICT = {
 "sirve para mostrar la estadística, no es un producto"
 ],
 "serve para os campos e savanas da Amazônia (campo ÷ Cerrado": [
-"works for Amazon grasslands and savannas (field ÷ Cerrado",
-"sirve para los campos y sabanas de la Amazonía (campo ÷ Cerrado"
+"works for Amazônia grasslands and savannas (field ÷ Cerrado",
+"sirve para los campos y sabanas de la Amazônia (campo ÷ Cerrado"
 ],
 "serve só de indicação": [
 "serves only as an indication",
@@ -7552,8 +7442,8 @@ window.MBI18N_DICT = {
 "sitios (mediciones)"
 ],
 "sítios pastejados na Mata Atlântica e no Pampa": [
-"grazed sites in the Atlantic Forest and Pampa",
-"sitios pastoreados en la Mata Atlántica y el Pampa"
+"grazed sites in the Mata Atlântica and Pampa",
+"sitios pastoreados en la Mata Atlântica y el Pampa"
 ],
 "só a Caatinga até agora ({0} cartas)": [
 "only the Caatinga so far ({0} map sheets)",
@@ -7759,14 +7649,6 @@ window.MBI18N_DICT = {
 "v{0} exported",
 "v{0} exportada"
 ],
-"v{0} global, equação da Eliana": [
-"v{0} global, Eliana's equation",
-"v{0} global, ecuación de Eliana"
-],
-"v{0}_{1} (Eliana original)": [
-"v{0}_{1} (original Eliana)",
-"v{0}_{1} (Eliana original)"
-],
 "v{0}_{1} ou v{2}_{3}": [
 "v{0}_{1} or v{2}_{3}",
 "v{0}_{1} o v{2}_{3}"
@@ -7897,8 +7779,8 @@ window.MBI18N_DICT = {
 ],
 "{0}CN original": "=",
 "{0}× (+{1}%), contra {2}× (+{3}%) de Ometto {4} e {5}× (+{6}%) da ESA, que hoje preenche a Amazônia no integrado": [
-"{0}× (+{1}%), vs {2}× (+{3}%) for Ometto {4} and {5}× (+{6}%) for ESA, which currently fills the Amazon in the integrated map",
-"{0}× (+{1}%), contra {2}× (+{3}%) de Ometto {4} y {5}× (+{6}%) de la ESA, que hoy llena la Amazonía en el integrado"
+"{0}× (+{1}%), vs {2}× (+{3}%) for Ometto {4} and {5}× (+{6}%) for ESA, which currently fills Amazônia in the integrated map",
+"{0}× (+{1}%), contra {2}× (+{3}%) de Ometto {4} y {5}× (+{6}%) de la ESA, que hoy llena la Amazônia en el integrado"
 ],
 "{0}× abaixo": [
 "{0}× below",
@@ -8247,9 +8129,9 @@ window.MBI18N_DICT = {
 "area of Col. {0} grassland classes), per year",
 "área de las clases campestres de la Col. {0}), por año"
 ],
-"floresta dos GTs (Amazônia EBA v{0}, Cerrado IFN v{1}, Caatinga v{2}, Mata Atlântica e Pampa IFN v{3}), herbáceas v{4} (Jong Bagé na Mata Atlântica e no Pampa, Jong CD no resto)": [
-"forest from the GTs (Amazon EBA v{0}, Cerrado NFI v{1}, Caatinga v{2}, Atlantic Forest and Pampa NFI v{3}), herbaceous v{4} (Jong Bagé in the Atlantic Forest and Pampa, Jong CD elsewhere)",
-"bosque de los GT (Amazonía EBA v{0}, Cerrado IFN v{1}, Caatinga v{2}, Mata Atlántica y Pampa IFN v{3}), herbáceas v{4} (Jong Bagé en la Mata Atlántica y el Pampa, Jong CD en el resto)"
+"floresta dos GTs (Amazônia EBA v{0}, Cerrado IFN v{1}, Caatinga v{2}, Mata Atlântica e Pampa IFN v{3}), herbáceas v{4} (Jong original na Mata Atlântica e no Pampa, Jong recalibrado no resto)": [
+"forest from the GTs (Amazônia EBA v{0}, Cerrado NFI v{1}, Caatinga v{2}, Mata Atlântica and Pampa NFI v{3}), herbaceous v{4} (original Jong in the Mata Atlântica and Pampa, recalibrated Jong elsewhere)",
+"bosque de los GT (Amazônia EBA v{0}, Cerrado IFN v{1}, Caatinga v{2}, Mata Atlântica y Pampa IFN v{3}), herbáceas v{4} (Jong original en la Mata Atlântica y el Pampa, Jong recalibrado en el resto)"
 ],
 "do editor": [
 "from the editor",
@@ -8420,7 +8302,7 @@ window.MBI18N_DICT = {
 "{0} t C ÷ {1} = {2} kg de biomasa seca ÷ {3} kg ="
 ],
 "floresta amazônica": [
-"Amazon forest",
+"Amazônia forest",
 "bosque amazónico"
 ],
 "pastagem (cerrado)": [
@@ -8428,16 +8310,16 @@ window.MBI18N_DICT = {
 "pastizal (Cerrado)"
 ],
 "floresta da mata atlântica": [
-"Atlantic Forest forest",
-"bosque de la Mata Atlántica"
+"Mata Atlântica forest",
+"bosque de la Mata Atlântica"
 ],
 "silvicultura (mata atlântica)": [
-"forest plantation (Atlantic Forest)",
-"silvicultura (Mata Atlántica)"
+"forest plantation (Mata Atlântica)",
+"silvicultura (Mata Atlântica)"
 ],
-"floresta dos GTs (Amazônia EBA v{0}, Cerrado IFN v{1}, Caatinga v{2}, Mata Atlântica e Pampa IFN v{3}), herbáceas v{4} (Jong Bagé na Mata Atlântica e no Pampa, Jong CD no resto), BAP no Pantanal e planalto, pastagem LAPIG uGPP v{5} e agricultura Embrapa v{6} (só biomassa aérea)": [
-"forest from the GTs (Amazon EBA v{0}, Cerrado NFI v{1}, Caatinga v{2}, Atlantic Forest and Pampa NFI v{3}), herbaceous v{4} (Jong Bagé in the Atlantic Forest and Pampa, Jong CD elsewhere), BAP in the Pantanal and plateau, LAPIG uGPP v{5} pasture and Embrapa v{6} agriculture (aboveground biomass only)",
-"bosque de los GT (Amazonía EBA v{0}, Cerrado IFN v{1}, Caatinga v{2}, Mata Atlántica y Pampa IFN v{3}), herbáceas v{4} (Jong Bagé en la Mata Atlántica y el Pampa, Jong CD en el resto), BAP en el Pantanal y la meseta, pastizal LAPIG uGPP v{5} y agricultura Embrapa v{6} (solo biomasa aérea)"
+"floresta dos GTs (Amazônia EBA v{0}, Cerrado IFN v{1}, Caatinga v{2}, Mata Atlântica e Pampa IFN v{3}), herbáceas v{4} (Jong original na Mata Atlântica e no Pampa, Jong recalibrado no resto), BAP no Pantanal e planalto, pastagem LAPIG uGPP v{5} e agricultura Embrapa v{6} (só biomassa aérea)": [
+"forest from the GTs (Amazônia EBA v{0}, Cerrado NFI v{1}, Caatinga v{2}, Mata Atlântica and Pampa NFI v{3}), herbaceous v{4} (original Jong in the Mata Atlântica and Pampa, recalibrated Jong elsewhere), BAP in the Pantanal and plateau, LAPIG uGPP v{5} pasture and Embrapa v{6} agriculture (aboveground biomass only)",
+"bosque de los GT (Amazônia EBA v{0}, Cerrado IFN v{1}, Caatinga v{2}, Mata Atlântica y Pampa IFN v{3}), herbáceas v{4} (Jong original en la Mata Atlântica y el Pampa, Jong recalibrado en el resto), BAP en el Pantanal y la meseta, pastizal LAPIG uGPP v{5} y agricultura Embrapa v{6} (solo biomasa aérea)"
 ],
 "Classes sem vegetação valem zero.": [
 "Classes without vegetation count as zero.",
@@ -8480,12 +8362,12 @@ Object.assign(window.MBI18N_DICT, {
 "Todos os estados": ["All states", "Todos los estados"],
 "Estados": ["States", "Estados"],
 "Territórios especiais": ["Special territories", "Territorios especiales"],
-"Bacia do Alto Paraguai (BAP)": ["Upper Paraguay Basin (BAP)", "Cuenca del Alto Paraguay (BAP)"],
+"Bacia do Alto Paraguai (BAP)": ["Bacia do Alto Paraguai (BAP)", "Bacia do Alto Paraguai (BAP)"],
 "BAP, só o planalto": ["BAP, plateau only", "BAP, solo la meseta"],
-"Amazônia Legal": ["Legal Amazon", "Amazonía Legal"],
+"Amazônia Legal": ["Amazônia Legal", "Amazônia Legal"],
 "MATOPIBA": "=",
 "AMACRO": "=",
-"Lei da Mata Atlântica": ["Atlantic Forest Law area", "Ley de la Mata Atlántica"],
+"Lei da Mata Atlântica": ["Mata Atlântica Law area", "Ley de la Mata Atlântica"],
 "Semiárido": ["Semi-arid region", "Semiárido"],
 "Sem vegetação e água": ["Non-vegetated areas and water", "Áreas sin vegetación y agua"],
 "Limpar filtros": ["Clear filters", "Limpiar filtros"],
@@ -8544,14 +8426,14 @@ Object.assign(window.MBI18N_DICT, {
 "Pastagem": ["Pasture", "Pastura"],
 "Pastagem e mosaico de usos": ["Pasture and mosaic of uses", "Pastura y mosaico de usos"],
 "Carbono das florestas e savanas": ["Carbon in forests and savannas", "Carbono de los bosques y sabanas"],
-"Cada bioma usa a estimativa do seu grupo de trabalho: EBA v1 na Amazônia, IFN v1 no Cerrado, IFN v3 na Mata Atlântica e no Pampa, modelo próprio na Caatinga e a entrega da equipe da BAP no Pantanal.": ["Each biome uses the estimate from its working group: EBA v1 in the Amazon, NFI v1 in the Cerrado, NFI v3 in the Atlantic Forest and the Pampa, a dedicated model in the Caatinga and the BAP team's map in the Pantanal.", "Cada bioma usa la estimación de su grupo de trabajo: EBA v1 en la Amazonía, IFN v1 en el Cerrado, IFN v3 en la Mata Atlántica y en el Pampa, un modelo propio en la Caatinga y el mapa del equipo de la BAP en el Pantanal."],
+"Cada bioma usa a estimativa do seu grupo de trabalho: EBA v1 na Amazônia, IFN v1 no Cerrado, IFN v3 na Mata Atlântica e no Pampa, modelo próprio na Caatinga e a entrega da equipe da BAP no Pantanal.": ["Each biome uses the estimate from its working group: EBA v1 in Amazônia, NFI v1 in the Cerrado, NFI v3 in the Mata Atlântica and the Pampa, a dedicated model in the Caatinga and the BAP team's map in the Pantanal.", "Cada bioma usa la estimación de su grupo de trabajo: EBA v1 en la Amazônia, IFN v1 en el Cerrado, IFN v3 en la Mata Atlântica y en el Pampa, un modelo propio en la Caatinga y el mapa del equipo de la BAP en el Pantanal."],
 "Erro típico do mapa integrado v1, sem filtros, contra o satélite GEDI. Quanto menor, melhor.": ["Typical error of the integrated v1 map, without filters, against the GEDI satellite. Lower is better.", "Error típico del mapa integrado v1, sin filtros, frente al satélite GEDI. Cuanto menor, mejor."],
-"O mapa erra menos que a média do bioma no Cerrado, na Mata Atlântica e, por pouco, na Amazônia. Empata na Caatinga. No Pampa e no Pantanal, a média simples ainda erra menos. Erro de 2,5× quer dizer ficar, em geral, entre 2,5 vezes abaixo e 2,5 vezes acima.": ["The map has a smaller error than the biome mean in the Cerrado, in the Atlantic Forest and, by a narrow margin, in the Amazon. It ties in the Caatinga. In the Pampa and the Pantanal, the simple mean still has a smaller error. An error of 2.5× means being, in general, between 2.5 times below and 2.5 times above.", "El mapa tiene menos error que la media del bioma en el Cerrado, en la Mata Atlántica y, por poco, en la Amazonía. Empata en la Caatinga. En el Pampa y en el Pantanal, la media simple todavía tiene menos error. Un error de 2,5× quiere decir quedar, en general, entre 2,5 veces por debajo y 2,5 veces por encima."],
+"O mapa erra menos que a média do bioma no Cerrado, na Mata Atlântica e, por pouco, na Amazônia. Empata na Caatinga. No Pampa e no Pantanal, a média simples ainda erra menos. Erro de 2,5× quer dizer ficar, em geral, entre 2,5 vezes abaixo e 2,5 vezes acima.": ["The map has a smaller error than the biome mean in the Cerrado, in the Mata Atlântica and, by a narrow margin, in Amazônia. It ties in the Caatinga. In the Pampa and the Pantanal, the simple mean still has a smaller error. An error of 2.5× means being, in general, between 2.5 times below and 2.5 times above.", "El mapa tiene menos error que la media del bioma en el Cerrado, en la Mata Atlântica y, por poco, en la Amazônia. Empata en la Caatinga. En el Pampa y en el Pantanal, la media simple todavía tiene menos error. Un error de 2,5× quiere decir quedar, en general, entre 2,5 veces por debajo y 2,5 veces por encima."],
 "Média do bioma": ["Biome mean", "Media del bioma"],
 "Carbono dos campos e outras herbáceas": ["Carbon in grasslands and other herbaceous vegetation", "Carbono de los campos y otras herbáceas"],
-"O modelo Jong estima a biomassa por imagens de satélite da estação de crescimento. Mata Atlântica e Pampa usam a equação original. Amazônia, Cerrado e Caatinga usam a versão recalibrada com 482 medições da literatura, em 101 sítios. O Pantanal usa a entrega da equipe da BAP.": ["The Jong model estimates biomass from growing-season satellite images. The Atlantic Forest and the Pampa use the original equation. The Amazon, the Cerrado and the Caatinga use the version recalibrated with 482 measurements from the literature, at 101 sites. The Pantanal uses the BAP team's map.", "El modelo Jong estima la biomasa con imágenes de satélite de la estación de crecimiento. La Mata Atlántica y el Pampa usan la ecuación original. La Amazonía, el Cerrado y la Caatinga usan la versión recalibrada con 482 mediciones de la literatura, en 101 sitios. El Pantanal usa el mapa del equipo de la BAP."],
+"O modelo Jong estima a biomassa por imagens de satélite da estação de crescimento. Mata Atlântica e Pampa usam o Jong original, com os coeficientes de Fonseca (2004), calibrados em Bagé. Amazônia, Cerrado e Caatinga usam o Jong recalibrado, com coeficientes por bioma ajustados a 482 medições de campo, em 101 sítios. O Pantanal usa a entrega da equipe da BAP.": ["The Jong model estimates biomass from growing-season satellite images. The Mata Atlântica and the Pampa use the original Jong, with the coefficients of Fonseca (2004), calibrated in Bagé. Amazônia, the Cerrado and the Caatinga use the recalibrated Jong, with coefficients per biome fitted to 482 field measurements, at 101 sites. The Pantanal uses the BAP team's map.", "El modelo Jong estima la biomasa con imágenes de satélite de la estación de crecimiento. La Mata Atlântica y el Pampa usan el Jong original, con los coeficientes de Fonseca (2004), calibrados en Bagé. La Amazônia, el Cerrado y la Caatinga usan el Jong recalibrado, con coeficientes por bioma ajustados a 482 mediciones de campo, en 101 sitios. El Pantanal usa el mapa del equipo de la BAP."],
 "Erro típico contra medições de campo. Quanto menor, melhor.": ["Typical error against field measurements. Lower is better.", "Error típico frente a mediciones de campo. Cuanto menor, mejor."],
-"A regra simples é usar a mediana das medições, sem satélite. O número de medições é pequeno em vários biomas, então a comparação ainda é incerta. A Mata Atlântica fica fora do gráfico: tem 14 medições de um só grupo de sítios, e ali o modelo erra 28×. O valor está no CSV.": ["The simple rule is to use the median of the measurements, with no satellite. The number of measurements is small in several biomes, so the comparison is still uncertain. The Atlantic Forest is left out of the chart: it has 14 measurements from a single group of sites, and there the model error is 28×. The value is in the CSV.", "La regla simple es usar la mediana de las mediciones, sin satélite. El número de mediciones es pequeño en varios biomas, así que la comparación todavía es incierta. La Mata Atlántica queda fuera del gráfico: tiene 14 mediciones de un solo grupo de sitios, y allí el error del modelo es de 28×. El valor está en el CSV."],
+"A regra simples é usar a mediana das medições, sem satélite. O número de medições é pequeno em vários biomas, então a comparação ainda é incerta. A Mata Atlântica fica fora do gráfico: tem 14 medições de um só grupo de sítios, e ali o modelo erra 28×. O valor está no CSV.": ["The simple rule is to use the median of the measurements, with no satellite. The number of measurements is small in several biomes, so the comparison is still uncertain. The Mata Atlântica is left out of the chart: it has 14 measurements from a single group of sites, and there the model error is 28×. The value is in the CSV.", "La regla simple es usar la mediana de las mediciones, sin satélite. El número de mediciones es pequeño en varios biomas, así que la comparación todavía es incierta. La Mata Atlântica queda fuera del gráfico: tiene 14 mediciones de un solo grupo de sitios, y allí el error del modelo es de 28×. El valor está en el CSV."],
 "Mediana do campo": ["Field median", "Mediana de campo"],
 "Carbono da pastagem": ["Carbon in pasture", "Carbono de la pastura"],
 "O método do LAPIG/UFG parte da produtividade da vegetação vista por satélite (uGPP) e a converte em carbono da parte aérea, considerando o pastejo. No mosaico de usos, o mesmo método é aplicado por extensão.": ["The LAPIG/UFG method starts from vegetation productivity seen by satellite (uGPP) and converts it into aboveground carbon, taking grazing into account. In the mosaic of uses, the same method is applied by extension.", "El método del LAPIG/UFG parte de la productividad de la vegetación vista por satélite (uGPP) y la convierte en carbono de la parte aérea, considerando el pastoreo. En el mosaico de usos, el mismo método se aplica por extensión."],
@@ -8609,7 +8491,7 @@ Object.assign(window.MBI18N_DICT, {
 "MapBiomas Carbono, Coleção 1 (beta), integração v1. Carbono vivo acima do solo. Números preliminares.": ["MapBiomas Carbono, Collection 1 (beta), integration v1. Aboveground live carbon. Preliminary figures.", "MapBiomas Carbono, Colección 1 (beta), integración v1. Carbono vivo sobre el suelo. Cifras preliminares."],
 "MapBiomas Carbono, Coleção 1 (beta), v1 final. Cobertura Col. 11, fogo Col. 5.1, corte seletivo Col. 10.1. Preliminar.": ["MapBiomas Carbono, Collection 1 (beta), final v1. Land cover Col. 11, fire Col. 5.1, selective logging Col. 10.1. Preliminary.", "MapBiomas Carbono, Colección 1 (beta), v1 final. Cobertura Col. 11, fuego Col. 5.1, tala selectiva Col. 10.1. Preliminar."],
 "MapBiomas Carbono, Coleção 1 (beta), integração v1, e mapas de referência. Carbono vivo acima do solo. Preliminar.": ["MapBiomas Carbono, Collection 1 (beta), integration v1, and reference maps. Aboveground live carbon. Preliminary.", "MapBiomas Carbono, Colección 1 (beta), integración v1, y mapas de referencia. Carbono vivo sobre el suelo. Preliminar."],
-"MapBiomas Carbono, Coleção 1 (beta), integração v1, herbáceas v5. Carbono acima do solo. Números preliminares.": ["MapBiomas Carbono, Collection 1 (beta), integration v1, herbaceous v5. Aboveground carbon. Preliminary figures.", "MapBiomas Carbono, Colección 1 (beta), integración v1, herbáceas v5. Carbono sobre el suelo. Cifras preliminares."],
+"MapBiomas Carbono, Coleção 1 (beta), herbáceas nativas. Carbono acima do solo. Números preliminares.": ["MapBiomas Carbono, Collection 1 (beta), native herbaceous vegetation. Aboveground carbon. Preliminary figures.", "MapBiomas Carbono, Colección 1 (beta), herbáceas nativas. Carbono sobre el suelo. Cifras preliminares."],
 "MapBiomas Carbono, Coleção 1 (beta), integração v1. Carbono acima do solo. Números preliminares.": ["MapBiomas Carbono, Collection 1 (beta), integration v1. Aboveground carbon. Preliminary figures.", "MapBiomas Carbono, Colección 1 (beta), integración v1. Carbono sobre el suelo. Cifras preliminares."],
 "abaixo da média": ["below the mean", "por debajo de la media"],
 "média da série": ["series mean", "media de la serie"],
@@ -8694,13 +8576,13 @@ Object.assign(window.MBI18N_DICT, {
 "Filtro espacial local": ["Local spatial filter", "Filtro espacial local"],
 "Filtro espacial regional": ["Regional spatial filter", "Filtro espacial regional"],
 "Não leia a variação entre anos como ganho ou perda de carbono: os mapas de origem oscilam de um ano para outro e, na versão bruta, a área sem valor também muda.": ["Do not read year-to-year variation as carbon gain or loss: the source maps fluctuate from one year to the next and, in the raw version, the area with no value also changes.", "No lea la variación entre años como ganancia o pérdida de carbono: los mapas de origen oscilan de un año a otro y, en la versión bruta, el área sin valor también cambia."],
-"GT Mata Atlântica (IFN v3)": ["Atlantic Forest GT (NFI v3)", "GT Mata Atlántica (IFN v3)"],
+"GT Mata Atlântica (IFN v3)": ["Mata Atlântica GT (NFI v3)", "GT Mata Atlântica (IFN v3)"],
 "LAPIG, uGPP": "=",
 "Zero por regra (sem vegetação e sem estimativa)": ["Zero by rule (no vegetation and no estimate)", "Cero por regla (sin vegetación y sin estimación)"],
-"Na Bacia do Alto Paraguai fora do bioma Pantanal, floresta e herbáceas vêm da equipe do Pantanal": ["In the Upper Paraguay Basin outside the Pantanal biome, forest and herbaceous vegetation come from the Pantanal team", "En la Cuenca del Alto Paraguay fuera del bioma Pantanal, el bosque y las herbáceas vienen del equipo del Pantanal"],
+"Na Bacia do Alto Paraguai fora do bioma Pantanal, floresta e herbáceas vêm da equipe do Pantanal": ["In the Bacia do Alto Paraguai outside the Pantanal biome, forest and herbaceous vegetation come from the Pantanal team", "En la Bacia do Alto Paraguai fuera del bioma Pantanal, el bosque y las herbáceas vienen del equipo del Pantanal"],
 "Florestas, herbáceas, pastagem, mosaico de usos e água: equipe do Pantanal, com a soma dos mapas florestal e herbáceo": ["Forests, herbaceous vegetation, pasture, mosaic of uses and water: Pantanal team, adding up the forest and herbaceous maps", "Bosques, herbáceas, pastura, mosaico de usos y agua: equipo del Pantanal, con la suma de los mapas forestal y herbáceo"],
 "A água tem carbono porque muitas áreas alagam e secam no mesmo ano": ["Water has carbon because many areas flood and dry within the same year", "El agua tiene carbono porque muchas áreas se inundan y se secan en el mismo año"],
-"Bioma Pantanal, menos agricultura, e vegetação nativa do resto da Bacia do Alto Paraguai": ["Pantanal biome, except agriculture, and native vegetation in the rest of the Upper Paraguay Basin", "Bioma Pantanal, excepto agricultura, y vegetación nativa del resto de la Cuenca del Alto Paraguay"],
+"Bioma Pantanal, menos agricultura, e vegetação nativa do resto da Bacia do Alto Paraguai": ["Pantanal biome, except agriculture, and native vegetation in the rest of the Bacia do Alto Paraguai", "Bioma Pantanal, excepto agricultura, y vegetación nativa del resto de la Bacia do Alto Paraguai"],
 "Pastagem, fora do bioma Pantanal": ["Pasture, outside the Pantanal biome", "Pastura, fuera del bioma Pantanal"],
 "Mosaico de usos, fora do bioma Pantanal": ["Mosaic of uses, outside the Pantanal biome", "Mosaico de usos, fuera del bioma Pantanal"],
 "O Pantanal enche e seca: em vários anos este pixel aparece como água. O mapa da equipe do bioma estima biomassa também ali.": ["The Pantanal floods and dries: in several years this pixel shows up as water. The map by the biome team estimates biomass there too.", "El Pantanal se inunda y se seca: en varios años este píxel aparece como agua. El mapa del equipo del bioma estima biomasa también allí."],
@@ -8708,42 +8590,42 @@ Object.assign(window.MBI18N_DICT, {
 "Equipe do Pantanal (BAP)": ["Pantanal team (BAP)", "Equipo del Pantanal (BAP)"],
 "GT Caatinga v1": ["Caatinga GT v1", "GT Caatinga v1"],
 "GT Pampa (IFN v3)": ["Pampa GT (NFI v3)", "GT Pampa (IFN v3)"],
-"Herbáceas v5, Jong (Carbon Data)": ["Herbaceous v5, Jong (Carbon Data)", "Herbáceas v5, Jong (Carbon Data)"],
-"Herbáceas v5, Jong (Bagé)": ["Herbaceous v5, Jong (Bagé)", "Herbáceas v5, Jong (Bagé)"],
+"Herbáceas v5, Jong recalibrado": ["Herbaceous v5, recalibrated Jong", "Herbáceas v5, Jong recalibrado"],
+"Herbáceas v5, Jong original": ["Herbaceous v5, original Jong", "Herbáceas v5, Jong original"],
 "Zero por regra (água, cidade, solo exposto)": ["Zero by rule (water, city, bare soil)", "Cero por regla (agua, ciudad, suelo expuesto)"],
-"Florestas: GT Amazônia, mapa EBA v1 com interpolação entre anos": ["Forests: Amazon GT, EBA v1 map with interpolation between years", "Bosques: GT Amazonía, mapa EBA v1 con interpolación entre años"],
-"Campos e outras herbáceas: modelo Jong recalibrado (Carbon Data) v5": ["Grasslands and other herbaceous vegetation: recalibrated Jong model (Carbon Data) v5", "Campos y otras herbáceas: modelo Jong recalibrado (Carbon Data) v5"],
+"Florestas: GT Amazônia, mapa EBA v1 com interpolação entre anos": ["Forests: Amazônia GT, EBA v1 map with interpolation between years", "Bosques: GT Amazônia, mapa EBA v1 con interpolación entre años"],
+"Campos e outras herbáceas: Jong recalibrado (coeficientes por bioma, ajustados às medições de campo), v5": ["Grasslands and other herbaceous vegetation: recalibrated Jong (coefficients per biome, fitted to field measurements), v5", "Campos y otras herbáceas: Jong recalibrado (coeficientes por bioma, ajustados a las mediciones de campo), v5"],
 "Pastagem: LAPIG v5. Mosaico de usos: Global Pasture Watch, com a mesma conta de carbono": ["Pasture: LAPIG v5. Mosaic of uses: Global Pasture Watch, with the same carbon calculation", "Pastura: LAPIG v5. Mosaico de usos: Global Pasture Watch, con el mismo cálculo de carbono"],
 "LAPIG v5 e Global Pasture Watch; integração v1 completa, com os três filtros": ["LAPIG v5 and Global Pasture Watch; complete integration v1, with all three filters", "LAPIG v5 y Global Pasture Watch; integración v1 completa, con los tres filtros"],
 "LAPIG v5": "=",
 "Global Pasture Watch, uGPP": "=",
 "Pastagem e mosaico de usos: LAPIG, a partir da produtividade da vegetação (uGPP)": ["Pasture and mosaic of uses: LAPIG, based on vegetation productivity (uGPP)", "Pastura y mosaico de usos: LAPIG, a partir de la productividad de la vegetación (uGPP)"],
 "Agricultura e silvicultura: Embrapa v2, com valores da literatura por cultura": ["Agriculture and forest plantation: Embrapa v2, with literature values for each crop", "Agricultura y silvicultura: Embrapa v2, con valores de la literatura por cultivo"],
-"Na Bacia do Alto Paraguai, floresta e herbáceas vêm da equipe do Pantanal": ["In the Upper Paraguay Basin, forest and herbaceous vegetation come from the Pantanal team", "En la Cuenca del Alto Paraguay, el bosque y las herbáceas vienen del equipo del Pantanal"],
+"Na Bacia do Alto Paraguai, floresta e herbáceas vêm da equipe do Pantanal": ["In the Bacia do Alto Paraguai, forest and herbaceous vegetation come from the Pantanal team", "En la Bacia do Alto Paraguai, el bosque y las herbáceas vienen del equipo del Pantanal"],
 "Preenchido": ["Filled", "Completado"],
 "Florestas e savanas: GT Caatinga v1, calibrado com o Inventário Florestal Nacional": ["Forests and savannas: Caatinga GT v1, calibrated with the National Forest Inventory", "Bosques y sabanas: GT Caatinga v1, calibrado con el Inventario Forestal Nacional"],
 "Florestas e savanas: GT Cerrado, IFN v1": ["Forests and savannas: Cerrado GT, NFI v1", "Bosques y sabanas: GT Cerrado, IFN v1"],
-"Florestas: GT Mata Atlântica, IFN v3": ["Forests: Atlantic Forest GT, NFI v3", "Bosques: GT Mata Atlántica, IFN v3"],
-"Campos e outras herbáceas: modelo Jong com a equação original de Bagé, v5": ["Grasslands and other herbaceous vegetation: Jong model with the original Bagé equation, v5", "Campos y otras herbáceas: modelo Jong con la ecuación original de Bagé, v5"],
+"Florestas: GT Mata Atlântica, IFN v3": ["Forests: Mata Atlântica GT, NFI v3", "Bosques: GT Mata Atlântica, IFN v3"],
+"Campos e outras herbáceas: Jong original (coeficientes de Fonseca, 2004, calibrados em Bagé), v5": ["Grasslands and other herbaceous vegetation: original Jong (coefficients of Fonseca, 2004, calibrated in Bagé), v5", "Campos y otras herbáceas: Jong original (coeficientes de Fonseca, 2004, calibrados en Bagé), v5"],
 "Florestas: GT Pampa, IFN v3": ["Forests: Pampa GT, NFI v3", "Bosques: GT Pampa, IFN v3"],
 "Florestas e herbáceas: equipe do Pantanal, com a soma dos mapas florestal e herbáceo": ["Forests and herbaceous vegetation: Pantanal team, with the sum of the forest and herbaceous maps", "Bosques y herbáceas: equipo del Pantanal, con la suma de los mapas forestal y herbáceo"],
 "Quando cada mapa foi gravado pela última vez no Google Earth Engine": ["When each map was last saved in Google Earth Engine", "Cuándo se guardó cada mapa por última vez en Google Earth Engine"],
 "Dado": ["Dataset", "Dato"],
 "Atualizado em": ["Updated on", "Actualizado el"],
 "Situação": ["Status", "Situación"],
-"Floresta, Amazônia": ["Forest, Amazon", "Bosque, Amazonía"],
-"GT Amazônia, EBA v1 (interpolado)": ["Amazon GT, EBA v1 (interpolated)", "GT Amazonía, EBA v1 (interpolado)"],
+"Floresta, Amazônia": ["Forest, Amazônia", "Bosque, Amazônia"],
+"GT Amazônia, EBA v1 (interpolado)": ["Amazônia GT, EBA v1 (interpolated)", "GT Amazônia, EBA v1 (interpolado)"],
 "Em uso": ["In use", "En uso"],
 "Floresta, Cerrado": ["Forest, Cerrado", "Bosque, Cerrado"],
 "GT Cerrado, IFN v1": ["Cerrado GT, NFI v1", "GT Cerrado, IFN v1"],
 "Floresta, Caatinga": ["Forest, Caatinga", "Bosque, Caatinga"],
-"Floresta, Mata Atlântica": ["Forest, Atlantic Forest", "Bosque, Mata Atlántica"],
-"GT Mata Atlântica, IFN v3": ["Atlantic Forest GT, NFI v3", "GT Mata Atlántica, IFN v3"],
+"Floresta, Mata Atlântica": ["Forest, Mata Atlântica", "Bosque, Mata Atlântica"],
+"GT Mata Atlântica, IFN v3": ["Mata Atlântica GT, NFI v3", "GT Mata Atlântica, IFN v3"],
 "Floresta, Pampa": ["Forest, Pampa", "Bosque, Pampa"],
 "GT Pampa, IFN v3": ["Pampa GT, NFI v3", "GT Pampa, IFN v3"],
-"Bacia do Alto Paraguai": ["Upper Paraguay Basin", "Cuenca del Alto Paraguay"],
+"Bacia do Alto Paraguai": ["Bacia do Alto Paraguai", "Bacia do Alto Paraguai"],
 "Equipe do Pantanal, florestal e herbáceo v1": ["Pantanal team, forest and herbaceous v1", "Equipo del Pantanal, forestal y herbáceo v1"],
-"Jong (Carbon Data) e Jong (Bagé), v5": ["Jong (Carbon Data) and Jong (Bagé), v5", "Jong (Carbon Data) y Jong (Bagé), v5"],
+"Jong recalibrado e Jong original, v5": ["Recalibrated Jong and original Jong, v5", "Jong recalibrado y Jong original, v5"],
 "Integração v1, sem filtros": ["Integration v1, no filters", "Integración v1, sin filtros"],
 "Todas as fontes acima": ["All the sources above", "Todas las fuentes de arriba"],
 "Pronta": ["Ready", "Lista"],
@@ -8864,7 +8746,7 @@ Object.assign(window.MBI18N_DICT, {
 "2008 (ano nominal)": ["2008 (nominal year)", "2008 (año nominal)"],
 "2018 (ano nominal)": ["2018 (nominal year)", "2018 (año nominal)"],
 "Mapa dos trópicos que combina dois mapas anteriores.": ["Map of the tropics that combines two earlier maps.", "Mapa de los trópicos que combina dos mapas anteriores."],
-"Amazônia Legal, com LiDAR de avião e satélites. Cobre uma parte pequena do Cerrado e do Pantanal.": ["Legal Amazon, with airborne LiDAR and satellites. Covers a small part of the Cerrado and the Pantanal.", "Amazonía Legal, con LiDAR aéreo y satélites. Cubre una parte pequeña del Cerrado y del Pantanal."],
+"Amazônia Legal, com LiDAR de avião e satélites. Cobre uma parte pequena do Cerrado e do Pantanal.": ["Amazônia Legal, with airborne LiDAR and satellites. Covers a small part of the Cerrado and the Pantanal.", "Amazônia Legal, con LiDAR aéreo y satélites. Cubre una parte pequeña del Cerrado y del Pantanal."],
 "Só a vegetação nativa do Cerrado.": ["Only the native vegetation of the Cerrado.", "Solo la vegetación nativa del Cerrado."],
 "4ª Comunicação Nacional à UNFCCC. Mostra a vegetação nativa original, sem o uso atual da terra: pastagem e agricultura aparecem com o carbono do que havia antes.": ["4th National Communication to the UNFCCC. Shows the original native vegetation, without current land use: pasture and agriculture appear with the carbon of what was there before.", "4.ª Comunicación Nacional a la CMNUCC. Muestra la vegetación nativa original, sin el uso actual de la tierra: la pastura y la agricultura aparecen con el carbono de lo que había antes."],
 "Mapa global que junta fontes por tipo de cobertura. Carbono vivo acima do solo.": ["Global map that combines sources by land cover type. Aboveground live carbon.", "Mapa global que reúne fuentes por tipo de cobertura. Carbono vivo sobre el suelo."],
@@ -8891,21 +8773,21 @@ Object.assign(window.MBI18N_DICT, {
 "Todas as referências": ["All references", "Todas las referencias"],
 "Campos e outras herbáceas nativas: do campo ao mapa": ["Grasslands and other native herbaceous vegetation: from the field to the map", "Campos y otras herbáceas nativas: del campo al mapa"],
 "De onde partimos e aonde chegamos": ["Where we started and where we got to", "De dónde partimos y adónde llegamos"],
-"Ponto de partida: Jong (Bagé)": ["Starting point: Jong (Bagé)", "Punto de partida: Jong (Bagé)"],
-"Modelo de satélite calibrado nos campos pastejados de Bagé, na Campanha gaúcha, no Pampa. Usa o vermelho e o infravermelho de ondas curtas. Aplicado fora do Pampa, além da paisagem em que foi calibrado, estima menos biomassa do que o campo mediu.": ["Satellite model calibrated in the grazed grasslands of Bagé, in the Campanha region of Rio Grande do Sul, in the Pampa. It uses red and shortwave infrared. Applied outside the Pampa, beyond the landscape where it was calibrated, it underestimates biomass relative to field measurements.", "Modelo satelital calibrado en los campos pastoreados de Bagé, en la Campaña gaúcha, en el Pampa. Usa el rojo y el infrarrojo de onda corta. Aplicado fuera del Pampa, más allá del paisaje donde fue calibrado, estima menos biomasa que la medida en campo."],
+"Ponto de partida: Jong original": ["Starting point: original Jong", "Punto de partida: Jong original"],
+"Modelo de satélite calibrado nos campos pastejados de Bagé, na Campanha gaúcha, no Pampa. Usa o vermelho e o infravermelho de ondas curtas. Aplicado fora do Pampa, além da paisagem em que foi calibrado, estima menos biomassa do que o campo mediu.": ["Satellite model calibrated in the grazed grasslands of Bagé, in the Campanha region of Rio Grande do Sul, in the Pampa. It uses red and shortwave infrared. Applied outside the Pampa, beyond the landscape where it was calibrated, it estimates less biomass than was measured in the field.", "Modelo satelital calibrado en los campos pastoreados de Bagé, en la Campaña gaúcha, en el Pampa. Usa el rojo y el infrarrojo de onda corta. Aplicado fuera del Pampa, más allá del paisaje donde fue calibrado, estima menos biomasa que la medida en campo."],
 "O que fizemos": ["What we did", "Qué hicimos"],
 "482 medições de biomassa herbácea em 101 sítios, de 42 trabalhos, nos seis biomas. Cada medição foi ligada ao pixel do sítio, no mesmo mês da coleta.": ["482 measurements of herbaceous biomass at 101 sites, from 42 studies, in the six biomes. Each measurement was matched to the site's pixel in the month of sampling.", "482 mediciones de biomasa herbácea en 101 sitios, de 42 trabajos, en los seis biomas. Cada medición se vinculó al píxel del sitio, en el mismo mes de la colecta."],
-"Resultado: Jong (Carbon Data)": ["Result: Jong (Carbon Data)", "Resultado: Jong (Carbon Data)"],
-"A mesma equação, com o nível corrigido em cada bioma pelas medições. É o mapa usado na Amazônia, no Cerrado e na Caatinga.": ["The same equation, with the level corrected in each biome by the measurements. It is the map used in the Amazon, the Cerrado and the Caatinga.", "La misma ecuación, con el nivel corregido en cada bioma por las mediciones. Es el mapa usado en la Amazonía, en el Cerrado y en la Caatinga."],
+"Resultado: Jong recalibrado": ["Result: recalibrated Jong", "Resultado: Jong recalibrado"],
+"A mesma equação, com coeficientes ajustados em cada bioma às medições de campo pela equipe do MapBiomas Carbono. É o mapa usado na Amazônia, no Cerrado e na Caatinga.": ["The same equation, with coefficients fitted in each biome to field measurements by the MapBiomas Carbono team. It is the map used in Amazônia, the Cerrado and the Caatinga.", "La misma ecuación, con coeficientes ajustados en cada bioma a las mediciones de campo por el equipo de MapBiomas Carbono. Es el mapa usado en la Amazônia, en el Cerrado y en la Caatinga."],
 "O que se vê": ["What we see", "Qué se ve"],
 "Só as classes de herbáceas nativas, t C/ha. Na escala do Brasil, as manchas pequenas de campo somem; escolha um bioma para aproximar.": ["Native herbaceous classes only, t C/ha. At the national scale, small grassland patches are not visible; select a biome to zoom in.", "Solo las clases de herbáceas nativas, t C/ha. A la escala de Brasil, las manchas pequeñas de campo desaparecen; elija un bioma para acercarse."],
 "A variação de um ano para outro junta mudança real, clima da estação e ruído das imagens.": ["Variation from one year to the next combines real change, the weather of the season and image noise.", "La variación de un año a otro reúne cambio real, clima de la estación y ruido de las imágenes."],
-"Que mapa vale em cada bioma na integração v1": ["Which map applies in each biome in integration v1", "Qué mapa vale en cada bioma en la integración v1"],
+"Que mapa vale em cada bioma": ["Which map applies in each biome", "Qué mapa vale en cada bioma"],
 "Mapa usado": ["Map used", "Mapa usado"],
 "Onde vale": ["Where it applies", "Dónde vale"],
-"Amazônia, Cerrado e Caatinga": ["Amazon, Cerrado and Caatinga", "Amazonía, Cerrado y Caatinga"],
-"Mata Atlântica e Pampa": ["Atlantic Forest and Pampa", "Mata Atlántica y Pampa"],
-"Na Bacia do Alto Paraguai, o valor soma os mapas florestal e herbáceo da equipe do Pantanal. Por isso inclui as árvores esparsas e não se compara direto com as outras regiões.": ["In the Upper Paraguay Basin, the value adds up the forest and herbaceous maps from the Pantanal team. So it includes scattered trees and cannot be compared directly with the other regions.", "En la Cuenca del Alto Paraguay, el valor suma los mapas forestal y herbáceo del equipo del Pantanal. Por eso incluye los árboles dispersos y no se compara directamente con las otras regiones."],
+"Amazônia, Cerrado e Caatinga": ["Amazônia, Cerrado and Caatinga", "Amazônia, Cerrado y Caatinga"],
+"Mata Atlântica e Pampa": ["Mata Atlântica and Pampa", "Mata Atlântica y Pampa"],
+"Na Bacia do Alto Paraguai, o valor soma os mapas florestal e herbáceo da equipe do Pantanal. Por isso inclui as árvores esparsas e não se compara direto com as outras regiões.": ["In the Bacia do Alto Paraguai, the value adds up the forest and herbaceous maps from the Pantanal team. So it includes scattered trees and cannot be compared directly with the other regions.", "En la Bacia do Alto Paraguai, el valor suma los mapas forestal y herbáceo del equipo del Pantanal. Por eso incluye los árboles dispersos y no se compara directamente con las otras regiones."],
 "Classes da Coleção 11 do MapBiomas": ["MapBiomas Collection 11 classes", "Clases de la Colección 11 de MapBiomas"],
 "Formação campestre": ["Grassland", "Formación campestre"],
 "Campo alagado e área pantanosa": ["Wetland", "Campo inundable y área pantanosa"],
@@ -8932,19 +8814,23 @@ Object.assign(window.MBI18N_DICT, {
 "As 482 medições viram 198 quando se juntam as do mesmo sítio e mês; é com elas que o teste é feito. Grupo é um conjunto de sítios a até 150 km; o teste deixa um grupo inteiro de fora por vez. Com 1 ou 2 grupos, o erro do bioma é instável. Erro de nível é acertar ou não a média; erro de lugar é pôr o carbono no pixel errado. Campos úmidos (classes 7 e 11) foram avaliados à parte.": ["The 482 measurements become 198 when those from the same site and month are combined; the test is done with these. A group is a set of sites within 150 km; the test leaves out one whole group at a time. With 1 or 2 groups, the biome error is unstable. Level error is whether the mean is right or not; location error is placing the carbon in the wrong pixel. Wet grasslands (classes 7 and 11) were assessed separately.", "Las 482 mediciones pasan a 198 cuando se juntan las del mismo sitio y mes; con ellas se hace la prueba. Un grupo es un conjunto de sitios a hasta 150 km; la prueba deja fuera un grupo entero cada vez. Con 1 o 2 grupos, el error del bioma es inestable. El error de nivel es acertar o no la media; el error de lugar es poner el carbono en el píxel equivocado. Los campos húmedos (clases 7 y 11) se evaluaron aparte."],
 "O que o mapa não garante": ["What the map does not guarantee", "Lo que el mapa no garantiza"],
 "O valor de cada pixel. O mapa serve para a escala do bioma e de grandes recortes territoriais, não para o pixel nem para a propriedade.": ["Individual pixel values. The map is meant for biome-scale and large-region analyses, not for individual pixels or properties.", "El valor de cada píxel. El mapa sirve para la escala del bioma y de grandes recortes territoriales, no para el píxel ni para la propiedad."],
-"O nível na Mata Atlântica. As 14 medições vêm de um só grupo, com campos altos. O mapa usa a Jong (Bagé), que fica muito abaixo delas.": ["The level in the Atlantic Forest. The 14 measurements come from a single group, with tall grasslands. The map uses Jong (Bagé), which is far below them.", "El nivel en la Mata Atlántica. Las 14 mediciones vienen de un solo grupo, con campos altos. El mapa usa la Jong (Bagé), que queda muy por debajo de ellas."],
-"Os campos úmidos. São 50 medições em 4 grupos, e 44 delas vêm de um só trabalho, na várzea do Pará.": ["Wet grasslands. There are 50 measurements in 4 groups, and 44 of them come from a single study, in the floodplains of Pará.", "Los campos húmedos. Son 50 mediciones en 4 grupos, y 44 de ellas vienen de un solo trabajo, en la llanura inundable de Pará."],
-"Amazônia, com 9 medições em 3 grupos, e Caatinga, com 11 em 5. Faltam sítios novos, longe dos que já existem.": ["The Amazon, with 9 measurements in 3 groups, and the Caatinga, with 11 in 5. New sites are needed, far from the existing ones.", "La Amazonía, con 9 mediciones en 3 grupos, y la Caatinga, con 11 en 5. Faltan sitios nuevos, lejos de los que ya existen."],
+"O nível na Mata Atlântica. As 14 medições vêm de um só grupo de sítios, com campos altos, e não bastam para validar a recalibração. O nível ainda é incerto.": ["The level in the Mata Atlântica. The 14 measurements come from a single group of sites, with tall grasslands, and are not enough to validate the recalibration. The level is still uncertain.", "El nivel en la Mata Atlântica. Las 14 mediciones vienen de un solo grupo de sitios, con campos altos, y no bastan para validar la recalibración. El nivel todavía es incierto."],
+"Os campos úmidos. São 50 medições em 4 grupos, e 44 delas vêm de um só trabalho.": ["Wet grasslands. There are 50 measurements in 4 groups, and 44 of them come from a single study.", "Los campos húmedos. Son 50 mediciones en 4 grupos, y 44 de ellas vienen de un solo trabajo."],
+"Amazônia, com 9 medições em 3 grupos, e Caatinga, com 11 em 5. Faltam sítios novos, longe dos que já existem.": ["Amazônia, with 9 measurements in 3 groups, and the Caatinga, with 11 in 5. New sites are needed, far from the existing ones.", "La Amazônia, con 9 mediciones en 3 grupos, y la Caatinga, con 11 en 5. Faltan sitios nuevos, lejos de los que ya existen."],
 "<b>Variável:</b> carbono na biomassa herbácea acima do solo, em t C/ha. Raízes ficam de fora.": ["<b>Variable:</b> carbon in aboveground herbaceous biomass, in t C/ha. Roots are not included.", "<b>Variable:</b> carbono en la biomasa herbácea sobre el suelo, en t C/ha. Las raíces quedan fuera."],
 "<b>Imagens:</b> Landsat e Sentinel-2 harmonizados (HLS), 30 m, só na estação de crescimento de cada bioma. O ano é o de início da estação.": ["<b>Images:</b> harmonized Landsat and Sentinel-2 (HLS), 30 m, only in the growing season of each biome. The year is the one in which the season starts.", "<b>Imágenes:</b> Landsat y Sentinel-2 armonizados (HLS), 30 m, solo en la estación de crecimiento de cada bioma. El año es el de inicio de la estación."],
-"<b>Fator de carbono:</b> 0,47 na Jong (Carbon Data) e 0,5 na Jong (Bagé).": ["<b>Carbon factor:</b> 0.47 in Jong (Carbon Data) and 0.5 in Jong (Bagé).", "<b>Factor de carbono:</b> 0,47 en la Jong (Carbon Data) y 0,5 en la Jong (Bagé)."],
+"<b>Por que o Jong original na Mata Atlântica e no Pampa:</b> no Pampa, porque o modelo foi desenvolvido ali. Na Mata Atlântica, por cautela: com um só grupo de sítios, a recalibração não pode ser validada, e supomos que os campos do sul do bioma se parecem com os do Pampa, o que ainda precisa ser testado.": ["<b>Why the original Jong in the Mata Atlântica and the Pampa:</b> in the Pampa, because the model was developed there. In the Mata Atlântica, as a precaution: with a single group of sites, the recalibration cannot be validated, and we assume that the grasslands in the south of the biome are similar to those of the Pampa, which still needs testing.", "<b>Por qué el Jong original en la Mata Atlântica y en el Pampa:</b> en el Pampa, porque el modelo se desarrolló allí. En la Mata Atlântica, por cautela: con un solo grupo de sitios, la recalibración no se puede validar, y suponemos que los campos del sur del bioma se parecen a los del Pampa, lo que aún debe probarse."],
+"Jong original": ["Original Jong", "Jong original"],
+"Jong recalibrado": ["Recalibrated Jong", "Jong recalibrado"],
+"<b>Fator de carbono:</b> 0,47 no Jong recalibrado e 0,5 no Jong original.": ["<b>Carbon factor:</b> 0.47 in the recalibrated Jong and 0.5 in the original Jong.", "<b>Factor de carbono:</b> 0,47 en el Jong recalibrado y 0,5 en el Jong original."],
 "<b>Limpeza:</b> a cena é descartada quando mais de 10% dos pixels passam de 20 t de biomassa seca por hectare, sinal de nuvem não detectada.": ["<b>Cleaning:</b> a scene is discarded when more than 10% of its pixels exceed 20 t of dry biomass per hectare, a sign of undetected clouds.", "<b>Limpieza:</b> la escena se descarta cuando más de 10% de los píxeles superan 20 t de biomasa seca por hectárea, señal de nube no detectada."],
-"<b>Assets:</b> <code>HERBACEAS/BRASIL_v5/jong_cd_brasil</code> e <code>jong_bage_brasil</code>, em <code>projects/mapbiomas-brazil/assets/CARBON/MAPPING/</code>.": ["<b>Assets:</b> <code>HERBACEAS/BRASIL_v5/jong_cd_brasil</code> and <code>jong_bage_brasil</code>, in <code>projects/mapbiomas-brazil/assets/CARBON/MAPPING/</code>.", "<b>Assets:</b> <code>HERBACEAS/BRASIL_v5/jong_cd_brasil</code> y <code>jong_bage_brasil</code>, en <code>projects/mapbiomas-brazil/assets/CARBON/MAPPING/</code>."],
+"<b>Assets:</b> <code>HERBACEAS/BRASIL_v5/jong_cd_brasil</code> (recalibrado) e <code>jong_bage_brasil</code> (original), em <code>projects/mapbiomas-brazil/assets/CARBON/MAPPING/</code>.": ["<b>Assets:</b> <code>HERBACEAS/BRASIL_v5/jong_cd_brasil</code> (recalibrated) and <code>jong_bage_brasil</code> (original), in <code>projects/mapbiomas-brazil/assets/CARBON/MAPPING/</code>.", "<b>Assets:</b> <code>HERBACEAS/BRASIL_v5/jong_cd_brasil</code> (recalibrado) y <code>jong_bage_brasil</code> (original), en <code>projects/mapbiomas-brazil/assets/CARBON/MAPPING/</code>."],
 "Uma linha por ano, recorte e método. Área em hectares, carbono em toneladas. CSV para o Excel em português.": ["One row per year, selection and method. Area in hectares, carbon in tonnes. CSV with comma separator and decimal point.", "Una fila por año, recorte y método. Área en hectáreas, carbono en toneladas. CSV para Excel en español."],
 "MapBiomas Carbono · Herbáceas nativas": ["MapBiomas Carbono · Native herbaceous vegetation", "MapBiomas Carbono · Herbáceas nativas"],
-"integração v1 sem filtros": ["integration v1 without filters", "integración v1 sin filtros"],
-"integração v1 com o filtro temporal (FT01)": ["integration v1 with the temporal filter (FT01)", "integración v1 con el filtro temporal (FT01)"],
-"integração v1 com os filtros FT01 e FT02": ["integration v1 with filters FT01 and FT02", "integración v1 con los filtros FT01 y FT02"],
+"mapa sem filtros": ["map without filters", "mapa sin filtros"],
+"mapa com o filtro temporal (FT01)": ["map with the temporal filter (FT01)", "mapa con el filtro temporal (FT01)"],
+"mapa com os filtros FT01 e FT02": ["map with filters FT01 and FT02", "mapa con los filtros FT01 y FT02"],
+"mapa completo, com os três filtros": ["complete map, with all three filters", "mapa completo, con los tres filtros"],
 "integração v1 completa, com os três filtros": ["complete integration v1, with all three filters", "integración v1 completa, con los tres filtros"],
 "herbáceas v5": ["herbaceous v5", "herbáceas v5"],
 "Campos úmidos": ["Wet grasslands", "Campos húmedos"],
@@ -9035,10 +8921,10 @@ Object.assign(window.MBI18N_DICT, {
 "Mapa do viés do integrado v1, das entregas dos GTs e da ESA contra o IFN": ["Map of the bias of integrated v1, the GT maps and ESA against the NFI", "Mapa del sesgo del integrado v1, de los mapas de los GT y de la ESA frente al IFN"],
 "Baixar": ["Download", "Descargar"],
 "Métricas agregadas por bioma e produto (sem coordenadas): <a href=\"figuras/metricas_gedi.csv\">GEDI</a> · <a href=\"figuras/metricas_ifn.csv\">IFN</a>.": ["Metrics aggregated by biome and product (no coordinates): <a href=\"figuras/metricas_gedi.csv\">GEDI</a> · <a href=\"figuras/metricas_ifn.csv\">NFI</a>.", "Métricas agregadas por bioma y producto (sin coordenadas): <a href=\"figuras/metricas_gedi.csv\">GEDI</a> · <a href=\"figuras/metricas_ifn.csv\">IFN</a>."],
-"<b>Produtos:</b> integrado v1 (asset público <code>carbono_agb_integrado_beta_v1_0</code>), lido antes dos filtros, que só preenchem falhas e não mudam os valores que já existiam, a entrega de floresta de cada GT como entrou na integração (Amazônia EBA v1 interpolado, Cerrado IFN v1, Caatinga v1, Mata Atlântica e Pampa IFN v3, BAP florestal no Pantanal) e as referências ESA CCI v6, Ometto 2023, Zimbres 2021, Avitabile 2016, 4CN (QCN, versão original) e Spawn et al. 2020 (<a href=\"https://doi.org/10.1038/s41597-020-0444-4\">Scientific Data 7:112</a>, <code>NASA/ORNL/biomass_carbon_density/v1</code>, banda agb, ~300 m). Cada um é lido no ano mais próximo que ele tem. O Spawn só existe para 2010: entra com o mapa de 2010 contra o GEDI de 2020–2022 e contra parcelas medidas de 2011 em diante, então parte da diferença é desmatamento, degradação ou crescimento depois de 2010.": ["<b>Products:</b> integrated v1 (public asset <code>carbono_agb_integrado_beta_v1_0</code>), read before the filters, which only fill gaps and do not change values that already existed; the forest map from each GT as used in the integration (Amazon EBA v1 interpolated, Cerrado NFI v1, Caatinga v1, Atlantic Forest and Pampa NFI v3, BAP forest map in the Pantanal); and the references ESA CCI v6, Ometto 2023, Zimbres 2021, Avitabile 2016, 4CN (QCN, original version) and Spawn et al. 2020 (<a href=\"https://doi.org/10.1038/s41597-020-0444-4\">Scientific Data 7:112</a>, <code>NASA/ORNL/biomass_carbon_density/v1</code>, band agb, ~300 m). Each one is read in its closest available year. Spawn exists only for 2010: it enters with the 2010 map against GEDI 2020–2022 and against plots measured from 2011 onward, so part of the difference is deforestation, degradation or growth after 2010.", "<b>Productos:</b> integrado v1 (asset público <code>carbono_agb_integrado_beta_v1_0</code>), leído antes de los filtros, que solo completan fallas y no cambian los valores que ya existían; el mapa de bosque de cada GT como entró en la integración (Amazonía EBA v1 interpolado, Cerrado IFN v1, Caatinga v1, Mata Atlántica y Pampa IFN v3, BAP forestal en el Pantanal); y las referencias ESA CCI v6, Ometto 2023, Zimbres 2021, Avitabile 2016, 4CN (QCN, versión original) y Spawn et al. 2020 (<a href=\"https://doi.org/10.1038/s41597-020-0444-4\">Scientific Data 7:112</a>, <code>NASA/ORNL/biomass_carbon_density/v1</code>, banda agb, ~300 m). Cada uno se lee en el año más cercano que tiene. Spawn solo existe para 2010: entra con el mapa de 2010 frente al GEDI de 2020–2022 y a parcelas medidas de 2011 en adelante, así que parte de la diferencia es deforestación, degradación o crecimiento después de 2010."],
+"<b>Produtos:</b> integrado v1 (asset público <code>carbono_agb_integrado_beta_v1_0</code>), lido antes dos filtros, que só preenchem falhas e não mudam os valores que já existiam, a entrega de floresta de cada GT como entrou na integração (Amazônia EBA v1 interpolado, Cerrado IFN v1, Caatinga v1, Mata Atlântica e Pampa IFN v3, BAP florestal no Pantanal) e as referências ESA CCI v6, Ometto 2023, Zimbres 2021, Avitabile 2016, 4CN (QCN, versão original) e Spawn et al. 2020 (<a href=\"https://doi.org/10.1038/s41597-020-0444-4\">Scientific Data 7:112</a>, <code>NASA/ORNL/biomass_carbon_density/v1</code>, banda agb, ~300 m). Cada um é lido no ano mais próximo que ele tem. O Spawn só existe para 2010: entra com o mapa de 2010 contra o GEDI de 2020–2022 e contra parcelas medidas de 2011 em diante, então parte da diferença é desmatamento, degradação ou crescimento depois de 2010.": ["<b>Products:</b> integrated v1 (public asset <code>carbono_agb_integrado_beta_v1_0</code>), read before the filters, which only fill gaps and do not change values that already existed; the forest map from each GT as used in the integration (Amazônia EBA v1 interpolated, Cerrado NFI v1, Caatinga v1, Mata Atlântica and Pampa NFI v3, BAP forest map in the Pantanal); and the references ESA CCI v6, Ometto 2023, Zimbres 2021, Avitabile 2016, 4CN (QCN, original version) and Spawn et al. 2020 (<a href=\"https://doi.org/10.1038/s41597-020-0444-4\">Scientific Data 7:112</a>, <code>NASA/ORNL/biomass_carbon_density/v1</code>, band agb, ~300 m). Each one is read in its closest available year. Spawn exists only for 2010: it enters with the 2010 map against GEDI 2020–2022 and against plots measured from 2011 onward, so part of the difference is deforestation, degradation or growth after 2010.", "<b>Productos:</b> integrado v1 (asset público <code>carbono_agb_integrado_beta_v1_0</code>), leído antes de los filtros, que solo completan fallas y no cambian los valores que ya existían; el mapa de bosque de cada GT como entró en la integración (Amazônia EBA v1 interpolado, Cerrado IFN v1, Caatinga v1, Mata Atlântica y Pampa IFN v3, BAP forestal en el Pantanal); y las referencias ESA CCI v6, Ometto 2023, Zimbres 2021, Avitabile 2016, 4CN (QCN, versión original) y Spawn et al. 2020 (<a href=\"https://doi.org/10.1038/s41597-020-0444-4\">Scientific Data 7:112</a>, <code>NASA/ORNL/biomass_carbon_density/v1</code>, banda agb, ~300 m). Cada uno se lee en el año más cercano que tiene. Spawn solo existe para 2010: entra con el mapa de 2010 frente al GEDI de 2020–2022 y a parcelas medidas de 2011 en adelante, así que parte de la diferencia es deforestación, degradación o crecimiento después de 2010."],
 "<b>IFN:</b> polígonos das subparcelas, carbono = 0,47 × biomassa acima do solo, lidos a 10 m (média ponderada pela área do pixel nativo). Dado restrito do SFB: aqui só aparecem agregados por bioma e células de 55 a 110 km.": ["<b>NFI:</b> subplot polygons, carbon = 0.47 × aboveground biomass, read at 10 m (mean weighted by the area of the native pixel). Restricted SFB data: only aggregates by biome and cells of 55 to 110 km appear here.", "<b>IFN:</b> polígonos de las subparcelas, carbono = 0,47 × biomasa sobre el suelo, leídos a 10 m (media ponderada por el área del píxel nativo). Dato restringido del SFB: aquí solo aparecen agregados por bioma y celdas de 55 a 110 km."],
 "<b>GEDI:</b> L4A mensal (agbd) com qualidade boa e sem degradação, média anual agregada para 100 m; carbono = 0,47 × biomassa. O GEDI tem erro próprio (alometria por tipo de vegetação e poucos footprints por pixel).": ["<b>GEDI:</b> monthly L4A (agbd) with good quality and no degradation, annual mean aggregated to 100 m; carbon = 0.47 × biomass. GEDI has its own error (allometry by vegetation type and few footprints per pixel).", "<b>GEDI:</b> L4A mensual (agbd) con buena calidad y sin degradación, media anual agregada a 100 m; carbono = 0,47 × biomasa. El GEDI tiene su propio error (alometría por tipo de vegetación y pocos footprints por píxel)."],
-"<b>Independência:</b> as entregas do Cerrado, da Mata Atlântica, do Pampa e da Caatinga usaram o IFN no treino ou no ajuste; o integrado herda isso. A da Amazônia usa o LiDAR do EBA. Os modelos com altura de dossel e a ESA (lidar orbital) podem ter informação em comum com o GEDI.": ["<b>Independence:</b> the maps for the Cerrado, the Atlantic Forest, the Pampa and the Caatinga used the NFI for training or fitting; the integrated map inherits this. The Amazon map uses the EBA LiDAR. Models with canopy height and ESA (spaceborne lidar) may share information with GEDI.", "<b>Independencia:</b> los mapas del Cerrado, de la Mata Atlántica, del Pampa y de la Caatinga usaron el IFN en el entrenamiento o en el ajuste; el integrado hereda eso. El de la Amazonía usa el LiDAR del EBA. Los modelos con altura del dosel y la ESA (lidar orbital) pueden tener información en común con el GEDI."],
+"<b>Independência:</b> as entregas do Cerrado, da Mata Atlântica, do Pampa e da Caatinga usaram o IFN no treino ou no ajuste; o integrado herda isso. A da Amazônia usa o LiDAR do EBA. Os modelos com altura de dossel e a ESA (lidar orbital) podem ter informação em comum com o GEDI.": ["<b>Independence:</b> the maps for the Cerrado, the Mata Atlântica, the Pampa and the Caatinga used the NFI for training or fitting; the integrated map inherits this. The Amazônia map uses the EBA LiDAR. Models with canopy height and ESA (spaceborne lidar) may share information with GEDI.", "<b>Independencia:</b> los mapas del Cerrado, de la Mata Atlântica, del Pampa y de la Caatinga usaron el IFN en el entrenamiento o en el ajuste; el integrado hereda eso. El de la Amazônia usa el LiDAR del EBA. Los modelos con altura del dosel y la ESA (lidar orbital) pueden tener información en común con el GEDI."],
 "<b>Quantidade e alocação</b> (Pontius &amp; Millones 2011): MD = média(produto − referência); quantidade = |MD|; alocação = MAD − |MD|, em t C/ha.": ["<b>Quantity and allocation</b> (Pontius &amp; Millones 2011): MD = mean(product − reference); quantity = |MD|; allocation = MAD − |MD|, in t C/ha.", "<b>Cantidad y asignación</b> (Pontius &amp; Millones 2011): MD = media(producto − referencia); cantidad = |MD|; asignación = MAD − |MD|, en t C/ha."],
 "<b>+1 t C/ha no log</b> do fator, para aguentar a Caatinga rala e as parcelas com zero.": ["<b>+1 t C/ha in the log</b> of the factor, to handle the sparse Caatinga and plots with zero.", "<b>+1 t C/ha en el log</b> del factor, para admitir la Caatinga rala y las parcelas con cero."],
 "Classes, códigos, faixas e cores do mapa de carbono na biomassa viva acima do solo (t C/ha).": ["Classes, codes, ranges and colors of the map of carbon in live aboveground biomass (t C/ha).", "Clases, códigos, rangos y colores del mapa de carbono en la biomasa viva sobre el suelo (t C/ha)."],
@@ -9206,21 +9092,21 @@ Object.assign(window.MBI18N_DICT, {
 "2013 a 2025, por etapa da integração": ["2013 to 2025, by integration stage", "2013 a 2025, por etapa de la integración"],
 "O ano final precisa ser depois do inicial.": ["The final year must be after the initial year.", "El año final debe ser posterior al inicial."],
 "Por etapa da integração": ["By integration stage", "Por etapa de la integración"],
-"<b>Amazônia:</b> o integrado erra {0}× e erra menos que a média do bioma ({1}×). Fica {2}% acima do GEDI. Melhor referência: Ometto {3}, {4}×. O erro é {5}% de quantidade e {6}% de alocação.": ["<b>Amazon:</b> the error of the integrated map is {0}×; it has a smaller error than the biome mean ({1}×). It is {2}% above GEDI. Best reference: Ometto {3}, {4}×. The error is {5}% quantity and {6}% allocation.", "<b>Amazonía:</b> el error del integrado es de {0}×; tiene menos error que la media del bioma ({1}×). Queda {2}% por encima del GEDI. Mejor referencia: Ometto {3}, {4}×. El error es {5}% de cantidad y {6}% de asignación."],
+"<b>Amazônia:</b> o integrado erra {0}× e erra menos que a média do bioma ({1}×). Fica {2}% acima do GEDI. Melhor referência: Ometto {3}, {4}×. O erro é {5}% de quantidade e {6}% de alocação.": ["<b>Amazônia:</b> the error of the integrated map is {0}×; it has a smaller error than the biome mean ({1}×). It is {2}% above GEDI. Best reference: Ometto {3}, {4}×. The error is {5}% quantity and {6}% allocation.", "<b>Amazônia:</b> el error del integrado es de {0}×; tiene menos error que la media del bioma ({1}×). Queda {2}% por encima del GEDI. Mejor referencia: Ometto {3}, {4}×. El error es {5}% de cantidad y {6}% de asignación."],
 "<b>Caatinga:</b> o integrado erra {0}× e empata com a média do bioma ({1}×). Fica {2}% acima do GEDI. Melhor referência: Avitabile {3}, {4}×. O erro é {5}% de quantidade e {6}% de alocação.": ["<b>Caatinga:</b> the error of the integrated map is {0}×; it ties with the biome mean ({1}×). It is {2}% above GEDI. Best reference: Avitabile {3}, {4}×. The error is {5}% quantity and {6}% allocation.", "<b>Caatinga:</b> el error del integrado es de {0}×; empata con la media del bioma ({1}×). Queda {2}% por encima del GEDI. Mejor referencia: Avitabile {3}, {4}×. El error es {5}% de cantidad y {6}% de asignación."],
 "<b>Cerrado:</b> o integrado erra {0}× e erra menos que a média do bioma ({1}×). Fica {2}% acima do GEDI. Melhor referência: Ometto {3}, {4}×. O erro é {5}% de quantidade e {6}% de alocação.": ["<b>Cerrado:</b> the error of the integrated map is {0}×; it has a smaller error than the biome mean ({1}×). It is {2}% above GEDI. Best reference: Ometto {3}, {4}×. The error is {5}% quantity and {6}% allocation.", "<b>Cerrado:</b> el error del integrado es de {0}×; tiene menos error que la media del bioma ({1}×). Queda {2}% por encima del GEDI. Mejor referencia: Ometto {3}, {4}×. El error es {5}% de cantidad y {6}% de asignación."],
-"<b>Mata Atlântica:</b> o integrado erra {0}× e erra menos que a média do bioma ({1}×). Fica {2}% acima do GEDI. Melhor referência: Avitabile {3}, {4}×. O erro é {5}% de quantidade e {6}% de alocação.": ["<b>Atlantic Forest:</b> the error of the integrated map is {0}×; it has a smaller error than the biome mean ({1}×). It is {2}% above GEDI. Best reference: Avitabile {3}, {4}×. The error is {5}% quantity and {6}% allocation.", "<b>Mata Atlántica:</b> el error del integrado es de {0}×; tiene menos error que la media del bioma ({1}×). Queda {2}% por encima del GEDI. Mejor referencia: Avitabile {3}, {4}×. El error es {5}% de cantidad y {6}% de asignación."],
-"<b>Mata Atlântica:</b> o integrado erra {0}× e erra menos que a média do bioma ({1}×). Fica {2}% acima do GEDI. Melhor referência: Spawn {3} ({4}), {5}×. O erro é {6}% de quantidade e {7}% de alocação.": ["<b>Atlantic Forest:</b> the error of the integrated map is {0}×; it has a smaller error than the biome mean ({1}×). It is {2}% above GEDI. Best reference: Spawn {3} ({4}), {5}×. The error is {6}% quantity and {7}% allocation.", "<b>Mata Atlántica:</b> el error del integrado es de {0}×; tiene menos error que la media del bioma ({1}×). Queda {2}% por encima del GEDI. Mejor referencia: Spawn {3} ({4}), {5}×. El error es {6}% de cantidad y {7}% de asignación."],
+"<b>Mata Atlântica:</b> o integrado erra {0}× e erra menos que a média do bioma ({1}×). Fica {2}% acima do GEDI. Melhor referência: Avitabile {3}, {4}×. O erro é {5}% de quantidade e {6}% de alocação.": ["<b>Mata Atlântica:</b> the error of the integrated map is {0}×; it has a smaller error than the biome mean ({1}×). It is {2}% above GEDI. Best reference: Avitabile {3}, {4}×. The error is {5}% quantity and {6}% allocation.", "<b>Mata Atlântica:</b> el error del integrado es de {0}×; tiene menos error que la media del bioma ({1}×). Queda {2}% por encima del GEDI. Mejor referencia: Avitabile {3}, {4}×. El error es {5}% de cantidad y {6}% de asignación."],
+"<b>Mata Atlântica:</b> o integrado erra {0}× e erra menos que a média do bioma ({1}×). Fica {2}% acima do GEDI. Melhor referência: Spawn {3} ({4}), {5}×. O erro é {6}% de quantidade e {7}% de alocação.": ["<b>Mata Atlântica:</b> the error of the integrated map is {0}×; it has a smaller error than the biome mean ({1}×). It is {2}% above GEDI. Best reference: Spawn {3} ({4}), {5}×. The error is {6}% quantity and {7}% allocation.", "<b>Mata Atlântica:</b> el error del integrado es de {0}×; tiene menos error que la media del bioma ({1}×). Queda {2}% por encima del GEDI. Mejor referencia: Spawn {3} ({4}), {5}×. El error es {6}% de cantidad y {7}% de asignación."],
 "<b>Pampa:</b> o integrado erra {0}× e erra mais que a média do bioma ({1}×). Fica {2}% acima do GEDI. Melhor referência: Avitabile {3}, {4}×. O erro é {5}% de quantidade e {6}% de alocação.": ["<b>Pampa:</b> the error of the integrated map is {0}×; it has a larger error than the biome mean ({1}×). It is {2}% above GEDI. Best reference: Avitabile {3}, {4}×. The error is {5}% quantity and {6}% allocation.", "<b>Pampa:</b> el error del integrado es de {0}×; tiene más error que la media del bioma ({1}×). Queda {2}% por encima del GEDI. Mejor referencia: Avitabile {3}, {4}×. El error es {5}% de cantidad y {6}% de asignación."],
 "<b>Pantanal:</b> o integrado erra {0}× e erra mais que a média do bioma ({1}×). Fica {2}% acima do GEDI. Melhor referência: Avitabile {3}, {4}×. O erro é {5}% de quantidade e {6}% de alocação.": ["<b>Pantanal:</b> the error of the integrated map is {0}×; it has a larger error than the biome mean ({1}×). It is {2}% above GEDI. Best reference: Avitabile {3}, {4}×. The error is {5}% quantity and {6}% allocation.", "<b>Pantanal:</b> el error del integrado es de {0}×; tiene más error que la media del bioma ({1}×). Queda {2}% por encima del GEDI. Mejor referencia: Avitabile {3}, {4}×. El error es {5}% de cantidad y {6}% de asignación."],
 "Até 1.500 pixels de 100 m por bioma e ano (2020–2022), com pelo menos 60% de floresta ou savana na Col. 11 no ano e em 2016. Cada mapa é agregado para o mesmo pixel e ano. Tracejado = média do bioma sem o bloco de ~150 km (régua).": ["Up to 1,500 pixels of 100 m per biome and year (2020–2022), with at least 60% forest or savanna in Col. 11 in that year and in 2016. Each map is aggregated to the same pixel and year. Dashed = biome mean without the ~150 km block (yardstick).", "Hasta 1.500 píxeles de 100 m por bioma y año (2020–2022), con al menos 60% de bosque o sabana en la Col. 11 en el año y en 2016. Cada mapa se agrega al mismo píxel y año. Discontinua = media del bioma sin el bloque de ~150 km (vara de medir)."],
 "Fator de erro de cada produto contra o GEDI, por bioma": ["Error factor of each product against GEDI, by biome", "Factor de error de cada producto frente al GEDI, por bioma"],
 "Unidade = UA (média das subparcelas com pelo menos 60% de floresta ou savana na Col. 11 do ano da medição). Fator típico = exp do RMSE de ln(produto + 1) − ln(campo + 1), em t C/ha. <b>*</b> e cinza = treinado ou ajustado com essas parcelas (otimista), ou menos de 30 UAs.": ["Unit = UA, the inventory sample plot (mean of the subplots with at least 60% forest or savanna in Col. 11 in the measurement year). Typical factor = exp of the RMSE of ln(product + 1) − ln(field + 1), in t C/ha. <b>*</b> and gray = trained or fitted with these plots (optimistic), or fewer than 30 UAs.", "Unidad = UA, la unidad de muestreo del inventario (media de las subparcelas con al menos 60% de bosque o sabana en la Col. 11 del año de la medición). Factor típico = exp del RMSE de ln(producto + 1) − ln(campo + 1), en t C/ha. <b>*</b> y gris = entrenado o ajustado con esas parcelas (optimista), o menos de 30 UAs."],
-"<b>Amazônia:</b> o integrado erra {0}× e erra menos que a média do bioma ({1}×). Fica {2}% acima do GEDI. Referência mais próxima do GEDI: Ometto {3}, {4}×. O erro é {5}% de quantidade e {6}% de alocação.": ["<b>Amazon:</b> the error of the integrated map is {0}×; it has a smaller error than the biome mean ({1}×). It is {2}% above GEDI. Reference closest to GEDI: Ometto {3}, {4}×. The error is {5}% quantity and {6}% allocation.", "<b>Amazonía:</b> el error del integrado es de {0}×; tiene menos error que la media del bioma ({1}×). Queda {2}% por encima del GEDI. Referencia más cercana al GEDI: Ometto {3}, {4}×. El error es {5}% de cantidad y {6}% de asignación."],
+"<b>Amazônia:</b> o integrado erra {0}× e erra menos que a média do bioma ({1}×). Fica {2}% acima do GEDI. Referência mais próxima do GEDI: Ometto {3}, {4}×. O erro é {5}% de quantidade e {6}% de alocação.": ["<b>Amazônia:</b> the error of the integrated map is {0}×; it has a smaller error than the biome mean ({1}×). It is {2}% above GEDI. Reference closest to GEDI: Ometto {3}, {4}×. The error is {5}% quantity and {6}% allocation.", "<b>Amazônia:</b> el error del integrado es de {0}×; tiene menos error que la media del bioma ({1}×). Queda {2}% por encima del GEDI. Referencia más cercana al GEDI: Ometto {3}, {4}×. El error es {5}% de cantidad y {6}% de asignación."],
 "<b>Caatinga:</b> o integrado erra {0}× e empata com a média do bioma ({1}×). Fica {2}% acima do GEDI. Referência mais próxima do GEDI: Avitabile {3}, {4}×. O erro é {5}% de quantidade e {6}% de alocação.": ["<b>Caatinga:</b> the error of the integrated map is {0}×; it ties with the biome mean ({1}×). It is {2}% above GEDI. Reference closest to GEDI: Avitabile {3}, {4}×. The error is {5}% quantity and {6}% allocation.", "<b>Caatinga:</b> el error del integrado es de {0}×; empata con la media del bioma ({1}×). Queda {2}% por encima del GEDI. Referencia más cercana al GEDI: Avitabile {3}, {4}×. El error es {5}% de cantidad y {6}% de asignación."],
 "<b>Cerrado:</b> o integrado erra {0}× e erra menos que a média do bioma ({1}×). Fica {2}% acima do GEDI. Referência mais próxima do GEDI: Ometto {3}, {4}×. O erro é {5}% de quantidade e {6}% de alocação.": ["<b>Cerrado:</b> the error of the integrated map is {0}×; it has a smaller error than the biome mean ({1}×). It is {2}% above GEDI. Reference closest to GEDI: Ometto {3}, {4}×. The error is {5}% quantity and {6}% allocation.", "<b>Cerrado:</b> el error del integrado es de {0}×; tiene menos error que la media del bioma ({1}×). Queda {2}% por encima del GEDI. Referencia más cercana al GEDI: Ometto {3}, {4}×. El error es {5}% de cantidad y {6}% de asignación."],
-"<b>Mata Atlântica:</b> o integrado erra {0}× e erra menos que a média do bioma ({1}×). Fica {2}% acima do GEDI. Referência mais próxima do GEDI: Avitabile {3}, {4}×. O erro é {5}% de quantidade e {6}% de alocação.": ["<b>Atlantic Forest:</b> the error of the integrated map is {0}×; it has a smaller error than the biome mean ({1}×). It is {2}% above GEDI. Reference closest to GEDI: Avitabile {3}, {4}×. The error is {5}% quantity and {6}% allocation.", "<b>Mata Atlántica:</b> el error del integrado es de {0}×; tiene menos error que la media del bioma ({1}×). Queda {2}% por encima del GEDI. Referencia más cercana al GEDI: Avitabile {3}, {4}×. El error es {5}% de cantidad y {6}% de asignación."],
-"<b>Mata Atlântica:</b> o integrado erra {0}× e erra menos que a média do bioma ({1}×). Fica {2}% acima do GEDI. Referência mais próxima do GEDI: Spawn {3} ({4}), {5}×. O erro é {6}% de quantidade e {7}% de alocação.": ["<b>Atlantic Forest:</b> the error of the integrated map is {0}×; it has a smaller error than the biome mean ({1}×). It is {2}% above GEDI. Reference closest to GEDI: Spawn {3} ({4}), {5}×. The error is {6}% quantity and {7}% allocation.", "<b>Mata Atlántica:</b> el error del integrado es de {0}×; tiene menos error que la media del bioma ({1}×). Queda {2}% por encima del GEDI. Referencia más cercana al GEDI: Spawn {3} ({4}), {5}×. El error es {6}% de cantidad y {7}% de asignación."],
+"<b>Mata Atlântica:</b> o integrado erra {0}× e erra menos que a média do bioma ({1}×). Fica {2}% acima do GEDI. Referência mais próxima do GEDI: Avitabile {3}, {4}×. O erro é {5}% de quantidade e {6}% de alocação.": ["<b>Mata Atlântica:</b> the error of the integrated map is {0}×; it has a smaller error than the biome mean ({1}×). It is {2}% above GEDI. Reference closest to GEDI: Avitabile {3}, {4}×. The error is {5}% quantity and {6}% allocation.", "<b>Mata Atlântica:</b> el error del integrado es de {0}×; tiene menos error que la media del bioma ({1}×). Queda {2}% por encima del GEDI. Referencia más cercana al GEDI: Avitabile {3}, {4}×. El error es {5}% de cantidad y {6}% de asignación."],
+"<b>Mata Atlântica:</b> o integrado erra {0}× e erra menos que a média do bioma ({1}×). Fica {2}% acima do GEDI. Referência mais próxima do GEDI: Spawn {3} ({4}), {5}×. O erro é {6}% de quantidade e {7}% de alocação.": ["<b>Mata Atlântica:</b> the error of the integrated map is {0}×; it has a smaller error than the biome mean ({1}×). It is {2}% above GEDI. Reference closest to GEDI: Spawn {3} ({4}), {5}×. The error is {6}% quantity and {7}% allocation.", "<b>Mata Atlântica:</b> el error del integrado es de {0}×; tiene menos error que la media del bioma ({1}×). Queda {2}% por encima del GEDI. Referencia más cercana al GEDI: Spawn {3} ({4}), {5}×. El error es {6}% de cantidad y {7}% de asignación."],
 "<b>Pampa:</b> o integrado erra {0}× e erra mais que a média do bioma ({1}×). Fica {2}% acima do GEDI. Referência mais próxima do GEDI: Avitabile {3}, {4}×. O erro é {5}% de quantidade e {6}% de alocação.": ["<b>Pampa:</b> the error of the integrated map is {0}×; it has a larger error than the biome mean ({1}×). It is {2}% above GEDI. Reference closest to GEDI: Avitabile {3}, {4}×. The error is {5}% quantity and {6}% allocation.", "<b>Pampa:</b> el error del integrado es de {0}×; tiene más error que la media del bioma ({1}×). Queda {2}% por encima del GEDI. Referencia más cercana al GEDI: Avitabile {3}, {4}×. El error es {5}% de cantidad y {6}% de asignación."],
 "<b>Pantanal:</b> o integrado erra {0}× e erra mais que a média do bioma ({1}×). Fica {2}% acima do GEDI. Referência mais próxima do GEDI: Avitabile {3}, {4}×. O erro é {5}% de quantidade e {6}% de alocação.": ["<b>Pantanal:</b> the error of the integrated map is {0}×; it has a larger error than the biome mean ({1}×). It is {2}% above GEDI. Reference closest to GEDI: Avitabile {3}, {4}×. The error is {5}% quantity and {6}% allocation.", "<b>Pantanal:</b> el error del integrado es de {0}×; tiene más error que la media del bioma ({1}×). Queda {2}% por encima del GEDI. Referencia más cercana al GEDI: Avitabile {3}, {4}×. El error es {5}% de cantidad y {6}% de asignación."]
 });

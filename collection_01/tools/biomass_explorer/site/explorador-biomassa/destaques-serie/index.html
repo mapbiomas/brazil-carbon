@@ -11,7 +11,7 @@
 #pn .ns{color:var(--mut)}#pn .up{color:#1f7a43}#pn .dn{color:#b5531a}:root[data-theme=dark] #pn .up{color:#7fd19a}:root[data-theme=dark] #pn .dn{color:#e9a066}
 #pn td{white-space:nowrap}#pn td:first-child{white-space:normal;min-width:150px}#pn .av{background:var(--card);border-left:4px solid #d08a1c;border-radius:8px;padding:10px 14px;max-width:none}
 @media(max-width:900px){#pn .duo{grid-template-columns:minmax(0,1fr)}#pn .filt form{grid-template-columns:1fr 1fr}}
-@media print{.mbt,.filt,.mbt-pe,.b,.mbt-oficial{display:none!important}#pn .card{break-inside:avoid;border:1px solid #cfdad5}body{background:#fff}}</style></head><body><div id="mb-topo"></div><script src="../topo.js?v=24" data-pagina="destaques-serie"></script>
+@media print{.mbt,.filt,.mbt-pe,.b,.mbt-oficial{display:none!important}#pn .card{break-inside:avoid;border:1px solid #cfdad5}body{background:#fff}}</style></head><body><div id="mb-topo"></div><script src="../topo.js?v=26" data-pagina="destaques-serie"></script>
 <div id="pn">
 <header><h1 id="h1">Destaques da série, 2013 a 2025</h1><p class="mut">Tendências e variação do carbono acima do solo, na vegetação viva: total e por hectare, no Brasil, por bioma e por cobertura.</p></header>
 <div class="filt"><form onsubmit="return false"><label>De<select id="y0"></select></label><label>Até<select id="y1"></select></label><label>Bioma, território ou estado<select id="rec"></select></label><button type="button" id="pdf">Imprimir ou salvar PDF</button></form></div>
@@ -31,7 +31,7 @@
 <section class="card w"><div class="h"><h2 id="t7">Classes: variação do carbono total</h2><div class="b"><button class="dl" data-d="p7">PNG</button></div></div><p class="fr" id="f7"></p><canvas id="c7" role="img"></canvas><p class="mut" id="n7"></p></section>
 <section class="card w"><div class="h"><h2 id="t8">Coberturas: tabela da série</h2><div class="b"><button class="dl" data-d="v3">CSV</button></div></div><div class="scroll"><table id="tb3"></table></div><p class="mut">Grupos de cobertura e as classes da Coleção 11 de cada um (só classes com carbono). A variação do carbono se divide em duas partes que somam o total: o <b>efeito da área</b> (mudança de área, com o carbono por hectare do ano inicial) e o <b>efeito do t C/ha</b> (mudança do carbono por hectare, com a área do ano final).</p></section>
 </div></main><div id="msg" role="status"></div><div id="tip"></div></div>
-<script src="../v1.js?v=6"></script><script>
+<script src="../v1.js?v=7"></script><script>
 "use strict";
 const CL={3:'Formação Florestal',6:'Floresta Alagável',4:'Formação Savânica',7:'Savana Alagada',5:'Mangue',49:'Restinga Arbórea',12:'Formação Campestre',77:'Formação Herbáceo Arbustiva',11:'Campo Alagado e Área Pantanosa',84:'Marisma',50:'Restinga Herbácea ou Arbustiva',32:'Apicum',29:'Afloramento Rochoso',15:'Pastagem',39:'Soja',20:'Cana',40:'Arroz',62:'Algodão',41:'Outras Lavouras Temporárias',46:'Café',47:'Citrus',35:'Dendê',48:'Outras Lavouras Perenes',9:'Silvicultura',21:'Mosaico de Usos',23:'Praia, Duna e Areal',24:'Área Urbanizada',30:'Mineração',75:'Usina Fotovoltaica',91:'Parque Eólico',25:'Outras Áreas não Vegetadas',33:'Rio, Lago e Oceano',31:'Aquicultura',0:'Não observado'};for(const k in CL)CL[k]=TR(CL[k]);
 const GC={};for(const[g,l]of Object.entries({f:[3,4,5,6,49],h:[7,11,12,29,50,77,84],p:[15,21],a:[9,20,35,39,40,41,46,47,48,62]}))l.forEach(k=>GC[k]=g);const gr=k=>GC[k]||'s';

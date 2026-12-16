@@ -8,24 +8,25 @@ Sensor como a base B (HLS >= 2013; Landsat-Roy antes ou sem cena HLS). Mesmas fu
 Saídas: 03_saidas/18b_*.csv, 18_obs_prev_D*.png, 18_barras_D*.png, 18_calor_D*.png
 """
 import os, re, importlib.util, numpy as np, pandas as pd
+import selecao_fontes as SF
 D = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location('m18', os.path.join(D, '18_escada_hls.py')); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 plt, matplotlib = m.plt, m.matplotlib
 R, S, DR = m.R, m.S, m.DR
 
-U = pd.read_csv(os.path.join(DR, '14_base_auditoria.csv'))
+U = SF.ler(os.path.join(DR, '14_base_auditoria.csv'))
 GA = m.GA
-U['cor'] = U.uid.map(GA.groupby('uid').cor.agg(lambda s: max(s, key=lambda c: m.ordem.get(c, 1))))
-U['bage'] = U.sitio_id.str.startswith('FONSECA_2004')
+U['conf'] = U.uid.map(GA.groupby('uid').conf.agg(lambda s: max(s, key=lambda c: m.ordem.get(c, 1))))
+U['bage'] = U.sitio_id.str.startswith(tuple(SF.codigos('calibracao_jong')))
 U = U[U.f_principal_BR_savana].copy()
-C = pd.read_csv(os.path.join(R, '01_dados', 'candidatos', '_CONSOLIDADO.csv'))
+C = SF.ler(os.path.join(R, '01_dados', 'candidatos', '_CONSOLIDADO.csv'))
 C['sid'] = C.fonte_codigo + ':' + C.lat.round(4).astype(str) + ':' + C.lon.round(4).astype(str)
 fc = C.groupby('sid').fisionomia.agg(lambda x: '|'.join(sorted(set(x.dropna().astype(str)))))
 U['fis_txt'] = U.fis.fillna('').astype(str) + '|' + U.sitio_id.map(fc).fillna('').astype(str)
 CAMPO = re.compile(r'campo|open savanna|savana aberta|parque|graminosa|pastagem nativa|estepe', re.I)
 NAO = re.compile(r'caatinga|cerrado ralo|cerrado s\.?s|cerrado sensu|arbust|arbór', re.I)
 U['fis_campo'] = U.fis_txt.apply(lambda t: bool(CAMPO.search(t)) and not NAO.search(t))
-U = U.drop(columns=[c for c in ['bio_eliana', 'red', 'swir1', 'swir2', 'n_cenas', 'janela', 'ln_eli', 'ndti'] if c in U])
+U = U.drop(columns=[c for c in ['bio_jong', 'red', 'swir1', 'swir2', 'n_cenas', 'janela', 'ln_jong', 'ndti'] if c in U])
 
 uh, ul = m.anexa(U, m.HLS), m.anexa(U, m.LS)
 uh, ul = uh.set_index('uid'), ul.set_index('uid')
@@ -38,7 +39,7 @@ for uid, r in ul.iterrows():
     else: continue
     q['uid'] = uid; rows.append(q)
 B = m.prep(pd.DataFrame(rows))
-B['fonte_ff'] = False
+B['maior_fonte'] = False
 D1 = B
 D2 = B[B.f_principal_BR.astype(bool) | B.fis_campo.astype(bool)]
 D3 = B[B.bioma != 'Caatinga']

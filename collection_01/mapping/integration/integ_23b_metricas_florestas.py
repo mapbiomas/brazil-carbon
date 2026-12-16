@@ -97,7 +97,7 @@ def ifn():
     t = pd.concat([tabela(ua, 'obs', ['bioma', 'fisionomia'], 'floresta + savana'),
                    tabela(ua[ua.fisionomia == 'floresta'], 'obs', ['bioma'], 'só floresta'),
                    tabela(ua[ua.fisionomia == 'savana'], 'obs', ['bioma'], 'só savana')], ignore_index=True)
-    t['dentro_amostra'] = t.produto.isin(DENTRO_IFN | ({ROTULO_INTEG} if True else set())) & t.bioma.isin(['Cerrado', 'Mata Atlântica', 'Pampa', 'Caatinga'])
+    t['dentro_amostra'] = t.produto.isin(DENTRO_IFN | {ROTULO_INTEG}) & t.bioma.isin(['Cerrado', 'Mata Atlântica', 'Pampa', 'Caatinga'])
     return ua, t
 
 

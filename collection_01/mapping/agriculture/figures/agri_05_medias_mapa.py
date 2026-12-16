@@ -5,7 +5,7 @@
    Média ponderada por área: amostragem regular em ESCALA m (padrão 300), com a classe no pixel de 30 m.
 2. Faixa municipal (p5–p95) da tabela 03_saidas/agricultura_v2_municipios.csv.
 3. Miniatura do mapa de agricultura 2025 (4 grupos) com o limite dos biomas IBGE 2026 -> 03_saidas/figuras/.
-Uso: python agri_05_slide_medias_mapa.py [escala]
+Uso: python agri_05_medias_mapa.py [escala]
 """
 import ee, os, sys, json, urllib.request
 import pandas as pd

@@ -2,16 +2,16 @@
 
 Versões (bandas bYYYY, t C/ha):
   Mediana por estrato (v4)    BRASIL_v4/mediana_brasil         degrau 0, só referência
-  Jong (CD) v4                BRASIL_v4/eq_3b_brasil           média dos 12 meses do ano civil
-  Jong (Bagé) v5              BRASIL_v5/jong_bage_brasil       degrau 1; fator 0,5; estação; teto 3000 por cena
-  Jong (CD) v5                BRASIL_v5/jong_cd_brasil         degrau 2; fator 0,47; estação, mês a mês
+  Jong recalibrado v4                BRASIL_v4/eq_3b_brasil           média dos 12 meses do ano civil
+  Jong original v5              BRASIL_v5/jong_bage_brasil       degrau 1; fator 0,5; estação; teto 3000 por cena
+  Jong recalibrado v5                BRASIL_v5/jong_cd_brasil         degrau 2; fator 0,47; estação, mês a mês
   (se o nacional ainda não existir, usa o mosaico da coleção de cartas: mesmos pixels)
 Área de campo do ano = 7/11/12/50/77/84 da Col. 11 (29 reportada à parte). Média = C dos pixels com valor ÷ área deles;
 total = média × área de campo do bioma. Biomas IBGE 2026. Somas arredondadas para inteiro (nenhum float64).
 Obs.: a v5 usa a estação de crescimento e a banda leva o ano de INÍCIO da estação; a v4 usa o ano civil.
 
 Uso:
-  py v5_04_comparar_v4_v5.py --enviar      13 tabelas pelo mbsa (BRASIL_v5/estatisticas_YYYY)
+  py v5_04_comparar_v4_v5.py --enviar      26 tabelas (BRASIL_v5/estatisticas_YYYY e p99_YYYY)
   py v5_04_comparar_v4_v5.py --baixar      -> 03_saidas/33_v5/estatisticas_v4_v5.csv + resumo por bioma
   py v5_04_comparar_v4_v5.py --figuras     -> 03_saidas/33_v5/*.png (mapas com o limite IBGE 2026)
 """
@@ -29,13 +29,13 @@ TAB = f'{V5}/estatisticas'
 ANOS = list(range(2013, 2026))
 CAMPO = [7, 11, 12, 50, 77, 84]
 VERS = {'mediana': ('Mediana por estrato (v4)', f'{V4}/mediana_brasil', None),
-        'cd_v4': ('Jong (CD) v4', f'{V4}/eq_3b_brasil', None),
-        'bage_v5': ('Jong (Bagé) v5', f'{V5}/jong_bage_brasil', f'{V5}/jong_bage'),
-        'cd_v5': ('Jong (CD) v5', f'{V5}/jong_cd_brasil', f'{V5}/jong_cd')}
+        'cd_v4': ('Jong recalibrado v4', f'{V4}/eq_3b_brasil', None),
+        'bage_v5': ('Jong original v5', f'{V5}/jong_bage_brasil', f'{V5}/jong_bage'),
+        'cd_v5': ('Jong recalibrado v5', f'{V5}/jong_cd_brasil', f'{V5}/jong_cd')}
 BIOMAS_N = {1: 'Amazônia', 2: 'Caatinga', 3: 'Cerrado', 4: 'Mata Atlântica', 5: 'Pampa', 6: 'Pantanal'}
-# produto usado na integração v1 por bioma (Pantanal = BAP; fica a v5 CD só como comparação)
-USO = {'Amazônia': 'Jong (CD) v5', 'Cerrado': 'Jong (CD) v5', 'Caatinga': 'Jong (CD) v5',
-       'Mata Atlântica': 'Jong (Bagé) v5', 'Pampa': 'Jong (Bagé) v5', 'Pantanal': '(BAP)'}
+# produto usado na integração v1 por bioma (Pantanal = BAP; fica o Jong recalibrado v5 só como comparação)
+USO = {'Amazônia': 'Jong recalibrado v5', 'Cerrado': 'Jong recalibrado v5', 'Caatinga': 'Jong recalibrado v5',
+       'Mata Atlântica': 'Jong original v5', 'Pampa': 'Jong original v5', 'Pantanal': '(BAP)'}
 
 ap = argparse.ArgumentParser()
 for f in ['enviar', 'baixar', 'figuras']:
@@ -122,29 +122,24 @@ def para_df(feats):
             m = r[f'tc_{v}'] / r[f'ha_{v}'] if r[f'ha_{v}'] > 0 else float('nan')
             out.append(dict(ano=int(r.ano), bioma=r.bioma, versao=nome, area_campo_Mha=r.ha_campo / 1e6,
                             frac_com_valor=r[f'ha_{v}'] / r.ha_campo if r.ha_campo else float('nan'),
-                            media_tC_ha=m, total_MtC=m * r.ha_campo / 1e6, area_c29_Mha=r.ha_c29 / 1e6))
+                            media_tC_ha=m, total_milhoes_tC=m * r.ha_campo / 1e6, area_c29_Mha=r.ha_c29 / 1e6))
     O = pd.DataFrame(out)
-    br = O.groupby(['ano', 'versao']).agg(area_campo_Mha=('area_campo_Mha', 'sum'), total_MtC=('total_MtC', 'sum'),
+    br = O.groupby(['ano', 'versao']).agg(area_campo_Mha=('area_campo_Mha', 'sum'), total_milhoes_tC=('total_milhoes_tC', 'sum'),
                                          area_c29_Mha=('area_c29_Mha', 'sum')).reset_index()
-    br['bioma'] = 'Brasil'; br['media_tC_ha'] = br.total_MtC / br.area_campo_Mha; br['frac_com_valor'] = float('nan')
+    br['bioma'] = 'Brasil'; br['media_tC_ha'] = br.total_milhoes_tC / br.area_campo_Mha; br['frac_com_valor'] = float('nan')
     return pd.concat([O, br[O.columns]], ignore_index=True)
 
 
 os.makedirs(OUT, exist_ok=True)
 
 if a.enviar:
-    import mbsa
-    sys.path.insert(0, D)
-    from v5_00_e0_comum import lote_mbsa
-    sa = mbsa.Client()
-    lote = lote_mbsa(sa, 'WS_IPAM_herbaceas_v5_estatisticas')
     for y in ANOS:
         for aid, nome, fc in [(f'{TAB}_{y}', f'WS_IPAM_herbaceas_v5_estatisticas_{y}', lambda: reduz(y, 30)),
                               (f'{V5}/p99_{y}', f'WS_IPAM_herbaceas_v5_p99_{y}', lambda: pct(y))]:
             if existe(aid):
                 print('já existe', aid); continue
             t = ee.batch.Export.table.toAsset(collection=ee.FeatureCollection([fc()]), description=nome, assetId=aid)
-            h = sa.submit(t, batch=lote); print('enviada mbsa', nome, h.id, flush=True)
+            t.start(); print('enviada', nome, t.id, flush=True)
     sys.exit(0)
 
 if a.baixar:
@@ -153,13 +148,13 @@ if a.baixar:
         fs += ee.FeatureCollection(f'{TAB}_{y}').getInfo()['features']
     R = para_df(fs); R.to_csv(CSV, index=False, encoding='utf-8')
     # resumo por bioma: média 2013-2025 e razões v5/v4
-    M = R.groupby(['bioma', 'versao'])[['media_tC_ha', 'total_MtC']].mean().unstack('versao')
-    res = pd.DataFrame({'area_campo_Mha': R[R.versao == 'Jong (CD) v4'].groupby('bioma').area_campo_Mha.mean()})
+    M = R.groupby(['bioma', 'versao'])[['media_tC_ha', 'total_milhoes_tC']].mean().unstack('versao')
+    res = pd.DataFrame({'area_campo_Mha': R[R.versao == 'Jong recalibrado v4'].groupby('bioma').area_campo_Mha.mean()})
     for v in [x[0] for x in VERS.values()]:
         res[f'media_tCha | {v}'] = M[('media_tC_ha', v)]
-        res[f'total_MtC | {v}'] = M[('total_MtC', v)]
-    res['razao CD v5/v4'] = res['total_MtC | Jong (CD) v5'] / res['total_MtC | Jong (CD) v4']
-    res['razao Bagé v5/CD v4'] = res['total_MtC | Jong (Bagé) v5'] / res['total_MtC | Jong (CD) v4']
+        res[f'total_milhoes_tC | {v}'] = M[('total_milhoes_tC', v)]
+    res['razao recalibrado v5/v4'] = res['total_milhoes_tC | Jong recalibrado v5'] / res['total_milhoes_tC | Jong recalibrado v4']
+    res['razao original v5/recalibrado v4'] = res['total_milhoes_tC | Jong original v5'] / res['total_milhoes_tC | Jong recalibrado v4']
     res['uso na integração v1'] = [USO.get(b, '') for b in res.index]
     res.round(3).to_csv(os.path.join(OUT, 'comparacao_v4_v5_por_bioma.csv'), encoding='utf-8')
     print(res.round(2).to_string())
@@ -184,11 +179,11 @@ if a.baixar:
 if a.figuras:
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
     R = pd.read_csv(CSV, encoding='utf-8')
-    cores = {'Mediana por estrato (v4)': '#7a7a7a', 'Jong (CD) v4': '#8fbf9a', 'Jong (Bagé) v5': '#c0562f',
-             'Jong (CD) v5': '#1b7a3a'}
-    estilo = {'Jong (CD) v4': '--'}
+    cores = {'Mediana por estrato (v4)': '#7a7a7a', 'Jong recalibrado v4': '#8fbf9a', 'Jong original v5': '#c0562f',
+             'Jong recalibrado v5': '#1b7a3a'}
+    estilo = {'Jong recalibrado v4': '--'}
     ordem = ['Amazônia', 'Caatinga', 'Cerrado', 'Mata Atlântica', 'Pampa', 'Pantanal']
-    for met, rot, nome in [('total_MtC', 'milhões de t C', 'v4_v5_total_MtC'), ('media_tC_ha', 't C/ha', 'v4_v5_media_tCha')]:
+    for met, rot, nome in [('total_milhoes_tC', 'milhões de t C', 'v4_v5_total_milhoes_tC'), ('media_tC_ha', 't C/ha', 'v4_v5_media_tCha')]:
         fig = plt.figure(figsize=(13, 5.2))
         gs = fig.add_gridspec(2, 5, width_ratios=[2.2, 1, 1, 1, 0.01], wspace=0.35, hspace=0.45)
         ax = fig.add_subplot(gs[:, 0])
@@ -205,7 +200,7 @@ if a.figuras:
                 axb.plot(q.ano, q[met], estilo.get(v, '-'), color=c, lw=1.8 if v == USO.get(b) else 1.0)
             axb.set_title(f'{b}  [{USO[b]}]', loc='left', fontsize=8.5); axb.grid(alpha=.3); axb.set_ylim(bottom=0)
             axb.tick_params(labelsize=7); axb.set_xticks([2013, 2019, 2025])
-        fig.suptitle(f'Herbáceas v4 × v5: {"carbono total" if met == "total_MtC" else "carbono médio por hectare"}, '
+        fig.suptitle(f'Herbáceas v4 × v5: {"carbono total" if met == "total_milhoes_tC" else "carbono médio por hectare"}, '
                      '2013–2025 (linha grossa = produto da integração v1 no bioma)', x=0.01, ha='left', fontsize=12)
         fig.savefig(os.path.join(OUT, nome + '.png'), dpi=200, bbox_inches='tight'); plt.close(fig)
     pal = ['f7f4e8', 'd9e7a8', '9cc96b', '4f9a45', '1d5e33', '0b3320']

@@ -34,7 +34,7 @@
   var DADOS = {
     "explorador": ["14/12/2026", V1], "integracao": ["14/12/2026", V1], "comparacao": ["14/12/2026", V1],
     "transicoes": ["14/12/2026", V1], "destaques": ["14/12/2026", V1], "destaques-serie": ["14/12/2026", V1], "municipios": ["14/12/2026", V1],
-    "herbaceas": ["14/12/2026", "herbáceas v5; " + V1], "pastagem-lapig": ["14/12/2026", "LAPIG v5 e Global Pasture Watch; " + V1],
+    "herbaceas": ["14/12/2026", "mapa completo, com os três filtros"], "pastagem-lapig": ["14/12/2026", "LAPIG v5 e Global Pasture Watch; " + V1],
     "agricultura": ["14/12/2026", "Embrapa v2; " + V1], "florestas": ["11/12/2026", "mapas dos GTs e integração v1, contra GEDI e IFN"],
     "legenda": ["12/12/2026", "paleta usada em todos os mapas do site"]
   };
@@ -125,5 +125,5 @@
   // o dicionário é grande e só é baixado em espanhol ou inglês
   var lg = (new URLSearchParams(location.search).get("lang") || "").toLowerCase().slice(0, 2);
   if (!/^(pt|es|en)$/.test(lg)) { try { lg = localStorage.getItem("carboncal:lang"); } catch (e) {} }
-  if (!window.MBI18N) document.write((/^(es|en)$/.test(lg) ? '<script src="' + base + 'i18n-dict.js?v=24"><\/script>' : "") + '<script src="' + base + 'i18n.js?v=12"><\/script>');
+  if (!window.MBI18N) document.write((/^(es|en)$/.test(lg) ? '<script src="' + base + 'i18n-dict.js?v=26"><\/script>' : "") + '<script src="' + base + 'i18n.js?v=12"><\/script>');
 })();

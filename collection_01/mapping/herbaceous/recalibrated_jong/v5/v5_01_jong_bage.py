@@ -1,4 +1,4 @@
-﻿"""v5_01: fluxo 1, Jong (Bagé), degrau 1 da escada. O modelo Jong, o mais fiel possível ao herbaceas_geral.js.
+﻿"""v5_01: fluxo 1, Jong original, degrau 1 da escada. O modelo Jong, o mais fiel possível ao herbaceas_geral.js.
 
 Para conferir contra o herbaceas_geral.js (Eliana Fonseca), linha a linha:
   imagens   HLS L30 + S30 v002 (no lugar do Landsat C2), CLOUD_COVERAGE < 80
@@ -11,9 +11,9 @@ Uso na integração v1: herbáceas da Mata Atlântica e do Pampa. Exportado para
 Saída: BRASIL_v5/jong_bage (cartas) e BRASIL_v5/jong_bage_brasil (13 bandas b2013..b2025, float32).
 
 Uso:
-  py v5_01_jong_bage.py --enviar --carta SF-23-V-A    (1 carta pelo mbsa)
-  py v5_01_jong_bage.py --agendar                      (549 cartas pelo mbsa; no fim dispara a imagem nacional)
-  py v5_01_jong_bage.py --status | --nacional
+  py v5_01_jong_bage.py --enviar --carta SF-23-V-A    (1 carta)
+  py v5_01_jong_bage.py --enviar                       (as 549 cartas; pula as que já existem)
+  py v5_01_jong_bage.py --nacional                     (mosaico das cartas, depois que todas terminarem)
 As janelas de teste ficam em v5_03_checar_janelas.py (os dois fluxos juntos).
 """
 import os
@@ -23,7 +23,7 @@ import v5_00_e0_comum as C
 FLUXO = 'jong_bage'
 NUVEM = 80
 TETO = 3000
-FC = 0.5  # fator do modelo original; o Jong (Carbon Data) usa 0,47
+FC = 0.5  # fator do modelo original; o Jong recalibrado usa 0,47
 
 
 def estacao(geom, ano, grupo):
@@ -40,15 +40,11 @@ def imagem(geom, carta=None, biomas=None):
     return ee.Image.cat(bandas).updateMask(C.mascara_frouxa()).clip(geom)
 
 
-PROPS = {'fluxo': 'Jong (Bagé)', 'degrau': 1, 'versao': 'v5', 'unidade': 't C/ha', 'fator_C': FC,
+PROPS = {'fluxo': 'Jong original', 'degrau': 1, 'versao': 'v5', 'unidade': 't C/ha', 'fator_C': FC,
          'teto_kg_MS_ha_por_cena': TETO, 'nuvem_max': NUVEM, 'composicao': 'média das cenas da estação do bioma',
          'imagens': 'HLS L30+S30 v002, Fmask 0-3, Roy OLI->ETM+',
          'sha1_script': C.sha1(os.path.abspath(__file__)), 'sha1_comum': C.sha1(C.__file__),
          'mascara': 'uniao 2013-2025 classes ' + '/'.join(map(str, C.CLASSES)) + ' Col11'}
 
 if __name__ == '__main__':
-    a = C.argumentos(__doc__)
-    if a.enviar or a.agendar or a.status or a.nacional:
-        C.Agendador(FLUXO, lambda g, c: imagem(g, c), PROPS, a).roda()
-    else:
-        print(__doc__)
+    C.roda(__doc__, FLUXO, lambda g, c: imagem(g, c), PROPS)

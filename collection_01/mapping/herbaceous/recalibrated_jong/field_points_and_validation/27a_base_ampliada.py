@@ -15,6 +15,7 @@ Definições fixadas antes de ver o resultado:
 Saída: 01_dados/restrito/27_base_ampliada.csv
 """
 import os, importlib.util, numpy as np, pandas as pd
+import selecao_fontes as SF
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(D); DR = os.path.join(R, '01_dados', 'restrito'); S = os.path.join(R, '03_saidas')
 
 # 1) unidades antes do filtro de cena (reaproveita o bloco de montagem do 14a, linhas até a formação de grupos)
@@ -22,7 +23,7 @@ src = open(os.path.join(D, '14a_base_auditoria.py'), encoding='utf-8').read()
 src = src.split("base = d0[(d0.janela == 0)")[0].replace("D = os.path.dirname(os.path.abspath(__file__))", f"D = r'{D}'")
 ns = {}; exec(src, ns); U = ns['d0']
 U = U[U.pais == 'BR'].copy()
-U = U.drop(columns=[c for c in ['bio_eliana', 'red', 'swir1', 'swir2', 'n_cenas', 'janela', 'ln_eli', 'ndti', 'g50', 'g150', 'g300'] if c in U])
+U = U.drop(columns=[c for c in ['bio_jong', 'red', 'swir1', 'swir2', 'n_cenas', 'janela', 'ln_jong', 'ndti', 'g50', 'g150', 'g300'] if c in U])
 
 # 2) espectro com janela 0/1
 spec = importlib.util.spec_from_file_location('m18', os.path.join(D, '18_escada_hls.py'))
@@ -33,13 +34,13 @@ def anexa(u, x):
     b = u[u.origem == 'base'].copy(); b['latr'] = b.lat.round(4); b['lonr'] = b.lon.round(4)
     xs = x.groupby(['latr', 'lonr', 'ano', 'mes'])[VARS + ['n_cenas', 'janela']].mean().reset_index()
     e1 = b.merge(xs, on=['latr', 'lonr', 'ano', 'mes'], how='left')
-    falta = e1.bio_eliana.isna().values
+    falta = e1.bio_jong.isna().values
     if falta.any():
         xs2 = x.groupby(['sitio_id', 'ano', 'mes'])[VARS + ['n_cenas', 'janela']].mean().reset_index()
         e2 = b[falta].merge(xs2, on=['sitio_id', 'ano', 'mes'], how='left')
         e1 = pd.concat([e1[~falta], e2], ignore_index=True)
     o = pd.concat([c, e1], ignore_index=True)
-    o['tem'] = (o.n_cenas >= 1) & o.bio_eliana.notna()
+    o['tem'] = (o.n_cenas >= 1) & o.bio_jong.notna()
     return o.set_index('uid')
 uh, ul = anexa(U, m.HLS), anexa(U, m.LS)
 rows = []
@@ -58,7 +59,7 @@ B['janela'] = B.janela.astype(int)
 print('unidades BR:', len(U), '-> com espectro:', len(B), B.sensor.value_counts().to_dict())
 
 # 3) pureza 3x3 Col. 11 (completa no GEE o que falta)
-K = pd.read_csv(os.path.join(DR, 'classes_3x3_unidades.csv'))
+K = SF.ler(os.path.join(DR, 'classes_3x3_unidades.csv'))
 falta = B[~B.uid.isin(K.uid)]
 if len(falta):
     import ee
@@ -84,7 +85,7 @@ B['p_nat'] = (B.n_c11 + B.n_c12 + B.n_c50) / B.n_tot
 B['p_nat4'] = (B.n_c11 + B.n_c12 + B.n_c50 + B.n_c4) / B.n_tot
 
 # 4) dossel Meta (casado pela coordenada mais próxima, até 300 m)
-Dz = pd.read_csv(os.path.join(S, '19_dossel_pontos_grupos.csv'))
+Dz = SF.ler(os.path.join(S, '19_dossel_pontos_grupos.csv'))
 from scipy.spatial import cKDTree
 t = cKDTree(np.c_[Dz.lat, Dz.lon]); dist, ix = t.query(np.c_[B.lat, B.lon])
 B['dossel2'] = np.where(dist < 0.003, Dz.meta_ge2.values[ix], np.nan)
