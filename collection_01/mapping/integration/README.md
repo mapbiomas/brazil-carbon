@@ -3,7 +3,7 @@
 > The current code is in [`v3/`](v3/) (new rule in the Pantanal biome), which starts from the maps of [`v2/`](v2/). The scripts listed below produced V1 and
 > are kept as history.
 
-This folder holds the code and documentation of the integration. The herbaceous map (v5, Jong Bagé and Jong Carbon Data)
+This folder holds the code and documentation of the integration. The herbaceous map (v5, Jong (Bagé) and Jong (Carbon Data))
 has its own folder: [`../herbaceous/`](../herbaceous/).
 
 | File | What it is |
