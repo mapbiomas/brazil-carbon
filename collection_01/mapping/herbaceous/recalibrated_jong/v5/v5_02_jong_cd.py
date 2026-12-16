@@ -1,14 +1,14 @@
-"""v5_02: fluxo 2, Jong (Carbon Data), degrau 2 da escada. O degrau 1 (E0 da Eliana) recalibrado na base Carbon Data.
+"""v5_02: fluxo 2, Jong (Carbon Data), degrau 2 da escada. O degrau 1 (E0) recalibrado na base Carbon Data.
 
   E0        o mesmo do módulo comum, CLOUD_COVERAGE < 40 (igual à calibração v4: os coeficientes v4 valem);
             clamp(0, 20000) kg MS/ha por cena (= 9,4 t C/ha): só corta E0 acima de tudo o que a calibração viu
-            (máx. 11.717 nas 198 unidades), então ajuste e validação não mudam; evita explosões de cenas ruins
+            (máx. 11.717 nas 198 unidades), então ajuste e validação não mudam; evita valores extremos de cenas com nuvem residual
   Caatinga  (fev-abr) pixel sem nenhuma cena < 40 na estação recebe o composto < 80 (β da Caatinga ≈ −0,01)
   modelo    ln B = a′ + β·ln E0 por estrato (bioma IBGE 2026; pixels 7/11 do ano = 'Úmido'; fora dos biomas = global),
             × Duan do estrato; coeficientes 03_saidas/28_coeficientes_v4.csv, base 'v4 canônica', degrau 3b
   estação   a mesma do modelo original (tabela por bioma do módulo comum); banda = ano de início
   MODO      'mensal'  (a): E0 médio de cada mês da estação -> modelo -> média dos meses (como a calibração, pixel-mês)
-            'estacao' (b): E0 médio das cenas da estação -> modelo uma vez (como a Eliana compõe)
+            'estacao' (b): E0 médio das cenas da estação -> modelo uma vez (como no modelo original)
   carbono   × 0,47 ÷ 1000 -> t C/ha, sem teto na saída
 Uso na integração v1: herbáceas de Amazônia, Cerrado e Caatinga. Exportado para o Brasil inteiro.
 Saída: BRASIL_v5/jong_cd (cartas) e BRASIL_v5/jong_cd_brasil (13 bandas b2013..b2025, float32).
@@ -25,11 +25,11 @@ import v5_00_e0_comum as C
 
 FLUXO = 'jong_cd'
 NUVEM = 40
-# decisões da equipe (10/12):
+# parâmetros:
 TETO_E0 = 20000  # kg MS/ha por cena (= 9,4 t C/ha); acima do maior E0 das 198 unidades (11.717): não toca a calibração
 GRUPOS_PREENCHE = {'fev-abr'}  # Caatinga: onde < 40 não tem cena na estação, preenche com < 80
 NUVEM_PREENCHE = 80
-MODO = 'mensal'  # (a), escolhido pela equipe
+MODO = 'mensal'  # (a)
 for i, x in enumerate(sys.argv):  # --modo antes do argparse comum
     if x == '--modo':
         MODO = sys.argv[i + 1]; del sys.argv[i:i + 2]; break

@@ -1,4 +1,4 @@
-"""[EXPLORATÓRIO — 09/12/2026] Tempo desde o último fogo (MapBiomas Fogo col. 5.1, já extraído: fogo_86/fogo_cand → coluna anos_sem_fogo
+"""Exploratório. Tempo desde o último fogo (MapBiomas Fogo col. 5.1, já extraído: fogo_86/fogo_cand → coluna anos_sem_fogo
 da 14_base) como covariável, na base E (Col. 11, úmido como estrato), LOGO 150 km. Repete o degrau 3 antigo (09_degrau3_fogo.py,
 23–52 unidades) com a base maior e a escada nova.
 xf = ln(1 + anos_sem_fogo); cens = nunca queimou desde 1985 (censurado). Unidades sem dado de fogo ficam fora de TODOS os modelos.

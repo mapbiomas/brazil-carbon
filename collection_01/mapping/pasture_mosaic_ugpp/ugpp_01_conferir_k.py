@@ -1,4 +1,4 @@
-"""Passo 1 do brief export uGPP (10/12/2026): confere k em C_aereo_LAPIG ≈ k × uGPP.
+"""Primeira versão: confere k em C_aereo_LAPIG ≈ k × uGPP.
 
 Amostra pixels da classe 15 (Col. 11) com LAPIG v4 > 0, por bioma, em 2013/2020/2025,
 na grade da Col. 11. Saída: 03_saidas/ugpp_01_conferir_k_{pontos.csv,resumo.csv}.

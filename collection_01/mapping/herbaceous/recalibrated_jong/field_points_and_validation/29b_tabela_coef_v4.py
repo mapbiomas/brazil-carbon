@@ -1,4 +1,4 @@
-"""[09/12/2026] Tabela de coeficientes v4 (28b) para o slide da decisão. Saída: 03_saidas/29_deck_v4/coef_v4.png"""
+"""Tabela de coeficientes v4 (28b) para apresentação. Saída: 03_saidas/29_deck_v4/coef_v4.png"""
 import os, numpy as np, pandas as pd
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(D); S = os.path.join(R, '03_saidas')

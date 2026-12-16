@@ -4,7 +4,7 @@ Lê tudo em memória (computePixels), não salva nada no GEE. Gera, para cada ja
   ../figuras/camadas_<janela>_<ano>.png   figura estática (slide e ATBD)
   ../figuras/camadas_<janela>_<ano>.gif   animação: o mapa integrado se desfaz nas camadas e volta
 Ordem, de cima para baixo: classe da Col. 11 (a regra) → uma camada por fonte (só onde a regra a escolhe) → integrado.
-As herbáceas usam o Jong (CD) v4 como substituto até a v5 existir.
+As herbáceas usam o Jong (CD) v4 (figuras anteriores à v5).
 """
 import os, sys
 import numpy as np

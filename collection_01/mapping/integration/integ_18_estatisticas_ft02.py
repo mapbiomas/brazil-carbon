@@ -1,4 +1,4 @@
-"""Estatísticas completas do _ft02 salvo, 11/12/2026. NÃO envia nada sem --enviar.
+"""Estatísticas completas do _ft02 salvo. Não envia nada sem --enviar.
 
 Duas tabelas por ano (2013–2025 → 26 tasks), cada recorte numa coluna própria:
   A  WS_IPAM_CARBONO_estat_ft02_uf_{ano}   UF × bioma × BAP × classe Col. 11
@@ -11,7 +11,7 @@ area_sem_valor_ha (pixels sem carbono no _ft02), carbono_tC (Σ t C/ha × ha), t
 Limites: UF, bioma e município de projects/ee-ipam/assets/ORIGINAIS/IBGE/; BAP = auxiliares/bap_pantanal_planalto
 (FEATURE_ID 3), a mesma de antes (tudo importado do integ_12). Grade e escala: 30 m na projeção da Col. 11.
 Cálculo: dentro de cada task, um reduceRegion por UF (map sobre as 27 UFs, cada uma mascarada pela própria UF), o que
-reparte o trabalho e evita o "Computation timed out" da tabela municipal nacional de antes.
+reparte o trabalho e evita o "Computation timed out" de uma tabela municipal nacional única.
 Saída: assets de tabela em public_final_assets/_trabalho/estatisticas_ft02/ (não Drive: o asset fica junto dos outros,
 a mbsa só exporta para asset, e o CSV sai com --baixar).
 Envio: mbsa, lote WS_IPAM_CARBONO_estatisticas_ft02, prioridade 100, sem _rm.

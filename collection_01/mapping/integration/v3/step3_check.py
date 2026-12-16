@@ -1,6 +1,6 @@
-"""Step 3. Run steps 1 and 2 in memory, in small windows, and compare with the finished V3 maps, every 30 m pixel.
+"""Step 3. Run steps 1 and 2 in memory, in small windows, and compare with the finished maps, every 30 m pixel.
 
-It needs no export and no WORK folder. Inside the changed area, the result also has to differ from V2, so that the check proves the rule.
+It needs no export and no WORK folder. Inside the changed area, the result also has to differ from the previous release, so that the check proves the rule.
 
 Run: python step3_check.py                         2013, 2020 and 2025
      python step3_check.py 2016 2022               other years
@@ -16,7 +16,7 @@ from step2_final_assets import PRODUCTS, band, final_year, product
 HALF = 0.05   # degrees
 WINDOWS = {   # centre: longitude, latitude
     'Pantanal, south': (-57, -18), 'Pantanal, north': (-56.6, -16.6), 'Pantanal, east': (-55.6, -19.2), 'Pantanal, north-west': (-57.8, -16.4),
-    'Pantanal, plateau limit': (-55, -18.3), 'Upper Paraguay plateau, outside the biome': (-54.6, -17.2),
+    'Pantanal, plateau limit': (-55, -18.3), 'BAP plateau, outside the biome': (-54.6, -17.2),
     'Pantanal, gaps 1': (-58.35, -16.15), 'Pantanal, gaps 2': (-57.65, -16.15), 'Pantanal, gaps 3': (-58.55, -16.35),
     'Pantanal, gaps 4': (-57.95, -22.15), 'Pantanal, gaps 5': (-57.85, -21.45), 'Pantanal, gaps 6': (-57.65, -17.95),
     'Amazônia': (-55, -5), 'Cerrado': (-50, -15), 'Caatinga': (-39, -9), 'Mata Atlântica': (-47, -22), 'Pampa': (-54, -30)}
@@ -57,8 +57,8 @@ if __name__ == '__main__':
     with ThreadPoolExecutor(6) as pool:
         rows = list(pool.map(check, [(n, y) for n in WINDOWS for y in years]))
     def total(key, name=None): return int(sum(r[key] for n, _, r in rows if name in (None, n)))
-    print('window | pixels | changed area | team | zero | FT01 | FT02 | FT03 | value differs from V2 | '
-          'main map differs from V3, inside and outside the area')
+    print('window | pixels | changed area | team | zero | FT01 | FT02 | FT03 | value differs from the previous release | '
+          'main map differs from the finished one, inside and outside the area')
     for n in WINDOWS:
         print(n, '|', ' | '.join(str(total(k, n)) for k in ('pixels', 'area', 'team', 'zero', 'ft01', 'ft02', 'ft03', 'changed', 'in', 'out')))
     print('\nproduct | differs inside the changed area | outside')

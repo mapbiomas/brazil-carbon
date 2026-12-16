@@ -3,6 +3,7 @@ from scipy.cluster.hierarchy import fcluster,linkage
 from scipy import stats
 import statsmodels.formula.api as smf
 import os
+import selecao_fontes as SF
 D=os.path.dirname(os.path.abspath(__file__))
 W=os.path.join(D,'..','01_dados','restrito','')
 O=os.path.join(D,'..','03_saidas','')
@@ -15,9 +16,9 @@ txt=(P.metodo.fillna('')+' '+P.obs.fillna('')+' '+P.sitio.fillna('')).str.lower(
 # ---- funil de filtros
 f={}
 f['0 base']=pd.Series(True,index=P.index)
-f['1 avaliação ≠ inválido']=P.aval.ne('invalido')
-f['2 em pé, sem serapilheira (fora CAFE carga de combustível)']=~P.fonte.str.contains('CAFE_CAMPOS')
-pq=['CAA_ALVES2013_SOBRAL','CAA_PEREIRAFILHO2007_SOBRAL','CHIARI_2014_TOMBADOR','PAN_CRISPIM2017_COT107_VAZANTE','PAN_CRISPIM2021_CT114_NHUMIRIM','PAN_SANTOS2002_BP27_NHUMIRIM']
+f['1 dentro dos critérios de seleção']=P.aval.ne('invalido')
+f['2 em pé, sem serapilheira (fora carga de combustível)']=~P.fonte.str.contains('|'.join(SF.codigos('carga_combustivel')))
+pq=SF.codigos('coordenada_sede')
 f['3 coordenada de parcela (não sede/parque)']=~P.fonte.isin(pq)&~txt.str.contains('coordenada aproximada do parque')
 f['4 mês conhecido']=P.mes.notna()
 f['5 tratamento sem adubo/corte']=~txt.str.contains('adub|fertiliz|roçad|ceifa|nitrog')
@@ -53,7 +54,7 @@ def m_bioma_classe(tr,te):
     mu=tr.groupby(['bioma','classe']).ln.mean(); k=list(zip(te.bioma,te.classe))
     b=m_bioma(tr,te); return np.array([mu.get(kk,bb) for kk,bb in zip(k,b)])
 res=[]
-for nome,pr in [('média do bioma (nulo)',lgo(m_bioma)),('média bioma×classe MapBiomas',lgo(m_bioma_classe)),('v0_2 atual',np.log(U.v02)),('v0_1 Eliana original (réplica)',np.log(U.v01))]:
+for nome,pr in [('média do bioma (nulo)',lgo(m_bioma)),('média bioma×classe MapBiomas',lgo(m_bioma_classe)),('v0_2 atual',np.log(U.v02)),('v0_1 Jong (Bagé), réplica',np.log(U.v01))]:
     e=U.ln-pr; ok=np.isfinite(e)
     for b in ['todos']+sorted(U.bioma.unique()):
         m=ok&((U.bioma==b) if b!='todos' else True)

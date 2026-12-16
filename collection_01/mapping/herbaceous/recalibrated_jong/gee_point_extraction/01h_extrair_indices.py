@@ -1,11 +1,11 @@
-"""Extração mensal nos pontos com TODAS as bandas e índices espectrais (para a escada de modelos).
+"""Extração mensal nos pontos com todas as bandas e índices espectrais (para a escada de modelos).
 
-Base do projeto: equação da Eliana com os coeficientes dela, reflectância HLS (no espaço ETM+ via Roy 2016),
+Base do projeto: modelo Jong com os coeficientes originais, reflectância HLS (no espaço ETM+ via Roy 2016),
 carbono = 0,47 × MS (IPCC). Este script só extrai; os modelos ficam em 02_codigo/18_escada_hls.py.
 
 --fonte hls      HLS L30 + S30 v2 (>= 2013). Máscara Fmask bits 0-3. CLOUD_COVERAGE < 40.
 --fonte landsat  Landsat 5/7/8/9 C02 L2 (todas as datas). QA_PIXEL bits 1-4. CLOUD_COVER < 40.
-Nas duas fontes, as bandas OLI/HLS passam pela transformação OLI->ETM+ de Roy 2016 (como no original da Eliana).
+Nas duas fontes, as bandas OLI/HLS passam pela transformação OLI->ETM+ de Roy 2016 (como no Jong original).
 
 Por cena calcula: bio_eliana (fiel), e os índices NDVI, EVI, SAVI, MSAVI, NDMI, NBR, NDTI (SWIR1-SWIR2)/(SWIR1+SWIR2),
 STI (SWIR1/SWIR2); depois média do mês (janela 0) ou ±1 mês se o mês não tiver cena (janela 1).

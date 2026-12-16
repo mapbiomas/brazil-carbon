@@ -94,7 +94,7 @@ def reduz(y, escala):
 
 
 def pct(y, escala=120):
-    """p50/p99/máx por bioma de cada versão, só nos pixels de campo do ano (para achar explosões)."""
+    """p50/p99/máx por bioma de cada versão, só nos pixels de campo do ano (para localizar valores extremos)."""
     c = COL11.select(f'classification_{y}')
     campo = c.remap(CAMPO, [1] * len(CAMPO), 0)
     vs = list(VERS)
@@ -188,7 +188,7 @@ if a.figuras:
              'Jong (CD) v5': '#1b7a3a'}
     estilo = {'Jong (CD) v4': '--'}
     ordem = ['Amazônia', 'Caatinga', 'Cerrado', 'Mata Atlântica', 'Pampa', 'Pantanal']
-    for met, rot, nome in [('total_MtC', 'Mt C', 'v4_v5_total_MtC'), ('media_tC_ha', 't C/ha', 'v4_v5_media_tCha')]:
+    for met, rot, nome in [('total_MtC', 'milhões de t C', 'v4_v5_total_MtC'), ('media_tC_ha', 't C/ha', 'v4_v5_media_tCha')]:
         fig = plt.figure(figsize=(13, 5.2))
         gs = fig.add_gridspec(2, 5, width_ratios=[2.2, 1, 1, 1, 0.01], wspace=0.35, hspace=0.45)
         ax = fig.add_subplot(gs[:, 0])

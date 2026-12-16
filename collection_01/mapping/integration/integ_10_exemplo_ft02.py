@@ -1,4 +1,4 @@
-﻿"""Exemplo real do _ft01 + _ft02 (proposta) em duas janelas de mangue, 2020. Lê em memória, não salva nada no GEE.
+﻿"""Exemplo real do _ft01 + _ft02 em duas janelas de mangue, 2020. Lê em memória, não salva nada no GEE.
 
 Linhas: Paranaguá (PR, Mata Atlântica) e Jaguaribe (CE, Caatinga).
 Colunas: o que há em cada lugar (grupo), carbono antes (base), carbono depois (_ft01 + _ft02), de onde veio cada pixel.
@@ -103,7 +103,7 @@ def principal():
     axm.set_aspect('equal')
     axm.axis('off')
     axm.set_title('limite dos biomas (IBGE)', fontsize=9, color='#868e96')
-    fig.text(0.985, 0.975, 'MapBiomas Carbono · teste em memória · filtro no espaço: proposta · campos nativos provisórios',
+    fig.text(0.985, 0.975, 'MapBiomas Carbono · teste em memória · campos nativos com o Jong (CD) v4',
              fontsize=8.5, color='#adb5bd', ha='right')
     arq = os.path.join(S.FIG, f'exemplo_ft02_{ANO}.png')
     fig.savefig(arq, dpi=150, facecolor='white')

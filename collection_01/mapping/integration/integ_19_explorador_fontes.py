@@ -1,4 +1,4 @@
-"""Estatísticas do explorador por FONTE, 11/12/2026.
+"""Estatísticas do explorador por FONTE.
 
 Uma tabela por ano sobre um integrado salvo (base agora; _ft01/_ft02 quando saírem), agrupada por
 UF × bioma × BAP × classe Col. 11 × fonte. Como a banda fonte_{ano} guarda de onde veio cada pixel, a mesma tabela dá:

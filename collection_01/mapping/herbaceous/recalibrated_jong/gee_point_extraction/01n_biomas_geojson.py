@@ -1,4 +1,4 @@
-"""[09/12/2026] Baixa o limite de biomas IBGE 2026 simplificado (para figuras offline).
+"""Baixa o limite de biomas IBGE 2026 simplificado (para figuras offline).
 Saída: dados_externos/biomas_ibge2026_simpl.geojson
 """
 import os, json, ee

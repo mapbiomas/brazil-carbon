@@ -1,4 +1,4 @@
-"""Figura de Bagé do deck, com rótulos sem o nome da autora (mesma lógica da fig3 de 00_reuniao_0912/fig_reuniao.py).
+"""Figura do sítio de Bagé para apresentação.
 Saída: 03_saidas/29_deck_v4/bage.png
 """
 import os
@@ -26,7 +26,7 @@ for ax, (s, g) in zip(np.atleast_1d(axs), B.groupby('sitio_id')):
     g = g.sort_values('data')
     ax.plot(g.data, g.campo_t_ha, 'ko-', label='campo (tese)')
     ax.plot(g.data, g.orig_t_ha, 's-', c='#66a61e', label='Bagé, mensal (GEE)')
-    ax.plot(g.data, g.teste_antigo_t_ha, '^--', c='#999', label='teste antigo (constante)')
+    ax.plot(g.data, g.teste_antigo_t_ha, '^--', c='#999', label='primeira versão do mapa (valor anual)')
     ax.set_title(s.split(':')[0] + '  ' + ':'.join(s.split(':')[1:]), fontsize=9)
     ax.tick_params(axis='x', labelsize=8); ax.set_ylim(0, 3.4)
     for t in ['top', 'right']: ax.spines[t].set_visible(False)

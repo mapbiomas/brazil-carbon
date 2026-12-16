@@ -1,4 +1,4 @@
-"""[09/12/2026] EXPLORATÓRIO, SEPARADO. Métricas de Pontius (MD, MAD = quantidade + alocação) na validação cruzada LOGO 150 km.
+"""Exploratório. Métricas de Pontius (MD, MAD = quantidade + alocação) na validação cruzada LOGO 150 km.
 Base: canônica v4 (01_dados/restrito/28_base_canonica_unidades.csv, entra == True), estrato = bioma ou 'Úmido'.
 Modelos do mapa: Jong (Bagé) (sem Duan), 3b, NDVI+estrato, e a mediana do estrato (N0). Duan por estrato no treino.
 Unidade: t C/ha (C = 0,47·MS). MD = média(prev − obs); quantidade = |MD|; alocação = MAD − |MD|.
@@ -14,7 +14,7 @@ m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 U = pd.read_csv(os.path.join(DR, '28_base_canonica_unidades.csv'))
 d = U[U.entra].copy(); d['bioma'] = d.estrato; d = m.prep(d)
 print('unidades', len(d), 'grupos', d.g150.nunique(), flush=True)
-MOD = {'N0': 'Mediana do estrato', '1 E0 fiel': 'Eliana original', '3b bioma: a+β·E0 (pp)': 'Eliana corrigida (3b)', '4 ndvi+bioma': 'NDVI + estrato'}
+MOD = {'N0': 'Mediana do estrato', '1 E0 fiel': 'Jong (Bagé)', '3b bioma: a+β·E0 (pp)': 'Jong recalibrado (3b)', '4 ndvi+bioma': 'NDVI + estrato'}
 PT = {k: np.full(len(d), np.nan) for k in MOD}
 for i, g in enumerate(d.g150.unique()):
     te = (d.g150 == g).values; tr, ts = d[~te], d[te]
@@ -75,7 +75,7 @@ h, l = axs.flat[0].get_legend_handles_labels()
 fig.legend(h, l, loc='upper center', ncol=2, frameon=False, fontsize=10, bbox_to_anchor=(0.5, 1.0))
 fig.suptitle('Validação cruzada espacial (LOGO 150 km), métricas de Pontius · número à direita = desvio médio MD (prev − obs)',
              fontsize=10.5, y=0.94, color=TX)
-fig.text(0.5, 0.005, 'EXPLORATÓRIO · base canônica v4 · Duan por estrato no treino · barra cinza = IC 95% do MAD (bootstrap por grupos)',
+fig.text(0.5, 0.005, 'Exploratório · base canônica v4 · Duan por estrato no treino · barra cinza = IC 95% do MAD (bootstrap por grupos)',
          ha='center', fontsize=8, color=GR)
 fig.tight_layout(rect=(0, 0.02, 1, 0.91))
 fig.savefig(os.path.join(O, '30_pontius_quantidade_alocacao.png'), dpi=160)

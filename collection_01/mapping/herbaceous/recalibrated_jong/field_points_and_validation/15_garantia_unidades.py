@@ -1,6 +1,6 @@
 """Garantia de unidade e compartimento das medições que entram no teste (validação v2).
 
-Referência (o que a equação da Eliana prevê): forragem disponível = biomassa AÉREA herbácea EM PÉ,
+Referência (o que o modelo Jong prevê): forragem disponível = biomassa aérea herbácea em pé,
 massa seca (MS), kg MS/ha (Fonseca 2004/2005, Bagé-RS, corte em campo nativo pastejado).
 Cadeia de unidades do teste: campo (unidade original) -> t MS/ha -> ln(kg MS/ha)  vs  equação -> kg MS/ha.
 Carbono (só no produto final): t C/ha = 0,47 × t MS/ha.
@@ -14,6 +14,7 @@ Saídas: 03_saidas/garantia_unidades_medicoes.csv, 03_saidas/garantia_unidades_r
 03_saidas/garantia_unidades.md.
 """
 import os, re, json, glob, numpy as np, pandas as pd
+import selecao_fontes as SF
 
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(D, '..'); S = os.path.join(R, '03_saidas'); DR = os.path.join(R, '01_dados', 'restrito')
 C = os.path.join(R, '01_dados', 'candidatos')
@@ -44,11 +45,9 @@ B['bio_valor'] = B.bio_t_ha; B['bio_unidade'] = 't/ha (já convertida na compila
 B['texto'] = low(B.metodo) + ' ' + low(B.obs)
 A = pd.read_csv(os.path.join(C, '_CONSOLIDADO.csv'))
 A = A[A.usavel & A.mes.notna()].copy()
-# mesmas ressalvas do 12a_preparar_ampliada.py (senão a auditoria mistura tratamentos que não entram na unidade)
+# mesmos critérios do 12a_preparar_ampliada.py
 _tr = A.tratamento.fillna('').astype(str)
-A = A[~(((A.fonte_codigo == 'CAA_SILVA2024_SANTATERESINHA') & _tr.str.match(r'^(R2|R17)\b')) |
-        A.fonte_codigo.isin(['PAMPA_FEDRIGO2013_LIVRAMENTO', 'R2C_PINHEIROJR2017_CAMPOMAIOR', 'MA_PRONER2020_AGUADOCE', 'LBA_LC19_HUETE2014']) |
-        ((A.fonte_codigo == 'RR_ARAUJONETO1994_AGUABOA') & ~_tr.str.startswith('Exclusão')))].copy()
+A = A[~SF.fora_dos_criterios(A.fonte_codigo, _tr)].copy()
 A['sitio_id'] = A.fonte_codigo + ':' + A.lat.round(4).astype(str) + ':' + A.lon.round(4).astype(str)
 A['texto'] = low(A.metodo) + ' ' + low(A.obs) + ' ' + low(A.tratamento)
 cols = ['sitio_id', 'ano', 'mes', 'fonte_codigo', 'bio_valor', 'bio_unidade', 'bio_t_ha', 'viva_t_ha', 'morta_t_ha', 'serapilheira', 'texto']
@@ -126,10 +125,10 @@ Gerado por `02_codigo/15_garantia_unidades.py`. O arquivo é regerado a cada rod
 
 | | Definição |
 |---|---|
-| **O que a equação da Eliana prevê** | Forragem disponível, ou seja, biomassa **aérea** herbácea **em pé**, em **massa seca** (kg MS/ha). Calibrada em campo nativo pastejado de Bagé-RS, com corte direto (Fonseca 2004/2005). |
-| **O que comparamos no teste** | Biomassa aérea herbácea em pé, em t MS/ha, convertida para ln(kg MS/ha). A unidade de teste é a mediana por pixel × mês. |
-| **O que fica fora** | Raízes e biomassa subterrânea, rebrote em gaiola, taxas de crescimento (ANPP) e valores sem ano e mês. |
-| **Carbono** | Só no produto final: **t C/ha = {FRAC_C} × t MS/ha** (fator IPCC, decisão de 08/12). O teste é feito em biomassa, não em carbono. |
+| O que o modelo Jong prevê | Forragem disponível, ou seja, biomassa aérea herbácea em pé, em massa seca (kg MS/ha). Calibrada em campo nativo pastejado de Bagé-RS, com corte direto (Fonseca 2004/2005). |
+| O que comparamos no teste | Biomassa aérea herbácea em pé, em t MS/ha, convertida para ln(kg MS/ha). A unidade de teste é a mediana por pixel × mês. |
+| O que fica fora | Raízes e biomassa subterrânea, crescimento acumulado em gaiola após o corte, taxas de crescimento (ANPP) e valores sem ano e mês. |
+| Carbono | Só no produto final: t C/ha = {FRAC_C} × t MS/ha (fator IPCC). O teste é feito em biomassa, não em carbono. |
 
 Cadeia de unidades: unidade original da fonte → fator conferido → t MS/ha → ln(kg MS/ha), comparada com a saída da equação em kg MS/ha.
 

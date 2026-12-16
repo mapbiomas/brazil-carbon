@@ -1,4 +1,4 @@
-"""[EXPLORATÓRIO — 09/12/2026] Escada do 18_escada_hls.py em bases que aceitam pontos na classe 4 do MapBiomas (formação savânica).
+"""Exploratório. Escada do 18_escada_hls.py em bases que aceitam pontos na classe 4 do MapBiomas (formação savânica).
 Pergunta: os pontos de campo que o MapBiomas chama de savana (classe 4) ajudam a predição de herbáceas?
   D1: f_principal_BR_savana (pureza_c4 >= 8/9), com Caatinga
   D2: classe 4 só conta se a fonte declara fisionomia de campo (campo limpo/sujo/rupestre, open savanna, parque, graminosa...)

@@ -1,4 +1,4 @@
-"""Passo 5 do brief uGPP: confere o export pastagem_mosaico_brasil_lapigugpp_v1 contra o LAPIG v4,
+"""Primeira versão: confere o export pastagem_mosaico_brasil_lapigugpp_v1 contra o LAPIG v4,
 por bioma × classe (15, 21) × ano (2013–2025), com pontos aleatórios (na grade da Col. 11).
 
 Saída: 03_saidas/ugpp_03_conferencia_bioma_classe_ano.csv e _pontos.csv

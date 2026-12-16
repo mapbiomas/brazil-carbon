@@ -1,5 +1,4 @@
-"""SUPERADO em 10/12/2026: a Eliana confirmou que usa a MÉDIA, e a equipe decidiu usar o HLS.
-Não exportar com este script.
+"""Superado pela versão com HLS e média da estação (../v5/). Mantido como histórico; não exportar com este script.
 
 Jong (Bagé) revisado: herbáceas da Mata Atlântica e do Pampa para a integração v1.
 
@@ -9,7 +8,7 @@ versão de 10/12/2026.
 - OLI (L8/L9) -> ETM+ por Roy 2016 invertido; L5/L7 sem ajuste.
 - biomassa = exp(5.8195 + 26.1616*red + 21.6240*swir1 - 48.9521*swir2), clamp(0, 4000) ligado,
   porque o README recomenda o clamp para uso operacional.
-- Composição: MÁXIMO por pixel na estação de crescimento do bioma. Mata Atlântica: out a mar.
+- Composição: máximo por pixel na estação de crescimento do bioma. Mata Atlântica: out a mar.
   Pampa: set a mar. O ano da banda é o ano em que a estação começa.
 
 Diferenças em relação ao script, por regra da integração v1:
@@ -117,7 +116,7 @@ if a.enviar:
             img = carbono(y, bioma, geom).set({'bioma': bioma, 'ano': y, 'data_ini': ini.format('YYYY-MM-dd'),
                                                'data_fim': fim.format('YYYY-MM-dd'), 'fator_C': FC, 'teto_kg_ha': TETO,
                                                'reducer': 'max', 'unidade': 't C/ha', 'versao': 'jongbage_v2',
-                                               'receita': 'README herbaceas_geral.js (Eliana Fonseca) 10/12/2026'})
+                                               'receita': 'README herbaceas_geral.js (Eliana Fonseca)'})
             nome = f'jongbage_v2_{sig}_{y}'
             t = ee.batch.Export.image.toAsset(image=img, description=f'WS_IPAM_CARBONO_{nome}', assetId=f'{TRAB}/{nome}',
                                               region=geom.bounds(), crs=PROJ.getInfo()['crs'],

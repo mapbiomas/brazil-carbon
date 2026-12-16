@@ -1,4 +1,4 @@
-"""[09/12/2026] Os pontos de fora melhoram a predição? (sem export)
+"""Os pontos de fora melhoram a predição? (sem export)
 Grupos de 150 km calculados sobre os sítios da V4 (superconjunto), iguais para todas as variantes.
 LOGO: para cada grupo, treina a variante sem o grupo e prevê as unidades do grupo.
 Teste A (justo): erro só nas 65 unidades da V0 (mesmo conjunto de teste para todas as variantes).

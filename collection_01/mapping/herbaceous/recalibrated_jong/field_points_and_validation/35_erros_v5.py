@@ -1,12 +1,12 @@
-"""[10/12/2026] Erros da escada v5 nas 198 unidades (base canônica v4), para os slides de erro do ATBD.
+"""Erros da escada v5 nas 198 unidades (base canônica v4), para os slides de erro do ATBD.
 
 Modelos (validação cruzada espacial LOGO 150 km; o grupo testado nunca entra no ajuste):
   0  Mediana do estrato (bioma + Úmido)       sem satélite (referência)
-  1  Jong (Bagé)                              E0 da Eliana, clamp 3000 kg MS/ha, × 0,5 (produto v5; sem ajuste: não usa a base)
+  1  Jong (Bagé)                              E0, clamp 3000 kg MS/ha, × 0,5 (produto v5; sem ajuste: não usa a base)
   2  Jong (CD) — bioma + Úmido (atual)        ln B = a′ + β·ln E0 por estrato, pooling parcial, λ aninhado
      alternativas de estrato do Jong (CD):     bioma | grassyn | grassyn + Úmido | Brasil único
-  +  BAP herbáceo (GT Pantanal)               o mapa deles amostrado nas unidades (gee/34c), só no Pantanal
-Tudo em t C/ha. Observado = biomassa medida × 0,47. O Jong (Bagé) sai com 0,5 (decisão da equipe): +6,4% de nível embutido.
+  +  BAP herbáceo (GT Pantanal)               mapa da equipe do Pantanal amostrado nas unidades (gee/34c), só no Pantanal
+Tudo em t C/ha. Observado = biomassa medida × 0,47. O Jong (Bagé) usa o fator 0,5 do modelo original: +6,4% de nível embutido.
 Duas métricas:
   fator típico  = exp( raiz( média( (ln prev − ln obs)² ) ) )  ; previsão em ln sem Duan (como a escada do ATBD)
   Pontius       MD = média(prev − obs); quantidade = |MD|; alocação = MAD − |MD| ; previsão com Duan (como o mapa)

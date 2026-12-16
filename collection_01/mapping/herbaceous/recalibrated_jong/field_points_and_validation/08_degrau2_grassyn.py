@@ -1,5 +1,5 @@
 """Degrau 2 da escada: tipos de campo do GrassSyn (Overbeck et al. 2022).
-N0 mediana do bioma | N1 mediana bioma×tipo | E2 Eliana + intercepto bioma×tipo (+Duan) | H1 nível N1 × razão sazonal da Eliana.
+N0 mediana do bioma | N1 mediana bioma×tipo | E2 Jong + intercepto bioma×tipo (+Duan) | H1 nível N1 × razão sazonal do Jong.
 Validação deixando um grupo de 150 km de fora. Saídas: 03_saidas/degrau2_grassyn.csv e degrau2_ponto_a_ponto.csv
 """
 import os, numpy as np, pandas as pd
@@ -25,7 +25,7 @@ d0['ln_campo'] = d0.ln + np.log(1000)
 
 def roda(d, rot):
     d = d.reset_index(drop=True); n = len(d)
-    P = {k: np.full(n, np.nan) for k in ['N0 mediana bioma', 'N1 mediana bioma×tipo', 'E2 Eliana + intercepto bioma×tipo', 'H1 nível bioma×tipo × sazonalidade Eliana']}
+    P = {k: np.full(n, np.nan) for k in ['N0 mediana bioma', 'N1 mediana bioma×tipo', 'E2 Jong + intercepto bioma×tipo', 'H1 nível bioma×tipo × sazonalidade Jong']}
     for g in d.g.unique():
         te = (d.g == g).values; tr = d[~te]; t = d[te]
         mb = tr.groupby('bioma').ln_campo.median(); glob = tr.ln_campo.median()
@@ -35,8 +35,8 @@ def roda(d, rot):
         res = tr.ln_campo - np.log(tr.bio_eliana); rb = res.groupby(tr.bioma).mean(); rbt = res.groupby([tr.bioma, tr.tipo]).mean()
         duan = np.log(np.mean(np.exp(res - res.groupby([tr.bioma, tr.tipo]).transform('mean'))))
         e2 = np.log(t.bio_eliana.values) + np.array([rbt.get((b, k), rb.get(b, res.mean())) for b, k in zip(t.bioma, t.tipo)]) + duan
-        P['N0 mediana bioma'][te] = n0; P['N1 mediana bioma×tipo'][te] = n1; P['E2 Eliana + intercepto bioma×tipo'][te] = e2
-        P['H1 nível bioma×tipo × sazonalidade Eliana'][te] = n1 + np.log(t.razao_saz.values)
+        P['N0 mediana bioma'][te] = n0; P['N1 mediana bioma×tipo'][te] = n1; P['E2 Jong + intercepto bioma×tipo'][te] = e2
+        P['H1 nível bioma×tipo × sazonalidade Jong'][te] = n1 + np.log(t.razao_saz.values)
     out = []
     for k, p in P.items():
         for bm in ['todos'] + sorted(d.bioma.unique()):

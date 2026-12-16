@@ -15,12 +15,12 @@ CSV = R / "03_saidas" / "30_pontius" / "30_pontius_metricas.csv"
 OUT = R / "03_saidas" / "29_deck_v4" / "pontius_deck.png"
 
 NOMES = {
-    "Eliana original": "Bagé",
-    "Eliana corrigida (3b)": "CD·Bagé",
+    "Jong (Bagé)": "Bagé",
+    "Jong recalibrado (3b)": "CD·Bagé",
     "NDVI + estrato": "CD·NDVI",
     "Mediana do estrato": "CD·mediana",
 }
-ORDEM = ["Bagé", "CD·Bagé", "CD·mediana"]  # CD·NDVI fora do slide (pedido de 10/12)
+ORDEM = ["Bagé", "CD·Bagé", "CD·mediana"]  # CD·NDVI não entra na figura
 COR = {"Bagé": "#e04a4a", "CD·Bagé": "#ef7d2d", "CD·NDVI": "#2f7fd6", "CD·mediana": "#8c8c8c"}
 CLARO = {"Bagé": "#f5bcbc", "CD·Bagé": "#f9d2b4", "CD·NDVI": "#bcd6f3", "CD·mediana": "#d6d6d6"}
 
@@ -63,7 +63,7 @@ def painel(ax, sub, titulo, grande=False):
 bra = d[d["estrato"].str.startswith("Brasil")]
 r0 = bra.iloc[0]
 axb = fig.add_subplot(gs[:, 0])
-painel(axb, bra, f"Brasil sem Úmido · {r0['n']} medições, {r0['grupos']} grupos", grande=True)
+painel(axb, bra, f"Brasil sem Úmido · {r0['n']} unidades, {r0['grupos']} grupos", grande=True)
 axb.set_xlim(0, 4.0)
 axb.set_xlabel("Erro absoluto médio, MAD (t C/ha)", fontsize=11)
 
@@ -73,11 +73,11 @@ for k, e in enumerate(ESTR):
     ax = fig.add_subplot(gs[k // 3, 2 + k % 3]) if k < 6 else None
     if ax is None:
         continue
-    painel(ax, sub, f"{e} · {r['n']} med., {r['grupos']} gr.")
+    painel(ax, sub, f"{e} · {r['n']} un., {r['grupos']} gr.")
     xm = sub["MAD"].max()
     ax.set_xlim(0, xm * 1.35)
 
-# Úmido não cabe na grade 2×3: vai no texto do slide.
+# Úmido não cabe na grade 2×3: vai no texto.
 leg = [Patch(color=COR[m]) for m in ORDEM] + [Patch(color="#555"), Patch(color="#cfcfcf")]
 fig.legend(leg, ORDEM + ["escuro = erro de nível (quantidade)", "claro = erro de padrão (alocação)"],
            loc="upper left", bbox_to_anchor=(0.095, 0.995), ncol=5, frameon=False, fontsize=11)

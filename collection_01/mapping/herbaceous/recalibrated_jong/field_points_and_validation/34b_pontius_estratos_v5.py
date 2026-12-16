@@ -1,4 +1,4 @@
-"""[10/12/2026] Opções de estrato do Jong (CD) v5 avaliadas por Pontius (quantidade + alocação), mesma validação do 34.
+"""Opções de estrato do Jong (CD) v5 avaliadas por Pontius (quantidade + alocação), mesma validação do 34.
 
 Base canônica v4 (198 unidades, 27 grupos), LOGO 150 km, ln B = a′ + β·ln E0 com pooling parcial e λ aninhado
 (pen_fit do 18_escada_hls.py), Duan por estrato no treino (como no mapa). Unidade t C/ha (C = 0,47·MS).
@@ -55,7 +55,7 @@ for i, g in enumerate(d.g150.unique()):
 
 obs = np.exp(d.y.values) / 1000 * m.FC
 P = pd.DataFrame({'chave': d.chave, 'bioma': d.bioma_ibge, 'umido': um.values, 'g150': d.g150, 'obs_tC': obs, **PT})
-# BAP herbáceo do GT Pantanal amostrado nas unidades (gee/34c): é o mapa deles, não ajustado nesta base
+# BAP herbáceo do GT Pantanal amostrado nas unidades (gee/34c): mapa da equipe do Pantanal, não ajustado nesta base
 BAPK = 'BAP herbáceo (GT Pantanal)'
 BP = pd.read_csv(os.path.join(R, '03_saidas', '34c_bap_unidades.csv'))
 P[BAPK] = P.chave.map(BP.set_index('chave').bap_tC).values

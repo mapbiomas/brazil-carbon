@@ -1,10 +1,10 @@
-"""Export único (10/12/2026): carbono aéreo (t C/ha) de pastagem (15) e mosaico de usos (21)
+"""Export único: carbono aéreo (t C/ha) de pastagem (15) e mosaico de usos (21)
 a partir do uGPP do Global Pasture Watch, fórmula do LAPIG v4, Brasil todo, 2013–2025.
 
 C_aereo = K × uGPP,  K = 0,00495 (anpp_c / uGPP) × 0,35 (tau_ab) = 0,0017325
 Máscara por ano: classe 15 ou 21 da Col. 11 (coverage v3) daquele ano, dentro dos biomas IBGE 2026.
 Grade: crs/crsTransform da Col. 11. Saída float32, 13 bandas b2013..b2025.
-Conta do usuário (não mbsa), projeto mapbiomas-brazil.
+Projeto mapbiomas-brazil.
 
 Uso: python ugpp_02_export_pastagem_mosaico.py [--disparar]
 Sem --disparar só monta a imagem e imprime o resumo.
@@ -65,7 +65,7 @@ if __name__ == '__main__':
     if '--disparar' in sys.argv:
         try:
             ee.data.getAsset(DEST)
-            sys.exit('DESTINO JÁ EXISTE — parar e perguntar ao usuário.')
+            sys.exit('DESTINO JÁ EXISTE — nada foi exportado.')
         except ee.EEException:
             pass
         task = ee.batch.Export.image.toAsset(

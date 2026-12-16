@@ -2,8 +2,7 @@
 
 Entradas: 01_dados/CLASSIFICACAO_FONTES.csv, 01_dados/restrito/dados.js (fontes da base),
 01_dados/candidatos/_resumos_{A,B,C}.csv, 03_saidas/garantia_unidades_medicoes.csv.
-Saídas: 03_saidas/TABELA_FONTES.csv e .xlsx (abas: fontes, lidas_descartadas).
-Só local: nada é enviado.
+Saídas: 03_saidas/TABELA_FONTES.csv e .xlsx (abas: fontes, lidas_contexto).
 """
 import json
 from pathlib import Path
@@ -47,8 +46,8 @@ T = T[cols].sort_values(['unidades_teste_principal', 'bioma', 'fonte_codigo'], a
 T.to_csv(R / '03_saidas/TABELA_FONTES.csv', index=False, encoding='utf-8-sig')
 with pd.ExcelWriter(R / '03_saidas/TABELA_FONTES.xlsx') as w:
     T.to_excel(w, sheet_name='fontes', index=False)
-    sem.drop(columns=['fonte_codigo']).to_excel(w, sheet_name='lidas_descartadas', index=False)
-print(len(T), 'fontes;', T.resumo.isna().sum(), 'sem resumo;', len(sem), 'lidas/descartadas')
+    sem.drop(columns=['fonte_codigo']).to_excel(w, sheet_name='lidas_contexto', index=False)
+print(len(T), 'fontes;', T.resumo.isna().sum(), 'sem resumo;', len(sem), 'lidas para contexto')
 print(T[T.resumo.isna()].fonte_codigo.tolist())
 
 

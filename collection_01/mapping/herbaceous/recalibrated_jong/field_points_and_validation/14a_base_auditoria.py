@@ -1,5 +1,5 @@
-"""[EXPLORATÓRIO — revisão do método, 08/12/2026] Reconstrói a base usada por 10_validacao_v2.py (modo vizinhos)
-SEM alterar nada do script original, e salva uma tabela única com filtros e grupos para as análises 14_*.
+"""Exploratório. Reconstrói a base usada por 10_validacao_v2.py (modo vizinhos)
+sem alterar o script original, e salva uma tabela única com filtros e grupos para as análises 14_*.
 Também reproduz os números já reportados (N0, E0, E3 no principal só BR, 150 km) para conferir que a base é a mesma.
 
 Saída: 01_dados/restrito/14_base_auditoria.csv  (dados restritos: fica em restrito/)

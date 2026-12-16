@@ -1,7 +1,7 @@
-"""Números e mapas PRELIMINARES de 2013 e 2025 da integração v1, 11/12/2026.
+"""Números e mapas preliminares de 2013 e 2025 da integração v1.
 
-PRELIMINAR: sem filtros _ft01/_ft02, montado em memória com os NACIONAIS v5 das herbáceas
-(jong_cd_brasil; Bagé = jong_bage_ma_pampa), agricultura v2. Não espera os assets das bases que estão exportando.
+Preliminar: sem filtros _ft01/_ft02, montado em memória com os nacionais v5 das herbáceas
+(jong_cd_brasil; Bagé = jong_bage_ma_pampa), agricultura v2.
 Duas versões: principal (Bagé em MA/Pampa) e alt_jongcd (Jong CD também em MA/Pampa).
 
 Redução igual à do explorador (35_explorador_estatisticas.py): bioma IBGE 2026 × classe Col. 11 × fonte, Σ ha e Σ t C.

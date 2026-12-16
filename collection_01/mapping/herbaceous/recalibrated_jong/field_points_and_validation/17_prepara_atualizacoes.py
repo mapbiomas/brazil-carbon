@@ -1,4 +1,4 @@
-"""Prepara (NÃO publica) a atualização da página de pontos de campo e a planilha de avaliação.
+"""Prepara a atualização da página de pontos de campo e a planilha de avaliação.
 
 Entradas
 - 01_dados/restrito/dados.js            -> página atual (599 pontos, 38 fontes); nada dele é alterado
@@ -9,16 +9,18 @@ Entradas
 Por que _CONSOLIDADO e não só a 14_base_auditoria: a 14_base_auditoria guarda UNIDADES (mediana de ln(t/ha) por
 sítio × ano × mês, já filtradas por cena Landsat e pureza), não medições; o dados.js é por medição. As medições novas
 são as linhas do _CONSOLIDADO que passam pelas mesmas regras do 12a_preparar_ampliada.py (usável, mês 1-12,
-1985-2025, fora das ressalvas), só Brasil (fontes VIZ_* de países vizinhos ficam fora: não têm bioma brasileiro).
+1985-2025, dentro dos critérios do 12a), só Brasil (fontes VIZ_* de países vizinhos ficam fora: não têm bioma brasileiro).
 
 Regra de correspondência com o dados.js: fonte + lat/lon (3 casas) + ano + mês + (dia igual OU bio igual a 2 casas).
 
-Saídas (só local, nada é enviado): 03_saidas/para_subir/{dados_novo.js, planilha_avaliacao_nova.xlsx}
+Saídas: 03_saidas/para_subir/{dados_novo.js, planilha_avaliacao_nova.xlsx}
 """
 import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
+
+import selecao_fontes as SF
 
 R = Path(__file__).resolve().parents[1]
 OUT = R / '03_saidas' / 'para_subir'
@@ -39,9 +41,7 @@ largura = P.id.str.split('-').str[1].str.len().max()
 A = pd.read_csv(R / '01_dados/candidatos/_CONSOLIDADO.csv')
 A['bioma_l'] = A.bioma.astype(str).str.replace(r'\s*\(.*\)', '', regex=True).str.strip()
 trat = A.tratamento.fillna('').astype(str)
-ressalva = ((A.fonte_codigo == 'CAA_SILVA2024_SANTATERESINHA') & trat.str.match(r'^(R2|R17)\b')) | \
-    A.fonte_codigo.isin(['PAMPA_FEDRIGO2013_LIVRAMENTO', 'R2C_PINHEIROJR2017_CAMPOMAIOR', 'MA_PRONER2020_AGUADOCE', 'LBA_LC19_HUETE2014']) | \
-    ((A.fonte_codigo == 'RR_ARAUJONETO1994_AGUABOA') & ~trat.str.startswith('Exclusão'))
+ressalva = SF.fora_dos_criterios(A.fonte_codigo, trat)
 viz = A.fonte_codigo.str.startswith('VIZ_')
 sem_mes = ~A.mes.between(1, 12)
 fora_ano = ~A.ano.between(1985, 2025)
@@ -53,11 +53,11 @@ regras = [  # em ordem: o primeiro motivo que se aplica fica registrado
     (A.ano.isna(), 'sem ano'),
     (A.bio_t_ha.isna() | (A.bio_t_ha <= 0), 'sem biomassa válida'),
     (A.excluida, 'fonte excluída (_EXCLUIR_FONTES)'),
-    (A.dup_entre_agentes, 'duplicata entre levantamentos'),
+    (A.dup_entre_levantamentos, 'duplicata entre levantamentos'),
     (A.dup_base_atual, 'já na base atual (coord 0,01° + ano + mês)'),
     (sem_mes, 'sem mês'),
     (fora_ano, 'ano fora de 1985-2025'),
-    (ressalva, 'ressalva do 12a (tratamento/valor derivado)'),
+    (ressalva, 'fora dos critérios do 12a (tratamento ou valor derivado)'),
     (~A.bioma_l.isin(PREF), 'bioma fora dos 6 biomas'),
 ]
 for m, txt in regras:
@@ -98,8 +98,7 @@ for r in N.itertuples():
     p = PREF[r.bioma_l]; ultimo[p] += 1
     obs = '; '.join(x for x in [txt(r.tratamento) and f'tratamento: {txt(r.tratamento)}', txt(r.obs),
                                 'dia não informado (15 = convenção do dados.js)' if pd.isna(r.dia) else '',
-                                'campo úmido/hidrófilo (flag umido do 12a)' if str(r.fonte_codigo).startswith(('MA_SOUSA_TESE', 'LBA_LC07')) else '',
-                                'novo: sem v0_x/lapig/bapm/classe/tsf extraídos ainda'] if x)
+                                'campo úmido/hidrófilo ' if str(r.fonte_codigo).startswith(tuple(SF.codigos('umido'))) else ''] if x)
     rec = {'id': f'{p}-{ultimo[p]:0{largura}d}', 'bioma': r.bioma_l, 'sitio_id': r.sitio_id, 'fonte': r.fonte_codigo,
            'sitio': txt(r.sitio), 'lat': num(r.lat, 5), 'lon': num(r.lon, 5), 'ano': int(r.ano), 'mes': int(r.mes),
            'dia': 15 if pd.isna(r.dia) else int(r.dia), 'bio': num(r.bio_t_ha), 'viva': num(r.viva_t_ha), 'morta': num(r.morta_t_ha),
@@ -125,7 +124,7 @@ for k in dict.fromkeys(N.fonte_codigo):
         continue
     t = T.loc[k] if k in T.index else pd.Series(dtype=object)
     fontes[k] = {'ref': txt(t.get('referencia')) or txt(ref_cons.get(k)), 'titulo': txt(t.get('titulo_curto')),
-                 'link': txt(t.get('link')) or txt(link_cons.get(k)), 'familia': 'Novas fontes (busca 2026, rascunho)',
+                 'link': txt(t.get('link')) or txt(link_cons.get(k)), 'familia': 'Novas fontes (busca 2026)',
                  'pub': '', 'autor': '', 'resumo': txt(t.get('resumo')), 'por_que': txt(t.get('destaque')), 'por_que_inf': False}
     novas_f.append(k)
 
@@ -133,7 +132,7 @@ PC2 = {'campos': campos, 'pontos': PC['pontos'] + novos, 'fontes': fontes}
 for k in PC:
     if k not in PC2:
         PC2[k] = PC[k]  # 'erros' (métricas por bioma das versões) mantido como está: calculado só com os 599 antigos
-cab = '// gerado por 02_codigo/17_prepara_atualizacoes.py — rascunho local, não publicado'
+cab = '// gerado por 02_codigo/17_prepara_atualizacoes.py'
 js = cab + '\nwindow.PC = ' + json.dumps(PC2, ensure_ascii=False, separators=(',', ':')) + ';\n'
 (OUT / 'dados_novo.js').write_text(js, encoding='utf-8')
 

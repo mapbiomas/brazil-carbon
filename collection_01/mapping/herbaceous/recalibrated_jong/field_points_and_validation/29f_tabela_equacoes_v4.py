@@ -1,4 +1,4 @@
-"""[09/12/2026] Tabela das equações finais v4 (Carbon Data) para o deck, a partir de 03_saidas/28_coeficientes_v4.csv.
+"""Tabela das equações finais v4 (Carbon Data) para o deck, a partir de 03_saidas/28_coeficientes_v4.csv.
 a' = intercepto + ln(Duan do estrato), como entra na predição (02_export_herbaceas_v4.py, coefs()).
 CD·mediana em t MS/ha = exp(a') / 1000.
 Saída: 03_saidas/29_deck_v4/equacoes_v4_tabela.png

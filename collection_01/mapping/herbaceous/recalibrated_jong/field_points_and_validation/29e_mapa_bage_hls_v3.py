@@ -1,4 +1,4 @@
-"""[09/12/2026] Mapa provisório 2024 da Bagé-HLS (v3) para o deck, a partir do asset já exportado BRASIL_v3/tres_testes
+"""Mapa de 2024 da Bagé-HLS (v3) para o deck, a partir do asset já exportado BRASIL_v3/tres_testes
 (banda eliana_b2024, t C/ha). Só cálculo interativo (getThumbURL); nenhuma task.
 Saída: 03_saidas/29_deck_v4/mapa_bage_hls_v3_2024.png
 Uso: py 29e_mapa_bage_hls_v3.py [--pct]   (--pct só imprime percentis para escolher a escala)
@@ -57,8 +57,7 @@ cm = LinearSegmentedColormap.from_list('p', ['#' + c for c in PAL])
 sm = plt.cm.ScalarMappable(norm=Normalize(0, VMAX), cmap=cm)
 cb = fig.colorbar(sm, ax=ax, orientation='horizontal', fraction=0.04, pad=0.02, shrink=0.6, extend='max')
 cb.set_label('Carbono na biomassa herbácea, média dos meses de 2024 (t C/ha)', fontsize=10)
-ax.set_title('Bagé-HLS (v3), 2024 · PROVISÓRIO', loc='left', fontsize=14, fontweight='bold', color='#b3261e', pad=22)
-ax.text(0.0, 1.005, 'mapa nacional Carbon Data em processamento', transform=ax.transAxes, va='bottom', fontsize=11, color='#b3261e')
+ax.set_title('Bagé-HLS (v3), 2024', loc='left', fontsize=14, fontweight='bold', color='#b3261e', pad=22)
 cb.ax.text(0.5, -3.2, 'Pixels da máscara (classes 7, 11, 12, 29, 50, 77, 84); cinza = fora da máscara ou sem cena. Linhas: biomas IBGE 2026.',
         transform=cb.ax.transAxes, ha='center', fontsize=8, color='#444444')
 out = os.path.join(OUT, 'mapa_bage_hls_v3_2024.png')

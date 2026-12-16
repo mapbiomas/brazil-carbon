@@ -1,4 +1,4 @@
-"""[09/12/2026] Figuras do deck v4 (base canônica 28a, coeficientes 28b).
+"""Figuras do deck v4 (base canônica 28a, coeficientes 28b).
 Todos os mapas com o limite IBGE 2026 em linha; nos de grupos, a mancha do gsyn.
 Saídas em 03_saidas/29_deck_v4/:
   mapa_grupos.png, tabela_estratos.png, mapa_funil.png, escada_v4.png, dossel_v4.png, grupos_tabela.csv
@@ -64,14 +64,14 @@ for e in EST:
     if len(p):
         p.plot(ax=ax, color=COR[e], markersize=(14 + 4 * p.n).values, edgecolor='white', linewidth=0.8, zorder=5)
 h = [Line2D([], [], marker='o', ls='', color=COR[e], markeredgecolor='white', markersize=8,
-            label='%s — %d medições, %d grupo%s' % (e, (F.estrato == e).sum(), F[F.estrato == e].g150.nunique(), '' if F[F.estrato == e].g150.nunique() == 1 else 's'))
+            label='%s: %d unidades, %d grupo%s' % (e, (F.estrato == e).sum(), F[F.estrato == e].g150.nunique(), '' if F[F.estrato == e].g150.nunique() == 1 else 's'))
      for e in EST]
 h += [Patch(facecolor='#4d4d4d', alpha=0.15, edgecolor='#4d4d4d', label='até 150 km de um sítio (um grupo)'),
       Patch(facecolor='#8fae7a', alpha=0.5, edgecolor='none', label='ecossistemas campestres (gsyn)'),
       Line2D([], [], color='#4d4d4d', lw=0.9, label='limite dos biomas (IBGE 2026)')]
-ax.legend(handles=h, loc='upper left', bbox_to_anchor=(0, 0.03), ncol=2, frameon=False, fontsize=9.5, title='Sítios de campo (tamanho = nº de medições)',
+ax.legend(handles=h, loc='upper left', bbox_to_anchor=(0, 0.03), ncol=2, frameon=False, fontsize=9.5, title='Sítios de campo (tamanho = nº de unidades)',
           title_fontsize=9.5, alignment='left')
-ax.set_title('%d medições em %d sítios formam %d grupos independentes' % (len(F), F.sitio_id.nunique(), len(g)),
+ax.set_title('%d unidades em %d sítios formam %d grupos independentes' % (len(F), F.sitio_id.nunique(), len(g)),
              loc='left', fontsize=14, fontweight='bold', color=TX)
 ax.text(0, 1.0, 'Fora das manchas, um ponto novo vira um grupo novo.', transform=ax.transAxes, fontsize=11,
         color=CIN, va='bottom')
@@ -79,12 +79,12 @@ fig.savefig(os.path.join(O, 'mapa_grupos.png'), bbox_inches='tight', facecolor='
 
 # tabela por estrato
 T = F.groupby('estrato').agg(Grupos=('g150', 'nunique'), Sítios=('sitio_id', 'nunique'), Trabalhos=('trabalho', 'nunique'),
-                             Medições=('y', 'size'), a0=('ano', 'min'), a1=('ano', 'max'),
+                             Unidades=('y', 'size'), a0=('ano', 'min'), a1=('ano', 'max'),
                              med=('y', lambda v: float(np.exp(v).median() / 1000))).reindex(EST).reset_index()
 T['Anos'] = T.a0.astype(int).astype(str) + '–' + T.a1.astype(int).astype(str)
 T['t MS/ha'] = T.med.map(lambda v: f'{v:.1f}'.replace('.', ','))
 T = T.sort_values('Grupos', ascending=False)
-T = T[['estrato', 'Grupos', 'Medições', 'Sítios', 'Trabalhos', 'Anos', 't MS/ha']].rename(columns={'estrato': 'Estrato'})
+T = T[['estrato', 'Grupos', 'Unidades', 'Sítios', 'Trabalhos', 'Anos', 't MS/ha']].rename(columns={'estrato': 'Estrato'})
 tot = pd.DataFrame([['Total', F.g150.nunique(), len(F), F.sitio_id.nunique(), F.trabalho.nunique(),
                      '%d–%d' % (F.ano.min(), F.ano.max()), '']], columns=T.columns)
 T = pd.concat([T, tot])
@@ -106,8 +106,8 @@ CAT = [('entra na calibração', TX, 'o', 30),
        ('pixel misturado / classe não aceita', '#f47230', 'o', 22),
        ('sem imagem limpa (nem ±1 mês)', '#257de0', 'o', 20),
        ('coordenada de sede/estação', '#9a9a9a', 'x', 20),
-       ('carga de combustível (CAFE)', '#6a4ce2', 'x', 20),
-       ('inválida na planilha', '#ec4647', 'x', 20)]
+       ('carga de combustível', '#6a4ce2', 'x', 20),
+       ('fora dos critérios de seleção', '#ec4647', 'x', 20)]
 pp = gpd.GeoDataFrame(P, geometry=gpd.points_from_xy(P.lon, P.lat), crs='EPSG:4326').to_crs(CRS)
 fig, ax = plt.subplots(figsize=(9, 9), dpi=200)
 fundo(ax)
@@ -123,7 +123,7 @@ ax.legend(handles=h, loc='upper left', bbox_to_anchor=(0, 0.03), ncol=2, frameon
           alignment='left')
 ax.set_title(f'{len(P)} pontos de campo: {int(P.entra.sum())} entram na base Carbon Data', loc='left', fontsize=14,
              fontweight='bold', color=TX)
-ax.text(0, 1.0, 'Os maiores cortes: carga de combustível (CAFE) e pixel misturado.', transform=ax.transAxes,
+ax.text(0, 1.0, 'Os maiores cortes: carga de combustível e pixel misturado.', transform=ax.transAxes,
         fontsize=10.5, color=CIN, va='bottom')
 fig.savefig(os.path.join(O, 'mapa_funil.png'), bbox_inches='tight', facecolor='white'); plt.close(fig)
 
@@ -145,7 +145,7 @@ ax.set_xticks([0.8, 1, 1.5, 2, 3, 5]); ax.set_xticklabels(['0,8', '1', '1,5', '2
 ax.set_xlabel('erro em região nova ÷ erro da mediana do estrato (log)   ·   < 1 = satélite ajuda', color=CIN)
 for s in ['top', 'right', 'left']: ax.spines[s].set_visible(False)
 ax.tick_params(axis='y', length=0)
-ax.set_title('198 medições, 27 grupos: Bagé erra 2,6× mais; as calibradas na base Carbon Data empatam com a mediana',
+ax.set_title('198 unidades, 27 grupos: erro em região nova dividido pelo erro da mediana do estrato',
              loc='left', fontsize=12.5, fontweight='bold', color=TX)
 fig.savefig(os.path.join(O, 'escada_v4.png'), bbox_inches='tight', facecolor='white'); plt.close(fig)
 
@@ -171,7 +171,7 @@ ax.set_yticks(range(len(ORD))); ax.set_yticklabels(ORD[::-1]); ax.set_xlim(-2, 1
 ax.set_xlabel('cobertura de dossel ≥ 2 m no pixel (Meta, 1 m)  ·  preto = entra na base Carbon Data', color=CIN)
 for s in ['top', 'right', 'left']: ax.spines[s].set_visible(False)
 ax.tick_params(axis='y', length=0)
-ax.set_title('Classe 4 com dossel baixo é campo para o satélite: a Caatinga passa a entrar',
+ax.set_title('Formação savânica (classe 4) com dossel abaixo de 30 % entra na calibração, inclusive na Caatinga',
              loc='left', fontsize=12.5, fontweight='bold', color=TX)
 fig.savefig(os.path.join(O, 'dossel_v4.png'), bbox_inches='tight', facecolor='white'); plt.close(fig)
 

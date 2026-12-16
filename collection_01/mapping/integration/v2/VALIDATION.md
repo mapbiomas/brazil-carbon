@@ -57,8 +57,8 @@ The groups follow the published source code. Filled pixels outside pasture: 74,9
 
 ## Pasture pixels filled by the filters
 
-In production, the previous release took the filled pasture pixels of the first release and multiplied them by 0.71356. The code runs the filters again, on the uGPP converted with the previous-release
-factor. Mean, median and choice of year are proportional to the factor, so both ways must give the same value. Of the 7,568 filled pixels:
+In production, the previous release took the filled pasture pixels of the first release and multiplied them by 0.71356. The code runs the filters again, on the uGPP converted with the factor of
+this release. Mean, median and choice of year are proportional to the factor, so both ways must give the same value. Of the 7,568 filled pixels:
 
 - 7,537 agree, with a largest difference of 0.00083 t C/ha. FT02 and FT03 store whole kg C/ha: the previous release rounded before multiplying, the code rounds after.
 - 31 differ, up to 0.8772 t C/ha, all in Florianópolis, next to the two pixels of (b).
@@ -92,6 +92,8 @@ class * 1000000 + published `_kgha` in all 4,543,266 pixels compared (4,343,844 
 For the integer products any difference counts. Away from the two limit pixels, `_kgha` never differs by more than 1 kg C/ha (1,378 pixels), and 21 pixels
 fall in the neighboring carbon class because they sit on a class limit. Band names and data types were compared for the ten products,
 and are equal.
+
+The ranges of the carbon classes were revised after this check, so the counts of the last row refer to the earlier ranges. The current ranges are in the README.
 
 ## Not tested
 

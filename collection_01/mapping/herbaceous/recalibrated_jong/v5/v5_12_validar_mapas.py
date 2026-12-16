@@ -1,4 +1,4 @@
-"""Validação por bioma das versões nacionais (pedido da equipe: decidir Bagé × CD na Mata Atlântica e no Pampa).
+"""Validação por bioma das versões nacionais (para escolher entre Bagé e CD na Mata Atlântica e no Pampa).
 Duas tabelas em 03_saidas/33_v5/:
   validacao_cv_logo_por_bioma.csv  validação cruzada LOGO 150 km (do 35_erros_v5.py): fator típico, razão vs mediana (N0),
                                    MD, MAD de Pontius = quantidade + alocação, IC por bootstrap de grupos. É a que vale para decidir.

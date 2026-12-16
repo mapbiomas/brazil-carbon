@@ -1,9 +1,9 @@
-﻿"""v3 (sem agricultura, que não tem buraco a preencher). Slide dos filtros pós-integração, explicado por figuras: _ft01 (no tempo) e _ft02 (no espaço, proposta).
+﻿"""Slide dos filtros pós-integração, explicado por figuras: _ft01 (no tempo) e _ft02 (no espaço). Sem agricultura, que não tem buraco a preencher.
 
 Esquemas desenhados (não lê o GEE), na paleta oficial do carbono. Saídas em ../figuras/:
   slide_filtros.png   estático (slide e ATBD)
   slide_filtros.gif   as setas de herança e as janelas aparecendo em sequência (só apresentação)
-Uso: py integ_09_slide_filtros.py [--gif]
+Uso: py integ_09c_slide_filtros_v3.py [--gif]
 """
 import os, sys
 import numpy as np

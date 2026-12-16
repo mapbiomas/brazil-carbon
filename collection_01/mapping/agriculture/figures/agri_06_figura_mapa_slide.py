@@ -1,4 +1,4 @@
-﻿"""Figura do slide de agricultura: mapa MapBiomas Col. 11 (2025) em 4 grupos + limite dos biomas IBGE 2026 + legenda.
+﻿"""Figura de agricultura: mapa MapBiomas Col. 11 (2025) em 4 grupos + limite dos biomas IBGE 2026 + legenda.
 Entrada: 03_saidas/figuras/agri_mapa_2025_bruto.png (agri_05). Saída: 03_saidas/figuras/agri_mapa_2025_slide.png
 """
 import os

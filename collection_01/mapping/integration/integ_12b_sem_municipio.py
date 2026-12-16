@@ -1,6 +1,6 @@
-"""Rodada SEM município da tabela preliminar 2013/2025, 11/12/2026.
+"""Rodada sem município da tabela preliminar 2013/2025.
 Mesmo grafo e mesmos limites de integ_12 (ee-ipam/ORIGINAIS/IBGE + BAP da equipe Pantanal), com o município zerado na
-chave: colunas uf_cod, bioma_cod, bap, classe_c11, fonte_cod. As 4 tabelas com município seguem rodando (não canceladas).
+chave: colunas uf_cod, bioma_cod, bap, classe_c11, fonte_cod.
   --exportar   envia 4 tabelas prelim_nac_{versao}_{ano}_sem_municipio pela mbsa, prioridade 98
   --baixar     baixa e escreve numeros_30m_sem_municipio.csv + RESUMO_30m_sem_municipio.md
 """

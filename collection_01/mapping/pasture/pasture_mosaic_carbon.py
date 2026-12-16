@@ -1,4 +1,4 @@
-"""Live aboveground carbon of pasture (class 15) and mosaic of uses (class 21), t C/ha, 2013 to 2025, 30 m.
+"""Aboveground biomass carbon of pasture (class 15) and mosaic of uses (class 21), t C/ha, 2013 to 2025, 30 m.
 
   class 15   LAPIG v5, band c_stock_aboveground * 0.01. Pixels that LAPIG v5 leaves empty take the converted uGPP.
   class 21   uGPP of Global Pasture Watch v1-1, converted with the LAPIG v5 formula. LAPIG v5 has no value in this class.
@@ -6,7 +6,7 @@
 Classes: MapBiomas Collection 11, year by year. Pixels with no LAPIG v5 and no uGPP stay empty here; the gap filters of
 the national map fill them later (../integration/v2/step3_filters.py).
 
-From V3 of the national map on, these values apply outside the Pantanal biome only. Inside it, classes 15 and 21 come from the maps of
+In the current release of the national map, these values apply outside the Pantanal biome only. Inside it, classes 15 and 21 come from the maps of
 the Pantanal team (../integration/v3/).
 
 This file works on its own. Set PROJECT, and OUTPUT if you want to export.

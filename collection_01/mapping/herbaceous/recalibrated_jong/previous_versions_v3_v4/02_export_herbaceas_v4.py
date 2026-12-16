@@ -1,6 +1,6 @@
 """02 v4: export nacional por carta 1:250.000 das herbáceas v4, via mbsa (MapBiomas Super Accounts).
 
-Base de calibração: canônica v4 (02_codigo/28a_base_canonica.py, regras R1–R9 de 09/12/2026); coeficientes em
+Base de calibração: canônica v4 (02_codigo/28a_base_canonica.py, regras R1–R9); coeficientes em
 03_saidas/28_coeficientes_v4.csv (28b), por ESTRATO = bioma IBGE 2026 ou 'Úmido' (pixels 7/11 do ano), Duan por estrato.
 Testes exportados (uma task por carta, 26 bandas, HLS lido uma vez -> coleção dois_testes):
   eq3b_bYYYY   exp(a_estrato + b_estrato * ln E0_mês) * Duan, média anual dos meses
@@ -33,7 +33,7 @@ TESTES = ['eq_3b', 'ndvi_bioma']  # o Jong (Bagé) não muda: usa o do v3
 BASE_COEF = 'v4 canônica'
 PASTA = 'projects/mapbiomas-brazil/assets/CARBON/MAPPING/HERBACEAS/BRASIL_v4'
 ANOS = list(range(2013, 2026))
-CLASSES = [7, 11, 12, 29, 50, 77, 84]  # máscara frouxa (lista final 08/12/2026): 7 savana alagada, 77 = antiga 13, 84 marisma; 29 zerada na integração; 4, 15, 32 fora
+CLASSES = [7, 11, 12, 29, 50, 77, 84]  # máscara frouxa (lista final): 7 savana alagada, 77 = antiga 13, 84 marisma; 4, 15, 32 fora
 FC = 0.47
 ESCALA = 100  # uint16 = t C/ha * 100
 FINAIS = {'SUCCEEDED', 'FAILED', 'CANCELLED', 'CANCELED', 'DUPLICATA_EXCLUIDA'}
@@ -52,7 +52,7 @@ ap.add_argument('--excluir', default='', help='cartas separadas por vírgula a n
 ap.add_argument('--folga',type=int, default=20, help='vagas da fila mbsa deixadas livres')
 ap.add_argument('--intervalo', type=int, default=600, help='segundos entre voltas do --agendar')
 ap.add_argument('--lenta-fator', type=float, default=4.0,
-                help='task RUNNING há mais que fator x mediana das concluídas = lenta (máquina ruim do Google)')
+                help='task RUNNING há mais que fator x mediana das concluídas = lenta (provável problema de máquina no Earth Engine)')
 ap.add_argument('--lenta-piso', type=int, default=45, help='minutos mínimos de RUNNING antes de chamar de lenta')
 ap.add_argument('--lenta-ref', type=int, default=25, help='minutos de referência enquanto houver < 20 concluídas com duração')
 ap.add_argument('--sem-redundancia', action='store_true', help='só alerta; não dispara cópia _rm das lentas')
@@ -252,7 +252,7 @@ def alerta(linha):
 
 
 def trata_lentas(sa, L):
-    """Tasks RUNNING muito além do normal (máquina ruim do Google, não carta pesada):
+    """Tasks RUNNING muito além do normal (provável problema de máquina no Earth Engine, não carta pesada):
     alerta + cópia redundante pelo mbsa (sufixo _rm, mesma coleção; duplicata é idêntica, mosaic não muda).
     Quando uma versão exporta: cancela as outras abertas da mesma carta; se mais de uma exportou,
     exclui o asset das que terminaram depois (fica só a primeira). --manter-lentas desliga isso."""

@@ -1,4 +1,4 @@
-"""Miniaturas do explorador para a integração v1 e as entradas como entram nela, 11/12/2026.
+"""Miniaturas do explorador para a integração v1 e as entradas como entram nela.
 Adaptado de carboncal_2-0/explorador-biomassa-fonte/mapas_thumbs.py (mesma escala v2.3, recortes e contornos);
 só leitura no GEE (getThumbURL). Saída: ../figuras/explorador_mapas/<camada>/<recorte>_<ano>.png + indice.json (só destas camadas).
 Uso: py integ_20_explorador_thumbs.py tudo [camada ...] | pares [camada ...]

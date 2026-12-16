@@ -1,5 +1,5 @@
 ﻿"""Extração mensal nos pontos (porta Python de 01_extrair_mensal_pontos.js).
-Mesmo pré-processamento do original da Eliana: Landsat 5/7/8/9 C02 L2, máscara QA bits 1-4,
+Mesmo pré-processamento do Jong original: Landsat 5/7/8/9 C02 L2, máscara QA bits 1-4,
 OLI harmonizado (Roy 2016), CLOUD_COVER < 40, biomassa por CENA e média do mês. Sem teto.
 gsyn não é feito aqui (rótulo feito no PC com geopandas).
 

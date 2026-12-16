@@ -1,6 +1,6 @@
-﻿"""Integração v1: carbono_agb_integrado_beta_v1_0, a versão-base sem filtro (rascunho de 10/12/2026).
+﻿"""Integração v1: carbono_agb_integrado_beta_v1_0, a versão-base sem filtro.
 
-Regra definida pela equipe em 09 e 10/12/2026 (ATBD da integração, seção 3). Em cada pixel e ano, a classe
+Regra (ATBD da integração, seção 3). Em cada pixel e ano, a classe
 da Col. 11 daquele ano e o bioma IBGE 2026 escolhem a fonte:
   floresta   3, 4, 5, 6, 49               GT do bioma, sem LandTrendr
   herbácea   7, 11, 12, 29, 50, 77, 84     Jong (CD) v5 em Amazônia, Cerrado e Caatinga;
@@ -11,8 +11,8 @@ da Col. 11 daquele ano e o bioma IBGE 2026 escolhem a fonte:
   BAP        dentro do limite da BAP (FEATURE_ID 3), só nas classes nativas: BAP florestal + herbáceo, somados.
 Onde a fonte não tem valor, o pixel fica sem dado (fonte 0). O gapfill é a _ft01 (integ_02).
 
-Saída: agb_YYYY em float32 (t C/ha) e fonte_YYYY em uint8. A integração ESPERA a v5 das herbáceas; até lá, só
-teste em memória com herb_teste=True, que usa o Jong (CD) v4 em todas as herbáceas.
+Saída: agb_YYYY em float32 (t C/ha) e fonte_YYYY em uint8. As herbáceas são as da v5. O teste
+em memória com herb_teste=True usa o Jong (CD) v4 em todas as herbáceas.
 
 Uso:
   py integ_01_beta_v1_0.py --faltando      lista as entradas que ainda não existem

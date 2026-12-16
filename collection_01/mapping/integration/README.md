@@ -10,7 +10,7 @@ In each pixel and year, the Collection 11 class and the IBGE 2026 biome determin
 | Native herbaceous vegetation | Jong model (Fonseca, 2004), in two versions by the MapBiomas Carbon team | [`../herbaceous/`](../herbaceous/) |
 | Pantanal | woody and herbaceous maps of the Pantanal team | [`../forest/pantanal_bap/`](../forest/pantanal_bap/), [`../../docs/pantanal_bap/`](../../docs/pantanal_bap/) |
 | Pasture | LAPIG pasture biomass (version 5); where it is empty, Global Pasture Watch uGPP converted with the LAPIG formula | [`../pasture/`](../pasture/), [`../pasture_mosaic_ugpp/`](../pasture_mosaic_ugpp/) |
-| Mosaic of uses | Global Pasture Watch uGPP, converted with the LAPIG formula | [`../pasture_mosaic_ugpp/`](../pasture_mosaic_ugpp/) |
+| Mosaic of uses | Global Pasture Watch uGPP, converted with the LAPIG formula | [`../pasture/`](../pasture/), [`../pasture_mosaic_ugpp/`](../pasture_mosaic_ugpp/) |
 | Agriculture | Embrapa municipal data for sugarcane and forest plantation; IPCC 2019 Tier 1 values for temporary and perennial crops | [`../agriculture/`](../agriculture/) |
 
 ## Scripts of the first release
@@ -29,3 +29,7 @@ In each pixel and year, the Collection 11 class and the IBGE 2026 biome determin
 | `integ_04_figuras_algebra.py`, `integ_05_camadas_explodidas.py`, `integ_06_slide_sintese.py`, `integ_09c_slide_filtros_v3.py`, `integ_10_exemplo_ft02.py`, `integ_11_slides_herbaceas.py`, `integ_14_mapas_municipio_uf.py` | figures for presentations |
 
 Script names and comments are in Portuguese. The scripts run in Google Earth Engine (project `mapbiomas-brazil`); some send exports through MapBiomas Super Accounts (`mbsa`), an internal client, and read inputs that are not in this repository. Exports are float32 or scaled integers.
+
+## Note on AI use
+
+Part of the code and documentation in this folder was written with the help of an AI assistant (Claude, by Anthropic), used for programming, organizing and revising text. Method decisions, checking of results and responsibility for the content rest with the MapBiomas Carbon team.

@@ -1,6 +1,6 @@
-"""[09/12/2026] Base ampliada para o teste "os pontos de fora melhoram a predição?" (sem export).
+"""Base ampliada para o teste "os pontos de fora melhoram a predição?" (sem export).
 
-Pré-registro (escrito antes de ver resultado):
+Definições fixadas antes de ver o resultado:
 - Unidades: as mesmas de 14a (unidades.csv + unidades_cand.csv, só BR), SEM o filtro antigo de cena Landsat no mês.
 - Espectro: HLS (mês exato) se ano >= 2013; senão Landsat-Roy mês exato; senão Landsat-Roy ±1 mês (marcado janela=1).
 - Pureza 3×3 Col. 11 (recalculada no GEE para unidades que faltam).

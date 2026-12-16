@@ -1,7 +1,7 @@
-"""Agricultura: números e mapa para o slide do workshop (11/12/2026). Não exporta nada.
+"""Agricultura: números e mapa para apresentação. Não exporta nada.
 
 1. Média de carbono (t C/ha) de cana (20) e silvicultura (9) sobre os pixels MapBiomas (Col. 11), Brasil,
-   com a mesma imagem do agri_03b montada em memória (o asset ainda estava exportando).
+   com a mesma imagem do agri_03b montada em memória.
    Média ponderada por área: amostragem regular em ESCALA m (padrão 300), com a classe no pixel de 30 m.
 2. Faixa municipal (p5–p95) da tabela 03_saidas/agricultura_v2_municipios.csv.
 3. Miniatura do mapa de agricultura 2025 (4 grupos) com o limite dos biomas IBGE 2026 -> 03_saidas/figuras/.

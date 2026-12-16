@@ -6,7 +6,7 @@ Pantanal biome.
 ## How
 
 - `python step3_check.py`, in the 13 years: 17 windows of 0.1 degree, every 30 m pixel, on the official grid. Eleven windows are in the Pantanal
-  biome, one is in the BAP plateau, outside the biome outside the biome, and five are in the other biomes.
+  biome, one is in the BAP plateau, outside the biome, and five are in the other biomes.
 - Six of the Pantanal windows were chosen because they have many pixels filled by the gap filters.
 - Steps 1 and 2 ran in memory from the maps of the Pantanal team and the maps of the previous release. Nothing was exported.
 - Compared with the eleven exported maps of the current release (property `version` = 3), which were produced by another script.

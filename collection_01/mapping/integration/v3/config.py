@@ -1,4 +1,4 @@
-"""Everything in ../v2/config.py, plus what V3 adds. Set PROJECT and WORK in ../v2/config.py."""
+"""Everything in ../v2/config.py, plus what the current release adds. Set PROJECT and WORK in ../v2/config.py."""
 import importlib.util
 import os
 import sys
@@ -8,7 +8,7 @@ _spec = importlib.util.spec_from_file_location('config_v2', os.path.join(_V2, 'c
 _module = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_module)
 globals().update({k: v for k, v in vars(_module).items() if not k.startswith('_')})
-sys.path.append(_V2)      # the V2 steps are imported from their own folder; they read this config
+sys.path.append(_V2)      # the steps of ../v2 are imported from their own folder; they read this config
 
 GROUP_PASTURE, GROUP_ZERO = GROUPS[3], GROUPS[5]          # [15, 21] and the classes without vegetation (water included)
 CHANGED = GROUP_PASTURE + GROUP_ZERO                      # classes whose source changes inside the Pantanal biome

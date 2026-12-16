@@ -1,4 +1,4 @@
-"""Mapas coropléticos por município e por UF, 2013, 2025 e diferença (para os factsheets).
+"""Mapas coropléticos por município e por UF, 2013, 2025 e diferença.
 
 Fonte: tabelas prelim_nac_mun_{versao}_{ano} (integ_12; 30 m; ETAPA BASE: sem _ft01/_ft02; nacionais v5).
 Métricas por unidade: carbono total (município: t C; UF: Gt C) e média ponderada pela área mapeada (t C/ha = Σ t C / Σ ha com valor, fonte ≠ 0).

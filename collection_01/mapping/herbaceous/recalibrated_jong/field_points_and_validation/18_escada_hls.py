@@ -1,6 +1,6 @@
-"""[Exploratório: escada de modelos com HLS, 09/12/2026. Não substitui o teste principal.]
+"""Exploratório: escada de modelos com HLS. Não substitui o teste principal.
 
-BASE do Brasil = equação da Eliana com os coeficientes dela + HLS (espaço ETM+ via Roy 2016) + carbono = 0,47 × MS (IPCC).
+Base do Brasil = modelo Jong com os coeficientes originais + HLS (espaço ETM+ via Roy 2016) + carbono = 0,47 × MS (IPCC).
 Escada (todas comparadas ao N0 = mediana do ln por bioma, e ao degrau anterior):
   1   E0 Jong (Bagé)
   2a  Brasil: só nível (1 parâmetro)       2b  Brasil: a + β·lnE0       2c  Brasil: 4 coeficientes (red, swir1, swir2)
@@ -11,7 +11,7 @@ Escada (todas comparadas ao N0 = mediana do ln por bioma, e ao degrau anterior):
 Bases: (A) só HLS (ano >= 2013) ; (B) HLS >= 2013 + Landsat-Roy < 2013 (sem cena HLS no mês -> Landsat-Roy, marcado).
        (C, sensibilidade) "pixel verdadeiro": base 599 reagrupada por coordenada de medição (ver nota no RESUMO).
 Unidades e filtros = v2 (janela 0, n_cenas >= 1, pureza >= 8/9, sem úmidos, só BR). LOGO 150 km. IC por bootstrap de grupos.
-Saídas: 03_saidas/18_*.csv, 18_*.png, 18_coeficientes.csv, 18_RESUMO.md é escrito à mão a partir destas tabelas.
+Saídas: 03_saidas/18_*.csv, 18_*.png, 18_coeficientes.csv. O arquivo 18_RESUMO.md resume estas tabelas.
 """
 import os, re, json, itertools, warnings, numpy as np, pandas as pd
 warnings.filterwarnings('ignore')
@@ -167,7 +167,7 @@ def degraus(tr, gcol, inner=True):
     M_ = {}
     mb = tr.groupby('bioma').y.median(); gl = tr.y.median()
     M_['N0'] = (lambda te, mb=mb, gl=gl: np.array([mb.get(b, gl) for b in te.bioma]), [dict(bioma=b, intercepto=v) for b, v in mb.items()], '')
-    M_['1 E0 fiel'] = (lambda te: te.lnE0.values, [dict(bioma='(global)', intercepto=5.8195, b_red=26.1616, b_swir1=21.6240, b_swir2=-48.9521)], 'coef. Eliana')
+    M_['1 E0 fiel'] = (lambda te: te.lnE0.values, [dict(bioma='(global)', intercepto=5.8195, b_red=26.1616, b_swir1=21.6240, b_swir2=-48.9521)], 'coef. originais')
     a = (tr.y - tr.lnE0).mean()
     M_['2a Brasil: nível'] = (lambda te, a=a: te.lnE0.values + a, [dict(bioma='(global)', intercepto=5.8195 + a, b_red=26.1616, b_swir1=21.6240, b_swir2=-48.9521)], f'a={a:.3f}')
     f, t = pen_fit(tr, ['lnE0'], 1e9, dev_slopes=False, dev_int=False); M_['2b Brasil: a+β·E0'] = (f, t[:1], '')

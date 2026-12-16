@@ -21,7 +21,7 @@ A municipality without a value receives the mean of its state, or the national m
 |---|---|---|
 | `v2/` | `agri_03a_tabela_municipal_v2.py` | builds the municipal table (sugarcane, forest plantation 2013 and 2022, state fill) from the Embrapa spreadsheets |
 | `v2/` | `agri_03b_export_agricultura_v2_agb.py` | produces the map in Google Earth Engine (`teste` only samples; `exportar` launches the export) |
-| `v2/` | `agri_04_vigia_conferir_v2.py` | waits for the export and checks the asset: bands, type, sums by biome and comparison with the first Embrapa delivery |
+| `v2/` | `agri_04_vigia_conferir_v2.py` | waits for the export (takes the task ID as argument) and checks the asset: bands, type, sums by biome and comparison with the first Embrapa delivery |
 | `v1_float32_copy/` | `agri_01_export_embrapa_float32.py`, `agri_02_conferir_copia_float32.py` | float32 copy of the first Embrapa delivery, and its check |
 | `figures/` | `agri_05_slide_medias_mapa.py`, `agri_06_figura_mapa_slide.py` | means by class and 2025 map for presentations |
 
@@ -31,6 +31,8 @@ A municipality without a value receives the mean of its state, or the national m
 - first Embrapa delivery (float32): `projects/mapbiomas-brazil/assets/CARBON/MAPPING/public_final_assets/entregas/agricultura_brasil_embrapa_v1`
 
 Bands `b2013`–`b2025`, float32, t C/ha, Collection 11 grid.
+
+The agricultural classes are read from `coverage_v1` of Collection 11, while the integration reads `coverage_v3`. In a random sample of up to 15,000 points between 62°W and 40°W, 33°S and 2°S, in 2013, 2020 and 2025, no agricultural pixel had a different class in the two versions.
 
 ## Data not included
 

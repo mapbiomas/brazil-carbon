@@ -1,9 +1,9 @@
-"""[Exploratório, 08/12/2026. Não substitui o teste principal.]
+"""Exploratório. Não substitui o teste principal.
 Usa a base reconstruída por 14a_base_auditoria.py (idêntica à de 10_validacao_v2.py modo vizinhos; confere N0 1,83 / E0 6,28 / E3 1,17).
 
 Blocos:
  A. composição da amostra (pesos por grupo, sítio, fonte)
- B. modelos: os do pré-registro + variantes exploratórias (N0 média do ln, hierárquico, E1β, ridge, NDTI, produtividade anual)
+ B. modelos: os definidos antes dos resultados + variantes exploratórias (N0 média do ln, hierárquico, E1β, ridge, NDTI, produtividade anual)
  C. métricas: ln (RMSE, MAE, viés, skill vs N0, NSE), por unidade e por grupo; Kobayashi-Salam; Pontius; t/ha com Duan/Baskerville
  D. esquemas de validação: LOGO 50/150/300, deixa-um-sítio, deixa-uma-fonte, k-fold aleatório (para mostrar otimismo)
  E. testes por grupo: sinal-troca exato (permutação) do ΔMSE médio por grupo
@@ -90,7 +90,7 @@ def candidatos(tr, te, gcol):
     Xn = np.column_stack([tr.ndti.values] + [(tr.bioma == b).astype(float).values for b in bios])
     cn, *_ = np.linalg.lstsq(Xn, tr.y.values, rcond=None); inn = dict(zip(bios, cn[1:]))
     out['ND'] = cn[0] * te.ndti.values + np.array([inn.get(b, np.mean(cn[1:])) for b in te.bioma])
-    # produtividade anual (média dos 12 meses da Eliana no ano) + bioma, inclinação comum
+    # produtividade anual (média dos 12 meses do Jong no ano) + bioma, inclinação comum
     q = tr[np.isfinite(tr.ln_eli_ano)]
     bq = sorted(q.bioma.unique()); Xa = np.column_stack([q.ln_eli_ano.values] + [(q.bioma == b).astype(float).values for b in bq])
     ca, *_ = np.linalg.lstsq(Xa, q.y.values, rcond=None); ia = dict(zip(bq, ca[1:]))
@@ -99,9 +99,9 @@ def candidatos(tr, te, gcol):
 
 MODS = ['N0', 'N0m', 'NH', 'E0', 'E1', 'E3', 'E1b', 'E3r', 'ND', 'EA']
 NOMES = {'N0': 'mediana do ln por bioma (nulo)', 'N0m': 'média do ln por bioma', 'NH': 'média do ln por bioma com pooling parcial',
-         'E0': 'Eliana fiel', 'E1': 'Eliana + intercepto bioma (inclinação 1)', 'E3': '4 coeficientes (MQO)',
-         'E1b': 'Eliana com intercepto bioma + inclinação estimada', 'E3r': 'mediana bioma + ridge nas 3 bandas (λ aninhado)',
-         'ND': 'NDTI (SWIR1-SWIR2)/(SWIR1+SWIR2) + bioma', 'EA': 'Eliana média anual (12 meses) + bioma'}
+         'E0': 'Jong (Bagé)', 'E1': 'Jong + intercepto bioma (inclinação 1)', 'E3': '4 coeficientes (MQO)',
+         'E1b': 'Jong com intercepto bioma + inclinação estimada', 'E3r': 'mediana bioma + ridge nas 3 bandas (λ aninhado)',
+         'ND': 'NDTI (SWIR1-SWIR2)/(SWIR1+SWIR2) + bioma', 'EA': 'Jong média anual (12 meses) + bioma'}
 
 def cv(d, gcol):
     d = d.reset_index(drop=True); P = {k: np.full(len(d), np.nan) for k in MODS}; extra = []
@@ -193,7 +193,7 @@ if __name__ == '__main__':
 
     rows, th, ex = [], [], []
     d0['site_'] = d0.sitio_id; d0['g_rand5'] = rng.permutation(np.arange(len(d0)) % 5)
-    ESQ = [('LOGO 150 km (pré-registro)', 'g150'), ('LOGO 50 km', 'g50'), ('LOGO 300 km', 'g300'),
+    ESQ = [('LOGO 150 km (principal)', 'g150'), ('LOGO 50 km', 'g50'), ('LOGO 300 km', 'g300'),
            ('deixa-uma-fonte', 'fonte_'), ('deixa-um-sítio', 'site_'), ('k-fold aleatório (5) — otimista, só referência', 'g_rand5')]
     for rot, gcol in ESQ:
         d, P, e = cv(d0, gcol)
@@ -210,9 +210,9 @@ if __name__ == '__main__':
     pa = d0[d0.bioma == 'Pampa'].reset_index(drop=True)
     for rot, gcol in [('Pampa: LOGO 50 km', 'g50'), ('Pampa: deixa-uma-fonte', 'fonte_')]:
         d, P, e = cv(pa, gcol); rows += metr(d, P, gcol, rot, nboot=500)
-    # sem Bagé (dados de calibração da Eliana -> vazamento para E0 no Pampa)
+    # sem Bagé (dados de calibração do modelo original: não são independentes para o E0 no Pampa)
     nb = d0[~d0.sitio_id.str.startswith('FONSECA_2004')].reset_index(drop=True)
-    d, P, e = cv(nb, 'g150'); rows += metr(d, P, 'g150', 'sem Bagé (calibração da Eliana) 150 km', nboot=500)
+    d, P, e = cv(nb, 'g150'); rows += metr(d, P, 'g150', 'sem Bagé (calibração do Jong) 150 km', nboot=500)
     pnb = nb[nb.bioma == 'Pampa']
     print('\nE0 no Pampa: com Bagé ft=%.2f viés=%.2f ; só Bagé ft=%.2f viés=%.2f ; sem Bagé ft=%.2f viés=%.2f' % (
         ft(d0[d0.bioma == 'Pampa'].y - d0[d0.bioma == 'Pampa'].ln_eli), (d0[d0.bioma == 'Pampa'].ln_eli - d0[d0.bioma == 'Pampa'].y).mean(),

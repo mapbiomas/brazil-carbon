@@ -94,9 +94,9 @@ def candidatos(tr, te):
     f2 = te.ln_eli.values + cf[0] * te.x.values + np.array([ib.get(b, np.mean(cf[1:])) for b in te.bioma])
     return {'N0': n0, 'N1': n1, 'E0': te.ln_eli.values, 'E1': e1, 'E2': e2, 'E3': e3, 'H1': h1, 'F1': f1, 'F2': f2}
 
-NOMES = {'N0': 'mediana do bioma (nulo)', 'N1': 'mediana bioma×tipo gsyn', 'E0': 'Eliana fiel', 'E1': 'Eliana + intercepto bioma',
-         'E2': 'Eliana + intercepto bioma×tipo', 'E3': '4 coeficientes Brasil', 'H1': 'híbrido nível tipo × sazonalidade Eliana',
-         'F1': 'mediana + fogo', 'F2': 'Eliana + bioma + fogo'}
+NOMES = {'N0': 'mediana do bioma (nulo)', 'N1': 'mediana bioma×tipo gsyn', 'E0': 'Jong (Bagé)', 'E1': 'Jong + intercepto bioma',
+         'E2': 'Jong + intercepto bioma×tipo', 'E3': '4 coeficientes Brasil', 'H1': 'híbrido nível tipo × sazonalidade Jong',
+         'F1': 'mediana + fogo', 'F2': 'Jong + bioma + fogo'}
 
 def lgo(d, gcol):
     d = d.reset_index(drop=True); P = {k: np.full(len(d), np.nan) for k in NOMES}
@@ -168,9 +168,8 @@ if AMPL:
         FILTROS = {'principal sem úmidos (só BR)': br[(br.pureza >= 8 / 9 - 1e-9) & (br.umido == 0)],
                    'sens. + vizinhos sem úmidos': base[(base.pureza >= 8 / 9 - 1e-9) & (base.umido == 0)],
                    'sens. + vizinhos incl. savana sem úmidos': base[(base.pureza_c4 >= 8 / 9 - 1e-9) & (base.umido == 0)],
-                   # decisão da equipe (08/12): Calabozo cai em "mosaico agricultura/pastagem" no MapBiomas VE, provável erro de
-                   # classificação da savana da Estación Biológica; entra sem o filtro de pureza, só nesta sensibilidade (fora do pré-registro)
-                   'sens. + vizinhos + Calabozo sem pureza': base[((base.pureza >= 8 / 9 - 1e-9) | base.sitio_id.astype(str).str.contains('CALABOZO')) & (base.umido == 0)]}
+                   # um sítio de savana entra sem o filtro de pureza, só nesta análise de sensibilidade
+                   'sens. + vizinhos + um sítio de savana sem filtro de pureza': base[((base.pureza >= 8 / 9 - 1e-9) | base.sitio_id.astype(str).str.contains('CALABOZO')) & (base.umido == 0)]}
     pd.DataFrame([dict(filtro=k, origem=o, bioma=b, n=len(g), sitios=g.sitio_id.nunique(), g150=g.g150.nunique())
                   for k, v in FILTROS.items() for (o, b), g in v.groupby([v.origem + '_' + v.pais, 'bioma'])]).to_csv(os.path.join(S, f'validacao_v2{SUFX}_n.csv'), index=False)
 rows = []

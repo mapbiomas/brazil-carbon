@@ -9,7 +9,7 @@ from scipy.cluster.hierarchy import linkage, fcluster
 
 D = os.path.dirname(os.path.abspath(__file__)); C = os.path.join(D, '..', '01_dados', 'candidatos'); S = os.path.join(D, '..', '03_saidas')
 fs = [f for f in glob.glob(os.path.join(C, '*.csv')) if not os.path.basename(f).startswith('_')]
-A = pd.concat([pd.read_csv(f, encoding='utf-8', on_bad_lines='warn').assign(agente=os.path.basename(f)[:-4]) for f in fs], ignore_index=True)
+A = pd.concat([pd.read_csv(f, encoding='utf-8', on_bad_lines='warn').assign(levantamento=os.path.basename(f)[:-4]) for f in fs], ignore_index=True)
 A.columns = [c.strip().lower() for c in A.columns]
 for c in ['lat', 'lon', 'ano', 'mes', 'bio_t_ha', 'bio_valor']:
     A[c] = pd.to_numeric(A.get(c), errors='coerce')
@@ -29,7 +29,7 @@ k0 = set(zip(P0.lat.round(2), P0.lon.round(2), P0.ano, P0.mes))
 A['dup_base_atual'] = [(round(r.lat, 2), round(r.lon, 2), r.ano, r.mes) in k0 if r.ok_basico else False for r in A.itertuples()]
 _s = lambda x: x.map(lambda v: 'NA' if pd.isna(v) else str(v))  # pandas 3: astype(str) mantém NaN
 A['chave'] = _s(A.lat.round(2)) + '|' + _s(A.lon.round(2)) + '|' + _s(A.ano) + '|' + _s(A.mes) + '|' + _s(A.bio_t_ha.round(2)) + '|' + _s(A.tratamento)
-A['dup_entre_agentes'] = A.duplicated('chave', keep='first') & A.ok_basico
+A['dup_entre_levantamentos'] = A.duplicated('chave', keep='first') & A.ok_basico
 fx = os.path.join(C, '_EXCLUIR_FONTES.csv')
 A['excluida'] = False
 if os.path.exists(fx):  # coluna `ano` opcional: vazio = fonte inteira; preenchido = só aquele ano
@@ -37,7 +37,7 @@ if os.path.exists(fx):  # coluna `ano` opcional: vazio = fonte inteira; preenchi
         m = A.fonte_codigo == r.fonte_codigo
         if 'ano' in r._fields and pd.notna(r.ano): m &= A.ano == r.ano
         A.loc[m, 'excluida'] = True
-A['usavel'] = A.ok_basico & ~A.dup_base_atual & ~A.dup_entre_agentes & ~A.excluida
+A['usavel'] = A.ok_basico & ~A.dup_base_atual & ~A.dup_entre_levantamentos & ~A.excluida
 
 # grupos de 150 km com sítios atuais + novos
 novos = A[A.usavel].groupby(['lat', 'lon']).size().reset_index()[['lat', 'lon']]
@@ -72,4 +72,4 @@ def g_bioma(b):
 R['grupos_bioma_depois'] = [g_bioma(b)[0] for b in R.bioma]
 R.to_csv(os.path.join(S, 'candidatos_resumo.csv'), index=False)
 pd.set_option('display.width', 220); print(R.to_string(index=False))
-print('\ntotal medições:', len(A), '| usáveis:', int(A.usavel.sum()), '| dup base:', int(A.dup_base_atual.sum()), '| dup entre agentes:', int(A.dup_entre_agentes.sum()))
+print('\ntotal medições:', len(A), '| usáveis:', int(A.usavel.sum()), '| dup base:', int(A.dup_base_atual.sum()), '| dup entre levantamentos:', int(A.dup_entre_levantamentos.sum()))
