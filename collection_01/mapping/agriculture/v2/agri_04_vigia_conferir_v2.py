@@ -1,4 +1,4 @@
-"""Vigia da agricultura v2: espera a task de export terminar e confere o asset contra a v1.
+"""Agricultura (entrega atual da Embrapa): espera a task de export terminar e confere o asset contra a v1.
 
 Não reexporta nada.
 1. Espera a task (ID dado como argumento). FAILED/CANCELLED -> registra e sai (código 3).
@@ -67,7 +67,7 @@ def esperar(tid, rotulo):
 
 
 ee.Initialize(project='mapbiomas-brazil')
-log('início do vigia; task', TASK_ID, 'sha1', SHA1)
+log('início; task', TASK_ID, 'sha1', SHA1)
 
 # 1. task do export
 s = esperar(TASK_ID, 'export v2')

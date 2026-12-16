@@ -1,4 +1,4 @@
-# Check of the code against the maps of the current release
+# Reproducibility check: code versus the published maps of the current release
 
 Checked on 2026-12-14. The code reproduces the published maps. Of the 30,428,307 pixel-years compared, 30 differ, in three pixels at the limit of the
 Pantanal biome.
@@ -6,7 +6,7 @@ Pantanal biome.
 ## How
 
 - `python step3_check.py`, in the 13 years: 17 windows of 0.1 degree, every 30 m pixel, on the official grid. Eleven windows are in the Pantanal
-  biome, one is in the Upper Paraguay plateau outside the biome, and five are in the other biomes.
+  biome, one is in the BAP plateau, outside the biome outside the biome, and five are in the other biomes.
 - Six of the Pantanal windows were chosen because they have many pixels filled by the gap filters.
 - Steps 1 and 2 ran in memory from the maps of the Pantanal team and the maps of the previous release. Nothing was exported.
 - Compared with the eleven exported maps of the current release (property `version` = 3), which were produced by another script.
@@ -33,7 +33,7 @@ In `_source`, `_tha_classes` and `_tha_classes_coverage`, 24 differ. No other pi
 ## The pixels that differ
 
 They are in one window, at the border with Bolivia (-57.65, -17.95). Two pixels are crossed by the limit of the biome, and the third is
-a neighbour filled by FT02. For a pixel crossed by the limit, Earth Engine decides inside or outside differently depending on the size of the window it
+a neighbor filled by FT02. For a pixel crossed by the limit, Earth Engine decides inside or outside differently depending on the size of the window it
 is computing; one of the two gives 1 in the window of the check and 0 in a window of one pixel. The same effect is described in
 [`../v2/VALIDATION.md`](../v2/VALIDATION.md). A new export may differ from the current release in isolated pixels like these.
 
@@ -46,6 +46,6 @@ is computing; one of the two gives 1 in the window of the check and 0 in a windo
 
 ## Not tested
 
-- The exports of steps 1 and 2 were not run. Two images of step 1 were assembled without sending.
+- The exports of steps 1 and 2 were not run. Two images of step 1 were built but not submitted.
 - The windows are a sample, not the whole country. Nine of the eleven exported maps were compared by windows only.
 - The check starts from the finished maps of the previous release. The check of the previous release itself is in [`../v2/VALIDATION.md`](../v2/VALIDATION.md).

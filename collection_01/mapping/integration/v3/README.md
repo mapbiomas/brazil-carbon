@@ -1,9 +1,9 @@
 # Integration code of the current release: the Pantanal biome
 
-The current release is the previous one with one change, and only inside the Pantanal biome (IBGE 2026), not in the whole Upper Paraguay Basin. These scripts take the previous-release
+The current release is the previous one with one change, and only inside the Pantanal biome (IBGE 2026), not in the whole Bacia do Alto Paraguai (BAP). These scripts take the previous-release
 maps, apply the new rule and write the eleven final maps. Everything that did not change runs from [`../v2/`](../v2/) and is not repeated here.
 
-The official addresses hold the current release since 2026-12-14. They kept the same names, ending in `_v1`, and `_gm2` is new. The property `version` of each map
+The official asset IDs have held the current release since 14 December 2026. They kept the same names, ending in `_v1`, and `_gm2` is new. The property `version` of each map
 tells which version it holds. The maps of the previous release were kept in the folder `v2_ate_20261214/`.
 
 ## The rule
@@ -19,14 +19,14 @@ The Pantanal team delivers two annual maps, woody and herbaceous. Their sum has 
 | Water and areas without vegetation: 23, 24, 25, 30, 31, 32, 33, 75, 91 | zero | Pantanal team where it has a value; zero elsewhere |
 
 Outside the biome nothing changes: pasture follows LAPIG v5, with the uGPP of Global Pasture Watch where it is empty, and mosaic of uses follows
-the uGPP. This includes the plateau of the Upper Paraguay Basin, where the Pantanal team is still used only in native vegetation.
+the uGPP. This includes the BAP plateau, outside the biome, where the Pantanal team is still used only in native vegetation.
 
 Pixels where the Pantanal team has no value:
 
 | Case | Value | Source code |
 |---|---|---|
 | Pasture and mosaic, FT01 | Pantanal team, same pixel, nearest year in pasture or mosaic, past first | 210 (past), 310 (future) |
-| Pasture and mosaic, FT02 | median of the neighbours of the same class, 3x3 to 33x33 pixels | 400 + most common source of the neighbours |
+| Pasture and mosaic, FT02 | median of the neighbors of the same class, 3x3 to 33x33 pixels | 400 + most common source of the neighbors |
 | Pasture and mosaic, FT03 | mean of the same class and year in the biome (`PANTANAL_MEAN` in `config.py`) | 510 |
 | Water and areas without vegetation | zero, with no gap filter | 90 |
 
@@ -40,10 +40,10 @@ Set `PROJECT` and `WORK` in [`../v2/config.py`](../v2/config.py). The steps of t
 | Step | Command | Output (in `WORK`) | Tasks |
 |---|---|---|---|
 | 1 | `python step1_pantanal.py` | `pantanal_biome_v3`, one image per year, only the changed pixels: t C/ha, float32 + source, int16 | 13 |
-| 2 | `python step2_final_assets.py` | the eleven final maps, ending in `_v3` | 11 |
+| 2 | `python step2_final_assets.py` | the eleven final maps (working copies ending in `_v3`; the official assets keep the `_v1` names) | 11 |
 | 3 | `python step3_check.py` | printed comparison with the finished maps of the current release; needs no export | 0 |
 
-`python step1_pantanal.py means` computes the means of `PANTANAL_MEAN` again.
+`python step1_pantanal.py means` recomputes `PANTANAL_MEAN`.
 
 ## Final maps
 
@@ -53,7 +53,7 @@ Ten maps are those of the previous release, with the same names, bands and types
 |---|---|---|---|
 | `_gm2` | round(g C/m²); t C/ha = value / 100 | int16 | mean |
 
-The bands are `aboveground_biomass_carbon_gm2_2013` to `aboveground_biomass_carbon_gm2_2025`. The type holds up to 327.67 t C/ha, and the
+The bands are `aboveground_biomass_carbon_gm2_2013` to `aboveground_biomass_carbon_gm2_2025`. int16 holds values up to 327.67 t C/ha, and the
 largest value of the main map is 267.96 t C/ha, in 2013.
 
 ## Access (checked on 2026-12-14)

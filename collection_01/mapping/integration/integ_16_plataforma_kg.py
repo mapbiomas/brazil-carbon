@@ -16,7 +16,7 @@ A partir do asset final salvo `carbono_agb_integrado_beta_v1_0_ft02` (float32, t
 - Envio pela mbsa, lote WS_IPAM_CARBONO_integracao_v1, prioridade 99, sem _rm automática.
 
 Uso:  --teste            monta os grafos num recorte a partir de um asset que já existe (a base) e confere a decodificação
-      --enviar ORIGEM    envia os 2 exports e a tabela de máximo (o vigia chama só depois do _ft02 conferido)
+      --enviar ORIGEM    envia os 2 exports e a tabela de máximo (só depois do _ft02 conferido)
 """
 import os
 import sys

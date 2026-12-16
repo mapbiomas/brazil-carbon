@@ -11,9 +11,9 @@ Carbon in aboveground biomass of the agricultural classes of Collection 11, in t
 
 Cveg is the total vegetation carbon of the Embrapa data (aboveground, belowground and dead organic matter). Lmean is the aboveground carbon stock averaged over the crop cycle.
 
-These values are approximations. The sugarcane and forest plantation values are municipal means that do not follow stand age, harvest or renewal, so recently harvested or young areas are overestimated and areas close to harvest are underestimated. The temporary-crop value is the same for soybean, rice, cotton and other temporary crops, for one or two harvests per year, and approximates standing biomass near harvest. The perennial value is the same for coffee, citrus, oil palm and other perennial crops, which have quite different stocks. Straw and other crop residues left on the field are dead organic matter and are not included.
+These values are approximations. The sugarcane and forest plantation values are municipal means that do not follow stand age, harvest or renewal, so recently harvested or young areas are overestimated and areas close to harvest are underestimated. The temporary-crop value is the same for soybean, rice, cotton and other temporary crops, for one or two harvests per year, and approximates standing biomass near harvest. The perennial value is the same for coffee, citrus, oil palm and other perennial crops, whose carbon stocks differ widely. Straw and other crop residues left on the field are dead organic matter and are not included.
 
-A municipality without a value receives the mean of its state, or the national mean if the state has none; these are estimates, not data. Pixels outside any municipal polygon receive the national mean.
+A municipality without a value receives the mean of its state, or the national mean if the state has none; these values are gap-filled estimates. Pixels outside any municipal polygon receive the national mean.
 
 ## Folders
 
@@ -21,14 +21,14 @@ A municipality without a value receives the mean of its state, or the national m
 |---|---|---|
 | `v2/` | `agri_03a_tabela_municipal_v2.py` | builds the municipal table (sugarcane, forest plantation 2013 and 2022, state fill) from the Embrapa spreadsheets |
 | `v2/` | `agri_03b_export_agricultura_v2_agb.py` | produces the map in Google Earth Engine (`teste` only samples; `exportar` launches the export) |
-| `v2/` | `agri_04_vigia_conferir_v2.py` | waits for the export and checks the asset: bands, type, sums by biome and comparison with the first version |
-| `v1_float32_copy/` | `agri_01_export_embrapa_float32.py`, `agri_02_conferir_copia_float32.py` | float32 copy of the first version delivered by Embrapa, and its check |
+| `v2/` | `agri_04_vigia_conferir_v2.py` | waits for the export and checks the asset: bands, type, sums by biome and comparison with the first Embrapa delivery |
+| `v1_float32_copy/` | `agri_01_export_embrapa_float32.py`, `agri_02_conferir_copia_float32.py` | float32 copy of the first Embrapa delivery, and its check |
 | `figures/` | `agri_05_slide_medias_mapa.py`, `agri_06_figura_mapa_slide.py` | means by class and 2025 map for presentations |
 
 ## Assets
 
 - current: `projects/mapbiomas-brazil/assets/CARBON/MAPPING/public_final_assets/entregas/agricultura_brasil_embrapa_v2`
-- first version (float32): `projects/mapbiomas-brazil/assets/CARBON/MAPPING/public_final_assets/entregas/agricultura_brasil_embrapa_v1`
+- first Embrapa delivery (float32): `projects/mapbiomas-brazil/assets/CARBON/MAPPING/public_final_assets/entregas/agricultura_brasil_embrapa_v1`
 
 Bands `b2013`–`b2025`, float32, t C/ha, Collection 11 grid.
 

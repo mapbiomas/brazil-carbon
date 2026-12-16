@@ -1,6 +1,6 @@
 # Integration: aboveground carbon of MapBiomas Carbon Collection 1
 
-In each pixel and year, the Collection 11 class and the IBGE 2026 biome choose one source map, and the sources are joined into a single map of carbon in aboveground biomass (t C/ha, 30 m, 2013–2025). The code of the current maps is in [`v3/`](v3/), which starts from the maps of [`v2/`](v2/); both folders explain the rule, the order of the steps and what was checked. The scripts in this folder produced the first release and are kept as history.
+In each pixel and year, the Collection 11 class and the IBGE 2026 biome determine which source map is used, and the sources are joined into a single map of aboveground biomass carbon (t C/ha, 30 m, 2013–2025). The code for the current maps is in [`v3/`](v3/), which starts from the maps of [`v2/`](v2/); both folders explain the rule, the order of the steps and what was checked. The scripts in this folder produced the first release and are kept as history.
 
 ## Sources and credits
 
@@ -20,7 +20,7 @@ In each pixel and year, the Collection 11 class and the IBGE 2026 biome choose o
 | `integ_01_beta_v1_0.py` | base map without filters; `--faltando` lists missing inputs |
 | `integ_00_teste_memoria.py` | in-memory test of the base map and of `_ft01` in small windows |
 | `integ_02_ft01_gapfill.py` | temporal gap filling within the same class group, first from the past and then from the future (`_ft01`) |
-| `integ_08_ft02_espacial.py` | spatial gap filling from neighbours of the same class (`_ft02`) |
+| `integ_08_ft02_espacial.py` | spatial gap filling from neighbors of the same class (`_ft02`) |
 | `integ_03_exportar_encadeado.py` | chained export: base, check of the saved asset, `_ft01`, check |
 | `integ_16_plataforma_kg.py` | integer versions for the MapBiomas platform |
 | `integ_12_preliminar_2013_2025.py`, `integ_12b_sem_municipio.py`, `integ_12c_municipio_por_uf.py`, `integ_13_rapida_bioma_classe.py`, `integ_18_estatisticas_ft02.py` | statistics by biome, state, municipality, class and source |

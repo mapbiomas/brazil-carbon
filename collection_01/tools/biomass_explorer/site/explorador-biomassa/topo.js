@@ -1,5 +1,5 @@
 /* Cabeçalho único das páginas do explorador de biomassa (MapBiomas Carbono).
-   Gerado por scripts/montar_v2.py a partir de app2/topo_modelo.js; a logo vem da skill mapbiomas-logos
+   Gerado por scripts/montar_v2.py a partir de app2/topo_modelo.js; a logo vem do gerador de logos do MapBiomas
    (mapbiomas_logo.py --tema carbono --layout horizontal --css-vars mb). Não edite topo.js à mão.
    EDIÇÃO MANUAL (11/12/2026): carrega i18n-dict.js e i18n.js (tradução PT · ES · EN) logo depois do topo,
    antes dos scripts da página; 12/12/2026: páginas Integração e Transições no menu; página Destaques da série no menu; o painel da v1 é a página principal. Ao regenerar pelo montar_v2.py, refazer este trecho (procure "i18n").
@@ -38,7 +38,7 @@
     "agricultura": ["14/12/2026", "Embrapa v2; " + V1], "florestas": ["11/12/2026", "mapas dos GTs e integração v1, contra GEDI e IFN"],
     "legenda": ["12/12/2026", "paleta usada em todos os mapas do site"]
   };
-  // logo MapBiomas Carbono, Coleção Beta (modelo do usuário, 12/12/2026). Fica sobre branco no tema escuro.
+  // logo MapBiomas Carbono, Coleção Beta. Fica sobre branco no tema escuro.
   var MOS = ["M242 235L331 235L286.5 190ZM184 192L184 282L139 237ZM386 193L386 282L340 237.5ZM91 286L180 286L135.5 240ZM292 286L381 286L336.5 241ZM234 243L234 332L189 287.5ZM436 243L436 332L390 287.5ZM141 336L231 336L186 291ZM342 336L432 336L387 291ZM285 293L285 383L240 338ZM192 386L281 386L236.5 341ZM393 387L482 387L437.5 341ZM335 343L335 433L290 388ZM133 344L133 433L88 388.5ZM242 437L331 437L286.5 391ZM184 394L184 484L139 439ZM386 394L386 483L340 438.5Z", "M389 192L389 282L435 237ZM188 193L188 282L233 237.5ZM243 239L331 239L287 285ZM238 243L238 333L284 288ZM440 243L440 332L485 287.5ZM91 290L180 290L135.5 335ZM292 290L381 290L336.5 335ZM289 293L289 382L334 337.5ZM141 340L231 340L186 385ZM343 340L432 340L387.5 385ZM137 343L137 433L183 388ZM339 343L339 433L384 388ZM192 390L281 390L236.5 435ZM394 390L482 390L438 436ZM188 394L188 484L233 439ZM389 394L389 484L434 439ZM242 441L331 441L286.5 486Z"];
   var LOGO = '<img class="mb-logo" src="' + base + 'logo/mapbiomas-carbono-beta.png" width="1984" height="624" alt="MapBiomas Carbono, Coleção Beta">';
   // a mesma logo no canvas, para as figuras baixadas: canto superior esquerdo (X, Y) e largura W
