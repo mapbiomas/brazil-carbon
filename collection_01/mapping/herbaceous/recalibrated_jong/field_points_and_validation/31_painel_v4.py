@@ -116,7 +116,7 @@ def secao(base, tot, M, C, Est, E):
           f'<td>{"" if pd.isna(r.grupos_melhor_N0) else r.grupos_melhor_N0}</td></tr>')
     a('</tbody></table>')
     if Est is not None:
-        a('<h3>Erro por estrato (fator típico)</h3><table class="v4t"><thead><tr><th>Estrato</th><th>Medições</th><th>Grupos</th>'
+        a('<h3>Erro por estrato (fator típico)</h3><table class="v4t"><thead><tr><th>Estrato</th><th>Unidades</th><th>Grupos</th>'
           '<th>Campo (t MS/ha, mediana)</th><th>Bagé</th><th>CD·mediana</th><th>CD·Bagé recalibrada</th><th>CD·NDVI</th></tr></thead><tbody>')
         for _, r in Est.iterrows():
             cls = ' class="tot"' if r.estrato == 'Brasil' else ''
@@ -132,8 +132,8 @@ def secao(base, tot, M, C, Est, E):
     # nacional
     a('<h3>Estoque nacional 2013–2025</h3>')
     if E is None:
-        a('<p class="v4-aguarda">Aguardando os mapas nacionais v4 (exports em andamento). Esta tabela se preenche sozinha quando '
-          '<code>03_saidas/22_v4/estatisticas_v4.csv</code> existir.</p>')
+        a('<p class="v4-aguarda">Estatísticas nacionais da v4 ainda não disponíveis.'
+          '</p>')
     else:
         br = E[E.bioma == 'Brasil']
         anos = sorted(br.ano.unique())

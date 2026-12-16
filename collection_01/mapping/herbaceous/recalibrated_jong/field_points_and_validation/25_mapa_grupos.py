@@ -81,9 +81,9 @@ h = [Line2D([], [], marker='o', ls='', color=COR[b], markeredgecolor='white', ma
 h += [Patch(facecolor='white', edgecolor='#666666', linewidth=1.8, label='até 150 km de um sítio: ponto novo\nentra no grupo que já existe'),
       Patch(facecolor='#8fae7a', alpha=0.55, edgecolor='none', label='ecossistemas campestres (gsyn)'),
       Line2D([], [], color='#4d4d4d', lw=0.9, label='limite dos biomas (IBGE 2026)')]
-ax.legend(handles=h, loc='lower left', frameon=False, fontsize=10, title='Sítios de campo (tamanho = nº de medições)',
+ax.legend(handles=h, loc='lower left', frameon=False, fontsize=10, title='Sítios de campo (tamanho = nº de unidades)',
           title_fontsize=10, alignment='left')
-ax.set_title('%d medições em %d sítios formam só %d grupos independentes' % (len(F), F.sitio_id.nunique(), len(g)),
+ax.set_title('%d unidades em %d sítios formam %d grupos independentes' % (len(F), F.sitio_id.nunique(), len(g)),
              loc='left', fontsize=14, fontweight='bold', color='#191919')
 ax.text(0, 1.0, 'Fora das manchas, um ponto novo vira um grupo novo. A Caatinga não tem nenhum.',
         transform=ax.transAxes, fontsize=11, color='#666666', va='bottom')
@@ -91,7 +91,7 @@ fig.savefig(os.path.join(S, '25_mapa_grupos.png'), bbox_inches='tight', facecolo
 
 # ---------- tabela ao lado ----------
 T = g[['G', 'local', 'bioma', 'sitios', 'trabalhos', 'unidades', 'anos']].copy()
-T.columns = ['Grupo', 'Local', 'Bioma', 'Sítios', 'Trabalhos', 'Medições', 'Anos']
+T.columns = ['Grupo', 'Local', 'Bioma', 'Sítios', 'Trabalhos', 'Unidades', 'Anos']
 fig2, ax2 = plt.subplots(figsize=(10, 0.36 * (len(T) + 1)), dpi=200); ax2.set_axis_off()
 tb = ax2.table(cellText=T.values, colLabels=T.columns, loc='center', cellLoc='left', colLoc='left',
                colWidths=[0.07, 0.31, 0.16, 0.08, 0.12, 0.12, 0.14], bbox=[0, 0, 1, 1])

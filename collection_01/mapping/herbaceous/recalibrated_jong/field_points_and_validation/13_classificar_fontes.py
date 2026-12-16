@@ -1,4 +1,4 @@
-"""Classifica TODAS as fontes (base antiga de 599 medições + candidatos do levantamento bibliográfico) em:
+"""Classifica todas as fontes (base antiga de 599 medições + candidatos do levantamento bibliográfico) em:
   PONTO          medição localizada e datada (coord + ano + MÊS + biomassa): serve para calibrar/validar contra satélite.
   PONTO SEM MÊS  coord + ano, mas só média de estação/ano: serve como referência de nível por sítio (teste anual futuro).
   REFERÊNCIA     sem coordenada, média regional/por formação, desenho experimental que o pixel não representa,
@@ -7,6 +7,7 @@ Também conta quantas medições caem em pixel de campo MapBiomas com cena no m�
 Saídas: 01_dados/CLASSIFICACAO_FONTES.csv (uma linha por fonte) e 03_saidas/classificacao_resumo.csv
 """
 import os, json, re, numpy as np, pandas as pd
+import selecao_fontes as SF
 
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(D, '..'); DR = os.path.join(R, '01_dados', 'restrito'); C = os.path.join(R, '01_dados', 'candidatos')
 PUR = 8 / 9 - 1e-9
@@ -69,16 +70,8 @@ def motivo(r):
     return ''
 F['motivo'] = F.apply(motivo, axis=1)
 
-# fontes lidas que não geraram nenhuma linha (só referência/contexto)
-LIDAS = [
-    ('MA_DINIZ2022_ITATIAIA', 'Mata Atlântica', 'Diniz 2022, dissertação UFRRJ', 'só solo pós-queima; sem biomassa aérea'),
-    ('PAN_POTT1988_PASTAGENS', 'Pantanal', 'Pott 1988, Embrapa CPAP Documentos 7', 'revisão florística e forrageira; sem biomassa'),
-    ('PAMPA_SANTO2023_9SITIOS', 'Pampa', 'Santo 2023, dissertação UFRGS', 'equações altura×massa e médias por agrupamento; sem valor por sítio'),
-    ('PAMPA_SILVEIRA2026_TESE', 'Pampa', 'Silveira 2026, tese UFRGS', 'só cobertura, altura e % morto; sem massa colhida'),
-    ('PAMPA_FERREIRA2020_PELD', 'Pampa', 'Ferreira et al. 2020, PLoS ONE (PELD Campos Sulinos)', 'só tamanhos de efeito; sem valor por sítio'),
-    ('AMZ_PPBIO_RR_RAIZES', 'Amazônia', 'PPBio Roraima menger.428.1/429.1', 'biomassa de raízes, não aérea'),
-    ('IFN_SFB_HERBACEAS', 'vários', 'Inventário Florestal Nacional (SNIF)', 'só classe de cobertura herbácea; sem biomassa'),
-]
+# fontes lidas para contexto, sem medição por sítio
+LIDAS = [(r.fonte_codigo, r.bioma, r.referencia, r.detalhe) for r in SF.linhas('contexto').itertuples()]
 F = pd.concat([F, pd.DataFrame([dict(origem='levantamento bibliográfico', fonte_codigo=a, bioma=b, referencia=c, medicoes=0, ponto=0, ponto_sem_mes=0,
                                      referencia_n=0, coord_baixa=0, no_teste_principal=0, classe='REFERÊNCIA', motivo=d) for a, b, c, d in LIDAS])], ignore_index=True)
 ordem = {'PONTO': 0, 'PONTO SEM MÊS': 1, 'REFERÊNCIA': 2}

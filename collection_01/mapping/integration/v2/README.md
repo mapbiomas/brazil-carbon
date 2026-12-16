@@ -67,7 +67,7 @@ intermediate products, because the final source map has no data where there is n
 ## Final maps
 
 Prefix `mapbiomas_brazil_collection1_aboveground_biomass_carbon`, then the suffix, then `_v1`. One band per year. The name always ends in
-`_v1`; the property `version` gives the version of the content (now 2).
+`_v1`; the property `version` gives the version of the content (2 for these maps).
 
 | Suffix | Value | Type | Pyramid |
 |---|---|---|---|

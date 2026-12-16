@@ -1,10 +1,10 @@
-"""Step 1. The rule of V3, inside the Pantanal biome only (not in the whole Upper Paraguay Basin).
+"""Step 1. The rule of the current release, inside the Pantanal biome only (not in the whole Bacia do Alto Paraguai).
 
-The Pantanal team delivers two maps, woody and herbaceous, with values also outside the native classes. V2 used them only in
-native vegetation. V3 uses the sum of the two in every class of the biome, except agriculture:
+The Pantanal team delivers two maps, woody and herbaceous, with values also outside the native classes. The previous release
+used them only in native vegetation. The current one uses the sum of the two in every class of the biome, except agriculture:
 
-  native forest and herbaceous     Pantanal team, as in V2                                          unchanged
-  agriculture                      Embrapa, as in V2                                                unchanged
+  native forest and herbaceous     Pantanal team, as before                                         unchanged
+  agriculture                      Embrapa, as before                                               unchanged
   pasture (15), mosaic (21)        Pantanal team, source 10; LAPIG v5 and uGPP are no longer used   CHANGED
                                    no value from the team: gap filters FT01, FT02 and FT03
   water and areas without          Pantanal team, source 10, wherever it has a value                CHANGED
@@ -36,7 +36,7 @@ def in_classes(year, classes):
 
 
 def pantanal(year, carbon_v2, source_v2):
-    """(agb in t C/ha, source) of the changed pixels of one year. carbon_v2, source_v2: V2 maps of the year."""
+    """(agb in t C/ha, source) of the changed pixels of one year. carbon_v2, source_v2: maps of the previous release."""
     pasture, zero = in_classes(year, GROUP_PASTURE), in_classes(year, GROUP_ZERO)
     carbon, has = team(year)
     value = ee.Image(0).toFloat().where(has, carbon)
@@ -50,7 +50,7 @@ def pantanal(year, carbon_v2, source_v2):
         ok = pasture.And(has.Not()).And(in_classes(d, GROUP_PASTURE)).And(has_d)
         value, source, done = value.where(ok, carbon_d), source.where(ok, SRC_PARAGUAY + mark), done.Or(ok)
 
-    # FT02: median of the neighbours of the same class. Across the biome limit the neighbours are the V2 pixels not filled by FT02 or FT03
+    # FT02: median of the neighbours of the same class. Across the biome limit the neighbours are the pixels of the previous release not filled by FT02 or FT03
     outside = source_v2.lt(400).And(INSIDE.Not())
     near = value.updateMask(done).updateMask(INSIDE).unmask(carbon_v2.updateMask(outside), False)
     near_source = source.updateMask(done).updateMask(INSIDE).unmask(source_v2.updateMask(outside), False)

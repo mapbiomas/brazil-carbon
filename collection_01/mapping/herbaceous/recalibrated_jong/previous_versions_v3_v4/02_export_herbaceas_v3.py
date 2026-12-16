@@ -7,7 +7,7 @@ Três testes, cada um numa ImageCollection própria (não misturar):
 Reflectância: HLS L30 + S30 v002, transformação OLI->ETM+ de Roy 2016, Fmask bits 0-3 = 0, CLOUD_COVERAGE < 40.
 Coeficientes: 03_saidas/18d_coeficientes.csv, base 'F nativas (11/12/50)'; bioma sem linha (Caatinga) usa (global).
 Saída: 13 bandas b2013..b2025, float32 em t C/ha (C = 0,47 * MS; nunca double), mascarada pela união 2013-2025 das
-classes 11/12/29/50 da Col. 11 (a 29 é zerada na integração). Grade da Col. 11 (EPSG:4326, ~30 m).
+classes 7/11/12/29/50/77/84 da Col. 11. Grade da Col. 11 (EPSG:4326, ~30 m).
 Destino: projects/mapbiomas-brazil/assets/CARBON/MAPPING/HERBACEAS/BRASIL_v3/<teste>/<teste>_<carta>
 Tasks: WS_IPAM_herbaceas_v3_<teste>_<carta>. Log: 03_saidas/21_export_log.csv.
 
@@ -31,7 +31,7 @@ TESTES = ['eliana_original', 'eq_3b', 'ndvi_bioma']
 BASE_COEF = 'F nativas (11/12/50)'
 PASTA = 'projects/mapbiomas-brazil/assets/CARBON/MAPPING/HERBACEAS/BRASIL_v3'
 ANOS = list(range(2013, 2026))
-CLASSES = [7, 11, 12, 29, 50, 77, 84]  # máscara frouxa (lista final): 7 savana alagada, 77 = antiga 13, 84 marisma; 29 zerada na integração; 4, 15, 32 fora
+CLASSES = [7, 11, 12, 29, 50, 77, 84]  # máscara frouxa (lista final): 7 savana alagada, 77 = antiga 13, 84 marisma; 4, 15, 32 fora
 FC = 0.47
 ESCALA = 100  # uint16 = t C/ha * 100
 FINAIS = {'SUCCEEDED', 'FAILED', 'CANCELLED', 'CANCELED'}

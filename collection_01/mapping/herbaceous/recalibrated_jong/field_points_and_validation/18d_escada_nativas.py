@@ -2,7 +2,7 @@
 A regressão usa só classes campestres nativas.
 Base F = unidades da base E (18c) com pureza (11 + 12 + 50) / n_tot >= 8/9 na janela 3x3.
   Classe 4 (savânica), 15 (pastagem) e 33 (água) não contam como campo.
-  Classe 29 (afloramento) não aparece nas janelas dos pontos; entra só na máscara e é zerada na integração.
+  Classe 29 (afloramento) não aparece nas janelas dos pontos; entra só na máscara.
 Saídas: 03_saidas/18d_escada_metricas.csv, 18d_escada_por_bioma.csv, 18d_coeficientes.csv, 18d_composicao.csv
 """
 import os, importlib.util, numpy as np, pandas as pd

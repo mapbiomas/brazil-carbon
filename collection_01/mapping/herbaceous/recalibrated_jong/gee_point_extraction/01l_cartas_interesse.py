@@ -1,7 +1,7 @@
 """01l: área das classes de interesse (máscara frouxa) por carta 1:250.000.
 
 Máscara frouxa = pixel que, em algum ano de 2013 a 2025 (Col. 11), foi
-  classe 7 (savana alagada, beta), 11 (campo alagado/pantanoso), 12 (campo), 29 (afloramento rochoso, zerado na integração)
+  classe 7 (savana alagada, beta), 11 (campo alagado/pantanoso), 12 (campo), 29 (afloramento rochoso)
   50 (restinga herbácea), 77 (formação herbáceo-arbustiva, antiga 13) ou 84 (marisma).
   Classes 4 e 15 ficam fora (só entram para comparar com outras predições).
 Área aproximada: soma de pixelArea amostrada na escala ESC (sem export; getInfo em lotes).
@@ -22,7 +22,7 @@ anos = list(range(2013, 2026))
 biomas = ee.FeatureCollection('projects/mapbiomas-workspace/AUXILIAR/biomas_IBGE_250mil_old')
 pantanal = ee.Image(0).paint(biomas.filter(ee.Filter.eq('Bioma', 'Pantanal')), 1)
 
-CLASSES = [7, 11, 12, 29, 50, 77, 84]  # 7 = savana alagada (beta); 77 = antiga 13 (Formação Herbáceo Arbustiva); 84 = Marisma; 29 zerado na integração; 4 e 15 fora
+CLASSES = [7, 11, 12, 29, 50, 77, 84]  # 7 = savana alagada (beta); 77 = antiga 13 (Formação Herbáceo Arbustiva); 84 = Marisma; 4 e 15 fora
 
 
 def interesse(ano):

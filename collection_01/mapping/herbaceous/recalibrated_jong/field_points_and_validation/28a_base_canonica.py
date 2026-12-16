@@ -1,7 +1,7 @@
 """Base canônica de pontos (v4), usada na calibração e na validação.
 
 Regras:
-  Exclusões duras: avaliada inválida, carga de combustível (CAFE), coordenada de sede/estação, tratamento com adubo/corte,
+  Exclusões duras: avaliação da medição, carga de combustível (inclui serapilheira), coordenada de sede/estação, tratamento com adubo/corte,
                    ressalvas do 12a (ex-buffel, valor de regressão/derivado, acúmulo), sem ano/mês/valor, antes de 1985.
   Espectro: HLS mês exato (ano >= 2013) > Landsat-Roy mês exato > Landsat-Roy ±1 mês (R2, R3).
   Pixel: janela 3×3 Col. 11 com >= 8/9 em classes aceitas:
@@ -11,15 +11,14 @@ Regras:
     R7 3 só na Mata Atlântica, se dossel < 30 % e a fonte descreve campo
     R9 21 se a fonte descreve campo e dossel < 30 %; 33 se a fonte descreve campo ou campo úmido
   R6 Estrato úmido: maioria da janela em 7/11, ou classe 33 com fonte úmida. No mapa: pixels 7/11 recebem o coeficiente úmido.
-PENDENTE para a próxima versão (NÃO corrigido para manter o v4 exportado reproduzível):
-  o regex CAMPO inclui 'várzea', e por isso CAA_AMORIM2022_VARZEA (município de Várzea-PB, pastagem em pousio, classe 15)
-  entrou como "fonte descreve campo" (2 unidades na Caatinga; nível 1,37 t MS/ha igual com ou sem). Corrigir tirando
-  'várzea|varzea' do CAMPO (os campos úmidos já entram pelo UMI). Estrato úmido: 44/50 unidades vêm do LBA_LC07 (várzea do PA),
-  mas o coeficiente vale para todo pixel 7/11 do Brasil -> rever na integração ou na v5.
+Limitações conhecidas: a busca por 'várzea' na descrição também aceita nomes de lugar; isso afeta 2 unidades da Caatinga,
+  cujo nível não muda (1,37 t MS/ha). No estrato úmido, 44 das 50 unidades vêm de uma várzea no Pará, e o coeficiente
+  vale para todos os pixels 7/11.
 Saídas: 01_dados/restrito/28_base_canonica_pontos.csv (os 832, com motivo e entra),
         01_dados/restrito/28_base_canonica_unidades.csv (unidades pixel-mês usadas)
 """
 import os, re, json, importlib.util, numpy as np, pandas as pd
+import selecao_fontes as SF
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(D); DR = os.path.join(R, '01_dados', 'restrito'); S = os.path.join(R, '03_saidas')
 
 t = open(os.path.join(S, 'para_subir', 'dados_novo.js'), encoding='utf-8').read()
@@ -28,27 +27,25 @@ P = pd.DataFrame(o['pontos'], columns=o['campos'])
 for c in ['ano', 'mes', 'bio', 'lat', 'lon']: P[c] = pd.to_numeric(P[c], errors='coerce')
 av = pd.read_csv(os.path.join(DR, 'avaliacao.csv'))[['id', 'aval']]; P = P.merge(av, on='id', how='left')
 txt = (P.metodo.fillna('') + ' ' + P.obs.fillna('') + ' ' + P.sitio.fillna('')).str.lower()
-PQ = ['CAA_ALVES2013_SOBRAL', 'CAA_PEREIRAFILHO2007_SOBRAL', 'CHIARI_2014_TOMBADOR', 'PAN_CRISPIM2017_COT107_VAZANTE',
-      'PAN_CRISPIM2021_CT114_NHUMIRIM', 'PAN_SANTOS2002_BP27_NHUMIRIM']
-FORA12A = ['PAMPA_FEDRIGO2013_LIVRAMENTO', 'R2C_PINHEIROJR2017_CAMPOMAIOR', 'MA_PRONER2020_AGUADOCE', 'LBA_LC19_HUETE2014']
+PQ = SF.codigos('coordenada_sede')
 CAMPO = re.compile(r'campo|open savanna|savana aberta|parque|graminosa|pastagem nativa|estepe|rupestre|lavrado|várzea|varzea', re.I)
 NAO = re.compile(r'caatinga arb|cerrado ralo|cerrado s\.?s|cerrado sensu|arbustivo-arb|arbórea|floresta', re.I)
 UMI = re.compile(r'úmid|umid|alag|inund|várzea|varzea|hidróf|hidrof|turfo|brejo|banhado|floodplain|macróf|vereda', re.I)
 fis = (P.fisionomia.fillna('') + ' | ' + P.sitio.fillna('')).astype(str)
 P['fonte_campo'] = fis.str.contains(CAMPO) & ~fis.str.contains(NAO)
-P['fonte_umido'] = fis.str.contains(UMI) | P.fonte.str.startswith(('MA_SOUSA_TESE', 'LBA_LC07'))
+P['fonte_umido'] = fis.str.contains(UMI) | P.fonte.str.startswith(tuple(SF.codigos('umido')))
 
 motivo = pd.Series('', index=P.index)
 def marca(m, txt_):
     global motivo
     motivo = motivo.where((motivo != '') | ~m, txt_)
-marca(P.aval.eq('invalido'), 'inválida na planilha')
-marca(P.fonte.str.contains('CAFE_CAMPOS', na=False), 'carga de combustível (CAFE)')
+marca(P.aval.eq('invalido'), 'fora dos critérios de seleção')
+marca(P.fonte.str.contains('|'.join(SF.codigos('carga_combustivel')), na=False), 'carga de combustível')
 marca(P.fonte.isin(PQ) | txt.str.contains('coordenada aproximada do parque'), 'coordenada de sede/estação')
-# filtro de tratamento por texto só vale para a base antiga; os candidatos já passaram pela triagem do 12a (ex.: Taim e Livramento)
+# filtro de tratamento por texto só vale para a base antiga; os candidatos já passaram pela triagem do 12a
 FONTES_12A = set(pd.read_csv(os.path.join(S, 'unidades_cand.csv')).fonte)
 marca(txt.str.contains('adub|fertiliz|roçad|ceifa|nitrog') & ~P.fonte.isin(FONTES_12A), 'tratamento com adubo/corte')
-marca(P.fonte.isin(FORA12A) | ((P.fonte == 'CAA_SILVA2024_SANTATERESINHA') & txt.str.contains(r'\br2\b|\br17\b|buffel')), 'ressalva da fonte')
+marca(SF.fora_pelo_texto(P.fonte, txt), 'tratamento ou valor derivado')
 marca(P.ano.isna() | P.mes.isna() | ~(P.bio > 0), 'sem ano/mês/valor')
 marca(P.ano < 1985, 'antes de 1985')
 P['sitio_id'] = P.sitio_id.astype(str)

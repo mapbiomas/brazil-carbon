@@ -1,24 +1,23 @@
 """Base ampliada: candidatos do levantamento bibliográfico -> unidades pixel-mês no mesmo formato de 03_saidas/unidades.csv.
-Regras (as mesmas da base atual + limpeza das ressalvas do levantamento):
+Regras (as mesmas da base atual + critérios de seleção do levantamento):
 - só linhas usáveis do _CONSOLIDADO (coord, ano, bio>0, sem duplicata, fora de _EXCLUIR_FONTES) com MÊS e ano >= 1985 (Landsat);
-- excluídas: valores que não são medição direta de biomassa em campo nativo (lista de exclusão na pasta restrita);
-- flag `umido`: campo hidrófilo/turfoso (teses Sousa) e várzea de macrófitas (LC-07) -> analisados em sensibilidade.
+- excluídas: valores que não são medição direta de biomassa em campo nativo (lista em 01_dados/restrito/selecao_fontes.csv);
+- flag `umido`: campo hidrófilo/turfoso e várzea de macrófitas -> analisados em sensibilidade.
 - unidade = mediana de ln(t/ha) por sítio × ano × mês; sítio = fonte + coordenada (4 casas).
 Saídas: 03_saidas/unidades_cand.csv, 01_dados/restrito/pontos_gee_cand.csv, 01_dados/restrito/gsyn_pontos_cand.csv
 """
 import os, numpy as np, pandas as pd, geopandas as gpd
+import selecao_fontes as SF
 
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(D, '..')
 A = pd.read_csv(os.path.join(R, '01_dados', 'candidatos', '_CONSOLIDADO.csv'))
 A = A[A.usavel & A.mes.between(1, 12) & (A.ano >= 1985) & (A.ano <= 2025)].copy()
 trat = A.tratamento.fillna('').astype(str)
-fora = ((A.fonte_codigo == 'CAA_SILVA2024_SANTATERESINHA') & trat.str.match(r'^(R2|R17)\b')) | \
-       A.fonte_codigo.isin(['PAMPA_FEDRIGO2013_LIVRAMENTO', 'R2C_PINHEIROJR2017_CAMPOMAIOR', 'MA_PRONER2020_AGUADOCE', 'LBA_LC19_HUETE2014'])
-# experimentos em parcelas pequenas: o pixel de 30 m não representa um tratamento de manejo -> só o controle
-fora |= (A.fonte_codigo == 'RR_ARAUJONETO1994_AGUABOA') & ~trat.str.startswith('Exclusão')       # fogo/roçagem em parcelas
-# Taim set-out/2019 (gaiolas) mantido: o gado tinha sido retirado da área, então a gaiola representa o pixel
-print('excluídas por ressalva:', int(fora.sum())); A = A[~fora]
-A['umido'] = A.fonte_codigo.str.startswith(('MA_SOUSA_TESE', 'LBA_LC07')).astype(int)
+# em experimentos de manejo em parcelas pequenas só o controle entra: o pixel de 30 m não representa um tratamento
+# biomassa em gaiola entra quando o gado já tinha sido retirado da área
+fora = SF.fora_dos_criterios(A.fonte_codigo, trat)
+print('fora dos critérios de seleção:', int(fora.sum())); A = A[~fora]
+A['umido'] = A.fonte_codigo.str.startswith(tuple(SF.codigos('umido'))).astype(int)
 A['bioma'] = A.bioma.str.replace(r'\s*\(.*\)', '', regex=True).str.strip()
 A['sitio_id'] = A.fonte_codigo + ':' + A.lat.round(4).astype(str) + ':' + A.lon.round(4).astype(str)
 A['lnb'] = np.log(A.bio_t_ha)

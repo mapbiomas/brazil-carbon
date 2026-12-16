@@ -1,4 +1,4 @@
-﻿"""Exemplo real do _ft01 + _ft02 (proposta) em duas janelas de mangue, 2020. Lê em memória, não salva nada no GEE.
+﻿"""Exemplo real do _ft01 + _ft02 em duas janelas de mangue, 2020. Lê em memória, não salva nada no GEE.
 
 Linhas: Paranaguá (PR, Mata Atlântica) e Jaguaribe (CE, Caatinga).
 Colunas: o que há em cada lugar (grupo), carbono antes (base), carbono depois (_ft01 + _ft02), de onde veio cada pixel.

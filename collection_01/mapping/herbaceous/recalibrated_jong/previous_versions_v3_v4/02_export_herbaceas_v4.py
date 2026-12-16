@@ -33,7 +33,7 @@ TESTES = ['eq_3b', 'ndvi_bioma']  # o Jong (Bagé) não muda: usa o do v3
 BASE_COEF = 'v4 canônica'
 PASTA = 'projects/mapbiomas-brazil/assets/CARBON/MAPPING/HERBACEAS/BRASIL_v4'
 ANOS = list(range(2013, 2026))
-CLASSES = [7, 11, 12, 29, 50, 77, 84]  # máscara frouxa (lista final): 7 savana alagada, 77 = antiga 13, 84 marisma; 29 zerada na integração; 4, 15, 32 fora
+CLASSES = [7, 11, 12, 29, 50, 77, 84]  # máscara frouxa (lista final): 7 savana alagada, 77 = antiga 13, 84 marisma; 4, 15, 32 fora
 FC = 0.47
 ESCALA = 100  # uint16 = t C/ha * 100
 FINAIS = {'SUCCEEDED', 'FAILED', 'CANCELLED', 'CANCELED', 'DUPLICATA_EXCLUIDA'}

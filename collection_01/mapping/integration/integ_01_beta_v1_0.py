@@ -11,8 +11,8 @@ da Col. 11 daquele ano e o bioma IBGE 2026 escolhem a fonte:
   BAP        dentro do limite da BAP (FEATURE_ID 3), só nas classes nativas: BAP florestal + herbáceo, somados.
 Onde a fonte não tem valor, o pixel fica sem dado (fonte 0). O gapfill é a _ft01 (integ_02).
 
-Saída: agb_YYYY em float32 (t C/ha) e fonte_YYYY em uint8. A integração ESPERA a v5 das herbáceas; até lá, só
-teste em memória com herb_teste=True, que usa o Jong (CD) v4 em todas as herbáceas.
+Saída: agb_YYYY em float32 (t C/ha) e fonte_YYYY em uint8. As herbáceas são as da v5. O teste
+em memória com herb_teste=True usa o Jong (CD) v4 em todas as herbáceas.
 
 Uso:
   py integ_01_beta_v1_0.py --faltando      lista as entradas que ainda não existem

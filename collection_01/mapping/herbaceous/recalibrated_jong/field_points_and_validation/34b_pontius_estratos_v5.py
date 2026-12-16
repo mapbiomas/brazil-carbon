@@ -55,7 +55,7 @@ for i, g in enumerate(d.g150.unique()):
 
 obs = np.exp(d.y.values) / 1000 * m.FC
 P = pd.DataFrame({'chave': d.chave, 'bioma': d.bioma_ibge, 'umido': um.values, 'g150': d.g150, 'obs_tC': obs, **PT})
-# BAP herbáceo do GT Pantanal amostrado nas unidades (gee/34c): é o mapa deles, não ajustado nesta base
+# BAP herbáceo do GT Pantanal amostrado nas unidades (gee/34c): mapa da equipe do Pantanal, não ajustado nesta base
 BAPK = 'BAP herbáceo (GT Pantanal)'
 BP = pd.read_csv(os.path.join(R, '03_saidas', '34c_bap_unidades.csv'))
 P[BAPK] = P.chave.map(BP.set_index('chave').bap_tC).values

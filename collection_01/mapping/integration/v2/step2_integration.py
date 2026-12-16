@@ -3,7 +3,7 @@
 In each pixel and year, the Collection 11 class and the IBGE biome choose one single source:
   forest            forest map of the biome
   herbaceous        Jong (Carbon Data) in Amazônia, Cerrado and Caatinga; Jong (Bagé) in Mata Atlântica and Pampa
-  native classes inside the Upper Paraguay Basin   forest + herbaceous maps of the Pantanal team, summed
+  native classes inside the Bacia do Alto Paraguai   forest + herbaceous maps of the Pantanal team, summed
   pasture, mosaic   converted uGPP (step 1; LAPIG v5 enters in step 4)
   agriculture       Embrapa
   no vegetation     0

@@ -1,6 +1,6 @@
-"""Step 2. The eleven final maps of V3: the V2 maps with the pixels of step 1 laid on top.
+"""Step 2. The eleven final maps: those of the previous release with the pixels of step 1 laid on top.
 
-Ten products are those of V2 (../v2/step4_final_assets.py). The eleventh is new: `_gm2`, g C/m2 in int16 (t C/ha = value / 100).
+Ten products are those of the previous release (../v2/step4_final_assets.py). The eleventh is new: `_gm2`, g C/m2 in int16 (t C/ha = value / 100).
 Its ceiling is 327.67 t C/ha; the largest value of the main map is 267.96 t C/ha.
 
 Run: python step2_final_assets.py     exports FINAL_V3 + suffix + '_v3'
@@ -15,7 +15,7 @@ PRODUCTS = {**PRODUCTS_V2,
 
 
 def final_year(year, changed, v2=None):
-    """(carbon in t C/ha, source). changed: (agb, source) of step 1; v2: (carbon, source) of V2."""
+    """(carbon in t C/ha, source). changed: (agb, source) of step 1; v2: (carbon, source) of the previous release."""
     carbon, source = v2 or v2_year(year)
     return changed[0].unmask(carbon, False).toFloat(), changed[1].unmask(source, False).toInt16()
 

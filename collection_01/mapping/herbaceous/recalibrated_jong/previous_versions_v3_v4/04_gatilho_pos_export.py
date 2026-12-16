@@ -1,4 +1,4 @@
-"""04: gatilho pós-export das herbáceas v3. Roda solto (Start-Process) e espera, em voltas de 10 min:
+"""04: gatilho pós-export das herbáceas v3. Roda em segundo plano e espera, em voltas de 10 min:
   1. todas as cartas de 03_saidas/20_cartas_lista.txt com SUCCEEDED em 03_saidas/21_export_log.csv (teste tres_testes)
   2. envia as 13 tabelas de estatística (03_estatisticas_v3.py --enviar) via mbsa
   3. espera as 13 tabelas existirem, baixa o CSV (--baixar) e gera gráficos e mapas (--figuras)

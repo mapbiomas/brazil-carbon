@@ -13,7 +13,7 @@ Uso:
   python integ_06_slide_sintese.py            usa o cache _dados/brasil_carbono_2020.npy (gera se faltar)
   python integ_06_slide_sintese.py --brasil   refaz o mapa do Brasil
   python integ_06_slide_sintese.py --gif      também gera o GIF
-As herbáceas usam o Jong (CD) v4 como substituto até a v5 existir.
+As herbáceas usam o Jong (CD) v4 (figuras anteriores à v5).
 """
 import os, sys, json
 import numpy as np

@@ -21,7 +21,7 @@ A municipality without a value receives the mean of its state, or the national m
 |---|---|---|
 | `v2/` | `agri_03a_tabela_municipal_v2.py` | builds the municipal table (sugarcane, forest plantation 2013 and 2022, state fill) from the Embrapa spreadsheets |
 | `v2/` | `agri_03b_export_agricultura_v2_agb.py` | produces the map in Google Earth Engine (`teste` only samples; `exportar` launches the export) |
-| `v2/` | `agri_04_vigia_conferir_v2.py` | waits for the export and checks the asset: bands, type, sums by biome and comparison with the first Embrapa delivery |
+| `v2/` | `agri_04_vigia_conferir_v2.py` | waits for the export (takes the task ID as argument) and checks the asset: bands, type, sums by biome and comparison with the first Embrapa delivery |
 | `v1_float32_copy/` | `agri_01_export_embrapa_float32.py`, `agri_02_conferir_copia_float32.py` | float32 copy of the first Embrapa delivery, and its check |
 | `figures/` | `agri_05_slide_medias_mapa.py`, `agri_06_figura_mapa_slide.py` | means by class and 2025 map for presentations |
 

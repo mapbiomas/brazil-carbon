@@ -3,6 +3,7 @@ from scipy.cluster.hierarchy import fcluster,linkage
 from scipy import stats
 import statsmodels.formula.api as smf
 import os
+import selecao_fontes as SF
 D=os.path.dirname(os.path.abspath(__file__))
 W=os.path.join(D,'..','01_dados','restrito','')
 O=os.path.join(D,'..','03_saidas','')
@@ -16,8 +17,8 @@ txt=(P.metodo.fillna('')+' '+P.obs.fillna('')+' '+P.sitio.fillna('')).str.lower(
 f={}
 f['0 base']=pd.Series(True,index=P.index)
 f['1 avaliação ≠ inválido']=P.aval.ne('invalido')
-f['2 em pé, sem serapilheira (fora CAFE carga de combustível)']=~P.fonte.str.contains('CAFE_CAMPOS')
-pq=['CAA_ALVES2013_SOBRAL','CAA_PEREIRAFILHO2007_SOBRAL','CHIARI_2014_TOMBADOR','PAN_CRISPIM2017_COT107_VAZANTE','PAN_CRISPIM2021_CT114_NHUMIRIM','PAN_SANTOS2002_BP27_NHUMIRIM']
+f['2 em pé, sem serapilheira (fora carga de combustível)']=~P.fonte.str.contains('|'.join(SF.codigos('carga_combustivel')))
+pq=SF.codigos('coordenada_sede')
 f['3 coordenada de parcela (não sede/parque)']=~P.fonte.isin(pq)&~txt.str.contains('coordenada aproximada do parque')
 f['4 mês conhecido']=P.mes.notna()
 f['5 tratamento sem adubo/corte']=~txt.str.contains('adub|fertiliz|roçad|ceifa|nitrog')

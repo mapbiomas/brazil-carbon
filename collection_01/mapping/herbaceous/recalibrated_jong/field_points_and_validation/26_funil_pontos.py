@@ -1,9 +1,10 @@
-"""Funil: dos 832 pontos de campo até as 65 medições da base F (calibração do export v3).
+"""Funil: dos 832 pontos de campo até as 65 unidades da base F (calibração do export v3).
 Cada ponto recebe a etapa em que caiu. Pontos novos = segunda busca (ids a partir de AMZ-146, CAA-019,
 CER-272, MA-021, PAM-063, PAN-084).
 Saídas: 03_saidas/26_funil_pontos.csv (um ponto por linha), 26_funil_resumo.csv
 """
 import os, json, importlib.util, numpy as np, pandas as pd
+import selecao_fontes as SF
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(D); S = os.path.join(R, '03_saidas'); DR = os.path.join(R, '01_dados', 'restrito')
 
 t = open(os.path.join(S, 'para_subir', 'dados_novo.js'), encoding='utf-8').read()
@@ -39,10 +40,9 @@ A = A.merge(K, on='uid', how='left')
 av = pd.read_csv(os.path.join(DR, 'avaliacao.csv'))[['id', 'aval']]
 P = P.merge(av, on='id', how='left')
 txt = (P.metodo.fillna('') + ' ' + P.obs.fillna('') + ' ' + P.sitio.fillna('')).str.lower()
-PQ = ['CAA_ALVES2013_SOBRAL', 'CAA_PEREIRAFILHO2007_SOBRAL', 'CHIARI_2014_TOMBADOR', 'PAN_CRISPIM2017_COT107_VAZANTE',
-      'PAN_CRISPIM2021_CT114_NHUMIRIM', 'PAN_SANTOS2002_BP27_NHUMIRIM']
+PQ = SF.codigos('coordenada_sede')
 P['m_inval'] = P.aval.eq('invalido')
-P['m_cafe'] = P.fonte.str.contains('CAFE_CAMPOS', na=False)
+P['m_cafe'] = P.fonte.str.contains('|'.join(SF.codigos('carga_combustivel')), na=False)
 P['m_sede'] = P.fonte.isin(PQ) | txt.str.contains('coordenada aproximada do parque')
 P['m_trat'] = txt.str.contains('adub|fertiliz|roçad|ceifa|nitrog')
 P['m_classe'] = ~pd.to_numeric(P.classe, errors='coerce').isin([11, 12, 4])
@@ -51,8 +51,8 @@ def etapa(r):
     if pd.isna(r.ano) or pd.isna(r.mes) or pd.isna(r.bio): return '1 sem ano/mês ou valor'
     if r.ano < 1985: return '2 antes de 1985 (sem Landsat)'
     if r.chave not in set(A.chave) and not r.novo:
-        if r.m_inval: return '5a avaliada como inválida na planilha'
-        if r.m_cafe: return '5b carga de combustível (CAFE), não biomassa em pé'
+        if r.m_inval: return '5a fora dos critérios de seleção'
+        if r.m_cafe: return '5b carga de combustível (inclui serapilheira)'
         if r.m_sede: return '5c coordenada da sede/estação, não da parcela'
         if r.m_trat: return '5d tratamento com adubo/corte'
         if r.m_classe: return '5e classe antiga fora de 11/12/4 (pastagem, água, floresta...)'
@@ -60,7 +60,7 @@ def etapa(r):
     if not cena[r.chave]: return '4 sem imagem limpa no mês'
     if r.chave not in set(A.chave):
         # a base 14a exigiu cena limpa no mês na extração Landsat antiga, antes de anexar o HLS
-        return '5f perdido: Landsat sem cena no mês, mas o HLS tinha' if not r.novo else '5g ressalva da fonte (12a)'
+        return '5f sem cena Landsat no mês (com cena HLS)' if not r.novo else '5g fora dos critérios do 12a'
     if r.chave not in set(E.chave): return '6 pixel misturado (pureza < 8/9)'
     if r.chave not in set(F.chave): return '7 classe não campestre (4, 15...)'
     return '8 usado na calibração'
@@ -81,7 +81,7 @@ from matplotlib.lines import Line2D
 CAT = [('usado na calibração', lambda e: e.startswith('8'), '#191919', 'o', 34),
        ('pixel limpo, mas classe 4 (savana) ou 15', lambda e: e.startswith('7'), '#f47230', 'o', 22),
        ('pixel misturado (pureza < 8/9)', lambda e: e.startswith('6'), '#6a4ce2', 'o', 22),
-       ('perdido: só o Landsat foi checado', lambda e: e.startswith('5f'), '#ec4647', 'D', 26),
+       ('sem cena Landsat no mês', lambda e: e.startswith('5f'), '#ec4647', 'D', 26),
        ('sem imagem limpa no mês da coleta', lambda e: e.startswith('4'), '#257de0', 'o', 18),
        ('coordenada de sede, carga de combustível\nou classe fora de campo', lambda e: e[:2] in ('5a', '5b', '5c', '5e', '5g'), '#9a9a9a', 'x', 18)]
 P['cat'] = None

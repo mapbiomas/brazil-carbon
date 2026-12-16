@@ -63,7 +63,7 @@ def painel(ax, sub, titulo, grande=False):
 bra = d[d["estrato"].str.startswith("Brasil")]
 r0 = bra.iloc[0]
 axb = fig.add_subplot(gs[:, 0])
-painel(axb, bra, f"Brasil sem Úmido · {r0['n']} medições, {r0['grupos']} grupos", grande=True)
+painel(axb, bra, f"Brasil sem Úmido · {r0['n']} unidades, {r0['grupos']} grupos", grande=True)
 axb.set_xlim(0, 4.0)
 axb.set_xlabel("Erro absoluto médio, MAD (t C/ha)", fontsize=11)
 
@@ -73,7 +73,7 @@ for k, e in enumerate(ESTR):
     ax = fig.add_subplot(gs[k // 3, 2 + k % 3]) if k < 6 else None
     if ax is None:
         continue
-    painel(ax, sub, f"{e} · {r['n']} med., {r['grupos']} gr.")
+    painel(ax, sub, f"{e} · {r['n']} un., {r['grupos']} gr.")
     xm = sub["MAD"].max()
     ax.set_xlim(0, xm * 1.35)
 

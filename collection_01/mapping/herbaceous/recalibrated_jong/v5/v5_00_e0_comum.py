@@ -4,11 +4,11 @@ O que fica aqui, igual para os dois fluxos:
 - HLS L30 + S30 v002, Fmask bits 0-3 = 0 (cirrus, nuvem, adjacente, sombra), filtro CLOUD_COVERAGE por cena;
 - harmonização Roy 2016 invertida, OLI -> ETM+ (mesmos slopes/itcps da v3/v4);
 - E0 = modelo Jong (Fonseca, 2004) por cena: exp(5,8195 + 26,1616·red + 21,6240·swir1 − 48,9521·swir2), kg MS/ha;
-  teto opcional por cena (clamp(0, teto)): o Jong (Bagé) usa 3000 como o herbaceas_geral.js; o Jong (CD) não usa;
+  teto opcional por cena (clamp(0, teto)): o Jong (Bagé) usa 3000, como o herbaceas_geral.js, e o Jong (CD) usa 20000;
 - estação de crescimento por bioma (tabela do herbaceas_geral.js); a banda bYYYY leva o ano de início da estação;
-- máscara: união 2013-2025 das classes 7/11/12/29/50/77/84 da Col. 11; grade da Col. 11; float32; t C/ha (C = 0,47·MS);
+- máscara: união 2013-2025 das classes 7/11/12/29/50/77/84 da Col. 11; grade da Col. 11; float32; t C/ha (C = 0,5·MS no Jong (Bagé) e 0,47·MS no Jong (CD));
 - agendador mbsa por carta (549), com redundância _rm de tasks lentas. Do par original × _rm fica a que terminou
-  primeiro; outra duplicata só vai para o log de alertas. Sem fallback pela conta própria.
+  primeiro; outra duplicata só vai para o log de alertas.
 
 Pixel fora dos biomas IBGE 2026 (faixa costeira): usa a estação do bioma dominante da carta (aproxima "bioma mais próximo").
 """

@@ -5,7 +5,7 @@ Modelos (validação cruzada espacial LOGO 150 km; o grupo testado nunca entra n
   1  Jong (Bagé)                              E0, clamp 3000 kg MS/ha, × 0,5 (produto v5; sem ajuste: não usa a base)
   2  Jong (CD) — bioma + Úmido (atual)        ln B = a′ + β·ln E0 por estrato, pooling parcial, λ aninhado
      alternativas de estrato do Jong (CD):     bioma | grassyn | grassyn + Úmido | Brasil único
-  +  BAP herbáceo (GT Pantanal)               o mapa deles amostrado nas unidades (gee/34c), só no Pantanal
+  +  BAP herbáceo (GT Pantanal)               mapa da equipe do Pantanal amostrado nas unidades (gee/34c), só no Pantanal
 Tudo em t C/ha. Observado = biomassa medida × 0,47. O Jong (Bagé) usa o fator 0,5 do modelo original: +6,4% de nível embutido.
 Duas métricas:
   fator típico  = exp( raiz( média( (ln prev − ln obs)² ) ) )  ; previsão em ln sem Duan (como a escada do ATBD)

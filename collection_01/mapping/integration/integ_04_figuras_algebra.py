@@ -4,7 +4,7 @@ Cada figura mostra, numa janela pequena e num ano:
   linha 1: a camada de cada fonte, inteira;
   linha 2: a mesma fonte × a máscara da regra (classe × bioma × BAP), que é a contribuição dela;
   à direita: a soma das contribuições = integrado, e o mapa de fontes.
-As herbáceas usam o Jong (CD) v4 como substituto até a v5 existir.
+As herbáceas usam o Jong (CD) v4 (figuras anteriores à v5).
 Saída: ../figuras/algebra_<janela>_<ano>.png
 """
 import os, sys

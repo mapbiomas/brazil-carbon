@@ -1,4 +1,4 @@
-"""Checagem em memória (sem export) da explosão do v4 eq_3b_brasil na Mata Atlântica em 2025, janela dos Campos Gerais (PR).
+"""Checagem em memória (sem export) dos valores muito altos do v4 eq_3b_brasil na Mata Atlântica em 2025, janela dos Campos Gerais (PR).
 Compara v4 × v5 (Jong CD, Jong Bagé) e o E0 de entrada (com e sem o teto por cena).
 Saída: 03_saidas/33_v5_campos_gerais.csv
 """

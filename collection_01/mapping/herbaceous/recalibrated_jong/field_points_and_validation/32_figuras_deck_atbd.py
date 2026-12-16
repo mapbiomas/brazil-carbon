@@ -3,8 +3,6 @@
 Cópias adaptadas de 29_figuras_deck_v4.py (escada), 29c_pontos_v4_deck.py (ponto a ponto, tabela por estrato, Cerrado),
 29d_fig_bage_deck.py (Bagé), 29f_tabela_equacoes_v4.py (coeficientes), 29g_tabela_versoes.py (versões),
 29h_fig_pontius_deck.py (Pontius) e 29e_mapa_bage_hls_v3.py (mapa, agora v4).
-Mudanças: 'Bagé' (equação) -> 'Jong (Bagé)'; 'CD·Bagé' -> 'Jong (Carbon Data)'; 'CD·mediana' -> 'Mediana do estrato' (régua N0);
-tudo de NDVI removido. Bagé como lugar (sítio da tese) continua 'Bagé'.
 Só lê CSVs já gerados (28_metricas_v4, 28_coeficientes_v4, 29c_previsoes_v4, 29c_por_estrato_v4, 30_pontius_metricas)
 e o asset BRASIL_v4/dois_testes (getThumbURL, sem task). Não refaz contas nem sobrescreve saídas antigas.
 Saídas: 03_saidas/32_deck_atbd/*.png
@@ -59,7 +57,7 @@ pr = pd.read_csv(os.path.join(S, '29c_previsoes_v4.csv')).rename(columns={'Bagé
 T = pd.read_csv(os.path.join(S, '29c_por_estrato_v4.csv'))
 EST = ['Cerrado', 'Úmido', 'Pampa', 'Pantanal', 'Mata Atlântica', 'Caatinga', 'Amazônia']
 
-TT = pd.DataFrame({'Estrato': T.estrato, 'Medições': T.medicoes, 'Grupos': T.grupos,
+TT = pd.DataFrame({'Estrato': T.estrato, 'Unidades': T.medicoes, 'Grupos': T.grupos,
                    'Campo\nt MS/ha': T.obs_med.map(f1), 'Campo ÷\nJong (Bagé)': T.campo_sobre_eliana.map(lambda v: f1(v) + '×'),
                    'Erro\nJong (Bagé)': T['erro_Bagé'].map(lambda v: f2(v) + '×'),
                    'Erro\nJong (Carbon Data)': T['erro_CD·Bagé'].map(lambda v: f2(v) + '×'),
@@ -85,7 +83,7 @@ for a, e in zip(axs, EST):
     a.scatter(x, q[JCD], s=14, c=COR[JCD], marker='D', zorder=3)
     a.scatter(x, q.obs_tMS, s=16, c=TX, zorder=4)
     r = T[T.estrato == e].iloc[0]
-    a.set_title(f'{e}: {len(q)} medições, {r.grupos} grupo' + ('' if r.grupos == 1 else 's') +
+    a.set_title(f'{e}: {len(q)} unidades, {r.grupos} grupo' + ('' if r.grupos == 1 else 's') +
                 f'\ncampo ÷ Jong (Bagé): {f1(r.campo_sobre_eliana)}×', fontsize=10.5, loc='left')
     a.set_xticks([]); a.set_ylim(bottom=0)
     for s in ['top', 'right']: a.spines[s].set_visible(False)
@@ -122,7 +120,7 @@ for ax, (s, g) in zip(np.atleast_1d(axs), B.groupby('sitio_id')):
     g = g.sort_values('data')
     ax.plot(g.data, g.campo_t_ha, 'ko-', label='campo (tese)')
     ax.plot(g.data, g.orig_t_ha, 's-', c='#66a61e', label='Jong (Bagé), mensal (GEE)')
-    ax.plot(g.data, g.teste_antigo_t_ha, '^--', c='#999', label='teste antigo (constante)')
+    ax.plot(g.data, g.teste_antigo_t_ha, '^--', c='#999', label='primeira versão do mapa (valor anual)')
     ax.set_title('Potreiro ' + ':'.join(s.split(':')[1:]), fontsize=9)
     ax.tick_params(axis='x', labelsize=8); ax.set_ylim(0, 3.4)
     for t in ['top', 'right']: ax.spines[t].set_visible(False)
@@ -182,6 +180,7 @@ for (r, c), cell in t.get_celld().items():
         cell.set_facecolor('#f6f6f1' if r % 2 else 'white')
         if c == 0: tx.set_fontweight('bold'); tx.set_ha('left'); cell.PAD = 0.04
         if c == 2: tx.set_color('#123d22')
+fig.text(0.5, 0.02, 'As razões vêm de bases diferentes (65 e 198 unidades) e não são diretamente comparáveis.', ha='center', fontsize=9)
 salva(fig, 'versoes_jong.png', dpi=220)
 
 # ---------------- Pontius ----------------
@@ -217,12 +216,12 @@ def painel(ax, sub, titulo, grande=False):
     ax.grid(axis='x', color='#e5e5e5', lw=0.6); ax.set_axisbelow(True)
 bra = P[P.estrato.str.startswith('Brasil')]; r0 = bra.iloc[0]
 axb = fig.add_subplot(gs[:, 0])
-painel(axb, bra, f'Brasil sem Úmido · {r0.n} medições, {r0.grupos} grupos', grande=True)
+painel(axb, bra, f'Brasil sem Úmido · {r0.n} unidades, {r0.grupos} grupos', grande=True)
 axb.set_xlim(0, 4.2); axb.set_xlabel('Erro absoluto médio, MAD (t C/ha)', fontsize=11)
 for k, e in enumerate(['Cerrado', 'Pampa', 'Caatinga', 'Amazônia', 'Pantanal', 'Mata Atlântica']):
     sub = P[P.estrato == e]; r = sub.iloc[0]
     ax = fig.add_subplot(gs[k // 3, 2 + k % 3])
-    painel(ax, sub, f'{e} · {r.n} med., {r.grupos} gr.'); ax.set_xlim(0, sub.MAD.max() * 1.35)
+    painel(ax, sub, f'{e} · {r.n} un., {r.grupos} gr.'); ax.set_xlim(0, sub.MAD.max() * 1.35)
 leg = [Patch(color=CP[m]) for m in ORDEM] + [Patch(color='#555'), Patch(color='#cfcfcf')]
 fig.legend(leg, ORDEM + ['escuro = erro de nível (quantidade)', 'claro = erro de padrão (alocação)'],
            loc='upper left', bbox_to_anchor=(0.06, 0.995), ncol=5, frameon=False, fontsize=11)

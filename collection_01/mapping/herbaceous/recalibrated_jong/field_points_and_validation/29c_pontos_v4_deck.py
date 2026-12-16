@@ -103,7 +103,7 @@ pd.set_option('display.width', 250); print(T.round(2).to_string(index=False))
 
 f2 = lambda v: f'{v:.2f}'.replace('.', ',')
 f1 = lambda v: f'{v:.1f}'.replace('.', ',')
-TT = pd.DataFrame({'Estrato': T.estrato, 'Medições': T.medicoes, 'Grupos': T.grupos,
+TT = pd.DataFrame({'Estrato': T.estrato, 'Unidades': T.medicoes, 'Grupos': T.grupos,
                    'Campo t/ha': T.obs_med.map(f1), 'Campo ÷ Bagé': T.campo_sobre_eliana.map(lambda v: f1(v) + '×'),
                    'Erro Bagé': T['erro_Bagé'].map(lambda v: f2(v) + '×'),
                    'Erro CD·mediana': T['erro_CD·mediana'].map(lambda v: f2(v) + '×'),
@@ -128,7 +128,7 @@ for a, e in zip(axs, EST):
     a.scatter(x, q['CD·Bagé'], s=14, c='#f47230', marker='D', zorder=3)
     a.scatter(x, q.obs_tMS, s=16, c=TX, zorder=4)
     r = T[T.estrato == e].iloc[0]
-    a.set_title(f'{e}: {len(q)} medições, {r.grupos} grupo' + ('' if r.grupos == 1 else 's') + f'\ncampo ÷ Bagé: {f1(r.campo_sobre_eliana)}×', fontsize=10.5, loc='left')
+    a.set_title(f'{e}: {len(q)} unidades, {r.grupos} grupo' + ('' if r.grupos == 1 else 's') + f'\ncampo ÷ Bagé: {f1(r.campo_sobre_eliana)}×', fontsize=10.5, loc='left')
     a.set_xticks([]); a.set_ylim(bottom=0)
     for s in ['top', 'right']: a.spines[s].set_visible(False)
 axs[0].set_ylabel('t MS/ha'); axs[4].set_ylabel('t MS/ha')
