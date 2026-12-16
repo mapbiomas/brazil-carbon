@@ -6,7 +6,7 @@
 // do mês (biomassaMensal). SEM teto, SEM clip.
 //
 // Por ponto (pixel-mês) exporta:
-//   bio_eliana      média das biomassas por cena no mês da coleta (kg/ha)
+//   bio_jong      média das biomassas por cena no mês da coleta (kg/ha)
 //   red, swir1, swir2  média das reflectâncias harmonizadas do mês (para recalibrar)
 //   n_cenas         nº de cenas válidas no pixel no mês
 //   janela          0 = mês da coleta; 1 = usou ±1 mês (sinalizado, não misturar)
@@ -42,7 +42,7 @@ function prep_oli(img) {
 }
 function add_biomassa(img) {
   var bio = img.expression('exp(5.8195 + 26.1616 * red + 21.6240 * swir1 - 48.9521 * swir2)',
-    {red: img.select('red'), swir1: img.select('swir1'), swir2: img.select('swir2')}).rename('bio_eliana');
+    {red: img.select('red'), swir1: img.select('swir1'), swir2: img.select('swir2')}).rename('bio_jong');
   return img.addBands(bio);
 }
 function landsat(geom, ini, fim) {
@@ -56,7 +56,7 @@ function landsat(geom, ini, fim) {
 }
 
 // ---------- 3. Extração por ponto ----------
-var BANDAS = ['bio_eliana', 'red', 'swir1', 'swir2'];
+var BANDAS = ['bio_jong', 'red', 'swir1', 'swir2'];
 function composto(geom, ano, mes, folga) {
   var ini = ee.Date.fromYMD(ano, mes, 1).advance(-folga, 'month');
   var fim = ee.Date.fromYMD(ano, mes, 1).advance(1 + folga, 'month');
@@ -67,7 +67,7 @@ function extrai(ft) {
   var g = ft.geometry();
   var ano = ee.Number(ft.get('ano')).int();
   var mes = ee.Number(ft.get('mes')).int();
-  var vazio = ee.Dictionary({bio_eliana: null, red: null, swir1: null, swir2: null, n_cenas: 0});
+  var vazio = ee.Dictionary({bio_jong: null, red: null, swir1: null, swir2: null, n_cenas: 0});
   var r0 = composto(g, ano, mes, 0).reduceRegion(ee.Reducer.first(), g, 30);
   var r1 = composto(g, ano, mes, 1).reduceRegion(ee.Reducer.first(), g, 30);
   var usa0 = ee.Number(ee.Algorithms.If(r0.get('n_cenas'), r0.get('n_cenas'), 0)).gt(0);
@@ -96,10 +96,12 @@ var res = PONTOS.map(function (ft) {
 print('primeiros 5', res.limit(5));
 
 Export.table.toDrive({collection: res, description: 'WS_IPAM_herbaceas_extracao_mensal_86', fileNamePrefix: 'extracao_mensal_86', folder: PASTA_DRIVE,
-  fileFormat: 'CSV', selectors: ['uid','sitio_id','bioma','ano','mes','bio_eliana','red','swir1','swir2',
+  fileFormat: 'CSV', selectors: ['uid','sitio_id','bioma','ano','mes','bio_jong','red','swir1','swir2',
   'n_cenas','janela','pureza','pureza_c4','gsyn']});
 
-// ---------- 4. Checagem antes de tudo: Bagé (Fonseca, 2004) ----------
+// ---------- 4. Checagem antes de tudo: sítios de calibração do Jong ----------
+// CODIGO_CALIBRACAO: início do código desses sítios (regra calibracao_jong de 01_dados/restrito/selecao_fontes.csv).
+var CODIGO_CALIBRACAO = 'CODIGO';
 // Esperado se a reprodução estiver certa: a biomassa sobe de outubro a março.
-var bage = res.filter(ee.Filter.stringStartsWith('sitio_id', 'FONSECA_2004_TESE'));
-print('Bagé — bio_eliana por mês (kg/ha)', bage.select(['sitio_id','ano','mes','bio_eliana','n_cenas','janela']));
+var bage = res.filter(ee.Filter.stringStartsWith('sitio_id', CODIGO_CALIBRACAO));
+print('Sítios de calibração — bio_jong por mês (kg/ha)', bage.select(['sitio_id','ano','mes','bio_jong','n_cenas','janela']));

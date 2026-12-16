@@ -1,14 +1,14 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MapBiomas Carbono · Herbáceas nativas</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../v1.css?v=3"></head><body><div id="mb-topo"></div><script src="../topo.js?v=25" data-pagina="herbaceas"></script>
+<link rel="stylesheet" href="../v1.css?v=3"></head><body><div id="mb-topo"></div><script src="../topo.js?v=26" data-pagina="herbaceas"></script>
 <div id="pn">
 <header><h1>Campos e outras herbáceas nativas: do campo ao mapa</h1><p class="mut" id="dest">Carregando os dados…</p></header>
 <div class="filt"><form onsubmit="return false"><label>Bioma, território ou estado<select id="rec"></select></label><label>Ano<select id="ano"></select></label></form></div>
 <main><div class="kpi" id="kpi"></div><div class="g">
 <section class="card w"><h2>De onde partimos e aonde chegamos</h2></section>
 <div class="et w">
-<div class="card" style="--c:#E8590C"><b>Ponto de partida: Jong original</b><p>Modelo de satélite com os coeficientes de Fonseca (2004), calibrado nos campos pastejados de Bagé, na Campanha gaúcha, no Pampa. Usa o vermelho e o infravermelho de ondas curtas. Aplicado fora do Pampa, além da paisagem em que foi calibrado, estima menos biomassa do que o campo mediu.</p></div>
+<div class="card" style="--c:#E8590C"><b>Ponto de partida: Jong original</b><p>Modelo de satélite calibrado nos campos pastejados de Bagé, na Campanha gaúcha, no Pampa. Usa o vermelho e o infravermelho de ondas curtas. Aplicado fora do Pampa, além da paisagem em que foi calibrado, estima menos biomassa do que o campo mediu.</p></div>
 <div class="card" style="--c:#495057"><b>Dados de campo</b><p>482 medições de biomassa herbácea em 101 sítios, de 42 trabalhos, nos seis biomas. Cada medição foi ligada ao pixel do sítio, no mesmo mês da coleta.</p></div>
 <div class="card" style="--c:#2B8A3E"><b>Resultado: Jong recalibrado</b><p>A mesma equação, com coeficientes ajustados em cada bioma às medições de campo pela equipe do MapBiomas Carbono. É o mapa usado na Amazônia, no Cerrado e na Caatinga.</p></div></div>
 <section class="card w"><h2>O que se vê</h2><ul id="ve" style="margin:0;padding-left:20px;display:grid;gap:8px"></ul></section>
@@ -23,7 +23,7 @@
 <section class="card"><h2>O que o mapa não garante</h2><ul style="margin:0;padding-left:20px;display:grid;gap:8px">
 <li>O valor de cada pixel. O mapa serve para a escala do bioma e de grandes recortes territoriais, não para o pixel nem para a propriedade.</li>
 <li>O nível na Mata Atlântica. As 14 medições vêm de um só grupo de sítios, com campos altos, e não bastam para validar a recalibração. O nível ainda é incerto.</li>
-<li>Os campos úmidos. São 50 medições em 4 grupos, e 44 delas vêm de um só trabalho, na várzea do Pará.</li>
+<li>Os campos úmidos. São 50 medições em 4 grupos, e 44 delas vêm de um só trabalho.</li>
 <li>Amazônia, com 9 medições em 3 grupos, e Caatinga, com 11 em 5. Faltam sítios novos, longe dos que já existem.</li></ul></section>
 <section class="card"><h2>Como foi feito</h2><ul style="margin:0;padding-left:20px;display:grid;gap:8px">
 <li><b>Variável:</b> carbono na biomassa herbácea acima do solo, em t C/ha. Raízes ficam de fora.</li>

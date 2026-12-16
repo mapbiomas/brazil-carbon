@@ -3,21 +3,22 @@ Unidade: mediana por sitio_id × ano × mes das medições que passaram o funil 
 Saída: 03_saidas/teste_viva.csv
 """
 import os, json, re, numpy as np, pandas as pd
+import selecao_fontes as SF
 from scipy import stats
 
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(D, '..')
 s = open(os.path.join(R, '01_dados', 'restrito', 'dados.js'), encoding='utf-8').read()
 js = json.loads(re.search(r'window\.PC\s*=\s*(\{.*\})\s*;?\s*$', s, re.S).group(1))
 B = pd.DataFrame(js['pontos'], columns=js['campos'])
-H = pd.read_csv(os.path.join(R, '01_dados', 'restrito', 'extracao_hls_599.csv'))[['uid', 'bio_hls_roy', 'janela']]
-L = pd.read_csv(os.path.join(R, '01_dados', 'restrito', 'extracao_mensal_599.csv'))[['uid', 'bio_eliana', 'janela', 'pureza', 'pureza_c4']]
-U = pd.read_csv(os.path.join(R, '03_saidas', 'unidades.csv'))[['sitio_id', 'ano', 'mes', 'g', 'bioma']]
+H = SF.ler(os.path.join(R, '01_dados', 'restrito', 'extracao_hls_599.csv'))[['uid', 'bio_hls_roy', 'janela']]
+L = SF.ler(os.path.join(R, '01_dados', 'restrito', 'extracao_mensal_599.csv'))[['uid', 'bio_jong', 'janela', 'pureza', 'pureza_c4']]
+U = SF.ler(os.path.join(R, '03_saidas', 'unidades.csv'))[['sitio_id', 'ano', 'mes', 'g', 'bioma']]
 
 M = (B.rename(columns={'id': 'uid'})[['uid', 'sitio_id', 'ano', 'mes', 'bio', 'viva']]
      .merge(L.rename(columns={'janela': 'jl'}), on='uid').merge(H.rename(columns={'janela': 'jh'}), on='uid', how='left'))
 M = M[M.viva.notna() & (M.viva > 0) & (M.jl == 0)]
 G = M.groupby(['sitio_id', 'ano', 'mes'], as_index=False).agg(
-    viva=('viva', 'median'), bio=('bio', 'median'), bio_eliana=('bio_eliana', 'median'),
+    viva=('viva', 'median'), bio=('bio', 'median'), bio_jong=('bio_jong', 'median'),
     bio_hls_roy=('bio_hls_roy', 'median'), pureza=('pureza', 'median'), pureza_c4=('pureza_c4', 'median'))
 d0 = G.merge(U, on=['sitio_id', 'ano', 'mes'])          # só unidades que passaram o funil
 
@@ -30,7 +31,7 @@ def roda(d, alvo, rot):
         mu = pd.Series(ytr).groupby(tr.bioma.values).median()
         o[te] = [mu.get(b, np.median(ytr)) for b in d.bioma[te]]
     out = []
-    for k, p in {'E0-Landsat original': np.log(d.bio_eliana.values), 'E0-HLS (Roy)': np.log(d.bio_hls_roy.values),
+    for k, p in {'E0-Landsat original': np.log(d.bio_jong.values), 'E0-HLS (Roy)': np.log(d.bio_hls_roy.values),
                  'N0 mediana do bioma': o}.items():
         for bm in ['todos'] + sorted(d.bioma.unique()):
             m = np.isfinite(p) & ((d.bioma == bm).values if bm != 'todos' else True)

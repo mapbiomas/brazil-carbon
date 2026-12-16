@@ -7,7 +7,7 @@ carbono = 0,47 × MS (IPCC). Este script só extrai; os modelos ficam em 02_codi
 --fonte landsat  Landsat 5/7/8/9 C02 L2 (todas as datas). QA_PIXEL bits 1-4. CLOUD_COVER < 40.
 Nas duas fontes, as bandas OLI/HLS passam pela transformação OLI->ETM+ de Roy 2016 (como no Jong original).
 
-Por cena calcula: bio_eliana (fiel), e os índices NDVI, EVI, SAVI, MSAVI, NDMI, NBR, NDTI (SWIR1-SWIR2)/(SWIR1+SWIR2),
+Por cena calcula: bio_jong (fiel), e os índices NDVI, EVI, SAVI, MSAVI, NDMI, NBR, NDTI (SWIR1-SWIR2)/(SWIR1+SWIR2),
 STI (SWIR1/SWIR2); depois média do mês (janela 0) ou ±1 mês se o mês não tiver cena (janela 1).
 
 Uso:  py 01h_extrair_indices.py --fonte hls --pontos pontos_gee_599.csv
@@ -38,14 +38,14 @@ P = P[P.ano <= 2025]
 NOMES = ['blue', 'green', 'red', 'nir', 'swir1', 'swir2']
 SLOPES = ee.Image.constant([0.8474, 0.8483, 0.9047, 0.8462, 0.8937, 0.9071]).rename(NOMES)   # Roy 2016
 ITCPS = ee.Image.constant([0.0003, 0.0088, 0.0061, 0.0412, 0.0254, 0.0172]).rename(NOMES)
-IDX = ['bio_eliana', 'ndvi', 'evi', 'savi', 'msavi', 'ndmi', 'nbr', 'ndti', 'sti']
+IDX = ['bio_jong', 'ndvi', 'evi', 'savi', 'msavi', 'ndmi', 'nbr', 'ndti', 'sti']
 BANDAS = NOMES + IDX
 
 
 def indices(r):
     b = {k: r.select(k) for k in NOMES}
     e = lambda s: r.expression(s, b)
-    return (r.addBands(e('exp(5.8195 + 26.1616 * red + 21.6240 * swir1 - 48.9521 * swir2)').rename('bio_eliana'))
+    return (r.addBands(e('exp(5.8195 + 26.1616 * red + 21.6240 * swir1 - 48.9521 * swir2)').rename('bio_jong'))
             .addBands(e('(nir - red) / (nir + red)').rename('ndvi'))
             .addBands(e('2.5 * (nir - red) / (nir + 6 * red - 7.5 * blue + 1)').rename('evi'))
             .addBands(e('1.5 * (nir - red) / (nir + red + 0.5)').rename('savi'))
@@ -122,4 +122,4 @@ for i in range(0, len(P), a.lote):
 X = P.merge(pd.concat(partes), on='uid', how='left')
 nome = 'extracao_idx_%s_%s' % (a.fonte, a.pontos.replace('pontos_gee_', ''))
 X.to_csv(os.path.join(RAIZ, '01_dados', 'restrito', nome), index=False, encoding='utf-8')
-print(nome, 'linhas', len(X), '| mês exato', int((X.janela == 0).sum()), '| sem cena', int(X.bio_eliana.isna().sum()))
+print(nome, 'linhas', len(X), '| mês exato', int((X.janela == 0).sum()), '| sem cena', int(X.bio_jong.isna().sum()))

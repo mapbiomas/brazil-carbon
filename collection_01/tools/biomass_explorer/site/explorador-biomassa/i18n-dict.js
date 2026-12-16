@@ -2536,10 +2536,6 @@ window.MBI18N_DICT = {
 "Alternative bases (candidates)",
 "Bases alternativas (candidatas)"
 ],
-"Bibliografia aberta (Canastra/UFU {0}, Le Stradic et al. {1}, Tombador, Jalapão, Seger et al. {2}–{3}, tese de Fonseca {4}–{5}, Conrado et al. {6}, Calabozo {7} e outros) e base Fogo FAPESP ({8} sítios, {9} unidades": [
-"Open literature (Canastra/UFU {0}, Le Stradic et al. {1}, Tombador, Jalapão, Seger et al. {2}–{3}, Fonseca thesis {4}–{5}, Conrado et al. {6}, Calabozo {7} and others) and the Fogo FAPESP base ({8} sites, {9} units",
-"Bibliografía abierta (Canastra/UFU {0}, Le Stradic et al. {1}, Tombador, Jalapão, Seger et al. {2}–{3}, tesis de Fonseca {4}–{5}, Conrado et al. {6}, Calabozo {7} y otros) y base Fogo FAPESP ({8} sitios, {9} unidades"
-],
 "Biomassa (t/ha) usa as mesmas cores, com as quebras ÷ {0}": [
 "Biomass (t/ha) uses the same colors, with breaks ÷ {0}",
 "Biomasa (t/ha) usa los mismos colores, con los cortes ÷ {0}"
@@ -3070,10 +3066,6 @@ window.MBI18N_DICT = {
 "Contra o IFN": [
 "Against the NFI",
 "Contra el IFN"
-],
-"Coordenadas aproximadas na tese de Fonseca (estação de Bagé) e no Tombador/Zupo": [
-"Approximate coordinates in the Fonseca thesis (Bagé station) and at Tombador/Zupo",
-"Coordenadas aproximadas en la tesis de Fonseca (estación de Bagé) y en Tombador/Zupo"
 ],
 "Cor da classe até {0} t C/ha": [
 "Class color up to {0} t C/ha",
@@ -3639,10 +3631,6 @@ window.MBI18N_DICT = {
 "Outside the Cerrado and Caatinga, there are few savanna plots (indicative)",
 "Fuera del Cerrado y la Caatinga, hay pocas UAs de sabana (indicativo)"
 ],
-"Fora do Pampa ela erra o nível": [
-"Outside the Pampa it misses the level",
-"Fuera del Pampa yerra el nivel"
-],
 "Fração de carbono na biomassa seca": [
 "Carbon fraction of dry biomass",
 "Fracción de carbono en la biomasa seca"
@@ -3699,10 +3687,6 @@ window.MBI18N_DICT = {
 "GT Cerrado": [
 "Cerrado GT",
 "GT Cerrado"
-],
-"GT Cerrado (Celso)": [
-"Cerrado GT (Celso)",
-"GT Cerrado (Celso)"
 ],
 "GT Cerrado (IFN v{0})": [
 "Cerrado GT (NFI v{0})",
@@ -4325,10 +4309,6 @@ window.MBI18N_DICT = {
 "In the test plots, which were not used in training, it misses by {0}× (+{1}%), vs {2}× (+{3}%) for ESA, which filled the Caatinga in the integrated v{4}_{5}",
 "En las UAs de prueba, que no entraron en el entrenamiento, yerra {0}× (+{1}%), contra {2}× (+{3}%) de la ESA, que llenaba la Caatinga en el integrado v{4}_{5}"
 ],
-"Nas {0} áreas da tese (Bagé, nov e jan) dá ~{1} kg/ha contra {2}–{3} medidos": [
-"In the {0} thesis areas (Bagé, Nov and Jan) it gives ~{1} kg/ha vs {2}–{3} measured",
-"En las {0} áreas de la tesis (Bagé, nov y ene) da ~{1} kg/ha contra {2}–{3} medidos"
-],
 "Nenhum registro e nenhuma coordenada": [
 "No record and no coordinate",
 "Ningún registro y ninguna coordenada"
@@ -4408,10 +4388,6 @@ window.MBI18N_DICT = {
 "Nos {0} sítios em que a predição tem valor, ela erra por um fator de {1}, contra {2} da v{3}_{4}": [
 "At the {0} sites where the prediction has a value, it misses by a factor of {1}, vs {2} for v{3}_{4}",
 "En los {0} sitios donde la predicción tiene valor, yerra por un factor de {1}, contra {2} de la v{3}_{4}"
-],
-"Num deles, a coordenada da planilha estava a ~{0} km das parcelas": [
-"In one of them, the spreadsheet coordinate was ~{0} km from the plots",
-"En uno de ellos, la coordenada de la planilla estaba a ~{0} km de las parcelas"
 ],
 "Num mapa de exemplo": [
 "On an example map",
@@ -7152,10 +7128,6 @@ window.MBI18N_DICT = {
 "the total and the area-weighted total",
 "el total y el total ponderado por el área"
 ],
-"obter as coordenadas das {0} unidades de Bagé": [
-"obtain the coordinates of the {0} Bagé units",
-"obtener las coordenadas de las {0} unidades de Bagé"
-],
 "onde a entrega do GT ainda falta, entra uma fonte provisória (ESA, IFN + EBA, GPP)": [
 "where the GT delivery is still missing, a provisional source enters (ESA, NFI + EBA, GPP)",
 "donde la entrega del GT aún falta, entra una fuente provisoria (ESA, IFN + EBA, GPP)"
@@ -8802,7 +8774,7 @@ Object.assign(window.MBI18N_DICT, {
 "Campos e outras herbáceas nativas: do campo ao mapa": ["Grasslands and other native herbaceous vegetation: from the field to the map", "Campos y otras herbáceas nativas: del campo al mapa"],
 "De onde partimos e aonde chegamos": ["Where we started and where we got to", "De dónde partimos y adónde llegamos"],
 "Ponto de partida: Jong original": ["Starting point: original Jong", "Punto de partida: Jong original"],
-"Modelo de satélite com os coeficientes de Fonseca (2004), calibrado nos campos pastejados de Bagé, na Campanha gaúcha, no Pampa. Usa o vermelho e o infravermelho de ondas curtas. Aplicado fora do Pampa, além da paisagem em que foi calibrado, estima menos biomassa do que o campo mediu.": ["Satellite model with the coefficients of Fonseca (2004), calibrated in the grazed grasslands of Bagé, in the Campanha region of Rio Grande do Sul, in the Pampa. It uses red and shortwave infrared. Applied outside the Pampa, beyond the landscape where it was calibrated, it estimates less biomass than was measured in the field.", "Modelo satelital con los coeficientes de Fonseca (2004), calibrado en los campos pastoreados de Bagé, en la Campaña gaúcha, en el Pampa. Usa el rojo y el infrarrojo de onda corta. Aplicado fuera del Pampa, más allá del paisaje donde fue calibrado, estima menos biomasa que la medida en campo."],
+"Modelo de satélite calibrado nos campos pastejados de Bagé, na Campanha gaúcha, no Pampa. Usa o vermelho e o infravermelho de ondas curtas. Aplicado fora do Pampa, além da paisagem em que foi calibrado, estima menos biomassa do que o campo mediu.": ["Satellite model calibrated in the grazed grasslands of Bagé, in the Campanha region of Rio Grande do Sul, in the Pampa. It uses red and shortwave infrared. Applied outside the Pampa, beyond the landscape where it was calibrated, it estimates less biomass than was measured in the field.", "Modelo satelital calibrado en los campos pastoreados de Bagé, en la Campaña gaúcha, en el Pampa. Usa el rojo y el infrarrojo de onda corta. Aplicado fuera del Pampa, más allá del paisaje donde fue calibrado, estima menos biomasa que la medida en campo."],
 "O que fizemos": ["What we did", "Qué hicimos"],
 "482 medições de biomassa herbácea em 101 sítios, de 42 trabalhos, nos seis biomas. Cada medição foi ligada ao pixel do sítio, no mesmo mês da coleta.": ["482 measurements of herbaceous biomass at 101 sites, from 42 studies, in the six biomes. Each measurement was matched to the site's pixel in the month of sampling.", "482 mediciones de biomasa herbácea en 101 sitios, de 42 trabajos, en los seis biomas. Cada medición se vinculó al píxel del sitio, en el mismo mes de la colecta."],
 "Resultado: Jong recalibrado": ["Result: recalibrated Jong", "Resultado: Jong recalibrado"],
@@ -8843,7 +8815,7 @@ Object.assign(window.MBI18N_DICT, {
 "O que o mapa não garante": ["What the map does not guarantee", "Lo que el mapa no garantiza"],
 "O valor de cada pixel. O mapa serve para a escala do bioma e de grandes recortes territoriais, não para o pixel nem para a propriedade.": ["Individual pixel values. The map is meant for biome-scale and large-region analyses, not for individual pixels or properties.", "El valor de cada píxel. El mapa sirve para la escala del bioma y de grandes recortes territoriales, no para el píxel ni para la propiedad."],
 "O nível na Mata Atlântica. As 14 medições vêm de um só grupo de sítios, com campos altos, e não bastam para validar a recalibração. O nível ainda é incerto.": ["The level in the Mata Atlântica. The 14 measurements come from a single group of sites, with tall grasslands, and are not enough to validate the recalibration. The level is still uncertain.", "El nivel en la Mata Atlântica. Las 14 mediciones vienen de un solo grupo de sitios, con campos altos, y no bastan para validar la recalibración. El nivel todavía es incierto."],
-"Os campos úmidos. São 50 medições em 4 grupos, e 44 delas vêm de um só trabalho, na várzea do Pará.": ["Wet grasslands. There are 50 measurements in 4 groups, and 44 of them come from a single study, in the floodplains of Pará.", "Los campos húmedos. Son 50 mediciones en 4 grupos, y 44 de ellas vienen de un solo trabajo, en la llanura inundable de Pará."],
+"Os campos úmidos. São 50 medições em 4 grupos, e 44 delas vêm de um só trabalho.": ["Wet grasslands. There are 50 measurements in 4 groups, and 44 of them come from a single study.", "Los campos húmedos. Son 50 mediciones en 4 grupos, y 44 de ellas vienen de un solo trabajo."],
 "Amazônia, com 9 medições em 3 grupos, e Caatinga, com 11 em 5. Faltam sítios novos, longe dos que já existem.": ["Amazônia, with 9 measurements in 3 groups, and the Caatinga, with 11 in 5. New sites are needed, far from the existing ones.", "La Amazônia, con 9 mediciones en 3 grupos, y la Caatinga, con 11 en 5. Faltan sitios nuevos, lejos de los que ya existen."],
 "<b>Variável:</b> carbono na biomassa herbácea acima do solo, em t C/ha. Raízes ficam de fora.": ["<b>Variable:</b> carbon in aboveground herbaceous biomass, in t C/ha. Roots are not included.", "<b>Variable:</b> carbono en la biomasa herbácea sobre el suelo, en t C/ha. Las raíces quedan fuera."],
 "<b>Imagens:</b> Landsat e Sentinel-2 harmonizados (HLS), 30 m, só na estação de crescimento de cada bioma. O ano é o de início da estação.": ["<b>Images:</b> harmonized Landsat and Sentinel-2 (HLS), 30 m, only in the growing season of each biome. The year is the one in which the season starts.", "<b>Imágenes:</b> Landsat y Sentinel-2 armonizados (HLS), 30 m, solo en la estación de crecimiento de cada bioma. El año es el de inicio de la estación."],

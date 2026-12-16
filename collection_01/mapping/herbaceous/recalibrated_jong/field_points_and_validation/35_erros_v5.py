@@ -15,6 +15,7 @@ Ressalvas: E0 da unidade = média das cenas do mês da coleta (pixel-mês); o cl
 Saídas: 03_saidas/35_erros_v5/{35_previsoes.csv, 35_metricas.csv}
 """
 import os, importlib.util, numpy as np, pandas as pd
+import selecao_fontes as SF
 
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(D)
 DR = os.path.join(R, '01_dados', 'restrito'); O = os.path.join(R, '03_saidas', '35_erros_v5'); os.makedirs(O, exist_ok=True)
@@ -22,10 +23,10 @@ spec = importlib.util.spec_from_file_location('m18', os.path.join(D, '18_escada_
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 FC, FC_BAGE, TETO_BAGE = 0.47, 0.5, 3000
 
-U = pd.read_csv(os.path.join(DR, '28_base_canonica_unidades.csv'))
+U = SF.ler(os.path.join(DR, '28_base_canonica_unidades.csv'))
 d = m.prep(U[U.entra].copy())
-G = pd.read_csv(os.path.join(R, '03_saidas', '34_grassyn_unidades.csv'))
-BP = pd.read_csv(os.path.join(R, '03_saidas', '34c_bap_unidades.csv'))
+G = SF.ler(os.path.join(R, '03_saidas', '34_grassyn_unidades.csv'))
+BP = SF.ler(os.path.join(R, '03_saidas', '34c_bap_unidades.csv'))
 d = d.merge(G[['chave', 'grassyn']], on='chave', how='left').merge(BP[['chave', 'bap_tC']], on='chave', how='left')
 assert len(d) == 198 and d.grassyn.notna().all()
 um = d.estrato.eq('Úmido')
@@ -58,7 +59,7 @@ for i, g in enumerate(d.g150.unique()):
     print('grupo', i + 1, '/', d.g150.nunique(), flush=True)
 
 obs = np.exp(d.y.values) / 1000 * FC
-bage = np.clip(d.bio_eliana.values, 0, TETO_BAGE) / 1000 * FC_BAGE
+bage = np.clip(d.bio_jong.values, 0, TETO_BAGE) / 1000 * FC_BAGE
 P = pd.DataFrame({'chave': d.chave, 'bioma': d.bioma, 'umido': um.values, 'g150': d.g150, 'obs_tC': obs, BAGE: bage, BAPK: d.bap_tC.values,
                   **TC})
 P.to_csv(os.path.join(O, '35_previsoes.csv'), index=False, encoding='utf-8')

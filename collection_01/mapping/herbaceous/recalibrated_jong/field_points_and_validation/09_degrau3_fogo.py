@@ -3,14 +3,15 @@ F1: mediana do bioma + β·(x − x̄_bioma)   |   F2: Jong + intercepto bioma +
 Saídas: 03_saidas/degrau3_fogo.csv, degrau3_coeficientes.csv
 """
 import os, numpy as np, pandas as pd
+import selecao_fontes as SF
 from scipy import stats
 
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(D, '..')
-U = pd.read_csv(os.path.join(R, '03_saidas', 'unidades.csv')); U['uid'] = ['U%03d' % i for i in range(len(U))]
-X = pd.read_csv(os.path.join(R, '01_dados', 'restrito', 'extracao_mensal_86.csv'))
-F = pd.read_csv(os.path.join(R, '01_dados', 'restrito', 'fogo_86.csv'))
-d0 = U.merge(X[['uid', 'bio_eliana', 'n_cenas', 'janela', 'pureza', 'pureza_c4']], on='uid').merge(F[['uid', 'anos_sem_fogo', 'censurado']], on='uid')
-d0['ln_campo'] = d0.ln + np.log(1000); d0['x'] = np.log1p(d0.anos_sem_fogo); d0['ln_eli'] = np.log(d0.bio_eliana)
+U = SF.ler(os.path.join(R, '03_saidas', 'unidades.csv')); U['uid'] = ['U%03d' % i for i in range(len(U))]
+X = SF.ler(os.path.join(R, '01_dados', 'restrito', 'extracao_mensal_86.csv'))
+F = SF.ler(os.path.join(R, '01_dados', 'restrito', 'fogo_86.csv'))
+d0 = U.merge(X[['uid', 'bio_jong', 'n_cenas', 'janela', 'pureza', 'pureza_c4']], on='uid').merge(F[['uid', 'anos_sem_fogo', 'censurado']], on='uid')
+d0['ln_campo'] = d0.ln + np.log(1000); d0['x'] = np.log1p(d0.anos_sem_fogo); d0['ln_jong'] = np.log(d0.bio_jong)
 
 
 def roda(d, rot):
@@ -25,12 +26,12 @@ def roda(d, rot):
         beta = np.polyfit(xc, r, 1)[0] if xc.std() > 0 else 0.0
         f1 = n0 + beta * (t.x.values - np.array([xb.get(b, tr.x.mean()) for b in t.bioma]))
         bios = sorted(tr.bioma.unique())
-        A = np.column_stack([tr.ln_eli.values, tr.x.values] + [(tr.bioma == b).astype(float).values for b in bios])
-        y = tr.ln_campo.values - tr.ln_eli.values                     # ln do Jong com coeficiente fixo em 1 (offset)
+        A = np.column_stack([tr.ln_jong.values, tr.x.values] + [(tr.bioma == b).astype(float).values for b in bios])
+        y = tr.ln_campo.values - tr.ln_jong.values                     # ln do Jong com coeficiente fixo em 1 (offset)
         coef, *_ = np.linalg.lstsq(A[:, 1:], y, rcond=None)
         res = y - A[:, 1:] @ coef; duan = np.log(np.mean(np.exp(res)))
         ib = dict(zip(bios, coef[1:])); b2 = coef[0]
-        f2 = t.ln_eli.values + b2 * t.x.values + np.array([ib.get(b, np.mean(coef[1:])) for b in t.bioma]) + duan
+        f2 = t.ln_jong.values + b2 * t.x.values + np.array([ib.get(b, np.mean(coef[1:])) for b in t.bioma]) + duan
         P['N0 mediana bioma'][te] = n0; P['F1 mediana bioma + fogo'][te] = f1; P['F2 Jong + intercepto bioma + fogo'][te] = f2
     out = []
     for k, p in P.items():

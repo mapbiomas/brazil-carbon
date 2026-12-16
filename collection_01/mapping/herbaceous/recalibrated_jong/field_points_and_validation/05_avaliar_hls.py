@@ -6,39 +6,40 @@
 Saídas em 03_saidas/: hls_ponte.csv, hls_avaliacao.csv, hls_ponto_a_ponto.csv
 """
 import os, numpy as np, pandas as pd
+import selecao_fontes as SF
 from scipy import stats
 
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(D, '..')
-H = pd.read_csv(os.path.join(R, '01_dados', 'restrito', 'extracao_hls_599.csv'))
-L = pd.read_csv(os.path.join(R, '01_dados', 'restrito', 'extracao_mensal_599.csv'))
-U = pd.read_csv(os.path.join(R, '03_saidas', 'unidades.csv'))
+H = SF.ler(os.path.join(R, '01_dados', 'restrito', 'extracao_hls_599.csv'))
+L = SF.ler(os.path.join(R, '01_dados', 'restrito', 'extracao_mensal_599.csv'))
+U = SF.ler(os.path.join(R, '03_saidas', 'unidades.csv'))
 U['uid'] = ['U%03d' % i for i in range(len(U))]
-X86 = pd.read_csv(os.path.join(R, '01_dados', 'restrito', 'extracao_mensal_86.csv'))
+X86 = SF.ler(os.path.join(R, '01_dados', 'restrito', 'extracao_mensal_86.csv'))
 pd.set_option('display.width', 220)
 
 # ---------- 1) ponte ----------
 p = H[['uid', 'bioma', 'bio_hls_roy', 'bio_hls_raw', 'janela', 'n_l30', 'n_s30']].merge(
-    L[['uid', 'bio_eliana', 'janela']].rename(columns={'janela': 'janela_l'}), on='uid')
-p = p[(p.janela == 0) & (p.janela_l == 0)].dropna(subset=['bio_hls_roy', 'bio_eliana'])
+    L[['uid', 'bio_jong', 'janela']].rename(columns={'janela': 'janela_l'}), on='uid')
+p = p[(p.janela == 0) & (p.janela_l == 0)].dropna(subset=['bio_hls_roy', 'bio_jong'])
 linhas = []
 for bm in ['todos'] + sorted(p.bioma.unique()):
     q = p if bm == 'todos' else p[p.bioma == bm]
     if len(q) < 3: continue
     for v in ['bio_hls_roy', 'bio_hls_raw']:
-        dl = np.log(q[v]) - np.log(q.bio_eliana)
+        dl = np.log(q[v]) - np.log(q.bio_jong)
         linhas.append(dict(bioma=bm, variante=v, n=len(q), razao_mediana_hls_landsat=round(np.exp(dl.median()), 2),
-                           r_ln=round(np.corrcoef(np.log(q[v]), np.log(q.bio_eliana))[0, 1], 2),
+                           r_ln=round(np.corrcoef(np.log(q[v]), np.log(q.bio_jong))[0, 1], 2),
                            dif_ln_dp=round(dl.std(), 2)))
 PONTE = pd.DataFrame(linhas)
 PONTE.to_csv(os.path.join(R, '03_saidas', 'hls_ponte.csv'), index=False)
 print('=== 1) PONTE HLS x Landsat original (mesmo ponto e mês) ==='); print(PONTE.to_string(index=False))
 
 # ---------- 2) campo, unidade pixel-mês ----------
-Pm = pd.read_csv(os.path.join(R, '01_dados', 'restrito', 'pontos_gee_599.csv')).rename(columns={'id': 'uid'})
+Pm = SF.ler(os.path.join(R, '01_dados', 'restrito', 'pontos_gee_599.csv')).rename(columns={'id': 'uid'})
 Hs = H.merge(Pm[['uid']], on='uid')
 Hs = Hs[Hs.janela == 0].groupby(['sitio_id', 'ano', 'mes'], as_index=False)[['bio_hls_roy', 'bio_hls_raw', 'n_l30', 'n_s30']].median()
 d = U.merge(Hs, on=['sitio_id', 'ano', 'mes'], how='inner').merge(
-    X86[['uid', 'bio_eliana', 'janela', 'pureza', 'pureza_c4']], on='uid', how='left')
+    X86[['uid', 'bio_jong', 'janela', 'pureza', 'pureza_c4']], on='uid', how='left')
 d['ln_campo'] = d.ln + np.log(1000)
 
 
@@ -50,7 +51,7 @@ def avalia(d, rot):
         mu = tr.groupby('bioma').ln_campo.median()
         o[te] = [mu.get(b, tr.ln_campo.median()) for b in d.bioma[te]]
     P = {'E0-HLS (Roy)': np.log(d.bio_hls_roy).values, 'E0-HLS (cru)': np.log(d.bio_hls_raw).values,
-         'E0-Landsat original': np.log(d.bio_eliana).values, 'N0 mediana do bioma': o}
+         'E0-Landsat original': np.log(d.bio_jong).values, 'N0 mediana do bioma': o}
     out = []
     for k, pr in P.items():
         for bm in ['todos'] + sorted(d.bioma.unique()):
@@ -71,7 +72,7 @@ print('\n=== 2) CAMPO x E0 (sem recalibrar) vs nulo, grupo de 150 km fora ===');
 
 # ---------- 3) ponto a ponto ----------
 T = d2.assign(campo_t_ha=np.exp(d2.ln).round(2), hls_roy_t_ha=(d2.bio_hls_roy / 1000).round(2),
-              landsat_t_ha=(d2.bio_eliana / 1000).round(2), mediana_bioma_t_ha=(d2.prev_nulo / 1000).round(2))
+              landsat_t_ha=(d2.bio_jong / 1000).round(2), mediana_bioma_t_ha=(d2.prev_nulo / 1000).round(2))
 T = T[['uid', 'sitio_id', 'bioma', 'fis', 'ano', 'mes', 'g', 'pureza', 'campo_t_ha', 'hls_roy_t_ha', 'landsat_t_ha', 'mediana_bioma_t_ha']]
 T.to_csv(os.path.join(R, '03_saidas', 'hls_ponto_a_ponto.csv'), index=False)
 print('\n=== 3) ponto a ponto (pureza incl. savana) — primeiras linhas ==='); print(T.head(15).to_string(index=False))

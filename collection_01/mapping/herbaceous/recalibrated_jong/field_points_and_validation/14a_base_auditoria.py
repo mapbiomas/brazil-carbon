@@ -5,43 +5,44 @@ Também reproduz os números já reportados (N0, E0, E3 no principal só BR, 150
 Saída: 01_dados/restrito/14_base_auditoria.csv  (dados restritos: fica em restrito/)
 """
 import os, glob, numpy as np, pandas as pd
+import selecao_fontes as SF
 from scipy.cluster.hierarchy import linkage, fcluster
 
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(D, '..'); S = os.path.join(R, '03_saidas'); DR = os.path.join(R, '01_dados', 'restrito')
 
 # --- cópia fiel do bloco de montagem de 10_validacao_v2.py (modo vizinhos) ---
-U = pd.read_csv(os.path.join(S, 'unidades.csv')); U['uid'] = ['U%03d' % i for i in range(len(U))]
-X = pd.read_csv(os.path.join(DR, 'extracao_mensal_86.csv'))
-P86 = pd.read_csv(os.path.join(DR, 'pontos_gee_86.csv'))[['uid', 'lat', 'lon']]
-G = pd.read_csv(os.path.join(DR, 'gsyn_pontos_599.csv'))
-F = pd.read_csv(os.path.join(DR, 'fogo_86.csv'))
-M12 = pd.read_csv(os.path.join(DR, 'extracao_12meses_86.csv'))
+U = SF.ler(os.path.join(S, 'unidades.csv')); U['uid'] = ['U%03d' % i for i in range(len(U))]
+X = SF.ler(os.path.join(DR, 'extracao_mensal_86.csv'))
+P86 = SF.ler(os.path.join(DR, 'pontos_gee_86.csv'))[['uid', 'lat', 'lon']]
+G = SF.ler(os.path.join(DR, 'gsyn_pontos_599.csv'))
+F = SF.ler(os.path.join(DR, 'fogo_86.csv'))
+M12 = SF.ler(os.path.join(DR, 'extracao_12meses_86.csv'))
 tipo = G.groupby('sitio_id').grasssyn.agg(lambda s: s.mode().iloc[0]).rename('tipo')
-d0 = (U.merge(X[['uid', 'bio_eliana', 'red', 'swir1', 'swir2', 'n_cenas', 'janela', 'pureza', 'pureza_c4']], on='uid')
+d0 = (U.merge(X[['uid', 'bio_jong', 'red', 'swir1', 'swir2', 'n_cenas', 'janela', 'pureza', 'pureza_c4']], on='uid')
       .merge(P86, on='uid').merge(tipo, left_on='sitio_id', right_index=True, how='left')
       .merge(F[['uid', 'anos_sem_fogo']], on='uid'))
 d0['tipo'] = d0.tipo.fillna('fora_do_mapa')
 for c in ['lat', 'lon']: d0[c + 'r'] = d0[c].round(4); M12[c + 'r'] = M12[c].round(4)
-d0 = d0.merge(M12.groupby(['latr', 'lonr', 'ano']).bio_eliana.mean().rename('bio_media_ano'), left_on=['latr', 'lonr', 'ano'], right_index=True, how='left')
-d0['y'] = d0.ln + np.log(1000); d0['ln_eli'] = np.log(d0.bio_eliana); d0['x'] = np.log1p(d0.anos_sem_fogo)
-d0['lsaz'] = np.log(d0.bio_eliana / d0.bio_media_ano)
+d0 = d0.merge(M12.groupby(['latr', 'lonr', 'ano']).bio_jong.mean().rename('bio_media_ano'), left_on=['latr', 'lonr', 'ano'], right_index=True, how='left')
+d0['y'] = d0.ln + np.log(1000); d0['ln_jong'] = np.log(d0.bio_jong); d0['x'] = np.log1p(d0.anos_sem_fogo)
+d0['lsaz'] = np.log(d0.bio_jong / d0.bio_media_ano)
 d0['umido'] = 0; d0['origem'] = 'base'; d0['pais'] = 'BR'
 
 def junta(base, pad):
     fs = [os.path.join(DR, base)] + sorted(glob.glob(os.path.join(DR, pad)))
-    return pd.concat([pd.read_csv(f) for f in fs], ignore_index=True)
-Uc = pd.read_csv(os.path.join(S, 'unidades_cand.csv'))
+    return pd.concat([SF.ler(f) for f in fs], ignore_index=True)
+Uc = SF.ler(os.path.join(S, 'unidades_cand.csv'))
 Xc = junta('extracao_mensal_cand.csv', 'extracao_mensal_viz_*.csv')
-Gc = pd.read_csv(os.path.join(DR, 'gsyn_pontos_cand.csv'))
+Gc = SF.ler(os.path.join(DR, 'gsyn_pontos_cand.csv'))
 Fc = junta('fogo_cand.csv', 'fogo_viz_*.csv')
 Mc = junta('extracao_12meses_cand.csv', 'extracao_12meses_viz_*.csv')
-d1 = (Uc.merge(Xc[['uid', 'bio_eliana', 'red', 'swir1', 'swir2', 'n_cenas', 'janela', 'pureza', 'pureza_c4']], on='uid')
+d1 = (Uc.merge(Xc[['uid', 'bio_jong', 'red', 'swir1', 'swir2', 'n_cenas', 'janela', 'pureza', 'pureza_c4']], on='uid')
         .merge(Gc[['uid', 'grasssyn']].rename(columns={'grasssyn': 'tipo'}), on='uid', how='left')
         .merge(Fc[['uid', 'anos_sem_fogo']], on='uid'))
 for c in ['lat', 'lon']: d1[c + 'r'] = d1[c].round(4); Mc[c + 'r'] = Mc[c].round(4)
-d1 = d1.merge(Mc.groupby(['latr', 'lonr', 'ano']).bio_eliana.mean().rename('bio_media_ano'), left_on=['latr', 'lonr', 'ano'], right_index=True, how='left')
-d1['y'] = d1.ln + np.log(1000); d1['ln_eli'] = np.log(d1.bio_eliana); d1['x'] = np.log1p(d1.anos_sem_fogo)
-d1['lsaz'] = np.log(d1.bio_eliana / d1.bio_media_ano); d1['origem'] = 'nova'
+d1 = d1.merge(Mc.groupby(['latr', 'lonr', 'ano']).bio_jong.mean().rename('bio_media_ano'), left_on=['latr', 'lonr', 'ano'], right_index=True, how='left')
+d1['y'] = d1.ln + np.log(1000); d1['ln_jong'] = np.log(d1.bio_jong); d1['x'] = np.log1p(d1.anos_sem_fogo)
+d1['lsaz'] = np.log(d1.bio_jong / d1.bio_media_ano); d1['origem'] = 'nova'
 keep = list(dict.fromkeys([c for c in d0.columns if c in d1.columns] + ['n', 'fonte']))
 d0 = pd.concat([d0, d1[[c for c in keep if c in d1.columns]]], ignore_index=True)
 d0['tipo'] = d0.tipo.fillna('fora_do_mapa')
@@ -77,5 +78,5 @@ for g in d.g150.unique():
     pe3[te] = np.column_stack([np.ones(te.sum()), d.red[te], d.swir1[te], d.swir2[te]]) @ c3
 ft = lambda e: np.exp(np.sqrt(np.mean(e ** 2)))
 print('n =', len(d), 'grupos =', d.g150.nunique(), 'sítios =', d.sitio_id.nunique())
-print('N0 %.2f  E0 %.2f  E3/N0 %.2f' % (ft(d.y - p0), ft(d.y - d.ln_eli), ft(d.y - pe3) / ft(d.y - p0)))
+print('N0 %.2f  E0 %.2f  E3/N0 %.2f' % (ft(d.y - p0), ft(d.y - d.ln_jong), ft(d.y - pe3) / ft(d.y - p0)))
 print(d.groupby(['bioma', 'g150']).agg(n=('y', 'size'), sitios=('sitio_id', 'nunique'), fontes=('sitio_id', lambda s: s.str.split(':').str[0].nunique())).to_string())

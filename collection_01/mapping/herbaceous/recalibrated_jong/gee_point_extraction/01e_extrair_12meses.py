@@ -47,7 +47,7 @@ def ano_pixel(ft):
         c = col.filter(ee.Filter.calendarRange(m, m, 'month'))
         r = c.mean().addBands(c.count().rename('n')).reduceRegion(ee.Reducer.first(), g, 30)
         return ee.Feature(None, {'lat': ft.get('lat'), 'lon': ft.get('lon'), 'ano': ano, 'mes': m,
-                                 'bio_eliana': r.get('bio', -9999), 'n_cenas': r.get('n', 0)})
+                                 'bio_jong': r.get('bio', -9999), 'n_cenas': r.get('n', 0)})
     return ee.FeatureCollection(ee.List.sequence(1, 12).map(mes))
 
 
@@ -59,7 +59,7 @@ for i in range(0, len(P), 20):
     res = fc.map(ano_pixel).flatten().getInfo()['features']
     partes.append(pd.DataFrame([f['properties'] for f in res])); print('lote', i // 20 + 1, flush=True)
 X = pd.concat(partes)
-X.loc[(X.bio_eliana == -9999) | (X.n_cenas.fillna(0) == 0), 'bio_eliana'] = float('nan')
+X.loc[(X.bio_jong == -9999) | (X.n_cenas.fillna(0) == 0), 'bio_jong'] = float('nan')
 X.to_csv(os.path.join(RAIZ, '01_dados', 'restrito', f'extracao_12meses_{SUF}.csv'), index=False)
-print('linhas', len(X), '| pixel-ano', len(P), '| meses com cena', int(X.bio_eliana.notna().sum()))
+print('linhas', len(X), '| pixel-ano', len(P), '| meses com cena', int(X.bio_jong.notna().sum()))
 

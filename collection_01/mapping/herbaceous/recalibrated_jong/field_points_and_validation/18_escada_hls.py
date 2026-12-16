@@ -23,21 +23,21 @@ rng = np.random.default_rng(20261209)
 FC = 0.47
 IDX = ['ndvi', 'evi', 'savi', 'msavi', 'ndmi', 'nbr', 'ndti', 'sti']
 BANDS = ['blue', 'green', 'red', 'nir', 'swir1', 'swir2']
-VARS = BANDS + ['bio_eliana'] + IDX
+VARS = BANDS + ['bio_jong'] + IDX
 
 # ------------------------------------------------------------------ dados
-U = pd.read_csv(os.path.join(DR, '14_base_auditoria.csv'))      # unidades v2 (14a reproduz 10_validacao_v2)
-GA = pd.read_csv(os.path.join(S, 'conferencia_unidades_medicoes.csv'))
+U = SF.ler(os.path.join(DR, '14_base_auditoria.csv'))      # unidades v2 (14a reproduz 10_validacao_v2)
+GA = SF.ler(os.path.join(S, 'conferencia_unidades_medicoes.csv'))
 ordem = {'completa': 0, 'parcial': 1, 'compartimento': 2}
 GA['conf'] = GA.conferencia.str.split(':').str[0].str.strip()
 U['conf'] = U.uid.map(GA.groupby('uid').conf.agg(lambda s: max(s, key=lambda c: ordem.get(c, 1))))
 U['maior_fonte'] = U.uid.map(GA.groupby('uid').fonte_codigo.agg(lambda s: s.astype(str).str.startswith(tuple(SF.codigos('maior_fonte'))).any())).fillna(False).astype(bool)
-U['bage'] = U.sitio_id.str.startswith('FONSECA_2004')
+U['bage'] = U.sitio_id.str.startswith(tuple(SF.codigos('calibracao_jong')))
 U = U[U.f_principal_BR].copy()
-U = U.drop(columns=[c for c in ['bio_eliana', 'red', 'swir1', 'swir2', 'n_cenas', 'janela', 'ln_eli', 'ndti'] if c in U])
+U = U.drop(columns=[c for c in ['bio_jong', 'red', 'swir1', 'swir2', 'n_cenas', 'janela', 'ln_jong', 'ndti'] if c in U])
 
 def le_ext(src):
-    x = pd.concat([pd.read_csv(os.path.join(DR, f'extracao_idx_{src}_599.csv')), pd.read_csv(os.path.join(DR, f'extracao_idx_{src}_cand.csv'))], ignore_index=True)
+    x = pd.concat([SF.ler(os.path.join(DR, f'extracao_idx_{src}_599.csv')), SF.ler(os.path.join(DR, f'extracao_idx_{src}_cand.csv'))], ignore_index=True)
     x['latr'] = x.lat.round(4); x['lonr'] = x.lon.round(4); return x
 
 def anexa(u, x):
@@ -48,14 +48,14 @@ def anexa(u, x):
     xb = x[x.janela == 0]
     e1 = b.merge(xb.groupby(['latr', 'lonr', 'ano', 'mes'])[VARS + ['n_cenas', 'janela']].mean().reset_index(), on=['latr', 'lonr', 'ano', 'mes'], how='left')
     e1['multi_pixel'] = False
-    falta = e1.bio_eliana.isna()
+    falta = e1.bio_jong.isna()
     if falta.any():
         e2 = b[falta.values].merge(xb.groupby(['sitio_id', 'ano', 'mes'])[VARS + ['n_cenas', 'janela']].mean().reset_index(), on=['sitio_id', 'ano', 'mes'], how='left')
         e2['multi_pixel'] = True
         e1 = pd.concat([e1[~falta], e2], ignore_index=True)
     c['multi_pixel'] = False
     o = pd.concat([c, e1], ignore_index=True)
-    o['ok'] = (o.janela == 0) & (o.n_cenas >= 1) & o.bio_eliana.notna()
+    o['ok'] = (o.janela == 0) & (o.n_cenas >= 1) & o.bio_jong.notna()
     return o
 
 HLS, LS = le_ext('hls'), le_ext('landsat')
@@ -75,7 +75,7 @@ Bb = pd.DataFrame(Bl).reset_index(drop=True)
 def prep(d):
     d = d.copy()
     for c in VARS + ['y', 'ano', 'g150']: d[c] = pd.to_numeric(d[c], errors='coerce')
-    d['lnE0'] = np.log(d.bio_eliana)
+    d['lnE0'] = np.log(d.bio_jong)
     return d.dropna(subset=['y', 'lnE0', 'red', 'swir1', 'swir2']).reset_index(drop=True)
 A, Bb = prep(A), prep(Bb)
 
@@ -85,7 +85,7 @@ js = json.loads(re.search(r'window\.PC\s*=\s*(\{.*\})\s*;?\s*$', s, re.S).group(
 M = pd.DataFrame(js['pontos'], columns=js['campos']); M = M[pd.to_numeric(M.bio, errors='coerce') > 0].copy()
 M['bio'] = M.bio.astype(float)
 M = M.dropna(subset=['ano', 'mes']); M['ano'] = M.ano.astype(int); M['mes'] = M.mes.astype(int)
-pur = pd.read_csv(os.path.join(DR, 'extracao_mensal_599.csv'))[['uid', 'pureza']].rename(columns={'uid': 'id'})
+pur = SF.ler(os.path.join(DR, 'extracao_mensal_599.csv'))[['uid', 'pureza']].rename(columns={'uid': 'id'})
 M = M.merge(pur, on='id', how='left')
 ub = U[U.origem == 'base'][['sitio_id', 'ano', 'mes', 'g150', 'bioma', 'conf', 'maior_fonte', 'bage', 'tipo']]
 M = M.merge(ub, on=['sitio_id', 'ano', 'mes'], suffixes=('_m', ''))

@@ -22,7 +22,7 @@ rng = np.random.default_rng(20261209)
 pd.set_option('display.width', 250); pd.set_option('display.max_columns', 30)
 
 # conferência de unidades (por unidade, a categoria menos completa das medições)
-GA = pd.read_csv(os.path.join(S, 'conferencia_unidades_medicoes.csv'))
+GA = SF.ler(os.path.join(S, 'conferencia_unidades_medicoes.csv'))
 ordem = {'completa': 0, 'parcial': 1, 'compartimento': 2}
 GA['conf'] = GA.conferencia.str.split(':').str[0].str.strip()
 conf_u = GA.groupby('uid').conf.agg(lambda s: max(s, key=lambda c: ordem.get(c, 1)))
@@ -36,10 +36,10 @@ def pp_intercepto(r, chave, grupo):
 def escada(tr, te, gcol):
     o = {}
     mb = tr.groupby('bioma').y.median(); o['N0'] = np.array([mb.get(b, tr.y.median()) for b in te.bioma])
-    o['D1_E0'] = te.ln_eli.values
+    o['D1_E0'] = te.ln_jong.values
     # degrau 2 — GLOBAL (um único conjunto de coeficientes, sem bioma)
-    r = tr.y - tr.ln_eli; o['D2a_E0+nível'] = te.ln_eli.values + r.mean()                         # 1 parâmetro
-    cb = np.polyfit(tr.ln_eli, tr.y, 1); o['D2b_a+β·E0'] = np.polyval(cb, te.ln_eli)                 # 2 parâmetros
+    r = tr.y - tr.ln_jong; o['D2a_E0+nível'] = te.ln_jong.values + r.mean()                         # 1 parâmetro
+    cb = np.polyfit(tr.ln_jong, tr.y, 1); o['D2b_a+β·E0'] = np.polyval(cb, te.ln_jong)                 # 2 parâmetros
     A = np.column_stack([np.ones(len(tr)), tr.red, tr.swir1, tr.swir2]); c3, *_ = np.linalg.lstsq(A, tr.y.values, rcond=None)
     o['D2c_E3 4coef'] = np.column_stack([np.ones(len(te)), te.red, te.swir1, te.swir2]) @ c3       # 4 parâmetros (E3 atual)
     trg = tr.assign(bioma='BR'); f, lam = ridge_nested(trg, ['red', 'swir1', 'swir2'], gcol)
@@ -48,12 +48,12 @@ def escada(tr, te, gcol):
     h, mu = pp_intercepto(tr.y.values, tr.tipo.values, tr[gcol].values)
     o['D3a_nível grassyn (pp)'] = np.array([h.get(t, mu) for t in te.tipo])
     mt = tr.groupby('tipo').y.median(); o['D3b_N1 mediana grassyn'] = np.array([mt.get(t, tr.y.median()) for t in te.tipo])
-    rr = tr.y.values - np.polyval(cb, tr.ln_eli.values); h2, mu2 = pp_intercepto(rr, tr.tipo.values, tr[gcol].values)
-    o['D3c_a+β·E0 + grassyn (pp)'] = np.polyval(cb, te.ln_eli.values) + np.array([h2.get(t, mu2) for t in te.tipo])
+    rr = tr.y.values - np.polyval(cb, tr.ln_jong.values); h2, mu2 = pp_intercepto(rr, tr.tipo.values, tr[gcol].values)
+    o['D3c_a+β·E0 + grassyn (pp)'] = np.polyval(cb, te.ln_jong.values) + np.array([h2.get(t, mu2) for t in te.tipo])
     # β estimado DENTRO de grassyn (inclinação comum, intercepto por tipo, sem pooling)
-    tps = sorted(tr.tipo.unique()); Xd = np.column_stack([tr.ln_eli.values] + [(tr.tipo == t).astype(float).values for t in tps])
+    tps = sorted(tr.tipo.unique()); Xd = np.column_stack([tr.ln_jong.values] + [(tr.tipo == t).astype(float).values for t in tps])
     cd, *_ = np.linalg.lstsq(Xd, tr.y.values, rcond=None); it = dict(zip(tps, cd[1:]))
-    o['D3d_β·E0 dentro grassyn'] = cd[0] * te.ln_eli.values + np.array([it.get(t, np.polyval(cb, 0) * 0 + np.median(cd[1:])) for t in te.tipo])
+    o['D3d_β·E0 dentro grassyn'] = cd[0] * te.ln_jong.values + np.array([it.get(t, np.polyval(cb, 0) * 0 + np.median(cd[1:])) for t in te.tipo])
     o['_beta_global'] = cb[0]; o['_beta_dentro'] = cd[0]
     return o
 
@@ -104,7 +104,7 @@ if __name__ == '__main__':
     rows, exs = [], []
     CEN = [('principal BR, LOGO 150 km', d0, 'g150'), ('principal BR, LOGO 50 km', d0, 'g50'), ('principal BR, deixa-uma-fonte', d0.assign(f_=d0.fonte_), 'f_'),
            ('sem a maior fonte (150 km)', d0[~d0.maior_fonte], 'g150'), ('só conferência completa (150 km)', d0[d0.conf == 'completa'], 'g150'),
-           ('sem os dados de calibração do Jong (150 km)', d0[~d0.sitio_id.str.startswith('FONSECA_2004')], 'g150'),
+           ('sem os dados de calibração do Jong (150 km)', d0[~d0.sitio_id.str.startswith(tuple(SF.codigos('calibracao_jong')))], 'g150'),
            ('+ savana BR (150 km)', B[B.f_principal_BR_savana], 'g150'), ('+ vizinhos (150 km)', B[B.f_viz], 'g150')]
     for rot, dd, gcol in CEN:
         d, P, ex = cv(dd, gcol); rows += compara(d, P, gcol, rot); ex['esquema'] = rot; exs.append(ex)
@@ -114,7 +114,7 @@ if __name__ == '__main__':
 
     # --------------------------------------------- 3. permutação dos espectros (substitui o bloco F do 14b)
     perm = []
-    cols_sp = ['red', 'swir1', 'swir2', 'ln_eli']
+    cols_sp = ['red', 'swir1', 'swir2', 'ln_jong']
     for it in range(300):
         dp = d0.copy(); idx = rng.permutation(len(dp))
         for c in cols_sp: dp[c] = d0[c].values[idx]
@@ -158,7 +158,7 @@ if __name__ == '__main__':
     var_u = np.where(nn > 1, (np.pi / 2) * s2rep / nn, s2rep)
     piso_rep = np.sqrt(np.mean(var_u))
     # compartimento: serapilheira não informada. Fração de serapilheira onde ela veio separada (base consolidada)
-    C = pd.read_csv(os.path.join(R, '01_dados', 'candidatos', '_CONSOLIDADO.csv'))
+    C = SF.ler(os.path.join(R, '01_dados', 'candidatos', '_CONSOLIDADO.csv'))
     sp = pd.to_numeric(C.serapilheira, errors='coerce'); ok_ = (sp > 0) & (C.bio_t_ha > 0)
     dl = np.log((C.bio_t_ha[ok_] + sp[ok_]) / C.bio_t_ha[ok_])
     nao_inf = (GA[GA.teste.astype(str).str.startswith('principal')].groupby('uid').compartimento.first().str.contains('não informada'))
@@ -174,9 +174,9 @@ if __name__ == '__main__':
     piso.to_csv(os.path.join(S, '14c_piso_unidade.csv'), index=False); print('\nPISO'); print(piso.to_string(index=False))
 
     # --------------------------------------------- 6. variograma dos resíduos com envelope
-    U = pd.read_csv(os.path.join(S, 'unidades.csv')); U['uid'] = ['U%03d' % i for i in range(len(U))]
-    U = U.merge(pd.read_csv(os.path.join(DR, 'pontos_gee_86.csv'))[['uid', 'lat', 'lon']], on='uid')
-    Uc = pd.read_csv(os.path.join(S, 'unidades_cand.csv')); Uc = Uc[Uc.pais == 'BR']
+    U = SF.ler(os.path.join(S, 'unidades.csv')); U['uid'] = ['U%03d' % i for i in range(len(U))]
+    U = U.merge(SF.ler(os.path.join(DR, 'pontos_gee_86.csv'))[['uid', 'lat', 'lon']], on='uid')
+    Uc = SF.ler(os.path.join(S, 'unidades_cand.csv')); Uc = Uc[Uc.pais == 'BR']
     if 'umido' in Uc: Uc = Uc[Uc.umido == 0]
     A = pd.concat([U[['sitio_id', 'bioma', 'lat', 'lon', 'ln']], Uc[['sitio_id', 'bioma', 'lat', 'lon', 'ln']]])
     st = A.groupby('sitio_id').agg(bioma=('bioma', 'first'), lat=('lat', 'median'), lon=('lon', 'median'), ln=('ln', 'median')).reset_index()
@@ -205,7 +205,7 @@ if __name__ == '__main__':
     print(f'\nVARIOGRAMA (resíduo da mediana do bioma, {len(st)} sítios BR, pares do mesmo bioma; variância {st.res.var():.3f})'); print(VG.to_string(index=False))
 
     # --------------------------------------------- 7. domínio de calibração (faixa espectral dos dados de calibração do Jong)
-    bg = d0[d0.sitio_id.str.startswith('FONSECA_2004')]
+    bg = d0[d0.sitio_id.str.startswith(tuple(SF.codigos('calibracao_jong')))]
     fora = np.zeros(len(d0), bool)
     for c in ['red', 'swir1', 'swir2']: fora |= (d0[c] < bg[c].min()) | (d0[c] > bg[c].max())
     dom = d0.assign(fora=fora).groupby('bioma').fora.agg(['sum', 'size'])

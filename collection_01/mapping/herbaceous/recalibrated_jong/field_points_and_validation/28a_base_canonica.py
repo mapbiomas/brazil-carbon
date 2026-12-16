@@ -12,7 +12,7 @@ Regras:
     R9 21 se a fonte descreve campo e dossel < 30 %; 33 se a fonte descreve campo ou campo úmido
   R6 Estrato úmido: maioria da janela em 7/11, ou classe 33 com fonte úmida. No mapa: pixels 7/11 recebem o coeficiente úmido.
 Limitações conhecidas: a busca por 'várzea' na descrição também aceita nomes de lugar; isso afeta 2 unidades da Caatinga,
-  cujo nível não muda (1,37 t MS/ha). No estrato úmido, 44 das 50 unidades vêm de uma várzea no Pará, e o coeficiente
+  sem mudar o nível do bioma. No estrato úmido, 44 das 50 unidades vêm de um só trabalho, e o coeficiente
   vale para todos os pixels 7/11.
 Saídas: 01_dados/restrito/28_base_canonica_pontos.csv (os 832, com motivo e entra),
         01_dados/restrito/28_base_canonica_unidades.csv (unidades pixel-mês usadas)
@@ -25,7 +25,7 @@ t = open(os.path.join(S, 'para_subir', 'dados_novo.js'), encoding='utf-8').read(
 o, _ = json.JSONDecoder().raw_decode(t[t.find('{'):])
 P = pd.DataFrame(o['pontos'], columns=o['campos'])
 for c in ['ano', 'mes', 'bio', 'lat', 'lon']: P[c] = pd.to_numeric(P[c], errors='coerce')
-av = pd.read_csv(os.path.join(DR, 'avaliacao.csv'))[['id', 'aval']]; P = P.merge(av, on='id', how='left')
+av = SF.ler(os.path.join(DR, 'avaliacao.csv'))[['id', 'aval']]; P = P.merge(av, on='id', how='left')
 txt = (P.metodo.fillna('') + ' ' + P.obs.fillna('') + ' ' + P.sitio.fillna('')).str.lower()
 PQ = SF.codigos('coordenada_sede')
 CAMPO = re.compile(r'campo|open savanna|savana aberta|parque|graminosa|pastagem nativa|estepe|rupestre|lavrado|várzea|varzea', re.I)
@@ -43,7 +43,7 @@ marca(P.aval.eq('invalido'), 'fora dos critérios de seleção')
 marca(P.fonte.str.contains('|'.join(SF.codigos('carga_combustivel')), na=False), 'carga de combustível')
 marca(P.fonte.isin(PQ) | txt.str.contains('coordenada aproximada do parque'), 'coordenada de sede/estação')
 # filtro de tratamento por texto só vale para a base antiga; os candidatos já passaram pela triagem do 12a
-FONTES_12A = set(pd.read_csv(os.path.join(S, 'unidades_cand.csv')).fonte)
+FONTES_12A = set(SF.ler(os.path.join(S, 'unidades_cand.csv')).fonte)
 marca(txt.str.contains('adub|fertiliz|roçad|ceifa|nitrog') & ~P.fonte.isin(FONTES_12A), 'tratamento com adubo/corte')
 marca(SF.fora_pelo_texto(P.fonte, txt), 'tratamento ou valor derivado')
 marca(P.ano.isna() | P.mes.isna() | ~(P.bio > 0), 'sem ano/mês/valor')
@@ -56,12 +56,12 @@ spec = importlib.util.spec_from_file_location('m18', os.path.join(D, '18_escada_
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 VARS = m.VARS
 def ext(src):
-    a = pd.read_csv(os.path.join(DR, f'extracao_idx_{src}_599.csv'))           # por ponto (uid = id)
+    a = SF.ler(os.path.join(DR, f'extracao_idx_{src}_599.csv'))           # por ponto (uid = id)
     a = a.merge(P[['id', 'chave']], left_on='uid', right_on='id', how='inner')
-    b = pd.read_csv(os.path.join(DR, f'extracao_idx_{src}_cand.csv'))          # por unidade candidata
+    b = SF.ler(os.path.join(DR, f'extracao_idx_{src}_cand.csv'))          # por unidade candidata
     b['chave'] = b.sitio_id + '|' + b.ano.astype(str) + '|' + b.mes.astype(str)
     x = pd.concat([a, b], ignore_index=True)
-    x = x[(x.n_cenas >= 1) & x.bio_eliana.notna()]
+    x = x[(x.n_cenas >= 1) & x.bio_jong.notna()]
     return x.groupby('chave').agg({**{v: 'mean' for v in VARS}, 'n_cenas': 'max', 'janela': 'min'})
 XH, XL = ext('hls'), ext('landsat')
 Pu = P[motivo == ''].copy()
@@ -85,7 +85,7 @@ U['uid'] = ['K%03d' % i for i in range(len(U))]
 # ---- janela 3x3 Col. 11 (GEE, todas as unidades, cache)
 cache = os.path.join(DR, '28_classes_3x3.csv')
 if os.path.exists(cache):
-    K = pd.read_csv(cache)
+    K = SF.ler(cache)
 else:
     import ee
     ee.Initialize(project='mapbiomas-brazil')
@@ -104,7 +104,7 @@ U = U.merge(K, on='chave', how='left')
 n = lambda c: U[c].fillna(0) if c in U else 0
 
 # ---- dossel Meta
-Dz = pd.read_csv(os.path.join(S, '19_dossel_pontos_grupos.csv'))
+Dz = SF.ler(os.path.join(S, '19_dossel_pontos_grupos.csv'))
 from scipy.spatial import cKDTree
 dist, ix = cKDTree(np.c_[Dz.lat, Dz.lon]).query(np.c_[U.lat, U.lon])
 U['dossel2'] = np.where(dist < 0.003, Dz.meta_ge2.values[ix], np.nan)
