@@ -18,6 +18,14 @@ classes 15 and 21 come from the maps of the Pantanal team (see [Pantanal biome](
 LAPIG v5 is the pasture carbon stock map of the Laboratório de Processamento de Imagens e Geoprocessamento (LAPIG, Universidade Federal de Goiás),
 produced for MapBiomas Collection 11. Only its aboveground band is used; the belowground band is not.
 
+## References
+
+Global Pasture Watch: the uGPP used here is described in Isik et al. (2025); the annual grassland maps of the same initiative are described in Parente et al. (2024).
+
+- LAPIG pasture carbon stock, version 5 (MapBiomas Collection 11): Laboratório de Processamento de Imagens e Geoprocessamento (LAPIG), Universidade Federal de Goiás, <https://lapig.iesa.ufg.br/>.
+- Isik, M. S., Parente, L., Consoli, D., Sloat, L., Mesquita, V. V., Ferreira, L. G., Sabbatini, S., Stanimirova, R., Teles, N. M., Robinson, N., Costa Junior, C., Hengl, T. (2025). Light use efficiency (LUE) based bimonthly gross primary productivity (GPP) for global grasslands at 30 m spatial resolution (2000–2022). PeerJ 13, e19774. <https://doi.org/10.7717/peerj.19774>
+- Parente, L., Sloat, L., Mesquita, V., Consoli, D., Stanimirova, R., Hengl, T., et al. (2024). Annual 30-m maps of global grassland class and extent (2000–2022) based on spatiotemporal Machine Learning. Scientific Data 11, 1303. <https://doi.org/10.1038/s41597-024-04139-6>
+
 ## Conversion of uGPP
 
 ```
