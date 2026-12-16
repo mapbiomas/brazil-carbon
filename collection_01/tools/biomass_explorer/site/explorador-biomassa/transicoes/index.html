@@ -5,7 +5,7 @@
 #pn .mx td{text-align:center;min-width:88px}#pn .mx td:first-child,#pn .mx th:first-child{text-align:left}#pn .mx td.ig{outline:2px solid var(--mut);outline-offset:-2px}#pn .mx .b0{font-weight:700}
 #pn .fx{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}#pn td.es,#pn th.es{text-align:left}
 @media(max-width:700px){#pn .fx{grid-template-columns:1fr 1fr}}
-</style></head><body><div id="mb-topo"></div><script src="../topo.js?v=24" data-pagina="transicoes"></script>
+</style></head><body><div id="mb-topo"></div><script src="../topo.js?v=25" data-pagina="transicoes"></script>
 <div id="pn">
 <header><h1>Transições: o que mudou e o que ficou estável</h1><p class="mut" id="dest">Carregando os dados…</p></header>
 <div class="filt"><form onsubmit="return false"><label>Bioma ou território<select id="bio"></select></label><label>Estado<select id="uf"></select></label><label>Ano do evento<select id="ev"></select></label></form></div>
@@ -22,7 +22,7 @@
 <label>Medida<select id="mm"><option value="a">Área</option><option value="d">Mudança do carbono por hectare</option></select></label><div class="scroll"><table class="mx" id="tx"></table></div><p class="mut">Linha: cobertura em 2013. Coluna: cobertura em 2025. Com borda, a cobertura é a mesma nas duas pontas, mesmo que tenha mudado no meio do caminho.</p></section>
 <section class="card w"><div class="h"><div><h2>Dados para os seus próprios gráficos</h2><p class="mut">Uma linha por grupo e ano, no recorte escolhido. Para t C/ha, divida o carbono medido pela área medida.</p></div><div class="b"><button class="dl" data-d="tcsv">CSV do recorte</button></div></div></section>
 </div></main><div id="msg" role="status"></div><div id="tip"></div></div>
-<script src="../v1.js?v=6"></script><script>
+<script src="../v1.js?v=7"></script><script>
 "use strict";
 const G=['Estável','Fogo em um ano','Fogo em dois anos ou mais','Corte seletivo','Corte seletivo e fogo','Uma mudança de cobertura','Duas mudanças ou mais'].map(TR);
 const RG=['Mesma cobertura nos 13 anos, sem fogo nem corte seletivo','Mesma cobertura; queimou em um ano só','Mesma cobertura; conta a partir do primeiro fogo','Floresta nos 13 anos, com corte e sem fogo; conta a partir do primeiro corte','Floresta nos 13 anos; conta a partir do que veio primeiro','Conta a partir do primeiro ano na cobertura nova','Sem um evento único; fica fora do antes e depois'].map(TR);
