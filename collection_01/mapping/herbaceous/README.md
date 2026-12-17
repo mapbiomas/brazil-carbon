@@ -52,19 +52,22 @@ Script names and code comments are in Portuguese. The scripts were written for a
 
 To run the model without recalibrating it, use the coefficients already fitted by the MapBiomas Carbon team, in [`03_saidas/28_coeficientes_v4.csv`](03_saidas/28_coeficientes_v4.csv), with the scripts in [`recalibrated_jong/v5/`](recalibrated_jong/v5/), in Google Earth Engine. No field data are needed.
 
-To recalibrate the model or repeat the validation, download the field measurements from Carbon Data (or use any other database). They are not in this repository. Save them in `01_dados/restrito/` as a table with these columns:
+To recalibrate the model or repeat the validation, download the field measurements from Carbon Data (or use any other database). They are not in this repository. `28a_base_canonica.py` reads them as a table with one row per measurement and these columns:
 
 | Column | Content |
 |---|---|
 | `id` | identifier of the measurement |
-| `sitio_id` | identifier of the site |
 | `fonte` | identifier of the study or dataset |
-| `bioma` | IBGE biome |
+| `sitio`, `sitio_id` | name and identifier of the site |
+| `fisionomia` | vegetation type described in the source |
+| `metodo`, `obs` | sampling method and notes, as described in the source |
 | `ano`, `mes` | year and month of the harvest |
 | `lat`, `lon` | coordinates of the plot, decimal degrees (WGS 84) |
-| `bio` | standing aboveground herbaceous biomass, live and dead, t DM/ha |
+| `bio` | standing aboveground herbaceous biomass, live and dead, t of dry mass per hectare |
 
-`28a_base_canonica.py` applies the selection rules and groups the measurements into calibration units, `28b_coeficientes_v4.py` fits the coefficients, and the scripts listed in [`recalibrated_jong/field_points_and_validation/`](recalibrated_jong/field_points_and_validation/) run the leave-one-group-out validation. Rules that apply to specific sources are read from `01_dados/restrito/selecao_fontes.csv` (columns `regra`, `fonte_codigo`, `detalhe`, `bioma`, `referencia`); with another database, that file can hold only the header.
+Two auxiliary tables go in `01_dados/restrito/`: `avaliacao.csv` (columns `id`, `aval`; `invalido` marks a measurement left out after checking its source) and `selecao_fontes.csv` (columns `regra`, `fonte_codigo`, `detalhe`, `bioma`, `referencia`), with the rules that apply to specific sources. With another database, both can hold only the header.
+
+`28a_base_canonica.py` applies the selection rules and groups the measurements into calibration units, `28b_coeficientes_v4.py` fits the coefficients, and the scripts in [`recalibrated_jong/field_points_and_validation/`](recalibrated_jong/field_points_and_validation/) run the leave-one-group-out validation.
 
 ## Field data and credits
 
