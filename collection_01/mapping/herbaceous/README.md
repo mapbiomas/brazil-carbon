@@ -40,6 +40,7 @@ In the Pantanal, the herbaceous map is the delivery of the Upper Paraguay Basin 
 | Folder | Contents |
 |---|---|
 | [`original_jong/`](original_jong/) | the author's code, unmodified copy; origin in `ORIGIN.md` |
+| [`recalibrated_jong/`](recalibrated_jong/) | both Jong maps and the recalibration; its README describes each subfolder |
 | [`recalibrated_jong/v5/`](recalibrated_jong/v5/) | current maps, processed in Google Earth Engine by 1:250,000 map sheet (549 sheets). `v5_00_e0_comum.py`, `v5_01_jong_bage.py` and `v5_02_jong_cd.py` define the maps; the other scripts are checks |
 | [`recalibrated_jong/field_points_and_validation/`](recalibrated_jong/field_points_and_validation/) | preparation of the field data, recalibration and leave-one-group-out spatial cross-validation, with sites within 150 km of each other grouped together |
 | [`recalibrated_jong/gee_point_extraction/`](recalibrated_jong/gee_point_extraction/) | extraction of reflectance time series, land cover, canopy cover and fire history at the field sites, plus auxiliary scripts for map sheets |
@@ -67,7 +68,3 @@ The recalibration and the validation use 482 measurements of herbaceous biomass 
 Grassland types follow the GrassSyn map: Overbeck et al. (2022), *Perspectives in Plant Ecology, Evolution and Systematics* 56, 125687, https://doi.org/10.1016/j.ppees.2022.125687.
 
 We thank E. L. Fonseca (UFRGS) for the Jong model and the guidance, and all the researchers who shared their field data.
-
-## Note on AI use
-
-The code and text of the recalibrated Jong (`recalibrated_jong/`) and this README were written with the help of an AI assistant (Claude, by Anthropic). The rules, decisions and checks are the team's, who reviewed the results and are responsible for the content.
