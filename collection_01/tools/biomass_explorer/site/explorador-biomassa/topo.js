@@ -125,5 +125,5 @@
   // o dicionário é grande e só é baixado em espanhol ou inglês
   var lg = (new URLSearchParams(location.search).get("lang") || "").toLowerCase().slice(0, 2);
   if (!/^(pt|es|en)$/.test(lg)) { try { lg = localStorage.getItem("carboncal:lang"); } catch (e) {} }
-  if (!window.MBI18N) document.write((/^(es|en)$/.test(lg) ? '<script src="' + base + 'i18n-dict.js?v=28"><\/script>' : "") + '<script src="' + base + 'i18n.js?v=12"><\/script>');
+  if (!window.MBI18N) document.write((/^(es|en)$/.test(lg) ? '<script src="' + base + 'i18n-dict.js?v=29"><\/script>' : "") + '<script src="' + base + 'i18n.js?v=12"><\/script>');
 })();
