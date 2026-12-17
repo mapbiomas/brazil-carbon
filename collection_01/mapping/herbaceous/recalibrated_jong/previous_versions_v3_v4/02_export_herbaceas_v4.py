@@ -6,7 +6,7 @@ Testes exportados (uma task por carta, 26 bandas, HLS lido uma vez -> coleção 
   eq3b_bYYYY   exp(a_estrato + b_estrato * ln E0_mês) * Duan, média anual dos meses
   ndvi_bYYYY   exp(a_estrato + b * NDVI_mês) * Duan, média anual dos meses
 Mediana (N0 x Duan por estrato): 1 imagem nacional direta (--teste mediana), sem satélite.
-Jong original: não muda; usar BRASIL_v3/eliana_original_brasil.
+Jong original: não muda; usar BRASIL_v3/jong_original_brasil.
 Nada é zerado aqui (zerar classe é papel da integração). Máscara: união 2013-2025 de 7/11/12/29/50/77/84.
 Saída float32 em t C/ha (C = 0,47 * MS). Destino: .../HERBACEAS/BRASIL_v4. Tasks: WS_IPAM_herbaceas_v4_*.
 

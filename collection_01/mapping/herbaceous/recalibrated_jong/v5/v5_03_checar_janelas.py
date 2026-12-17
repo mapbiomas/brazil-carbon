@@ -1,7 +1,7 @@
 """v5_03: teste em janelas pequenas (~11 x 11 km, interior de cada bioma), sem exportar nada.
 
 Compara, no mesmo ano e nos pixels de campo do ano (7/11/12/50/77/84 da Col. 11):
-  Jong original v5 | Jong recalibrado v5 mensal (a) | Jong recalibrado v5 estação (b) | v4 eq_3b_brasil | v3 eliana_original_brasil
+  Jong original v5 | Jong recalibrado v5 mensal (a) | Jong recalibrado v5 estação (b) | v4 eq_3b_brasil | v3 jong_original_brasil
 e conta as cenas HLS da estação na janela. Saída: 03_saidas/33_v5_checar_janelas.csv.
 
 Uso: py v5_03_checar_janelas.py [--anos 2016,2020,2024]
@@ -19,7 +19,7 @@ if '--anos' in sys.argv:
 
 H = 'projects/mapbiomas-brazil/assets/CARBON/MAPPING/HERBACEAS'
 V4 = ee.Image(f'{H}/BRASIL_v4/eq_3b_brasil')
-V3 = ee.Image(f'{H}/BRASIL_v3/eliana_original_brasil')
+V3 = ee.Image(f'{H}/BRASIL_v3/jong_original_brasil')
 JANELAS = [('Mata Atlântica', 'Campos Gerais PR', -50.00, -25.20), ('Mata Atlântica', 'Mantiqueira', -44.70, -22.40),
            ('Pampa', 'Campanha', -55.00, -30.80), ('Pampa', 'Taim', -52.50, -32.60),
            ('Cerrado', 'Veadeiros', -47.50, -14.10), ('Cerrado', 'Jalapão', -46.60, -10.40),

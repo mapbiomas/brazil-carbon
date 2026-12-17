@@ -4,7 +4,7 @@ Fontes (bandas bYYYY ou prefixo_bYYYY, t C/ha float32):
   Mediana por estrato       BRASIL_v4/mediana_brasil
   Jong recalibrado (3b)   BRASIL_v4/eq_3b_brasil       (se ainda não existir: coleção BRASIL_v4/dois_testes, bandas eq3b_bYYYY)
   NDVI + estrato            BRASIL_v4/ndvi_bioma_brasil  (idem, bandas ndvi_bYYYY)
-  Jong original    BRASIL_v3/eliana_original_brasil (se ainda não existir: coleção BRASIL_v3/tres_testes, eliana_bYYYY)
+  Jong original    BRASIL_v3/jong_original_brasil
 A coleção de cartas e o mosaico nacional têm os mesmos pixels; usar a coleção só adianta as estatísticas.
 Área de campo do ano = classes 7, 11, 12, 50, 77, 84 da Col. 11; classe 29 zerada (fora da área, reportada à parte).
 Média t C/ha = carbono dos pixels com valor ÷ área deles; total = média × área de campo do bioma. Biomas: IBGE 2026.
@@ -30,7 +30,7 @@ CAMPO = [7, 11, 12, 50, 77, 84]
 VERS = {'mediana': ('Mediana por estrato', f'{V4}/mediana_brasil', None, None),
         'eq3b': ('Jong recalibrado (3b)', f'{V4}/eq_3b_brasil', f'{V4}/dois_testes', 'eq3b'),
         'ndvi': ('NDVI + estrato', f'{V4}/ndvi_bioma_brasil', f'{V4}/dois_testes', 'ndvi'),
-        'eliana': ('Jong original', f'{V3}/eliana_original_brasil', f'{V3}/tres_testes', 'eliana')}
+        'jong_original': ('Jong original', f'{V3}/jong_original_brasil', None, None)}
 BIOMAS_N = {1: 'Amazônia', 2: 'Caatinga', 3: 'Cerrado', 4: 'Mata Atlântica', 5: 'Pampa', 6: 'Pantanal'}
 
 ap = argparse.ArgumentParser()
