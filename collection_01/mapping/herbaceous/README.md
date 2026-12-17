@@ -27,9 +27,7 @@ The original Jong map is ours and is produced in [`recalibrated_jong/v5/`](recal
 
 The recalibrated Jong is used in Amazônia, Cerrado and Caatinga. The Pampa uses the original Jong because the model was developed there. Mata Atlântica also uses it, as a conservative choice: its field data come from a single spatial group, so the recalibration cannot be validated there. Its southern grasslands were assumed to be similar to those of the Pampa, which still needs testing.
 
-Scenes enter the average when the cloud cover given in the HLS metadata is below 80% (original Jong) or below 40% (recalibrated Jong; scenes up to 80% only fill Caatinga pixels left without a scene). Pixels flagged as cirrus, cloud, adjacent to cloud or cloud shadow (Fmask bits 0 to 3) are removed. A scene is also dropped from a whole map sheet when more than 10% of its valid pixels have estimates above 20,000 kg DM/ha, a sign of undetected cloud.
-
-Biomes follow the IBGE 2026 boundaries. Coastal pixels outside these boundaries are assigned the growing season of the predominant biome in their map sheet. The ATBD and the [herbaceous page of the explorer](https://mapbiomas.github.io/brazil-carbon/collection_01/tools/biomass_explorer/site/explorador-biomassa/herbaceas/) describe which version is used in each biome and how each compares with the field data.
+The ATBD and the [herbaceous page of the explorer](https://mapbiomas.github.io/brazil-carbon/collection_01/tools/biomass_explorer/site/explorador-biomassa/herbaceas/) describe which version is used in each biome and how each compares with the field data. How the maps are made, and how to run the code, is in [`recalibrated_jong/`](recalibrated_jong/).
 
 ## Pantanal
 
@@ -40,26 +38,9 @@ In the Pantanal, the herbaceous map is the delivery of the Upper Paraguay Basin 
 | Folder | Contents |
 |---|---|
 | [`original_jong/`](original_jong/) | the author's code, unmodified copy; origin in `ORIGIN.md` |
-| [`recalibrated_jong/`](recalibrated_jong/) | both Jong maps and the recalibration; its README describes each subfolder |
-| [`recalibrated_jong/v5/`](recalibrated_jong/v5/) | current maps, processed in Google Earth Engine by 1:250,000 map sheet (549 sheets). `v5_00_e0_comum.py`, `v5_01_jong_bage.py` and `v5_02_jong_cd.py` define the maps; the other scripts are checks |
-| [`recalibrated_jong/field_points_and_validation/`](recalibrated_jong/field_points_and_validation/) | preparation of the field data, recalibration and leave-one-group-out spatial cross-validation, with sites within 150 km of each other grouped together |
-| [`recalibrated_jong/gee_point_extraction/`](recalibrated_jong/gee_point_extraction/) | extraction of reflectance time series, land cover, canopy cover and fire history at the field sites, plus auxiliary scripts for map sheets |
-| [`recalibrated_jong/previous_versions_v3_v4/`](recalibrated_jong/previous_versions_v3_v4/), [`recalibrated_jong/jong_bage_landsat_superseded/`](recalibrated_jong/jong_bage_landsat_superseded/) | earlier versions, kept as history |
+| [`recalibrated_jong/`](recalibrated_jong/) | our two Jong maps (original and recalibrated), the recalibration and its validation; its README describes each subfolder and how to run the code |
+| [`03_saidas/`](03_saidas/) | the coefficients of the recalibrated Jong used in the map |
 | [`pantanal_bap/`](pantanal_bap/) | herbaceous stratum of the Pantanal team |
-
-Script names and code comments are in Portuguese. The scripts were written for a working folder with `01_dados/` (inputs) and `03_saidas/` (outputs) next to the code folder `02_codigo/`. These folders are not in the repository, so the paths need adjusting before running. The one file published from them is [`03_saidas/28_coeficientes_v4.csv`](03_saidas/28_coeficientes_v4.csv), with the eight rows of recalibrated Jong coefficients used in the map (one per stratum and one for Brazil as a whole), written by `28b_coeficientes_v4.py` and read by `v5_02_jong_cd.py`. The other model steps compared during the recalibration are not published; they are recomputed by `28b_coeficientes_v4.py` from the field data.
-
-## Reproducing the map and the validation
-
-To run the model without recalibrating it, use the coefficients already fitted by the MapBiomas Carbon team, in [`03_saidas/28_coeficientes_v4.csv`](03_saidas/28_coeficientes_v4.csv), with the scripts in [`recalibrated_jong/v5/`](recalibrated_jong/v5/), in Google Earth Engine. No field data are needed. For one map sheet:
-
-```
-python v5_02_jong_cd.py --enviar --carta SF-23-V-A
-```
-
-Before running, set your own Earth Engine project and output folder in `v5_00_e0_comum.py` (`ee.Initialize` and `PASTA`). The scripts read the map sheet grid (`projects/mapbiomas-workspace/AUXILIAR/cartas`) and the IBGE 2026 biome limits (`projects/ee-ipam/assets/IBGE/limite_biomas_IBGE_2026`), which need read access. The first run computes the biomes of each sheet and saves them in `03_saidas/33_v5_cartas_biomas.csv`. Without `--carta`, they read the list of sheets from `03_saidas/20_cartas_lista.txt`, one sheet name per line. We ran 549 sheets: the 558 `grid_name` values of the grid minus nine border and coastal sheets (NA-20-V-A, NA-21-V-D, NA-22-X-A, NB-20-Y-C, NB-21-Y-A, SB-18-Z-A, SC-18-X-A, SC-19-Y-D, SF-24-Y-C).
-
-To recalibrate the model or repeat the validation, download the field measurements from Carbon Data (or use any other database). They are not in this repository. With a different set of measurements, the coefficients and the errors will differ from the ones published here. The scripts in [`recalibrated_jong/field_points_and_validation/`](recalibrated_jong/field_points_and_validation/) and [`recalibrated_jong/gee_point_extraction/`](recalibrated_jong/gee_point_extraction/) record how the selection, the spectral extraction, the fit and the leave-one-group-out validation were done, in the order of their numbers. They read intermediate tables written by earlier steps in the working folder, and to run them with another database those tables have to be rebuilt in the same structure. The scripts in `previous_versions_v3_v4/` used coefficient tables that are not published and do not run with the table above.
 
 ## Field data and credits
 
