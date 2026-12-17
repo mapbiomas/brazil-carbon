@@ -132,7 +132,7 @@ def anual_tres(geom):
     vazio = ee.Image.constant([0, 0]).rename(['bio', 'ndvi']).toFloat().updateMask(0)
     A3, B3 = imagem_bioma(geom, C3B, 0), imagem_bioma(geom, C3B, 1)
     AN, BN = imagem_bioma(geom, CNDVI, 0), imagem_bioma(geom, CNDVI, 1)
-    bandas = {'jong_original': [], 'eq3b': [], 'ndvi': []}
+    bandas = {'original': [], 'recalibrado': [], 'ndvi': []}
     for y in ANOS:
         meses = []
         for mm in range(1, 13):
@@ -141,12 +141,12 @@ def anual_tres(geom):
             bio = m.select('bio')
             meses.append(ee.Image.cat([bio, A3.add(B3.multiply(bio.log())).exp().multiply(DUAN_3B),
                                        AN.add(BN.multiply(m.select('ndvi'))).exp().multiply(DUAN_NDVI)])
-                         .rename(['jong_original', 'eq3b', 'ndvi']).toFloat())
+                         .rename(['original', 'recalibrado', 'ndvi']).toFloat())
         kg = ee.ImageCollection(meses).mean()
         tc = kg.divide(1000).multiply(FC).toFloat()
         for k in bandas:
-            bandas[k].append(tc.select(k).rename(f'{k}_b{y}'))
-    img = ee.Image.cat(bandas['jong_original'] + bandas['eq3b'] + bandas['ndvi'])
+            bandas[k].append(tc.select(k).rename(f'{k}_{y}'))
+    img = ee.Image.cat(bandas['original'] + bandas['recalibrado'] + bandas['ndvi'])
     return img.updateMask(mascara_frouxa()).clip(geom)
 
 
@@ -204,11 +204,11 @@ if a.checar:
 if a.nacional:
     regiao = BIOMAS.geometry().bounds()
     # com --teste tres_testes: 1 coleção de 39 bandas -> 3 imagens nacionais separadas (uma por teste, bandas bYYYY)
-    PREF = {'jong_original': 'jong_original', 'eq_3b': 'eq3b', 'ndvi_bioma': 'ndvi'}
+    PREF = {'jong_original': 'original', 'eq_3b': 'recalibrado', 'ndvi_bioma': 'ndvi'}
     for t in (TESTES if testes == ['tres_testes'] else testes):
         if testes == ['tres_testes']:
             col = ee.ImageCollection(f'{PASTA}/tres_testes')
-            col = col.map(lambda i, p=PREF[t]: i.select([f'{p}_b{y}' for y in ANOS], [f'b{y}' for y in ANOS]))
+            col = col.map(lambda i, p=PREF[t]: i.select([f'{p}_{y}' for y in ANOS], [f'b{y}' for y in ANOS]))
         else:
             col = ee.ImageCollection(f'{PASTA}/{t}')
         n = col.size().getInfo()

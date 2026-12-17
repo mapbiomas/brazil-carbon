@@ -24,7 +24,7 @@ PASTA = 'projects/mapbiomas-brazil/assets/CARBON/MAPPING/HERBACEAS/BRASIL_v3'
 TAB = f'{PASTA}/estatisticas'
 ANOS = list(range(2013, 2026))
 CAMPO = [7, 11, 12, 50, 77, 84]
-VERS = {'jong_original': 'Jong original', 'eq3b': 'Jong recalibrado por bioma (3b)', 'ndvi': 'NDVI + bioma'}
+VERS = {'original': 'Jong original', 'recalibrado': 'Jong recalibrado por bioma (3b)', 'ndvi': 'NDVI + bioma'}
 BIOMAS_N = {1: 'Amazônia', 2: 'Caatinga', 3: 'Cerrado', 4: 'Mata Atlântica', 5: 'Pampa', 6: 'Pantanal'}
 
 ap = argparse.ArgumentParser()
@@ -53,7 +53,7 @@ def img_ano(y):
     m = mosaico()
     bandas = [ha.updateMask(campo).rename('ha_campo'), ha.updateMask(c.eq(29)).rename('ha_c29')]
     for v in VERS:
-        x = m.select(f'{v}_b{y}').updateMask(campo)
+        x = m.select(f'{v}_{y}').updateMask(campo)
         bandas += [x.multiply(ha).rename(f'tc_{v}'), ha.updateMask(x.mask().gt(0)).rename(f'ha_{v}')]
     return ee.Image.cat(bandas).addBands(BIO_IMG)
 
