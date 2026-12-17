@@ -29,7 +29,11 @@ The recalibrated Jong is used in Amazônia, Cerrado and Caatinga. The Pampa uses
 
 Scenes enter the average when the cloud cover given in the HLS metadata is below 80% (original Jong) or below 40% (recalibrated Jong; scenes up to 80% only fill Caatinga pixels left without a scene). Pixels flagged as cirrus, cloud, adjacent to cloud or cloud shadow (Fmask bits 0 to 3) are removed. A scene is also dropped from a whole map sheet when more than 10% of its valid pixels have estimates above 20,000 kg DM/ha, a sign of undetected cloud.
 
-Biomes follow the IBGE 2026 boundaries. Coastal pixels outside these boundaries are assigned the growing season of the predominant biome in their map sheet. The ATBD and the [herbaceous page of the explorer](https://mapbiomas.github.io/brazil-carbon/collection_01/tools/biomass_explorer/site/explorador-biomassa/herbaceas/) describe which version is used in each biome and how each compares with the field data. In the Pantanal, the herbaceous map comes from the Pantanal team ([`pantanal_bap/`](pantanal_bap/)).
+Biomes follow the IBGE 2026 boundaries. Coastal pixels outside these boundaries are assigned the growing season of the predominant biome in their map sheet. The ATBD and the [herbaceous page of the explorer](https://mapbiomas.github.io/brazil-carbon/collection_01/tools/biomass_explorer/site/explorador-biomassa/herbaceas/) describe which version is used in each biome and how each compares with the field data.
+
+## Pantanal
+
+In the Pantanal, the herbaceous map is the delivery of the Upper Paraguay Basin (BAP) team: Eduardo Rosa, Julya Paes and Mariana Dias. It uses gross primary productivity from Global Pasture Watch, with the conversion to biomass calibrated by land cover class and flood regime. Their code is in [`pantanal_bap/`](pantanal_bap/), a copy of the team's repository, [marianadiasr/carbon_pantanal](https://github.com/marianadiasr/carbon_pantanal), where the method is described.
 
 ## Folders
 
