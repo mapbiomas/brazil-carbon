@@ -24,7 +24,7 @@ PASTA = 'projects/mapbiomas-brazil/assets/CARBON/MAPPING/HERBACEAS/BRASIL_v3'
 TAB = f'{PASTA}/estatisticas'
 ANOS = list(range(2013, 2026))
 CAMPO = [7, 11, 12, 50, 77, 84]
-VERS = {'eliana': 'Jong original', 'eq3b': 'Jong recalibrado por bioma (3b)', 'ndvi': 'NDVI + bioma'}
+VERS = {'jong_original': 'Jong original', 'eq3b': 'Jong recalibrado por bioma (3b)', 'ndvi': 'NDVI + bioma'}
 BIOMAS_N = {1: 'Amazônia', 2: 'Caatinga', 3: 'Cerrado', 4: 'Mata Atlântica', 5: 'Pampa', 6: 'Pantanal'}
 
 ap = argparse.ArgumentParser()

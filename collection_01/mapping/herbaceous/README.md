@@ -4,7 +4,7 @@ Code for the carbon map of native grasslands and other herbaceous vegetation (Ma
 
 ## The Jong model
 
-The map starts from the Jong model, developed by Eliana Fonseca (UFRGS) for native grasslands:
+The map starts from the Jong model, developed by Fonseca (2004, UFRGS) for native grasslands:
 
 Fonseca, E. L. (2004). *Desenvolvimento de modelo da disponibilidade de fitomassa aérea para formações campestres naturais a partir de dados espectrais orbitais e agrometeorológicos.* https://doi.org/10.13140/RG.2.2.27192.30723
 
@@ -50,7 +50,7 @@ The recalibration and the validation use 482 measurements of herbaceous biomass 
 
 Grassland types follow the GrassSyn map: Overbeck et al. (2022), *Perspectives in Plant Ecology, Evolution and Systematics* 56, 125687, https://doi.org/10.1016/j.ppees.2022.125687.
 
-We thank Eliana Fonseca for the model and her guidance, and all the researchers who shared their field data.
+We thank Fonseca (UFRGS) for the Jong model and the guidance, and all the researchers who shared their field data.
 
 ## Note on AI use
 

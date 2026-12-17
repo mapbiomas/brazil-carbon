@@ -3222,7 +3222,7 @@ window.MBI18N_DICT = {
 "Modelo Jong: Fonseca, E. L. (2004), UFRGS.": ["Jong model: Fonseca, E. L. (2004), UFRGS.", "Modelo Jong: Fonseca, E. L. (2004), UFRGS."],
 "Medições de campo: literatura publicada e bases cedidas pelos autores, entre elas a do projeto Fogo FAPESP (Unesp), cedida por Alessandra Fidelis.": ["Field measurements: published literature and datasets shared by their authors, among them the Fogo FAPESP project dataset (Unesp), shared by Alessandra Fidelis.", "Mediciones de campo: literatura publicada y bases cedidas por sus autores, entre ellas la del proyecto Fogo FAPESP (Unesp), cedida por Alessandra Fidelis."],
 "Tipos de campo: GrassSyn, Overbeck et al. (2022).": ["Grassland types: GrassSyn, Overbeck et al. (2022).", "Tipos de campo: GrassSyn, Overbeck et al. (2022)."],
-"Agradecemos a Eliana Fonseca pelo modelo e pela orientação, e a todos que cederam dados de campo.": ["We thank Eliana Fonseca for the model and her guidance, and everyone who shared field data.", "Agradecemos a Eliana Fonseca por el modelo y la orientación, y a todos los que cedieron datos de campo."]
+"Agradecemos a Fonseca (UFRGS) pelo modelo Jong e pela orientação, e a todos que cederam dados de campo.": ["We thank Fonseca (UFRGS) for the Jong model and the guidance, and everyone who shared field data.", "Agradecemos a Fonseca (UFRGS) por el modelo Jong y la orientación, y a todos los que cedieron datos de campo."]
 };
 
 /* ---- páginas da integração v1, menu, rodapé, florestas e massa e volume ---- */

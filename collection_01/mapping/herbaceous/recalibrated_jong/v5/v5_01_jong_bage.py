@@ -1,6 +1,6 @@
 ﻿"""v5_01: fluxo 1, Jong original, degrau 1 da escada. O modelo Jong, o mais fiel possível ao herbaceas_geral.js.
 
-Para conferir contra o herbaceas_geral.js (Eliana Fonseca), linha a linha:
+Para conferir contra o herbaceas_geral.js (Fonseca), linha a linha:
   imagens   HLS L30 + S30 v002 (no lugar do Landsat C2), CLOUD_COVERAGE < 80
   nuvem     Fmask bits 0-3 = 0 (equivalente ao QA_PIXEL bits 1-4 do Landsat)
   OLI       Roy 2016 invertido, OLI -> ETM+
