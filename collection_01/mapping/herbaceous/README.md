@@ -52,7 +52,7 @@ Script names and code comments are in Portuguese. The scripts were written for a
 
 To run the model without recalibrating it, use the coefficients already fitted by the MapBiomas Carbon team, in [`03_saidas/28_coeficientes_v4.csv`](03_saidas/28_coeficientes_v4.csv), with the scripts in [`recalibrated_jong/v5/`](recalibrated_jong/v5/), in Google Earth Engine. No field data are needed.
 
-To recalibrate the model or repeat the validation, download the field measurements from Carbon Data (or use any other database). They are not in this repository. `28a_base_canonica.py` reads them as a table with one row per measurement and these columns:
+To recalibrate the model or repeat the validation, download the field measurements from Carbon Data (or use any other database). They are not in this repository. `28a_base_canonica.py` reads them from `03_saidas/para_subir/dados_novo.js`, a JSON object with `campos` (the column names) and `pontos` (one row per measurement), with these columns:
 
 | Column | Content |
 |---|---|
