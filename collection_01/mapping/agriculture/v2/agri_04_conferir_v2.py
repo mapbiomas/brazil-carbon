@@ -21,7 +21,7 @@ AQUI = os.path.abspath(__file__)
 SAIDA = os.path.join(os.path.dirname(AQUI), '..', '03_saidas')
 os.makedirs(SAIDA, exist_ok=True)
 LOG = os.path.join(SAIDA, 'agri_04_conferir_v2.log')
-SCRIPT = 'mapbiomas-carbono/collection_00/02_codigo/' + os.path.basename(AQUI)
+SCRIPT = 'mapbiomas-carbono/collection_00/02_codigo/' + os.path.basename(AQUI)  # origem gravada nas propriedades dos mapas já exportados
 SHA1 = hashlib.sha1(open(AQUI, 'rb').read()).hexdigest()
 
 PASTA = 'projects/mapbiomas-brazil/assets/CARBON/MAPPING/public_final_assets/entregas'

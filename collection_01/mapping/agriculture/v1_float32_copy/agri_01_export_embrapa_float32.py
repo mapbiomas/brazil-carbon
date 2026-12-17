@@ -1,4 +1,4 @@
-"""Cópia float32 do carbono agrícola Embrapa (integração v1).
+"""Cópia float32 do carbono agrícola Embrapa (primeira versão da Coleção 1).
 
 Origem DOUBLE (13 bandas carbon_stock_2013..2025, t C/ha) -> entregas/agricultura_brasil_embrapa_v1
 com bandas b2013..b2025 em float32. Sem mudar valores, máscara nem grade (crs/crsTransform da origem).
@@ -9,7 +9,7 @@ import ee, os, hashlib, sys
 ee.Initialize(project='mapbiomas-brazil')
 AQUI = os.path.abspath(__file__)
 SHA1 = hashlib.sha1(open(AQUI, 'rb').read()).hexdigest()
-SCRIPT = 'mapbiomas-carbono/collection_00/02_codigo/' + os.path.basename(AQUI)
+SCRIPT = 'mapbiomas-carbono/collection_00/02_codigo/' + os.path.basename(AQUI)  # origem gravada nas propriedades dos mapas já exportados
 
 SRC = 'projects/ee-ipam/assets/MAPBIOMAS/CARBON/AGRICULTURE/C_agriculture_c11_2013_2025'
 PASTA = 'projects/mapbiomas-brazil/assets/CARBON/MAPPING/public_final_assets/entregas'

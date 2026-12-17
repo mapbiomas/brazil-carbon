@@ -1,4 +1,4 @@
-"""Miniaturas do explorador para a integração v1 e as entradas como entram nela.
+"""Miniaturas do explorador para a primeira versão da integração e as entradas como entram nela.
 Usa a mesma escala, os mesmos recortes e os mesmos contornos das outras páginas do explorador;
 só leitura no GEE (getThumbURL). Saída: ../figuras/explorador_mapas/<camada>/<recorte>_<ano>.png + indice.json (só destas camadas).
 Uso: py integ_20_explorador_thumbs.py tudo [camada ...] | pares [camada ...]

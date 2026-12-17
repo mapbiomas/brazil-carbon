@@ -7,7 +7,7 @@ Para conferir contra o herbaceas_geral.js (Eliana Fonseca), linha a linha:
   por cena  E0 = exp(5,8195 + 26,1616·red + 21,6240·swir1 − 48,9521·swir2), clamp(0, 3000) kg MS/ha
   estação   média das cenas da estação de crescimento do bioma (col.mean()); banda = ano de início
   carbono   × 0,5 (fator do modelo original) ÷ 1000 -> t C/ha
-Uso na integração v1: herbáceas da Mata Atlântica e do Pampa. Exportado para o Brasil inteiro (comparação).
+Uso na Coleção 1: herbáceas da Mata Atlântica e do Pampa. Exportado para o Brasil inteiro (comparação).
 Saída: BRASIL_v5/jong_bage (cartas) e BRASIL_v5/jong_bage_brasil (13 bandas b2013..b2025, float32).
 
 Uso:

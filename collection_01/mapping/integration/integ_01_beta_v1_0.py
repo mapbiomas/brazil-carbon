@@ -1,4 +1,4 @@
-﻿"""Integração v1: carbono_agb_integrado_beta_v1_0, a versão-base sem filtro.
+﻿"""Primeira versão da integração: carbono_agb_integrado_beta_v1_0, a versão-base sem filtro.
 
 Regra (ATBD da integração, seção 3). Em cada pixel e ano, a classe
 da Col. 11 daquele ano e o bioma IBGE 2026 escolhem a fonte:

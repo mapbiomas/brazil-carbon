@@ -44,7 +44,7 @@ props = {
     'origem': f'{UGPP[:-1]} (banda gc_m2, gC/m2/ano); fórmula de {LAPIG} v4',
     'responsavel': 'IPAM / MapBiomas Carbono',
     'data_copia': datetime.date.today().isoformat(),
-    'script': 'mapbiomas-carbono/collection_00/02_codigo/ugpp_02_export_pastagem_mosaico.py',
+    'script': 'mapbiomas-carbono/collection_00/02_codigo/ugpp_02_export_pastagem_mosaico.py',  # origem gravada nas propriedades dos mapas já exportados
     'sha1': sha1,
     'transformacao': (f'C_aereo = {K:.7f} x uGPP (anpp_c = {K_ANPP} x uGPP; c_stock_aboveground = {TAU_AB} x anpp_c); '
                       'mascara por ano: Col.11 coverage v3 classe 15 ou 21, dentro de limite_biomas_IBGE_2026; '

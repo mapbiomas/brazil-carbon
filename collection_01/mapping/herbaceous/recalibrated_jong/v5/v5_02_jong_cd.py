@@ -10,7 +10,7 @@
   MODO      'mensal'  (a): E0 médio de cada mês da estação -> modelo -> média dos meses (como a calibração, pixel-mês)
             'estacao' (b): E0 médio das cenas da estação -> modelo uma vez (como no modelo original)
   carbono   × 0,47 ÷ 1000 -> t C/ha, sem teto na saída
-Uso na integração v1: herbáceas de Amazônia, Cerrado e Caatinga. Exportado para o Brasil inteiro.
+Uso na Coleção 1: herbáceas de Amazônia, Cerrado e Caatinga. Exportado para o Brasil inteiro.
 Saída: BRASIL_v5/jong_cd (cartas) e BRASIL_v5/jong_cd_brasil (13 bandas b2013..b2025, float32).
 
 Uso:

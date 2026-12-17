@@ -12,7 +12,7 @@ var c2025 = carbon.select('aboveground_biomass_carbon_2025');  // t C/ha
 Map.addLayer(c2025, {min: 0, max: 150}, 'Aboveground carbon 2025');
 ```
 
-Collection 1 (beta) is a beta dataset. The values may still change, and it should not be used to make decisions.
+Collection 1 is a beta release: values may still change. It is suited to a single year; do not use the time series to estimate emissions. It should not be used to make decisions.
 
 ## Structure
 

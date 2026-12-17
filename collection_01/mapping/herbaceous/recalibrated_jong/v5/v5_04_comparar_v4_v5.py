@@ -33,7 +33,7 @@ VERS = {'mediana': ('Mediana por estrato (v4)', f'{V4}/mediana_brasil', None),
         'bage_v5': ('Jong original v5', f'{V5}/jong_bage_brasil', f'{V5}/jong_bage'),
         'cd_v5': ('Jong recalibrado v5', f'{V5}/jong_cd_brasil', f'{V5}/jong_cd')}
 BIOMAS_N = {1: 'Amazônia', 2: 'Caatinga', 3: 'Cerrado', 4: 'Mata Atlântica', 5: 'Pampa', 6: 'Pantanal'}
-# produto usado na integração v1 por bioma (Pantanal = BAP; fica o Jong recalibrado v5 só como comparação)
+# produto usado na Coleção 1 por bioma (Pantanal = BAP; fica o Jong recalibrado v5 só como comparação)
 USO = {'Amazônia': 'Jong recalibrado v5', 'Cerrado': 'Jong recalibrado v5', 'Caatinga': 'Jong recalibrado v5',
        'Mata Atlântica': 'Jong original v5', 'Pampa': 'Jong original v5', 'Pantanal': '(BAP)'}
 
@@ -155,7 +155,7 @@ if a.baixar:
         res[f'total_milhoes_tC | {v}'] = M[('total_milhoes_tC', v)]
     res['razao recalibrado v5/v4'] = res['total_milhoes_tC | Jong recalibrado v5'] / res['total_milhoes_tC | Jong recalibrado v4']
     res['razao original v5/recalibrado v4'] = res['total_milhoes_tC | Jong original v5'] / res['total_milhoes_tC | Jong recalibrado v4']
-    res['uso na integração v1'] = [USO.get(b, '') for b in res.index]
+    res['uso na Coleção 1'] = [USO.get(b, '') for b in res.index]
     res.round(3).to_csv(os.path.join(OUT, 'comparacao_v4_v5_por_bioma.csv'), encoding='utf-8')
     print(res.round(2).to_string())
     # p50/p99/máx por bioma × ano × versão
@@ -201,7 +201,7 @@ if a.figuras:
             axb.set_title(f'{b}  [{USO[b]}]', loc='left', fontsize=8.5); axb.grid(alpha=.3); axb.set_ylim(bottom=0)
             axb.tick_params(labelsize=7); axb.set_xticks([2013, 2019, 2025])
         fig.suptitle(f'Herbáceas v4 × v5: {"carbono total" if met == "total_milhoes_tC" else "carbono médio por hectare"}, '
-                     '2013–2025 (linha grossa = produto da integração v1 no bioma)', x=0.01, ha='left', fontsize=12)
+                     '2013–2025 (linha grossa = produto da Coleção 1 no bioma)', x=0.01, ha='left', fontsize=12)
         fig.savefig(os.path.join(OUT, nome + '.png'), dpi=200, bbox_inches='tight'); plt.close(fig)
     pal = ['f7f4e8', 'd9e7a8', '9cc96b', '4f9a45', '1d5e33', '0b3320']
     linha = ee.Image().byte().paint(BIO, 1, 1).visualize(palette=['333333'])

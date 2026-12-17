@@ -43,7 +43,7 @@ def kg(origem):
     return ee.Image.cat(b).set({
         'unidade': 'kg C/ha (inteiro)', 'tipo': 'int32', 'formula': 'round(t C/ha × 1000)',
         'decodificar': 't C/ha = v / 1000', 'origem': origem if isinstance(origem, str) else 'ee.Image',
-        'script': 'mapbiomas-carbono/collection_00/integracao_v1/codigo/integ_16_plataforma_kg.py',
+        'script': 'mapbiomas-carbono/collection_00/integracao_v1/codigo/integ_16_plataforma_kg.py',  # origem gravada nas propriedades dos mapas já exportados
         'mascara': 'pixels sem valor de carbono no _ft02 ficam mascarados'})
 
 
@@ -61,7 +61,7 @@ def kg_classe(origem):
         'decodificar': 'classe = v % 100 ; kg C/ha = v // 100 ; t C/ha = (v // 100) / 1000',
         'classes': 'projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_coverage_v3',
         'origem': origem if isinstance(origem, str) else 'ee.Image',
-        'script': 'mapbiomas-carbono/collection_00/integracao_v1/codigo/integ_16_plataforma_kg.py',
+        'script': 'mapbiomas-carbono/collection_00/integracao_v1/codigo/integ_16_plataforma_kg.py',  # origem gravada nas propriedades dos mapas já exportados
         'mascara': 'pixels sem valor de carbono no _ft02 ficam mascarados; carbono 0 guarda só a classe'})
 
 
@@ -79,7 +79,7 @@ def t_classe(origem):
         'decodificar': 'classe = v % 100 ; t C/ha = v // 100',
         'classes': 'projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_coverage_v3',
         'origem': origem if isinstance(origem, str) else 'ee.Image',
-        'script': 'mapbiomas-carbono/collection_00/integracao_v1/codigo/integ_16_plataforma_kg.py',
+        'script': 'mapbiomas-carbono/collection_00/integracao_v1/codigo/integ_16_plataforma_kg.py',  # origem gravada nas propriedades dos mapas já exportados
         'mascara': 'pixels sem valor de carbono no _ft02 ficam mascarados; carbono 0 guarda só a classe; sem corte'})
 
 
@@ -134,7 +134,7 @@ def t_int(origem, tipo):
     return ee.Image.cat(b).set({
         'unidade': 't C/ha (inteiro, arredondado)', 'tipo': tipo, 'formula': 'round(t C/ha)',
         'decodificar': 't C/ha = v', 'origem': origem,
-        'script': 'mapbiomas-carbono/collection_00/integracao_v1/codigo/integ_16_plataforma_kg.py',
+        'script': 'mapbiomas-carbono/collection_00/integracao_v1/codigo/integ_16_plataforma_kg.py',  # origem gravada nas propriedades dos mapas já exportados
         'mascara': 'pixels sem valor de carbono no _ft02 ficam mascarados; sem corte (clamp) de valores'})
 
 

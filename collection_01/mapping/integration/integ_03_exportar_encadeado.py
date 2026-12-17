@@ -1,4 +1,4 @@
-"""Export da integração v1 em três etapas, com a conferência de cada asset salvo.
+"""Export da primeira versão da integração em três etapas, com a conferência de cada asset salvo.
 
 Para cada variante das herbáceas da Mata Atlântica e do Pampa (herb_ma_pampa = jong_bage | jong_cd):
   base   versão sem filtros (integ_01.montar)            -> integrado/<nome>
@@ -47,7 +47,7 @@ def sha1():
 def props(variante, etapa, origem=None):
     p = {'herb_ma_pampa': variante, 'etapa': etapa, 'unidade': 't C/ha', 'anos': '2013-2025',
          'data': datetime.date.today().isoformat(), 'sha1_integ_03': sha1(),
-         'script': 'mapbiomas-carbono/collection_00/integracao_v1/codigo/integ_03_exportar_encadeado.py',
+         'script': 'mapbiomas-carbono/collection_00/integracao_v1/codigo/integ_03_exportar_encadeado.py',  # origem gravada nas propriedades dos mapas já exportados
          'regra': 'ATBD_INTEGRACAO.md seção 3; alternativa herb_ma_pampa na seção 5',
          'herb_fonte': getattr(I1, 'HERB_FONTE', ''),
          'entradas': json.dumps({n: p for n, p in I1.entradas()}, ensure_ascii=False)}

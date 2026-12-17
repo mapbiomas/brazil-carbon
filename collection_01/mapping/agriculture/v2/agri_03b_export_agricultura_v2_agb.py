@@ -20,7 +20,7 @@ MODO = sys.argv[1] if len(sys.argv) > 1 else 'teste'
 ee.Initialize(project='mapbiomas-brazil')
 AQUI = os.path.abspath(__file__)
 SHA1 = hashlib.sha1(open(AQUI, 'rb').read()).hexdigest()
-SCRIPT = 'mapbiomas-carbono/collection_00/02_codigo/' + os.path.basename(AQUI)
+SCRIPT = 'mapbiomas-carbono/collection_00/02_codigo/' + os.path.basename(AQUI)  # origem gravada nas propriedades dos mapas já exportados
 TAB = os.path.join(os.path.dirname(AQUI), '..', '03_saidas', 'agricultura_v2_municipios.csv')
 
 C11 = 'projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_coverage_v1'

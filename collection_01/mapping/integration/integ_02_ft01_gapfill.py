@@ -1,4 +1,4 @@
-﻿"""Integração v1: _ft01, o gapfill temporal sobre a beta_v1_0.
+﻿"""Primeira versão da integração: _ft01, o gapfill temporal sobre a beta_v1_0.
 
 Regra: o pixel sem valor no ano Y herda o valor do ano mais próximo em que ele
 estava no mesmo grupo de classe e tinha valor. Primeiro procura no passado (Y-1, Y-2, …), depois no futuro
