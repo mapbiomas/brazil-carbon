@@ -21,7 +21,7 @@ The MapBiomas Carbon team produced two versions of the map with it:
 | Name | What it is | Carbon factor |
 |---|---|---|
 | Original Jong | the model with the coefficients of Fonseca (2004), calibrated in Bagé, in the Campanha gaúcha (Pampa), applied to HLS reflectance (Landsat and Sentinel-2) converted to ETM+ equivalents following Roy et al. (2016), averaged over each biome's growing-season scenes, with each scene capped at 3,000 kg DM/ha as in the author's code | 0.5 |
-| Recalibrated Jong | the same model with coefficients per biome fitted to the field points by the MapBiomas Carbon team, with a separate stratum for wet areas (classes 7 and 11), (ln B = a′ + β·ln Jong), back-transformed with Duan's smearing estimator | 0.47 |
+| Recalibrated Jong | the same model with coefficients per biome fitted to the field points by the MapBiomas Carbon team, with a separate stratum for wet areas (classes 7 and 11): ln B = a′ + β·ln Jong, back-transformed with Duan's smearing estimator | 0.47 |
 
 The original Jong map is ours and is produced in [`recalibrated_jong/v5/`](recalibrated_jong/v5/). It is not the folder [`original_jong/`](original_jong/), which holds the author's code. In asset and file names the two maps appear as `jong_bage` (original) and `jong_cd` (recalibrated).
 
@@ -53,12 +53,12 @@ Script names and code comments are in Portuguese. The scripts were written for a
 To run the model without recalibrating it, use the coefficients already fitted by the MapBiomas Carbon team, in [`03_saidas/28_coeficientes_v4.csv`](03_saidas/28_coeficientes_v4.csv), with the scripts in [`recalibrated_jong/v5/`](recalibrated_jong/v5/), in Google Earth Engine. No field data are needed. For one map sheet:
 
 ```
-py v5_02_jong_cd.py --enviar --carta SF-23-V-A
+python v5_02_jong_cd.py --enviar --carta SF-23-V-A
 ```
 
-Before running, set your own Earth Engine project and output folder in `v5_00_e0_comum.py` (`ee.Initialize` and `PASTA`). The scripts read the map sheet grid and the IBGE 2026 biome limits from MapBiomas assets, which need read access. Without `--carta`, they read the list of sheets from `03_saidas/20_cartas_lista.txt`, one sheet name per line, which is not in this repository.
+Before running, set your own Earth Engine project and output folder in `v5_00_e0_comum.py` (`ee.Initialize` and `PASTA`). The scripts read the map sheet grid (`projects/mapbiomas-workspace/AUXILIAR/cartas`) and the IBGE 2026 biome limits (`projects/ee-ipam/assets/IBGE/limite_biomas_IBGE_2026`), which need read access. The first run computes the biomes of each sheet and saves them in `03_saidas/33_v5_cartas_biomas.csv`. Without `--carta`, they read the list of sheets from `03_saidas/20_cartas_lista.txt`, one sheet name per line, which is not in this repository.
 
-To recalibrate the model or repeat the validation, download the field measurements from Carbon Data (or use any other database). They are not in this repository. The scripts in [`recalibrated_jong/field_points_and_validation/`](recalibrated_jong/field_points_and_validation/) and [`recalibrated_jong/gee_point_extraction/`](recalibrated_jong/gee_point_extraction/) record how the selection, the spectral extraction, the fit and the leave-one-group-out validation were done, in the order of their numbers. They read intermediate tables written by earlier steps in the working folder, and to run them with another database those tables have to be rebuilt in the same structure. The scripts in `previous_versions_v3_v4/` used coefficient tables that are not published and do not run with the table above.
+To recalibrate the model or repeat the validation, download the field measurements from Carbon Data (or use any other database). They are not in this repository. With a different set of measurements, the coefficients and the errors will differ from the ones published here. The scripts in [`recalibrated_jong/field_points_and_validation/`](recalibrated_jong/field_points_and_validation/) and [`recalibrated_jong/gee_point_extraction/`](recalibrated_jong/gee_point_extraction/) record how the selection, the spectral extraction, the fit and the leave-one-group-out validation were done, in the order of their numbers. They read intermediate tables written by earlier steps in the working folder, and to run them with another database those tables have to be rebuilt in the same structure. The scripts in `previous_versions_v3_v4/` used coefficient tables that are not published and do not run with the table above.
 
 ## Field data and credits
 

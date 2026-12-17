@@ -1201,10 +1201,6 @@ window.MBI18N_DICT = {
 "dark face and name",
 "cara oscura y nombre"
 ],
-"A Mata Atlântica tem {0} campos altos sem pastejo ({1}–{2} t/ha)": [
-"The Mata Atlântica has {0} tall ungrazed grasslands ({1}–{2} t/ha)",
-"La Mata Atlântica tiene {0} campos altos sin pastoreo ({1}–{2} t/ha)"
-],
 "A cor vem com o rótulo da classe": [
 "The color comes with the class label",
 "El color viene con la etiqueta de la clase"
@@ -3681,9 +3677,6 @@ Object.assign(window.MBI18N_DICT, {
 "Restinga herbácea ou arbustiva": ["Herbaceous or shrub sandbank vegetation", "Restinga herbácea o arbustiva"],
 "Savana alagada": ["Flooded savanna", "Sabana inundada"],
 "Marisma": ["Salt marsh", "Marisma"],
-"O nível: o que o campo mediu e o que cada equação prevê": ["The level: what was measured in the field and what each equation predicts", "El nivel: lo que midió el campo y lo que predice cada ecuación"],
-"Média das medições, t C/ha. Cada previsão é feita sem os dados do próprio grupo de sítios.": ["Mean of the measurements, t C/ha. Each prediction is made without the data of its own site group.", "Media de las mediciones, t C/ha. Cada predicción se hace sin los datos de su propio grupo de sitios."],
-"Medido no campo": ["Measured in the field", "Medido en el campo"],
 "O erro em grupos de sítios fora do ajuste": ["Error in site groups held out of the fit", "El error en grupos de sitios fuera del ajuste"],
 "Fator típico de erro: 2× quer dizer entre metade e o dobro. Quanto menor, melhor.": ["Typical error factor: 2× means between half and double. Lower is better.", "Factor típico de error: 2× quiere decir entre la mitad y el doble. Cuanto menor, mejor."],
 "Só a mediana do bioma, sem satélite": ["Biome median only, no satellite", "Solo la mediana del bioma, sin satélite"],
@@ -3691,12 +3684,12 @@ Object.assign(window.MBI18N_DICT, {
 "Fator<br>de erro": ["Error<br>factor", "Factor<br>de error"],
 "Mediana do bioma": ["Biome median", "Mediana del bioma"],
 "Equipe do Pantanal": ["Pantanal team", "Equipo del Pantanal"],
-"As 482 medições viram 198 quando se juntam as do mesmo sítio e mês; é com elas que o teste é feito. Grupo é um conjunto de sítios a até 150 km; o teste deixa um grupo inteiro de fora por vez. Com 1 ou 2 grupos, o erro do bioma é instável. Campos úmidos (classes 7 e 11) foram avaliados à parte.": ["The 482 measurements become 198 when those from the same site and month are combined; the test is done with these. A group is a set of sites within 150 km; the test leaves out one whole group at a time. With 1 or 2 groups, the biome error is unstable. Wet grasslands (classes 7 and 11) were assessed separately.", "Las 482 mediciones pasan a 198 cuando se juntan las del mismo sitio y mes; con ellas se hace la prueba. Un grupo es un conjunto de sitios a hasta 150 km; la prueba deja fuera un grupo entero cada vez. Con 1 o 2 grupos, el error del bioma es inestable. Los campos húmedos (clases 7 y 11) se evaluaron aparte."],
+"As 482 medições viram 198 quando se juntam as do mesmo sítio, ano e mês; é com elas que o teste é feito. Grupo é um conjunto de sítios a até 150 km; o teste deixa um grupo inteiro de fora por vez. Com 1 ou 2 grupos, o erro do bioma é instável. Campos úmidos (classes 7 e 11) foram avaliados à parte.": ["The 482 measurements become 198 when those from the same site, year and month are combined; the test is done with these. A group is a set of sites within 150 km; the test leaves out one whole group at a time. With 1 or 2 groups, the biome error is unstable. Wet grasslands (classes 7 and 11) were assessed separately.", "Las 482 mediciones pasan a 198 cuando se juntan las del mismo sitio, año y mes; con ellas se hace la prueba. Un grupo es un conjunto de sitios a hasta 150 km; la prueba deja fuera un grupo entero cada vez. Con 1 o 2 grupos, el error del bioma es inestable. Los campos húmedos (clases 7 y 11) se evaluaron aparte."],
 "O que o mapa não garante": ["What the map does not guarantee", "Lo que el mapa no garantiza"],
 "O valor de cada pixel. O mapa serve para a escala do bioma e de grandes recortes territoriais, não para o pixel nem para a propriedade.": ["Individual pixel values. The map is meant for biome-scale and large-region analyses, not for individual pixels or properties.", "El valor de cada píxel. El mapa sirve para la escala del bioma y de grandes recortes territoriales, no para el píxel ni para la propiedad."],
 "O nível na Mata Atlântica. As 14 unidades vêm de um só grupo de sítios e não bastam para validar a recalibração. O nível ainda é incerto.": ["The level in the Mata Atlântica. The 14 units come from a single group of sites and are not enough to validate the recalibration. The level is still uncertain.", "El nivel en la Mata Atlântica. Las 14 unidades vienen de un solo grupo de sitios y no bastan para validar la recalibración. El nivel todavía es incierto."],
 "Os campos úmidos. São 60 medições, reunidas em 50 unidades (sítio, ano e mês) em 4 grupos, e 44 dessas unidades vêm de um só trabalho.": ["Wet grasslands. There are 60 measurements, combined into 50 units (site, year and month) in 4 groups, and 44 of these units come from a single study.", "Los campos húmedos. Son 60 mediciones, reunidas en 50 unidades (sitio, año y mes) en 4 grupos, y 44 de esas unidades vienen de un solo trabajo."],
-"Amazônia, com 9 medições em 3 grupos, e Caatinga, com 11 em 5. Faltam sítios novos, longe dos que já existem.": ["Amazônia, with 9 measurements in 3 groups, and the Caatinga, with 11 in 5. New sites are needed, far from the existing ones.", "La Amazônia, con 9 mediciones en 3 grupos, y la Caatinga, con 11 en 5. Faltan sitios nuevos, lejos de los que ya existen."],
+"Amazônia, com 9 unidades em 3 grupos, e Caatinga, com 11 em 5. Faltam sítios novos, longe dos que já existem.": ["Amazônia, with 9 units in 3 groups, and the Caatinga, with 11 in 5. New sites are needed, far from the existing ones.", "La Amazônia, con 9 unidades en 3 grupos, y la Caatinga, con 11 en 5. Faltan sitios nuevos, lejos de los que ya existen."],
 "Jong original": ["Original Jong", "Jong original"],
 "Jong recalibrado": ["Recalibrated Jong", "Jong recalibrado"],
 "Uma linha por ano, recorte e método. Área em hectares, carbono em toneladas. CSV para o Excel em português.": ["One row per year, selection and method. Area in hectares, carbon in tonnes. CSV with comma separator and decimal point.", "Una fila por año, recorte y método. Área en hectáreas, carbono en toneladas. CSV para Excel en español."],
@@ -3713,7 +3706,6 @@ Object.assign(window.MBI18N_DICT, {
 "integração v1 completa, com os três filtros": ["complete integration v1, with all three filters", "integración v1 completa, con los tres filtros"],
 "Campos úmidos": ["Wet grasslands", "Campos húmedos"],
 "Acima do solo, t C/ha": ["Aboveground, t C/ha", "Sobre el suelo, t C/ha"],
-"Herbáceas: medido no campo e previsto": ["Herbaceous vegetation: measured in the field and predicted", "Herbáceas: medido en el campo y previsto"],
 "Herbáceas: erro em grupos de sítios fora do ajuste": ["Herbaceous vegetation: error in site groups held out of the fit", "Herbáceas: error en grupos de sitios fuera del ajuste"],
 "Método por recorte": ["Method by region", "Método por recorte"],
 "Por classe de cobertura": ["By land cover class", "Por clase de cobertura"],
@@ -3937,7 +3929,6 @@ Object.assign(window.MBI18N_DICT, {
 "r {0}": "=",
 "r -{0}": "=",
 "Carregando os dados do território…": ["Loading the territory data…", "Cargando los datos del territorio…"],
-"Média das medições, t C/ha; previsão sem os dados do próprio grupo de sítios": ["Mean of the measurements, t C/ha; prediction without the data of its own site group", "Media de las mediciones, t C/ha; predicción sin los datos de su propio grupo de sitios"],
 "Carbono acima do solo, na vegetação viva. A variação entre anos não mede ganho ou perda.": ["Aboveground carbon, in live vegetation. Year-to-year variation does not measure gain or loss.", "Carbono sobre el suelo, en la vegetación viva. La variación entre años no mide ganancia ni pérdida."],
 "Cada cultura recebe um valor da literatura. Cana e silvicultura têm um valor por município; as demais lavouras, um valor único para o país.": ["Each crop gets a value from the literature. Sugar cane and forest plantation have one value per municipality; the other crops have a single value for the country.", "Cada cultivo recibe un valor de la literatura. La caña y la silvicultura tienen un valor por municipio; los demás cultivos, un valor único para el país."],
 "Sim, de 2,3 a 7,2": ["Yes, from 2.3 to 7.2", "Sí, de 2,3 a 7,2"],

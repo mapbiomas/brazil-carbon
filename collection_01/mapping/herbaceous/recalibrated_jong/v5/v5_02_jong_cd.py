@@ -2,7 +2,7 @@
 
   E0        o mesmo do módulo comum, CLOUD_COVERAGE < 40 (igual à calibração v4: os coeficientes v4 valem);
             clamp(0, 20000) kg MS/ha por cena (= 9,4 t C/ha): só corta E0 acima de tudo o que a calibração viu
-            (máx. 11.717 nas 198 unidades), então ajuste e validação não mudam; evita valores extremos de cenas com nuvem residual
+            (acima de todo E0 visto na calibração), então ajuste e validação não mudam; evita valores extremos de cenas com nuvem residual
   Caatinga  (fev-abr) pixel sem nenhuma cena < 40 na estação recebe o composto < 80 (β da Caatinga ≈ −0,01)
   modelo    ln B = a′ + β·ln E0 por estrato (bioma IBGE 2026; pixels 7/11 do ano = 'Úmido'; fora dos biomas = global),
             × Duan do estrato; coeficientes 03_saidas/28_coeficientes_v4.csv, base 'v4 canônica', degrau 3b
@@ -27,7 +27,7 @@ import v5_00_e0_comum as C
 FLUXO = 'jong_cd'
 NUVEM = 40
 # parâmetros:
-TETO_E0 = 20000  # kg MS/ha por cena (= 9,4 t C/ha); acima do maior E0 das 198 unidades (11.717): não toca a calibração
+TETO_E0 = 20000  # kg MS/ha por cena (= 9,4 t C/ha); acima de todo E0 visto na calibração: não toca a calibração
 GRUPOS_PREENCHE = {'fev-abr'}  # Caatinga: onde < 40 não tem cena na estação, preenche com < 80
 NUVEM_PREENCHE = 80
 MODO = 'mensal'  # (a)
