@@ -40,7 +40,7 @@ def marca(m, txt_):
     global motivo
     motivo = motivo.where((motivo != '') | ~m, txt_)
 marca(P.aval.eq('invalido'), 'fora dos critérios de seleção')
-marca(P.fonte.str.contains('|'.join(SF.codigos('carga_combustivel')), na=False), 'carga de combustível')
+marca((lambda c: P.fonte.str.contains('|'.join(map(re.escape, c)), na=False) if c else P.fonte.isna() & False)(SF.codigos('carga_combustivel')), 'carga de combustível')
 marca(P.fonte.isin(PQ) | txt.str.contains('coordenada aproximada do parque'), 'coordenada de sede/estação')
 # filtro de tratamento por texto só vale para a base antiga; os candidatos já passaram pela triagem do 12a
 FONTES_12A = set(SF.ler(os.path.join(S, 'unidades_cand.csv')).fonte)

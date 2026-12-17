@@ -6,5 +6,5 @@ N = {'Mediana': 'reg', 'Jong original': 'bage', 'Jong recalibrado': 'cd', 'BAP':
 P = {}
 for r in csv.DictReader(open(sys.argv[1], encoding='utf-8-sig')):
     k = next(v for q, v in N.items() if r['modelo'].startswith(q)); p = P.setdefault(r['painel'].split(' (')[0], {'n': int(r['n']), 'g': int(r['grupos'])})
-    p[k] = {**{a: float(r[b]) for a, b in (('fator', 'fator_tipico'), ('razao', 'razao_vs_mediana'), ('mad', 'MAD'), ('nivel', 'quantidade'), ('lugar', 'alocacao'))}}
+    p[k] = {**{a: float(r[b]) for a, b in (('fator', 'fator_tipico'), ('razao', 'razao_vs_mediana'))}}
 json.dump(P, open(sys.argv[2] + '/herbaceas/validacao.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print({k: list(v) for k, v in P.items()})
