@@ -1,5 +1,5 @@
 """Página Municípios do explorador: malha (integ_38_malha_municipios) + tabela por município do FT03 → site/.../municipios/.
-  py 44_municipios.py <pasta da integração v1> [--teste]   --teste usa a tabela preliminar de 2013 só para desenhar a página (nunca publicar)."""
+  py 44_municipios.py <pasta da mapa integrado> [--teste]   --teste usa a tabela preliminar de 2013 só para desenhar a página (nunca publicar)."""
 import csv, glob, json, os, sys, collections
 import numpy as np
 from PIL import Image

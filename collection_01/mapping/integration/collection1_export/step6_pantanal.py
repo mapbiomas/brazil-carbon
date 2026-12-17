@@ -1,19 +1,12 @@
-"""Step 1. The rule of the current release, inside the Pantanal biome only (not in the whole Bacia do Alto Paraguai).
+"""Step 6. Inside the Pantanal biome (not the whole Bacia do Alto Paraguai), the Pantanal team's maps also go into pasture, mosaic of uses, water and areas without vegetation.
 
-The Pantanal team delivers two maps, woody and herbaceous, with values also outside the native classes. The previous release
-used them only in native vegetation. The current one uses the sum of the two in every class of the biome, except agriculture:
+The team delivers two maps, woody and herbaceous, with values also outside the native classes. Up to step 4 we used them only
+in native vegetation. Here their sum (source 10) replaces LAPIG v5 and uGPP in pasture and mosaic of uses, and the zero in water
+and areas without vegetation. Pasture and mosaic pixels the team leaves empty go through FT01, FT02 and FT03; water and areas
+without vegetation stay at zero (source 90). Native vegetation and agriculture do not change, and nothing changes outside the biome.
 
-  native forest and herbaceous     Pantanal team, as before                                         unchanged
-  agriculture                      Embrapa, as before                                               unchanged
-  pasture (15), mosaic (21)        Pantanal team, source 10; LAPIG v5 and uGPP are no longer used   CHANGED
-                                   no value from the team: gap filters FT01, FT02 and FT03
-  water and areas without          Pantanal team, source 10, wherever it has a value                CHANGED
-  vegetation                       no value from the team: zero, source 90, and no gap filter
-
-Outside the biome nothing changes: pasture is still LAPIG v5 and mosaic of uses is still the converted uGPP.
-
-Run: python step1_pantanal.py           exports PANTANAL, one image per year, with only the pixels whose rule changed
-     python step1_pantanal.py means     prints the means of PANTANAL_MEAN (config.py), computed again
+Run: python step6_pantanal.py           exports PANTANAL, one image per year, with only the pixels whose rule changed
+     python step6_pantanal.py means     prints the means of PANTANAL_MEAN (config.py), computed again
 """
 import sys
 import ee
@@ -35,8 +28,8 @@ def in_classes(year, classes):
     return is_class(year, classes).unmask(0)
 
 
-def pantanal(year, carbon_v2, source_v2):
-    """(agb in t C/ha, source) of the changed pixels of one year. carbon_v2, source_v2: maps of the previous release."""
+def pantanal(year, carbon_before, source_before):
+    """(agb in t C/ha, source) of the changed pixels of one year. carbon_before, source_before: maps of step 4."""
     pasture, zero = in_classes(year, GROUP_PASTURE), in_classes(year, GROUP_ZERO)
     carbon, has = team(year)
     value = ee.Image(0).toFloat().where(has, carbon)
@@ -50,10 +43,10 @@ def pantanal(year, carbon_v2, source_v2):
         ok = pasture.And(has.Not()).And(in_classes(d, GROUP_PASTURE)).And(has_d)
         value, source, done = value.where(ok, carbon_d), source.where(ok, SRC_PARAGUAY + mark), done.Or(ok)
 
-    # FT02: median of the neighbors of the same class. Across the biome limit the neighbors are the pixels of the previous release not filled by FT02 or FT03
-    outside = source_v2.lt(400).And(INSIDE.Not())
-    near = value.updateMask(done).updateMask(INSIDE).unmask(carbon_v2.updateMask(outside), False)
-    near_source = source.updateMask(done).updateMask(INSIDE).unmask(source_v2.updateMask(outside), False)
+    # FT02: median of the neighbors of the same class. Across the biome limit the neighbors are the pixels of step 4 not filled by FT02 or FT03
+    outside = source_before.lt(400).And(INSIDE.Not())
+    near = value.updateMask(done).updateMask(INSIDE).unmask(carbon_before.updateMask(outside), False)
+    near_source = source.updateMask(done).updateMask(INSIDE).unmask(source_before.updateMask(outside), False)
     missing = pasture.And(done.Not())
     for c in GROUP_PASTURE:
         same = COVERAGE.select(f'classification_{year}').eq(c)
@@ -74,7 +67,7 @@ def pantanal(year, carbon_v2, source_v2):
     return value.updateMask(where).toFloat().rename(f'agb_{year}'), source.updateMask(where).toInt16().rename(f'source_{year}')
 
 
-def v2_year(year):
+def before_pantanal_year(year):
     return find_map(2).select(f'{BAND}_{year}'), find_map(2, '_source').select(f'{BAND}_source_{year}')
 
 
@@ -107,5 +100,5 @@ if __name__ == '__main__':
     else:
         create_collection(PANTANAL)
         for y in YEARS:
-            export(ee.Image.cat(pantanal(y, *v2_year(y))).set({'year': y, 'unit': 't C/ha'}), f'{PANTANAL}/year_{y}',
+            export(ee.Image.cat(pantanal(y, *before_pantanal_year(y))).set({'year': y, 'unit': 't C/ha'}), f'{PANTANAL}/year_{y}',
                    {f'agb_{y}': 'mean', f'source_{y}': 'mode'}, biome_sheets().geometry().bounds())

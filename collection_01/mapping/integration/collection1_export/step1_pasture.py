@@ -12,7 +12,7 @@ Run: python step1_pasture.py     exports UGPP_CARBON (float32, bands b2013 ... b
 import ee
 from config import *
 
-# g/m2 to t/ha * light use efficiency * carbon to dry matter * dry matter to carbon * fraction of a year standing above ground
+# g/m2 to t/ha * carbon use efficiency (NPP/GPP) * carbon to dry matter * dry matter to carbon * fraction of a year standing above ground
 UGPP_TO_CARBON = 0.01 * 0.50 * 2.30 * 0.43 * 0.25   # = 0.00123625
 
 

@@ -4,10 +4,10 @@
   class 21   uGPP of Global Pasture Watch v1-1, converted with the LAPIG v5 formula. LAPIG v5 has no value in this class.
 
 Classes: MapBiomas Collection 11, year by year. Pixels with no LAPIG v5 and no uGPP stay empty here; the gap filters of
-the national map fill them later (../integration/v2/step3_filters.py).
+the national map fill them later (../integration/collection1_export/step3_filters.py).
 
-In the current release of the national map, these values apply outside the Pantanal biome only. Inside it, classes 15 and 21 come from the maps of
-the Pantanal team (../integration/v3/).
+In the published national map, these values apply outside the Pantanal biome only. Inside it, classes 15 and 21 come from the maps of
+the Pantanal team (../integration/collection1_export/step6_pantanal.py).
 
 This file works on its own. Set PROJECT, and OUTPUT if you want to export.
 

@@ -1,12 +1,12 @@
 """Exploratório. Não substitui o teste principal.
 Organiza a avaliação na escada do projeto e completa a revisão:
- 1. ESCADA: nulo (bioma) -> degrau 1 E0 Jong original -> degrau 2 global (um só conjunto de coeficientes p/ o Brasil)
+ 1. Escada: nulo (bioma) -> degrau 1 E0 Jong original -> degrau 2 global (um só conjunto de coeficientes p/ o Brasil)
     -> degrau 3 GrassSyn (tipos de campo do GrassSyn, Overbeck et al. 2022; coluna `tipo`), com pooling parcial.
-    Cada degrau é comparado ao nulo E ao degrau anterior, grupo a grupo (permutação exata de sinais).
+    Cada degrau é comparado ao nulo e ao degrau anterior, grupo a grupo (permutação exata de sinais).
  2. Sensibilidades: sem a maior fonte; sem os dados de calibração do Jong, que não são independentes para o E0; só unidades com conferência completa (15_conferencia_unidades.py).
  3. Permutação dos espectros (substitui o bloco F do 14b).
  4. Poder do critério principal por simulação (12 grupos reais).
- 5. Piso de erro POR UNIDADE (réplicas/√n) + incerteza de compartimento (serapilheira não informada).
+ 5. Piso de erro por unidade (réplicas/√n) + incerteza de compartimento (serapilheira não informada).
  6. Variograma dos resíduos (sítio) com envelope de permutação.
  7. Domínio de calibração: unidades fora da faixa espectral dos dados de calibração do Jong.
 Saídas: 03_saidas/14c_*.csv e 03_saidas/14c_log.txt (via redirecionamento)

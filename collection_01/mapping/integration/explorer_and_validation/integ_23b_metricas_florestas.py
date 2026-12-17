@@ -34,7 +34,7 @@ GT = {'Amazônia': 'gt_amazonia', 'Cerrado': 'gt_cerrado', 'Caatinga': 'gt_caati
       'Mata Atlântica': 'gt_mata_atlantica', 'Pampa': 'gt_pampa', 'Pantanal': 'bap_florestal'}
 ROTULO_GT = {'Amazônia': 'GT Amazônia (EBA v1)', 'Cerrado': 'GT Cerrado (IFN v1)', 'Caatinga': 'GT Caatinga v1',
              'Mata Atlântica': 'GT Mata Atlântica (IFN v3)', 'Pampa': 'GT Pampa (IFN v3)', 'Pantanal': 'BAP florestal v1'}
-ROTULO_INTEG = 'Integrado v1'
+ROTULO_INTEG = 'Mapa integrado'
 REFS = [('esa_v6', 'ESA CCI v6'), ('ometto', 'Ometto 2023'), ('zimbres', 'Zimbres 2021'),
         ('avitabile', 'Avitabile 2016'), ('qcn_4cn', '4CN (QCN)')]
 REGUA = 'Média do bioma (régua)'

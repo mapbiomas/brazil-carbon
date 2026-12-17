@@ -1,8 +1,8 @@
-"""Addresses, classes and source codes shared by every step."""
+"""Addresses, classes and source codes used by all eight steps. Set PROJECT and WORK before running anything."""
 import ee
 
-PROJECT = 'mapbiomas-brazil'                                  # Earth Engine project used to run the code
-WORK = 'projects/YOUR-PROJECT/assets/carbon_collection1/'     # existing folder that receives everything the steps export
+PROJECT = 'mapbiomas-brazil'
+WORK = 'projects/YOUR-PROJECT/assets/carbon_collection1/'     # a folder of yours; it must exist
 ee.Initialize(project=PROJECT)
 
 YEARS = list(range(2013, 2026))
@@ -63,7 +63,7 @@ FT02 = WORK + 'integration_ft02'                              # step 3, kg C/ha,
 MEANS_1KM = WORK + 'integration_ft03_means_1km'               # step 3, t C/ha, one image per year
 FILL_1KM = WORK + 'integration_ft03_fill_1km'                 # step 3, kg C/ha, one image per year
 FT03 = WORK + 'integration_ft03'                              # step 3, kg C/ha, one image per map sheet
-FINAL = WORK + NAME                                           # step 4, + suffix + '_v1'
+BEFORE_PANTANAL = WORK + NAME                                 # step 4, + suffix + '_before_pantanal'
 
 
 def is_class(year, classes):
@@ -84,3 +84,49 @@ def export(image, asset, pyramid, region=None, transform=None):
 def create_collection(asset):
     if ee.data.getInfo(asset) is None:
         ee.data.createAsset({'type': 'IMAGE_COLLECTION'}, asset)
+
+
+# ---- Pantanal step (steps 6 to 8)
+
+GROUP_PASTURE, GROUP_ZERO = GROUPS[3], GROUPS[5]          # [15, 21] and the classes without vegetation (water included)
+CHANGED = GROUP_PASTURE + GROUP_ZERO                      # classes whose source changes inside the Pantanal biome
+
+# ---- maps already stored. The official IDs keep their names; the property `version` says what they hold:
+# 2 = before the Pantanal step (step 4), 3 = the published maps (step 7)
+OFFICIAL = MAPPING + 'public_final_assets/'
+PLACES = {   # version: addresses where it may be, {} = suffix
+    2: [OFFICIAL + NAME + '{}_v1', OFFICIAL + 'v2_ate_20261214/' + NAME + '{}_v1'],
+    3: [OFFICIAL + NAME + '{}_v1', OFFICIAL + 'v3_pantanal/' + NAME + '{}_v3'],
+}
+
+
+def find_map(version, suffix=''):
+    """The finished map of that version, wherever it is stored now."""
+    for place in PLACES[version]:
+        info = ee.data.getInfo(place.format(suffix))
+        if info and int(info.get('properties', {}).get('version', 0)) == version:
+            return ee.Image(place.format(suffix))
+    raise RuntimeError(f'version {version} of "{suffix}" not found, or this account cannot read it')
+
+
+# ---- products of steps 6 and 7
+PANTANAL = WORK + 'pantanal_biome'                        # step 6, one image per year: agb_{year}, source_{year}
+FINAL = WORK + NAME                                       # step 7, + suffix + '_v1', the same names as the official maps
+
+# ---- mean of the Pantanal team's map (woody + herbaceous) in the Pantanal biome, by year and class, t C/ha.
+# Used only in the few pixels that FT01 and FT02 leave empty. `python step6_pantanal.py means` computes it again.
+PANTANAL_MEAN = {   # year: (pasture, mosaic of uses)
+    2013: (2.096275, 10.821405),
+    2014: (2.559996, 13.224943),
+    2015: (2.839731, 14.282589),
+    2016: (2.469593, 13.123519),
+    2017: (2.394743, 12.025521),
+    2018: (3.598580, 15.162655),
+    2019: (2.296014, 14.356634),
+    2020: (2.062298, 13.102289),
+    2021: (1.826046, 14.062159),
+    2022: (2.062463, 15.482778),
+    2023: (2.508388, 17.983198),
+    2024: (2.148243, 16.192858),
+    2025: (2.649440, 16.122289),
+}

@@ -13,7 +13,7 @@ ETAPA = sys.argv[sys.argv.index('--etapa') + 1] if '--etapa' in sys.argv else 'b
 PAG = os.path.join(DOCS, 'florestas')
 BIOMAS = ['Amazônia', 'Caatinga', 'Cerrado', 'Mata Atlântica', 'Pampa', 'Pantanal']
 BRUTO = ETAPA == 'base'
-INTEG = 'Integrado v1'
+INTEG = 'Mapa integrado'
 SPAWN_ROT = 'Spawn 2020 (2010)'
 MOSTRA_SPAWN = False
 SPAWN_NOTA_IFN = (' O Spawn só existe para 2010: entra com o mapa de 2010 contra parcelas medidas de 2011 a 2024, '
@@ -129,12 +129,12 @@ def main():
     mil = lambda v: f'{v:,}'.replace(',', '.')
     corpo = f'''<section class="prosa">
   <h2>Florestas e savanas: os mapas contra o GEDI e o Inventário Florestal Nacional</h2>
-  <p>Cada bioma tem um mapa de floresta e savana feito pelo seu grupo de trabalho (GT). A integração v1 junta esses mapas num só. Aqui
+  <p>Cada bioma tem um mapa de floresta e savana feito pelo seu grupo de trabalho (GT). O mapa integrado junta esses mapas num só. Aqui
   comparamos o resultado, os mapas dos GTs e {n_ref} mapas de referência com duas medidas de carbono acima do solo:</p>
   <ul><li><b>GEDI L4A</b>, laser orbital: {mil(n_px)} pixels de 100 m de vegetação nativa estável, 2020 a 2022. Nenhum GT usou no treino.</li>
   <li><b>Inventário Florestal Nacional</b> (IFN, SFB): {mil(n_ua)} conglomerados de campo. Quase todos os GTs treinaram com ele, então o erro sai otimista.</li></ul>
-  <p>O <b>fator de erro</b> diz quanto o mapa erra: 2× quer dizer entre metade e o dobro. O <b>viés</b> diz para que lado. O erro se divide em
-  <b>quantidade</b> (nível médio acima ou abaixo) e <b>alocação</b> (carbono no lugar errado).</p>
+  <p>O fator de erro diz quanto o mapa erra: 2× quer dizer entre metade e o dobro. O viés diz para que lado. O erro se divide em
+  quantidade (nível médio acima ou abaixo) e alocação (carbono no lugar errado).</p>
   <h3>O que se vê contra o GEDI</h3>
   {destaques(tg, ti)}
 </section>
@@ -174,12 +174,12 @@ savana, por célula de ~110 km (só células com pelo menos 3 UAs).</p>
 </section>
 <section class="card"><h3>Onde o mapa fica acima ou abaixo do campo</h3><p class="sub">Produto ÷ campo em cada célula de ~110 km
 (média do log; mínimo de 3 UAs). Vermelho = mapa acima do IFN; azul = abaixo.</p>
-<img src="figuras/mapa_ifn_vies.png" alt="Mapa do viés do integrado v1, das entregas dos GTs e da ESA contra o IFN" style="width:100%;margin-top:8px"></section>
+<img src="figuras/mapa_ifn_vies.png" alt="Mapa do viés do mapa integrado, das entregas dos GTs e da ESA contra o IFN" style="width:100%;margin-top:8px"></section>
 <section class="card"><h3>Baixar</h3><p class="sub">Métricas agregadas por bioma e produto (sem coordenadas):
 <a href="figuras/metricas_gedi.csv">GEDI</a> · <a href="figuras/metricas_ifn.csv">IFN</a>.</p></section>
 <section class="card method"><h3>Como foi feito e ressalvas</h3>
 <ul>
-<li><b>Produtos:</b> integrado v1 (asset público <code>carbono_agb_integrado_beta_v1_0</code>), lido antes dos filtros, que só preenchem falhas e não mudam os valores que já existiam, a entrega
+<li><b>Produtos:</b> mapa integrado (asset público <code>carbono_agb_integrado_beta_v1_0</code>), lido antes dos filtros, que só preenchem falhas e não mudam os valores que já existiam, a entrega
 de floresta de cada GT como entrou na integração (Amazônia EBA v1 interpolado, Cerrado IFN v1, Caatinga v1, Mata Atlântica e Pampa IFN v3,
 BAP florestal no Pantanal) e as referências ESA CCI v6, Ometto 2023, Zimbres 2021, Avitabile 2016{', 4CN (QCN, versão original) e Spawn et al. 2020 (' + SPAWN_FONTE + ')' if SPAWN else ' e 4CN (QCN, versão original)'}.
 Cada um é lido no ano mais próximo que ele tem.{(SPAWN_NOTA if SPAWN_GEDI else SPAWN_NOTA_IFN) if SPAWN else ''}</li>

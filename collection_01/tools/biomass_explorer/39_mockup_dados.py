@@ -59,7 +59,7 @@ if '--conferir' not in sys.argv:
         'ft02':'com os filtros temporal (FT01) e espacial (FT02). O FT03, que completa o mapa, está em processamento.',
         'ft03':'versão completa, com os três filtros. Números preliminares, sujeitos a revisão.'}
     FO={'base':'v1 bruta, sem filtros','ft01':'v1 com filtro temporal','ft02':'v1 com filtros temporal e espacial','ft03':'v1 completa, com os três filtros'}
-    h_,n1=re.subn(r'(Números e mapas da integração v1, ).*?(</p>)',lambda m:m[1]+AV[et]+m[2],h_,count=1)
+    h_,n1=re.subn(r'(Números e mapas da Coleção 1, ).*?(</p>)',lambda m:m[1]+AV[et]+m[2],h_,count=1)
     h_,n2=re.subn(r"(FONTE='MapBiomas Carbono, Coleção 1 \(beta\), ).*?(\. Carbono vivo)",lambda m:m[1]+FO[et]+m[2],h_,count=1); assert n1==n2==1
     i=h_.index('/*TAM*/')+7; j=h_.index('/*FIM*/')
     for f in os.listdir(out+'/mapas'):
@@ -68,7 +68,7 @@ if '--conferir' not in sys.argv:
     # faixa do topo: etapa e data dos dados nas páginas que usam a v1 (a página principal, Herbáceas, Pastagem e Agricultura leem painel/)
     import datetime
     q=out+'/../topo.js'; s=open(q,encoding='utf8').read(); hoje=datetime.date.today().strftime('%d/%m/%Y')
-    V={'base':'integração v1 sem filtros','ft01':'integração v1 com o filtro FT01; FT02 e FT03 em processamento','ft02':'integração v1 com os filtros FT01 e FT02; FT03 em processamento','ft03':'integração v1 completa, com os três filtros'}
+    V={'base':'mapa integrado sem filtros','ft01':'mapa integrado com o filtro FT01; FT02 e FT03 em processamento','ft02':'mapa integrado com os filtros FT01 e FT02; FT03 em processamento','ft03':'mapa integrado completo, com os três filtros'}
     s,n3=re.subn(r'var V1 = ".*?";',f'var V1 = "{V[et]}";',s); assert n3==1
     for pg in ('explorador','herbaceas','pastagem-lapig','agricultura'):
         s,k=re.subn(rf'("{pg}": \[")[\d/]*(")',lambda m:m[1]+hoje+m[2],s); assert k==1,pg
