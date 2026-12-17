@@ -46,7 +46,25 @@ In the Pantanal, the herbaceous map is the delivery of the Upper Paraguay Basin 
 | [`recalibrated_jong/previous_versions_v3_v4/`](recalibrated_jong/previous_versions_v3_v4/), [`recalibrated_jong/jong_bage_landsat_superseded/`](recalibrated_jong/jong_bage_landsat_superseded/) | earlier versions, kept as history |
 | [`pantanal_bap/`](pantanal_bap/) | herbaceous stratum of the Pantanal team |
 
-Script names and code comments are in Portuguese. The scripts were written for a working folder with `01_dados/` (inputs) and `03_saidas/` (outputs) next to the code folder `02_codigo/`. These folders are not in the repository, so the paths need adjusting before running. The one file published from them is [`03_saidas/28_coeficientes_v4.csv`](03_saidas/28_coeficientes_v4.csv), the recalibrated Jong coefficients per stratum, written by `28b_coeficientes_v4.py` and read by `v5_02_jong_cd.py`.
+Script names and code comments are in Portuguese. The scripts were written for a working folder with `01_dados/` (inputs) and `03_saidas/` (outputs) next to the code folder `02_codigo/`. These folders are not in the repository, so the paths need adjusting before running. The one file published from them is [`03_saidas/28_coeficientes_v4.csv`](03_saidas/28_coeficientes_v4.csv), with the eight rows of recalibrated Jong coefficients used in the map (one per stratum and one for Brazil as a whole), written by `28b_coeficientes_v4.py` and read by `v5_02_jong_cd.py`. The other model steps compared during the recalibration are not published; they are recomputed by `28b_coeficientes_v4.py` from the field data.
+
+## Reproducing the map and the validation
+
+The map can be reproduced with the code in this folder and the coefficient table, in Google Earth Engine. No field data are needed.
+
+The validation needs the field measurements, which are not in this repository. They can be downloaded from Carbon Data or from any other database, and saved in `01_dados/restrito/` as a table of measurements with these columns:
+
+| Column | Content |
+|---|---|
+| `id` | identifier of the measurement |
+| `sitio_id` | identifier of the site |
+| `fonte` | identifier of the study or dataset |
+| `bioma` | IBGE biome |
+| `ano`, `mes` | year and month of the harvest |
+| `lat`, `lon` | coordinates of the plot, decimal degrees (WGS 84) |
+| `bio` | standing aboveground herbaceous biomass, live and dead, t DM/ha |
+
+`28a_base_canonica.py` applies the selection rules and groups the measurements into calibration units, `28b_coeficientes_v4.py` fits the coefficients, and the scripts listed in [`recalibrated_jong/field_points_and_validation/`](recalibrated_jong/field_points_and_validation/) run the leave-one-group-out validation. Rules that apply to specific sources are read from `01_dados/restrito/selecao_fontes.csv` (columns `regra`, `fonte_codigo`, `detalhe`, `bioma`, `referencia`); with another database, that file can hold only the header.
 
 ## Field data and credits
 
