@@ -50,9 +50,9 @@ Script names and code comments are in Portuguese. The scripts were written for a
 
 ## Reproducing the map and the validation
 
-The map can be reproduced with the code in this folder and the coefficient table, in Google Earth Engine. No field data are needed.
+To run the model without recalibrating it, use the coefficients already fitted by the MapBiomas Carbon team, in [`03_saidas/28_coeficientes_v4.csv`](03_saidas/28_coeficientes_v4.csv), with the scripts in [`recalibrated_jong/v5/`](recalibrated_jong/v5/), in Google Earth Engine. No field data are needed.
 
-The validation needs the field measurements, which are not in this repository. They can be downloaded from Carbon Data or from any other database, and saved in `01_dados/restrito/` as a table of measurements with these columns:
+To recalibrate the model or repeat the validation, download the field measurements from Carbon Data (or use any other database). They are not in this repository. Save them in `01_dados/restrito/` as a table with these columns:
 
 | Column | Content |
 |---|---|
