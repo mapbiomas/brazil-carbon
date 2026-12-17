@@ -17,7 +17,7 @@ only differences are rounding (below 0.001 t C/ha) and 34 pixels around two pixe
 |---|---|---|---|---|
 | Outside pasture, original value (includes sea, empty in both) | 3,315,124 | 0 | 0.000000 | 0 |
 | Outside pasture, filled by FT01, FT02 or FT03 | 284,017 | 0 | 0.000000 | 0 |
-| Pasture and mosaic, LAPIG v5 | 621,695 | 0 | 0.000000 | 0 |
+| Pasture, LAPIG v5 | 621,695 | 0 | 0.000000 | 0 |
 | Pasture and mosaic, converted uGPP | 338,268 | 3 | 0.278932 | 3 |
 | Pasture and mosaic, filled | 7,568 | 31 | 0.877200 | 3 |
 

@@ -133,8 +133,8 @@ def main():
   comparamos o resultado, os mapas dos GTs e {n_ref} mapas de referência com duas medidas de carbono acima do solo:</p>
   <ul><li><b>GEDI L4A</b>, laser orbital: {mil(n_px)} pixels de 100 m de vegetação nativa estável, 2020 a 2022. Nenhum GT usou no treino.</li>
   <li><b>Inventário Florestal Nacional</b> (IFN, SFB): {mil(n_ua)} conglomerados de campo. Quase todos os GTs treinaram com ele, então o erro sai otimista.</li></ul>
-  <p>O <b>fator de erro</b> diz quanto o mapa erra: 2× quer dizer entre metade e o dobro. O <b>viés</b> diz para que lado. O erro se divide em
-  <b>quantidade</b> (nível médio acima ou abaixo) e <b>alocação</b> (carbono no lugar errado).</p>
+  <p>O fator de erro diz quanto o mapa erra: 2× quer dizer entre metade e o dobro. O viés diz para que lado. O erro se divide em
+  quantidade (nível médio acima ou abaixo) e alocação (carbono no lugar errado).</p>
   <h3>O que se vê contra o GEDI</h3>
   {destaques(tg, ti)}
 </section>

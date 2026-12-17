@@ -35,7 +35,7 @@ aboveground carbon (t C/ha) = uGPP × 0.01 × 0.50 × 2.30 × 0.43 × 0.25 = 0.0
 | Factor | Meaning |
 |---|---|
 | 0.01 | gC/m² to t C/ha |
-| 0.50 | light use efficiency |
+| 0.50 | carbon use efficiency (NPP/GPP) |
 | 2.30 | carbon to dry matter |
 | 0.43 | dry matter to carbon |
 | 0.25 year | time that the aboveground part stays standing under grazing (`tau_ab`) |

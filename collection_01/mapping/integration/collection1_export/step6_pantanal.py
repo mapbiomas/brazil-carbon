@@ -1,16 +1,9 @@
 """Step 6. Inside the Pantanal biome (not the whole Bacia do Alto Paraguai), the Pantanal team's maps also go into pasture, mosaic of uses, water and areas without vegetation.
 
 The team delivers two maps, woody and herbaceous, with values also outside the native classes. Up to step 4 we used them only
-in native vegetation. From here on, their sum is used in every class of the biome except agriculture:
-
-  native forest and herbaceous     Pantanal team, as before                                         unchanged
-  agriculture                      Embrapa, as before                                               unchanged
-  pasture (15), mosaic (21)        Pantanal team, source 10; LAPIG v5 and uGPP are no longer used   CHANGED
-                                   no value from the team: gap filters FT01, FT02 and FT03
-  water and areas without          Pantanal team, source 10, wherever it has a value                CHANGED
-  vegetation                       no value from the team: zero, source 90, and no gap filter
-
-Outside the biome nothing changes: pasture is still LAPIG v5 and mosaic of uses is still the converted uGPP.
+in native vegetation. Here their sum (source 10) replaces LAPIG v5 and uGPP in pasture and mosaic of uses, and the zero in water
+and areas without vegetation. Pasture and mosaic pixels the team leaves empty go through FT01, FT02 and FT03; water and areas
+without vegetation stay at zero (source 90). Native vegetation and agriculture do not change, and nothing changes outside the biome.
 
 Run: python step6_pantanal.py           exports PANTANAL, one image per year, with only the pixels whose rule changed
      python step6_pantanal.py means     prints the means of PANTANAL_MEAN (config.py), computed again

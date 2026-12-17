@@ -1,6 +1,6 @@
 # Explorer statistics and forest validation
 
-Scripts behind the numbers, thumbnails and the Forests page of the [biomass explorer](https://mapbiomas.github.io/brazil-carbon/). They were written for our first integration, before the pasture and Pantanal changes, and read its maps (`integ_01_beta_v1_0.py`, `integ_02_ft01_gapfill.py` and `integ_08_ft02_espacial.py` rebuild them). The code of the published maps is in [`../collection1_export/`](../collection1_export/).
+Scripts we used for statistics, thumbnails and the Forests page of the [biomass explorer](https://mapbiomas.github.io/brazil-carbon/) while the integration was being built. They read the maps of our first integration, before the pasture and Pantanal changes (`integ_01_beta_v1_0.py`, `integ_02_ft01_gapfill.py` and `integ_08_ft02_espacial.py` rebuild them), and their source codes follow that first version. Each explorer page says the date of its data; the Forests page still compares the first integration without filters. The code of the published maps is in [`../collection1_export/`](../collection1_export/).
 
 - `integ_12_preliminar_2013_2025.py`, `integ_12b_sem_municipio.py`, `integ_12c_municipio_por_uf.py`, `integ_18_estatisticas_ft02.py`: carbon by biome, state, municipality, class and source.
 - `integ_14_mapas_municipio_uf.py`: maps by municipality and state.

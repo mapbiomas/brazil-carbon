@@ -1,8 +1,8 @@
 """Addresses, classes and source codes used by all eight steps. Set PROJECT and WORK before running anything."""
 import ee
 
-PROJECT = 'mapbiomas-brazil'                                  # Earth Engine project used to run the code
-WORK = 'projects/YOUR-PROJECT/assets/carbon_collection1/'     # existing folder that receives everything the steps export
+PROJECT = 'mapbiomas-brazil'
+WORK = 'projects/YOUR-PROJECT/assets/carbon_collection1/'     # a folder of yours; it must exist
 ee.Initialize(project=PROJECT)
 
 YEARS = list(range(2013, 2026))

@@ -2,8 +2,7 @@
 
 Preliminar: sem filtros _ft01/_ft02, montado em memória com os nacionais v5 das herbáceas
 (Jong recalibrado = jong_cd_brasil; Jong original = jong_bage_ma_pampa), agricultura v2.
-jong_bage_ma_pampa é o mosaico das cartas do Jong original só na Mata Atlântica e no Pampa, os dois biomas em que ele é usado;
-jong_bage_brasil, citado em outros scripts, é o mesmo mapa no Brasil inteiro.
+jong_bage_ma_pampa = Jong original recortado na Mata Atlântica e no Pampa (jong_bage_brasil é o mesmo mapa no país todo).
 Duas versões: principal (Jong original em MA/Pampa) e alt_jongcd (Jong recalibrado também em MA/Pampa).
 
 Redução igual à do explorador (35_explorador_estatisticas.py): bioma IBGE 2026 × classe Col. 11 × fonte, Σ ha e Σ t C.

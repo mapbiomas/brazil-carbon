@@ -1,11 +1,12 @@
 """35: estatísticas para o explorador de biomassa: 4ª Comunicação Nacional (4CN), herbáceas, agricultura e integração.
 
 Uma redução por asset × ano, agrupada por bioma IBGE 2026 × classe Col. 11 × código de fonte, com Σ área (ha) e Σ carbono (t C),
-arredondados para inteiro (nunca float64). Formato longo:
+arredondados para inteiro. Formato longo:
   produto, etapa, variante, ano, bioma, classe_c11, grupo, fonte_cod, preenchido, area_ha, carbono_tC
   fonte_cod = código base da fonte (integração: 1–5 mapas florestais por bioma, 10 BAP, 20 Jong recalibrado, 21 Jong original,
-              30 LAPIG uGPP, 40 Embrapa, 90 zero; 0 = sem valor). preenchido = 0 valor da base, 2 herdado do passado (_ft01),
-              3 do futuro (_ft01), 4 vizinhança da mesma classe e 5 mediana do estrato bioma × ano (_ft02).
+              30 uGPP convertido pela fórmula do LAPIG, 40 Embrapa, 90 zero; 0 = sem valor; códigos da primeira integração).
+              preenchido = 0 valor da base, 2 herdado do passado (_ft01), 3 do futuro (_ft01), 4 vizinhos da mesma classe (_ft02),
+              5 mediana da classe no bioma × ano (opcional no _ft02).
               Na fonte_YYYY (int16): código + 100 × preenchido.
 Na tabela do GEE: feature com geometria de ponto fixo (a geometria nula derruba o toAsset) e os grupos em JSON.
 
