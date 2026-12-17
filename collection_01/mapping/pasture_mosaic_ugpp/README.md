@@ -1,4 +1,4 @@
-# Superseded: first release of pasture and mosaic of uses
+# Superseded: our first pasture and mosaic of uses maps
 
 Kept as history. The current code is in [`../pasture/`](../pasture/).
 

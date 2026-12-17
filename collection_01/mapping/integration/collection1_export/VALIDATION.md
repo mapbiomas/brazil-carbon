@@ -1,4 +1,4 @@
-# Reproducibility check: code versus the published maps of the previous release
+# Check of steps 1 to 5: code versus the maps we stored before the Pantanal step
 
 Checked on 2026-12-13. The code reproduces the published maps. Outside pasture every pixel compared is equal, in carbon and in source code. In pasture, the
 only differences are rounding (below 0.001 t C/ha) and 34 pixels around two pixels on the coastal limit of the biomes.
@@ -53,28 +53,28 @@ The groups follow the published source code. Filled pixels outside pasture: 74,9
 - (a) Class 91 (wind farms): the stored intermediate products left it empty, and production set it to 0 only in the final map. The code sets
   it to 0 from the start. The final maps are equal.
 - (b) The two pixels on the coastal limit, explained below.
-- The stored products have pasture in the factor of the first release; for this table it was multiplied by 0.71356 (0.00123625 / 0.0017325).
+- The stored products have pasture in the factor of our first integration; for this table it was multiplied by 0.71356 (0.00123625 / 0.0017325).
 
 ## Pasture pixels filled by the filters
 
-In production, the previous release took the filled pasture pixels of the first release and multiplied them by 0.71356. The code runs the filters again, on the uGPP converted with the factor of
-this release. Mean, median and choice of year are proportional to the factor, so both ways must give the same value. Of the 7,568 filled pixels:
+In production, we took the filled pasture pixels of the first integration and multiplied them by 0.71356. The code runs the filters again, on the uGPP converted with the factor of
+the published maps. Mean, median and choice of year are proportional to the factor, so both ways must give the same value. Of the 7,568 filled pixels:
 
-- 7,537 agree, with a largest difference of 0.00083 t C/ha. FT02 and FT03 store whole kg C/ha: the previous release rounded before multiplying, the code rounds after.
+- 7,537 agree, with a largest difference of 0.00083 t C/ha. FT02 and FT03 store whole kg C/ha: production rounded before multiplying, the code rounds after.
 - 31 differ, up to 0.8772 t C/ha, all in Florianópolis, next to the two pixels of (b).
 
 Why (b): in step 1 the uGPP is cut by the IBGE biome limit. For a pixel crossed by the limit, Earth Engine decides inside or outside differently
 depending on the size of the window it is computing (tested: the same pixel gives 0 in a window of 1 pixel and 1 in a window of 64). One
-pixel entered and another left; FT02 then spread the change to the neighbors. A new export may differ from the previous release in isolated pixels like these
+pixel entered and another left; FT02 then spread the change to the neighbors. A new export may differ from the stored maps in isolated pixels like these
 along the coastal limit, and no change in the code removes it.
 
 None of the windows has pasture filled by FT01, and only 3 pasture pixels were filled by FT03. Those two cases are covered mostly by the other classes.
 
 ### Why LAPIG v5 enters after the filters
 
-With LAPIG v5 already in the base, before the filters, the result is not the previous release: of the 7,565 pasture pixels filled by FT02, 724 (9.6%) change by more than
+With LAPIG v5 already in the base, before the filters, the result is not the stored maps: of the 7,565 pasture pixels filled by FT02, 724 (9.6%) change by more than
 0.002 t C/ha (mean -0.006, mean absolute 0.020, largest 1.75, for a mean of 1.18 t C/ha) and 437 change source code (for example 431 instead of 430).
-The previous release fills pasture from uGPP, so the code does the same.
+The stored maps fill pasture from uGPP, so the code does the same.
 
 ## The ten products
 

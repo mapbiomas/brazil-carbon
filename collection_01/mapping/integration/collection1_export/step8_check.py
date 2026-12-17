@@ -1,17 +1,17 @@
-"""Step 3. Run steps 1 and 2 in memory, in small windows, and compare with the finished maps, every 30 m pixel.
+"""Step 8. Run steps 6 and 7 in memory, in small windows, and compare with the published maps, every 30 m pixel.
 
-It needs no export and no WORK folder. Inside the changed area, the result also has to differ from the previous release, so that the check proves the rule.
+It needs no export and no WORK folder. Inside the changed area, the result also has to differ from step 4; otherwise the check would not prove that the rule was applied.
 
-Run: python step3_check.py                         2013, 2020 and 2025
-     python step3_check.py 2016 2022               other years
+Run: python step8_check.py                         2013, 2020 and 2025
+     python step8_check.py 2016 2022               other years
 """
 from concurrent.futures import ThreadPoolExecutor
 import sys
 import time
 import ee
 from config import *
-from step1_pantanal import CHANGED, INSIDE, in_classes, pantanal, v2_year
-from step2_final_assets import PRODUCTS, band, final_year, product
+from step6_pantanal import CHANGED, INSIDE, in_classes, pantanal, before_pantanal_year
+from step7_final_maps import PRODUCTS, band, final_year, product
 
 HALF = 0.05   # degrees
 WINDOWS = {   # center: longitude, latitude
@@ -26,15 +26,15 @@ def check(job):
     name, year = job
     x, y = WINDOWS[name]
     window = ee.Geometry.Rectangle([x - HALF, y - HALF, x + HALF, y + HALF], None, False)
-    v2 = v2_year(year)
-    mine = final_year(year, pantanal(year, *v2), v2)
+    before = before_pantanal_year(year)
+    mine = final_year(year, pantanal(year, *before), before)
     area = INSIDE.And(in_classes(year, CHANGED))
     source = mine[1].unmask(0, False)
     bands = [ee.Image(1).rename('pixels'), area.rename('area'), area.And(source.eq(SRC_PARAGUAY)).rename('team'),
              area.And(source.eq(SRC_ZERO)).rename('zero'),
              area.And(source.gte(200)).And(source.lt(400)).rename('ft01'), area.And(source.gte(400)).And(source.lt(500)).rename('ft02'),
              area.And(source.gte(500)).rename('ft03'),
-             area.And(mine[0].unmask(-1, False).subtract(v2[0].unmask(-1, False)).abs().gt(0.002)).rename('changed')]
+             area.And(mine[0].unmask(-1, False).subtract(before[0].unmask(-1, False)).abs().gt(0.002)).rename('changed')]
     for suffix in PRODUCTS:
         a = product(suffix, *mine, year).unmask(-1, False).toDouble()
         b = FINISHED[suffix].select(band(suffix, year)).unmask(-1, False).toDouble()
@@ -57,7 +57,7 @@ if __name__ == '__main__':
     with ThreadPoolExecutor(6) as pool:
         rows = list(pool.map(check, [(n, y) for n in WINDOWS for y in years]))
     def total(key, name=None): return int(sum(r[key] for n, _, r in rows if name in (None, n)))
-    print('window | pixels | changed area | team | zero | FT01 | FT02 | FT03 | value differs from the previous release | '
+    print('window | pixels | changed area | team | zero | FT01 | FT02 | FT03 | value differs from step 4 | '
           'main map differs from the finished one, inside and outside the area')
     for n in WINDOWS:
         print(n, '|', ' | '.join(str(total(k, n)) for k in ('pixels', 'area', 'team', 'zero', 'ft01', 'ft02', 'ft03', 'changed', 'in', 'out')))

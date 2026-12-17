@@ -55,6 +55,6 @@ In the filtered versions, `fonte` may carry 100 × the fill type: 2 carried from
 
 ## Origin (Google Earth Engine, project mapbiomas-brazil)
 
-- First release of the integration: `projects/mapbiomas-brazil/assets/CARBON/MAPPING/public_final_assets/integrado/carbono_agb_integrado_beta_v1_0` (+ `_ft01`, `_ft02`)
+- First integration: `projects/mapbiomas-brazil/assets/CARBON/MAPPING/public_final_assets/integrado/carbono_agb_integrado_beta_v1_0` (+ `_ft01`, `_ft02`)
 - Statistics tables: `projects/mapbiomas-brazil/assets/CARBON/MAPPING/public_final_assets/_trabalho/`
 - 4CN: `projects/mapbiomas-brazil/assets/CARBON/REFERENCE_DATA/ORIGINAIS/QCN_4A_COMUNICACAO/`

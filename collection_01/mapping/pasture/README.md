@@ -4,8 +4,8 @@ Annual maps for Brazil, 2013 to 2025, 30 m, t C/ha, used in MapBiomas Carbon, Co
 
 Code: [`pasture_mosaic_carbon.py`](pasture_mosaic_carbon.py). It works on its own (Python, `earthengine-api`).
 
-In the previous release these values applied to the whole country. In the current release they apply to every biome except the Pantanal, where
-classes 15 and 21 come from the maps of the Pantanal team (see [Pantanal biome](#pantanal-biome)). The official asset IDs hold the current release. The terms first, previous and current release are explained in the [collection README](../../README.md#releases).
+In the published maps these values apply to every biome except the Pantanal, where classes 15 and 21 come from the maps of the Pantanal team
+(see [Pantanal biome](#pantanal-biome)).
 
 ## Which source in each class
 
@@ -44,25 +44,25 @@ The factors, including the two conversions between carbon and dry matter, are ap
 
 ## Where it enters the national map
 
-1. The converted uGPP, for both classes, enters the integration: [`step1_pasture.py`](../integration/v2/step1_pasture.py) and [`step2_integration.py`](../integration/v2/step2_integration.py).
-2. The gap filters fill the pixels without uGPP, using only values of these two classes: [`step3_filters.py`](../integration/v2/step3_filters.py).
-3. LAPIG v5 is overlaid in class 15: [`step4_final_assets.py`](../integration/v2/step4_final_assets.py).
+1. The converted uGPP, for both classes, enters the integration: [`step1_pasture.py`](../integration/collection1_export/step1_pasture.py) and [`step2_integration.py`](../integration/collection1_export/step2_integration.py).
+2. The gap filters fill the pixels without uGPP, using only values of these two classes: [`step3_filters.py`](../integration/collection1_export/step3_filters.py).
+3. LAPIG v5 is overlaid in class 15: [`step4_maps_before_pantanal.py`](../integration/collection1_export/step4_maps_before_pantanal.py).
 
 `pasture_mosaic_carbon.py` gives the values of sources 30 and 31 directly, without the gap filters.
 
 ## Pantanal biome
 
-Inside the Pantanal biome (IBGE 2026), and not in the whole Bacia do Alto Paraguai (BAP), the current release uses the sum of the woody and herbaceous maps of the Pantanal
+Inside the Pantanal biome (IBGE 2026), and not in the whole Bacia do Alto Paraguai (BAP), the published maps use the sum of the woody and herbaceous maps of the Pantanal
 team in pasture and mosaic (source code 10), and LAPIG v5 and uGPP are no longer used there. The team's maps also enter in water and areas without
 vegetation, where they have a value; agriculture stays with Embrapa. Pixels of classes 15 and 21 without a value from the team are filled by the gap
-filters. The code and its check are in [`../integration/v3/`](../integration/v3/).
+filters. This is steps 6 to 8 of [`../integration/collection1_export/`](../integration/collection1_export/).
 
-`pasture_mosaic_carbon.py` has no biome filter: for the current release, do not use its values inside the Pantanal biome.
+`pasture_mosaic_carbon.py` has no biome filter: do not use its values inside the Pantanal biome.
 
 ## Check
 
 `python pasture_mosaic_carbon.py --check` compares the script with the published national map in every 30 m pixel of five windows of 0.1
-degree (Amazônia, Cerrado, Caatinga, Mata Atlântica and Pampa), in 2013, 2020 and 2025. On 14 December 2026, with the previous and the current release, the 539,834 pasture pixels and the 233,882 mosaic
+degree (Amazônia, Cerrado, Caatinga, Mata Atlântica and Pampa), in 2013, 2020 and 2025. On 14 December 2026, before and after the Pantanal step, the 539,834 pasture pixels and the 233,882 mosaic
 pixels compared were equal, in carbon (tolerance of 0.002 t C/ha) and in source code. The windows are a sample, and `--export` was not run.
 
 ## Access and changes

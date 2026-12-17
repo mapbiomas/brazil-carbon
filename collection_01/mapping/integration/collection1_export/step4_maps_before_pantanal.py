@@ -1,9 +1,9 @@
-"""Step 4. The ten final maps, one band per year, on the Collection 11 grid.
+"""Step 4. The ten maps of the whole country, before the Pantanal step. One band per year, on the Collection 11 grid.
 
 LAPIG v5 is laid over the filtered map, in classes 15 and 21, with source code 31. The converted uGPP of step 1 is laid with it at
 full precision, because FT02 and FT03 store rounded kg.
 
-Run: python step4_final_assets.py     exports FINAL + suffix + '_v1'
+Run: python step4_maps_before_pantanal.py     exports BEFORE_PANTANAL + suffix + '_before_pantanal'
 """
 import ee
 from config import *
@@ -65,4 +65,4 @@ if __name__ == '__main__':
         image = ee.Image.cat([product(suffix, *maps[y], y) for y in YEARS]).set({
             'collection': 1, 'version': 2, 'unit': unit, 'decode': decode, 'years': '2013-2025', 'theme': 'aboveground biomass carbon',
             'changes': 'pasture updated to LAPIG v5'})
-        export(image, FINAL + suffix + '_v1', pyramid)
+        export(image, BEFORE_PANTANAL + suffix + '_before_pantanal', pyramid)

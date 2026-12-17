@@ -1,22 +1,22 @@
-"""Step 2. The eleven final maps: those of the previous release overlaid with the pixels of step 1.
+"""Step 7. The eleven published maps: the maps of step 4 with the pixels of step 6 laid over them.
 
-Ten products are those of the previous release (../v2/step4_final_assets.py). The eleventh is new: `_gm2`, g C/m2 in int16 (t C/ha = value / 100).
+Ten products are the same as in step 4. The eleventh is `_gm2`, g C/m2 in int16 (t C/ha = value / 100).
 Its ceiling is 327.67 t C/ha; the largest value of the main map is 267.96 t C/ha.
 
-Run: python step2_final_assets.py     exports FINAL_V3 + suffix + '_v3'
+Run: python step7_final_maps.py     exports FINAL + suffix + '_v1'
 """
 import ee
 from config import *
-from step4_final_assets import PRODUCTS as PRODUCTS_V2, band
-from step1_pantanal import v2_year
+from step4_maps_before_pantanal import PRODUCTS as PRODUCTS_BEFORE, band
+from step6_pantanal import before_pantanal_year
 
-PRODUCTS = {**PRODUCTS_V2,
+PRODUCTS = {**PRODUCTS_BEFORE,
             '_gm2': (lambda c, s, k: c.multiply(100).round().toInt16(), 'g C/m2, rounded to integer', 't C/ha = value / 100', 'mean')}
 
 
-def final_year(year, changed, v2=None):
-    """(carbon in t C/ha, source). changed: (agb, source) of step 1; v2: (carbon, source) of the previous release."""
-    carbon, source = v2 or v2_year(year)
+def final_year(year, changed, before=None):
+    """(carbon in t C/ha, source). changed: (agb, source) of step 6; before: (carbon, source) of step 4."""
+    carbon, source = before or before_pantanal_year(year)
     return changed[0].unmask(carbon, False).toFloat(), changed[1].unmask(source, False).toInt16()
 
 
@@ -35,4 +35,4 @@ if __name__ == '__main__':
             'collection': 1, 'version': 3, 'unit': unit, 'decode': decode, 'years': '2013-2025', 'theme': 'aboveground biomass carbon',
             'changes': 'Pantanal biome, full delivery of the Pantanal team also in pasture, mosaic of uses, water and areas without '
                        'vegetation; agriculture and all other areas unchanged'})
-        export(image, FINAL_V3 + suffix + '_v3', pyramid)
+        export(image, FINAL + suffix + '_v1', pyramid)
