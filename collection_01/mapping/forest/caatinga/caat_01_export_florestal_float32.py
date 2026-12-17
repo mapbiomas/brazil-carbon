@@ -1,10 +1,10 @@
-"""Congela a floresta da Caatinga (entrega do GT) em entregas/ como cópia em float32.
+"""Congela a floresta da Caatinga (entrega do GT) em entregas/ (integração v1, 10/12/2026).
 
 Origem: CAATINGA_FOREST/SAMPLES/AGB_ifn_px30_ajustado. São 637 imagens (13 anos × 49 bacias) com banda AGB em
-int32, Mg/ha × 100, sem LandTrendr. É o asset final.
+int32, Mg/ha × 100, sem LandTrendr. É o asset final, indicado pelo usuário em 10/12.
 Destino: entregas/florestal_caatinga_gt_v1, uma imagem com 13 bandas b2013..b2025, float32, t C/ha.
 Transformação: C = AGB / 100 × 0,47. Por ano faz o mosaico das bacias, sem recortar classe nem bioma
-(a integração escolhe). Grade da Col. 11. Um único export. Para se o destino já existir.
+(a integração escolhe). Grade da Col. 11. Um único export pela conta do usuário. Para se o destino já existir.
 """
 import ee, os, hashlib, sys
 
