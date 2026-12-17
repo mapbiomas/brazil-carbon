@@ -1,8 +1,8 @@
 """Amostra os mapas publicados de herbáceas (e de comparação) nos pontos de campo da página.
 
 A página mostra o que o mapa realmente diz em cada ponto, com o mesmo
-critério para pontos antigos e novos. Os valores antigos do dados.js (gerados por montar_pontos_campo.py,
-que aplicava as fórmulas às bandas no ponto, sem máscara) são substituídos.
+critério para pontos antigos e novos. Os valores antigos (calculados aplicando as fórmulas às bandas no ponto,
+sem máscara) são substituídos.
 
 Mapas (t C/ha) -> convertidos para t MS/ha dividindo por 0,47 (mesmo fator dos mapas):
   v0_0  HERBACEAS/BRASIL_v0_0-mediana_bioma        (carbono_campo, por ano)

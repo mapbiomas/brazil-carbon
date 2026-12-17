@@ -1,7 +1,7 @@
 // =========================================================================
 // Recalibração do Jong: extração mensal nos pontos de campo
-// Reproduz o pré-processamento do original (brazil-carbon v00
-// anpp_grasland_pampa.js): Landsat 5/7/8/9 C02 L2, máscara QA, OLI
+// Reproduz o pré-processamento do código original (pasta
+// original_jong/): Landsat 5/7/8/9 C02 L2, máscara QA, OLI
 // harmonizado (Roy 2016), CLOUD_COVER < 40, biomassa por CENA e média
 // do mês (biomassaMensal). SEM teto, SEM clip.
 //

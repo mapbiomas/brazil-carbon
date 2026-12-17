@@ -1,6 +1,6 @@
 """Cópia float32 do carbono agrícola Embrapa (primeira versão da Coleção 1).
 
-Origem DOUBLE (13 bandas carbon_stock_2013..2025, t C/ha) -> entregas/agricultura_brasil_embrapa_v1
+Origem em float64 (13 bandas carbon_stock_2013..2025, t C/ha) -> entregas/agricultura_brasil_embrapa_v1
 com bandas b2013..b2025 em float32. Sem mudar valores, máscara nem grade (crs/crsTransform da origem).
 Um único export pela conta GEE do projeto (projeto mapbiomas-brazil). Para se o destino já existir.
 """
