@@ -7,7 +7,7 @@
 <script type="importmap">{ "imports": { "three": "./three/three.module.js", "three/addons/utils/": "./three/" } }</script>
 <script>/* idioma: o dicionário só é baixado em espanhol ou inglês (mesma regra do topo.js) */
 {let l=(new URLSearchParams(location.search).get('lang')||'').toLowerCase().slice(0,2);if(!/^(pt|es|en)$/.test(l))try{l=localStorage.getItem('carboncal:lang')}catch(_){}
-document.write((/^(es|en)$/.test(l)?'<script src="../i18n-dict.js?v=31"><\/script>':'')+'<script src="../i18n.js?v=12"><\/script>')}</script>
+document.write((/^(es|en)$/.test(l)?'<script src="../i18n-dict.js?v=32"><\/script>':'')+'<script src="../i18n.js?v=12"><\/script>')}</script>
 <script type="module" src="app.js?v=5"></script>
 </head><body>
 <header id="barra"><b>Massa e volume</b><p>Beta, não oficial</p><span data-mbi-vaga></span><a href="../">Explorador</a></header>
@@ -32,5 +32,5 @@ document.write((/^(es|en)$/.test(l)?'<script src="../i18n-dict.js?v=31"><\/scrip
  <h3>O que é dado</h3><ul><li>Carbono na biomassa acima do solo, em t C/ha, lido em cada pixel.</li><li>QCN: mapa de carbono da Quarta Comunicação Nacional. Aqui entra só o compartimento acima do solo, sem raízes, madeira morta e serapilheira.</li><li>Uso e cobertura da terra de cada ano: MapBiomas, Coleção 11.</li><li>Imagem em volta da maquete: Landsat do ano escolhido. “Antes” não tem imagem.</li><li>Toras do botão Peso: a biomassa seca do pixel (carbono ÷ 0,47), como se fosse toda madeira de 0,6 g/cm³. Cada tora pesa 100 kg, e a última é cortada para fechar a conta. A pilha tem vãos, então ocupa mais espaço do que a madeira.</li><li>Bloco preto: só o carbono dessa biomassa (47% do peso seco), compacto como grafite, 2,2 g/cm³. Carvão de verdade é poroso e ocuparia mais espaço.</li></ul>
  <h3>O que é ilustração</h3><ul><li>Espécies, formas e posição das plantas, bichos e prédios. Nas árvores e arbustos, mais carbono vira mais plantas.</li><li>A vegetação de “antes” foi deduzida do bioma e do carbono da QCN. Ainda não há um mapa de vegetação original aqui.</li></ul>
  <h3>Cuidado ao comparar</h3><p>QCN e Integrado são mapas feitos com métodos diferentes. A diferença entre eles não é só perda de vegetação. Referências mais grossas repetem o mesmo valor em vários pixels.</p>
- <p>Plataforma beta, não oficial. Os números são preliminares: integração v1 completa, com os três filtros, dados de 14/12/2026. Para dados oficiais, use a plataforma do MapBiomas Carbono quando ela for pública.</p></section></div>
+ <p>Plataforma beta, não oficial. Os números são preliminares: mapa integrado completo, com os três filtros, dados de 14/12/2026. Para dados oficiais, use a plataforma do MapBiomas Carbono quando ela for pública.</p></section></div>
 </body></html>

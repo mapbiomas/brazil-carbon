@@ -1,6 +1,6 @@
 """Validação das florestas e savanas para a guia Florestas do explorador.
 
-Refaz a validação com o integrado v1 (base bruta agora; _ft02 quando existir) e acrescenta a
+Refaz a validação com o mapa integrado (base bruta agora; _ft02 quando existir) e acrescenta a
 decomposição de Pontius (erro de quantidade × alocação). Sem IFN+EBA e sem v0_2_pre.
 
 Duas extrações (tabelas no Earth Engine):

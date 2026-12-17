@@ -1,7 +1,7 @@
-/* Páginas Pastagem e Agricultura (12/12/2026). Cada página define window.COB; números e mapas vêm de painel/ (integração v1). */
+/* Páginas Pastagem e Agricultura (12/12/2026). Cada página define window.COB; números e mapas vêm de painel/ (mapa integrado). */
 "use strict";
 const C0=window.COB,KL=C0.classes;for(const k in KL)KL[k]=TR(KL[k]);
-const FONTE='MapBiomas Carbono, Coleção 1 (beta), integração v1. Carbono acima do solo. Números preliminares.';
+const FONTE='MapBiomas Carbono, Coleção 1 (beta), mapa integrado. Carbono acima do solo. Números preliminares.';
 const MED={c:[TR('Carbono total'),mC],d:[TR('Carbono por hectare'),v=>n(v,2)+' t C/ha'],a:[TR('Área'),mA]},SER=L3('2013 a 2025','2013 to 2025','2013 a 2025'),BIO=['Amazônia','Cerrado','Caatinga','Mata Atlântica','Pampa','Pantanal'];
 $('pn').innerHTML=`<header><h1>${C0.titulo}</h1><p class="mut" id="dest">Carregando os dados…</p></header>
 <div class="filt"><form onsubmit="return false"><label>Bioma, território ou estado<select id="rec"></select></label><label>Ano<select id="ano"></select></label><label>Cobertura<select id="cla"></select></label></form></div>

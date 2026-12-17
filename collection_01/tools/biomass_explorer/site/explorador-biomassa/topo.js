@@ -15,11 +15,11 @@
   var atual = s.getAttribute("data-pagina") || "explorador", comTema = s.getAttribute("data-tema") !== "nao";
   // menu: todas as páginas da pasta explorador-biomassa
   var PAGINAS = [
-    ["explorador", "Explorador", "", "Integração v1: filtrar, ver e baixar mapas, gráficos e tabelas"],
+    ["explorador", "Explorador", "", "Mapa integrado: filtrar, ver e baixar mapas, gráficos e tabelas"],
     ["destaques", "Destaques", "destaques/", "As principais leituras do mapa, por ano e na série, prontas para baixar"],
     ["destaques-serie", "Destaques da série", "destaques-serie/", "Tendências e variação do carbono de 2013 a 2025: Brasil, biomas e coberturas"],
     ["municipios", "Municípios", "municipios/", "Cada município com uma cor só: carbono total e carbono por hectare"],
-    ["integracao", "Integração", "integracao/", "Como a integração v1 foi feita e o que cada filtro mudou"],
+    ["integracao", "Integração", "integracao/", "Como o mapa integrado foi feito e o que cada filtro mudou"],
     ["transicoes", "Transições", "transicoes/", "Onde a cobertura mudou, queimou ou teve corte, e o que o mapa mostra do carbono"],
     ["comparacao", "Comparação", "comparacao/", "O mapa integrado v1 ao lado dos mapas de referência"],
     ["herbaceas", "Herbáceas", "herbaceas/", "Campos e outras herbáceas nativas: do dado de campo ao mapa"],
@@ -30,12 +30,12 @@
     ["legenda", "Legenda", "legenda/", "Classes, códigos e cores do mapa de carbono"],
   ];
   // última atualização dos DADOS de cada página (dd/mm/aaaa) e o que ela mostra. Mudar aqui sempre que trocar os dados.
-  var V1 = "integração v1 completa, com os três filtros";
+  var V1 = "mapa integrado completo, com os três filtros";
   var DADOS = {
     "explorador": ["14/12/2026", V1], "integracao": ["14/12/2026", V1], "comparacao": ["14/12/2026", V1],
     "transicoes": ["14/12/2026", V1], "destaques": ["14/12/2026", V1], "destaques-serie": ["14/12/2026", V1], "municipios": ["14/12/2026", V1],
     "herbaceas": ["14/12/2026", "mapa completo, com os três filtros"], "pastagem-lapig": ["14/12/2026", "LAPIG v5 e Global Pasture Watch; " + V1],
-    "agricultura": ["14/12/2026", "Embrapa v2; " + V1], "florestas": ["11/12/2026", "mapas dos GTs e integração v1, contra GEDI e IFN"],
+    "agricultura": ["14/12/2026", "Embrapa v2; " + V1], "florestas": ["11/12/2026", "mapas dos GTs e mapa integrado, contra GEDI e IFN"],
     "legenda": ["12/12/2026", "paleta usada em todos os mapas do site"]
   };
   // logo MapBiomas Carbono, Coleção Beta. Fica sobre branco no tema escuro.
@@ -125,5 +125,5 @@
   // o dicionário é grande e só é baixado em espanhol ou inglês
   var lg = (new URLSearchParams(location.search).get("lang") || "").toLowerCase().slice(0, 2);
   if (!/^(pt|es|en)$/.test(lg)) { try { lg = localStorage.getItem("carboncal:lang"); } catch (e) {} }
-  if (!window.MBI18N) document.write((/^(es|en)$/.test(lg) ? '<script src="' + base + 'i18n-dict.js?v=31"><\/script>' : "") + '<script src="' + base + 'i18n.js?v=12"><\/script>');
+  if (!window.MBI18N) document.write((/^(es|en)$/.test(lg) ? '<script src="' + base + 'i18n-dict.js?v=32"><\/script>' : "") + '<script src="' + base + 'i18n.js?v=12"><\/script>');
 })();
