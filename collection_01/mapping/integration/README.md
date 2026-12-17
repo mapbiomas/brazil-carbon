@@ -36,4 +36,4 @@ References for pasture and mosaic of uses (full list in [`../pasture/`](../pastu
 
 ## Note on AI use
 
-Most of the code and text in this folder was written with an AI assistant (Claude, by Anthropic), from the rules, decisions and checks of the MapBiomas Carbon team, who reviewed the results and are responsible for the content.
+The code and text in this folder were written with the help of an AI assistant (Claude, by Anthropic). The rules, decisions and checks are the team's, who reviewed the results and are responsible for the content.

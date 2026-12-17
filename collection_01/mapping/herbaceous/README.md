@@ -70,4 +70,4 @@ We thank E. L. Fonseca (UFRGS) for the Jong model and the guidance, and all the 
 
 ## Note on AI use
 
-Part of the code and documentation in this folder was written with the help of an AI assistant (Claude, by Anthropic), used for programming, organizing and revising text. Method decisions, checking of results and responsibility for the content rest with the MapBiomas Carbon team.
+The code and text of the recalibrated Jong (`recalibrated_jong/`) and this README were written with the help of an AI assistant (Claude, by Anthropic). The rules, decisions and checks are the team's, who reviewed the results and are responsible for the content.
