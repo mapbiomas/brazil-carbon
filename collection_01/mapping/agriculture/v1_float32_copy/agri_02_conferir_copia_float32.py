@@ -1,4 +1,4 @@
-"""Confere a cópia float32 da agricultura Embrapa contra a origem DOUBLE.
+"""Confere a cópia float32 da agricultura Embrapa contra a origem em float64.
 
 Σ carbono (t C = t C/ha × área do pixel em ha) por bioma IBGE 2026, em alguns anos, na grade da origem.
 Critério: |dif. relativa| <= 0,1%. A soma a 30 m estoura o tempo interativo, então vai em lote:

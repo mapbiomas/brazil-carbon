@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><base href="painel/"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MapBiomas Carbono · Explorador do carbono na biomassa</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../v1.css?v=3"></head><body><div id="mb-topo"></div><script src="../topo.js?v=27" data-pagina="explorador"></script>
+<link rel="stylesheet" href="../v1.css?v=3"></head><body><div id="mb-topo"></div><script src="../topo.js?v=28" data-pagina="explorador"></script>
 <div id="pn">
 <p class="note" hidden>Números e mapas da integração v1, versão completa, com os três filtros. Números preliminares, sujeitos a revisão.</p>
 <header><h1>Explorador do carbono acima do solo</h1><p class="mut" id="dest">Carregando os dados…</p></header>
@@ -120,7 +120,7 @@ const NM={c:TR('Carbono acima do solo'),d:TR('Carbono acima do solo por hectare'
 // os mapas de origem oscilam e a área sem valor muda: a variação da soma não é ganho nem perda de carbono
 const avisoS=()=>{const q=i=>Math.max(0,ES.s[i].a-ES.s[i].v),a=q(0),b=q(12),v=a<1&&b<1?'':L3(`, e a área sem valor também muda (${mA(a)} em 2013, ${mA(b)} em 2025)`,`, and the area with no value also changes (${mA(a)} in 2013, ${mA(b)} in 2025)`,`, y el área sin valor también cambia (${mA(a)} en 2013, ${mA(b)} en 2025)`);return L3('Não leia a variação entre anos como ganho ou perda de carbono: os mapas de origem oscilam de um ano para outro','Do not read year-to-year variation as carbon gain or loss: the source maps fluctuate from one year to the next','No lea la variación entre años como ganancia o pérdida de carbono: los mapas de origen oscilan de un año a otro')+v+'.'};
 const A={
- vpng(){const v=GU[G].v;return blob(moldura(1000,altP(v.r,936),TR('Dá para confiar?')+' '+TR(GU[G].n),v.s,(x,W,T)=>pares(x,W,T,v),2,'',G=='pastagem'?'LAPIG/UFG, deck do workshop MapBiomas Carbono. Preliminar.':G?'MapBiomas Carbono, Coleção 1 (beta), v1 sem filtros. Carbono vivo acima do solo. Preliminar.':'')).then(b=>salva(arq('validacao_'+G,'png'),b))},
+ vpng(){const v=GU[G].v;return blob(moldura(1000,altP(v.r,936),TR('Dá para confiar?')+' '+TR(GU[G].n),v.s,(x,W,T)=>pares(x,W,T,v),2,'',G=='pastagem'?'LAPIG/UFG, apresentação no workshop MapBiomas Carbono. Preliminar.':G?'MapBiomas Carbono, Coleção 1 (beta), v1 sem filtros. Carbono vivo acima do solo. Preliminar.':'')).then(b=>salva(arq('validacao_'+G,'png'),b))},
  vcsv(){const v=GU[G].v;salva(arq('validacao_'+G,'csv'),csv(v.c,v.l.map(r=>r.map(c=>c??''))))},
  ecsv(){const e=GU[G].e;salva(arq('valores_'+G,'csv'),csv(e.c,e.l))},
  async mpng(){const f=F(),r=rec(f),im=await carregaR(r);salva(arq('mapa_'+(G?G+'_':'')+tit(f)+'_'+f.y,'png'),await blob(moldura(900,altM(r,836),TR(G?GU[G].h:'Carbono acima do solo')+', '+tit(f),f.k?SOP:'Todas as coberturas',(x,W,T)=>mapa(x,W,T,im,r,f.y),2,f.y,G?'MapBiomas Carbono, Coleção 1 (beta), v1 completa, com os três filtros. Carbono vivo acima do solo. Preliminar.':'')))},

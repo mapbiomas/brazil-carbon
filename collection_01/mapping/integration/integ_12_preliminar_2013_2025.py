@@ -73,7 +73,7 @@ def camada(var, y):
 # BAP: o mesmo limite da integração (auxiliares/bap_pantanal_planalto, FEATURE_ID 3 = Pantanal + Planalto)
 BAP_ASSET = PFA + 'auxiliares/bap_pantanal_planalto'
 BAP = ee.Image(0).paint(ee.FeatureCollection(BAP_ASSET).filter(ee.Filter.eq('FEATURE_ID', 3)), 1).eq(1).toLong()
-# Só a BAP como território especial nesta rodada; Matopiba, AMACRO, Amazônia Legal e Lei da MA depois.
+# Território especial: só a BAP.
 
 E8, E6, E5, E4 = 100000000, 1000000, 100000, 10000
 

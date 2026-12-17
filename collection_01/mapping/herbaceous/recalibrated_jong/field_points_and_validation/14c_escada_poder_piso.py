@@ -1,7 +1,7 @@
 """Exploratório. Não substitui o teste principal.
 Organiza a avaliação na escada do projeto e completa a revisão:
  1. ESCADA: nulo (bioma) -> degrau 1 E0 Jong original -> degrau 2 global (um só conjunto de coeficientes p/ o Brasil)
-    -> degrau 3 grassyn UFRGS (tipos de campo do GrassSyn, Overbeck et al. 2022; coluna `tipo`), com pooling parcial.
+    -> degrau 3 GrassSyn (tipos de campo do GrassSyn, Overbeck et al. 2022; coluna `tipo`), com pooling parcial.
     Cada degrau é comparado ao nulo E ao degrau anterior, grupo a grupo (permutação exata de sinais).
  2. Sensibilidades: sem a maior fonte; sem os dados de calibração do Jong, que não são independentes para o E0; só unidades com conferência completa (15_conferencia_unidades.py).
  3. Permutação dos espectros (substitui o bloco F do 14b).
@@ -44,7 +44,7 @@ def escada(tr, te, gcol):
     o['D2c_E3 4coef'] = np.column_stack([np.ones(len(te)), te.red, te.swir1, te.swir2]) @ c3       # 4 parâmetros (E3 atual)
     trg = tr.assign(bioma='BR'); f, lam = ridge_nested(trg, ['red', 'swir1', 'swir2'], gcol)
     o['D2d_ridge global'] = tr.y.median() + f(te[['red', 'swir1', 'swir2']].values)                 # λ aninhado
-    # degrau 3 — grassyn UFRGS (tipo), pooling parcial em direção ao global
+    # degrau 3 — GrassSyn (tipo), pooling parcial em direção ao global
     h, mu = pp_intercepto(tr.y.values, tr.tipo.values, tr[gcol].values)
     o['D3a_nível grassyn (pp)'] = np.array([h.get(t, mu) for t in te.tipo])
     mt = tr.groupby('tipo').y.median(); o['D3b_N1 mediana grassyn'] = np.array([mt.get(t, tr.y.median()) for t in te.tipo])
@@ -99,7 +99,7 @@ def compara(d, P, gcol, rot, nboot=1000):
 if __name__ == '__main__':
     d0 = B[B.f_principal_BR].reset_index(drop=True)
     print('conferência no principal:', d0.conf.value_counts(dropna=False).to_dict(), '| unidades da maior fonte:', int(d0.maior_fonte.sum()))
-    print('grassyn UFRGS no principal (tipo: unidades / grupos150):')
+    print('GrassSyn no principal (tipo: unidades / grupos150):')
     print(d0.groupby(['bioma', 'tipo']).agg(n=('y', 'size'), grupos=('g150', 'nunique')).to_string())
     rows, exs = [], []
     CEN = [('principal BR, LOGO 150 km', d0, 'g150'), ('principal BR, LOGO 50 km', d0, 'g50'), ('principal BR, deixa-uma-fonte', d0.assign(f_=d0.fonte_), 'f_'),
@@ -209,5 +209,5 @@ if __name__ == '__main__':
     fora = np.zeros(len(d0), bool)
     for c in ['red', 'swir1', 'swir2']: fora |= (d0[c] < bg[c].min()) | (d0[c] > bg[c].max())
     dom = d0.assign(fora=fora).groupby('bioma').fora.agg(['sum', 'size'])
-    print('\nUnidades fora da faixa espectral das 8 unidades de calibração do Jong (red/swir1/swir2):'); print(dom.to_string())
+    print('\nUnidades fora da faixa espectral de calibração do Jong (red/swir1/swir2):'); print(dom.to_string())
     dom.to_csv(os.path.join(S, '14c_dominio_bage.csv'))

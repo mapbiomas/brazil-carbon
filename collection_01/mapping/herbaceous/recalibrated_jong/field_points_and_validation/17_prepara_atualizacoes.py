@@ -149,7 +149,7 @@ for k, v in PC['fontes'].items():
 # ---------------- planilha de avaliação ----------------
 Q = pd.DataFrame(chk['pontos'], columns=campos)
 Q['novo'] = np.where(np.arange(len(Q)) >= len(PC['pontos']), 'sim', 'não')
-# v0_2 está em t/ha no dados.js (mesma ordem de grandeza de bio: medianas 4,99 vs 4,27 t/ha) -> ×1000 = kg/ha
+# v0_2 está em t/ha no dados.js -> ×1000 = kg/ha
 X = pd.DataFrame({'id': Q.id, 'bioma': Q.bioma, 'sitio': Q.sitio, 'fonte': Q.fonte, 'ano': Q.ano, 'mes': Q.mes,
                   'campo_kg_ha': (Q.bio * 1000).round(0), 'v0_2_kg_ha': (Q.v0_2.astype(float) * 1000).round(0),
                   'avaliacao': '', 'motivo': '', 'comentario': '', 'avaliador': '', 'novo': Q.novo})

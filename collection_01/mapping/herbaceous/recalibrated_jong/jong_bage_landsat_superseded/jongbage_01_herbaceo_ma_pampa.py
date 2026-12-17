@@ -2,7 +2,7 @@
 
 Jong original revisado: herbáceas da Mata Atlântica e do Pampa para a primeira versão da Coleção 1.
 
-Receita: README atual de `herbaceas_geral.js` (Eliana Fonseca, UFRGS; doi 10.13140/RG.2.2.27192.30723).
+Receita: README atual de `herbaceas_geral.js` (Fonseca, UFRGS; doi 10.13140/RG.2.2.27192.30723).
 - Landsat C2 L2 L5/L7/L8/L9; CLOUD_COVER < 80; QA_PIXEL bits 1-4 = 0; SR = DN * 0.0000275 - 0.2.
 - OLI (L8/L9) -> ETM+ por Roy 2016 invertido; L5/L7 sem ajuste.
 - biomassa = exp(5.8195 + 26.1616*red + 21.6240*swir1 - 48.9521*swir2), clamp(0, 4000) ligado,
@@ -34,7 +34,7 @@ ee.Initialize(project='mapbiomas-brazil')
 COL11 = ee.Image('projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_coverage_v3')
 PROJ = COL11.select(0).projection()
 BIOMAS = ee.FeatureCollection('projects/ee-ipam/assets/IBGE/limite_biomas_IBGE_2026')
-V3 = ee.Image('projects/mapbiomas-brazil/assets/CARBON/MAPPING/HERBACEAS/BRASIL_v3/eliana_original_brasil')
+V3 = ee.Image('projects/mapbiomas-brazil/assets/CARBON/MAPPING/HERBACEAS/BRASIL_v3/jong_original_brasil')
 TRAB = 'projects/mapbiomas-brazil/assets/CARBON/MAPPING/public_final_assets/_trabalho/jongbage_v2'
 ANOS = list(range(2013, 2026))
 CLASSES = [7, 11, 12, 29, 50, 77, 84]
@@ -115,7 +115,7 @@ if a.enviar:
             img = carbono(y, bioma, geom).set({'bioma': bioma, 'ano': y, 'data_ini': ini.format('YYYY-MM-dd'),
                                                'data_fim': fim.format('YYYY-MM-dd'), 'fator_C': FC, 'teto_kg_ha': TETO,
                                                'reducer': 'max', 'unidade': 't C/ha', 'versao': 'jongbage_v2',
-                                               'receita': 'README herbaceas_geral.js (Eliana Fonseca)'})
+                                               'receita': 'README herbaceas_geral.js (Fonseca)'})
             nome = f'jongbage_v2_{sig}_{y}'
             t = ee.batch.Export.image.toAsset(image=img, description=f'WS_IPAM_CARBONO_{nome}', assetId=f'{TRAB}/{nome}',
                                               region=geom.bounds(), crs=PROJ.getInfo()['crs'],

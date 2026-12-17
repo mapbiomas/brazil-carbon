@@ -17,7 +17,7 @@ txt=(P.metodo.fillna('')+' '+P.obs.fillna('')+' '+P.sitio.fillna('')).str.lower(
 f={}
 f['0 base']=pd.Series(True,index=P.index)
 f['1 dentro dos critérios de seleção']=P.aval.ne('invalido')
-f['2 em pé, sem serapilheira (fora carga de combustível)']=~P.fonte.str.contains('|'.join(SF.codigos('carga_combustivel')))
+f['2 em pé, sem serapilheira (fora carga de combustível)']=~(lambda c: P.fonte.str.contains('|'.join(map(re.escape, c)), na=False) if c else P.fonte.isna() & False)(SF.codigos('carga_combustivel'))
 pq=SF.codigos('coordenada_sede')
 f['3 coordenada de parcela (não sede/parque)']=~P.fonte.isin(pq)&~txt.str.contains('coordenada aproximada do parque')
 f['4 mês conhecido']=P.mes.notna()

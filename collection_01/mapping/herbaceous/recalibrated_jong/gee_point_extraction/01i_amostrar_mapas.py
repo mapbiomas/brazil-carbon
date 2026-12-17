@@ -1,13 +1,13 @@
 """Amostra os mapas publicados de herbáceas (e de comparação) nos pontos de campo da página.
 
 A página mostra o que o mapa realmente diz em cada ponto, com o mesmo
-critério para pontos antigos e novos. Os valores antigos do dados.js (gerados por montar_pontos_campo.py,
-que aplicava as fórmulas às bandas no ponto, sem máscara) são substituídos.
+critério para pontos antigos e novos. Os valores antigos (calculados aplicando as fórmulas às bandas no ponto,
+sem máscara) são substituídos.
 
 Mapas (t C/ha) -> convertidos para t MS/ha dividindo por 0,47 (mesmo fator dos mapas):
   v0_0  HERBACEAS/BRASIL_v0_0-mediana_bioma        (carbono_campo, por ano)
   v0_1  HERBACEAS/BRASIL_v1                         (Jong original, por bioma × ano)
-  v0_2  HERBACEAS/BRASIL_v0_2-eliana_recal          (Jong recalibrado, por bioma × ano)
+  v0_2  HERBACEAS/BRASIL_v0_2-jong_recal            (Jong recalibrado; ImageCollection com bioma e ano)
   lapig public_final_assets/pastagem_lapig_v3/pastagem_c_aereo_lapig_v3   (c_aereo_YYYY)
   bapm  COLLECTION_00/BAP_ENTREGA/BAP_carbono_herbaceo_v1                 (agb_carbon_YYYY)
   v0_3  não há asset identificado -> null
@@ -43,7 +43,7 @@ def pasta(p):
 
 V00 = pasta('HERBACEAS/BRASIL_v0_0-mediana_bioma')
 V01 = ee.ImageCollection(B + 'HERBACEAS/BRASIL_v1')
-V02 = pasta('HERBACEAS/BRASIL_v0_2-eliana_recal')
+V02 = ee.ImageCollection(B + 'HERBACEAS/BRASIL_v0_2-jong_recal')
 LAP = ee.Image(B + 'public_final_assets/pastagem_lapig_v3/pastagem_c_aereo_lapig_v3')
 BAP = ee.Image(B + 'COLLECTION_00/BAP_ENTREGA/BAP_carbono_herbaceo_v1')
 COB = ee.Image('projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_coverage_v3')

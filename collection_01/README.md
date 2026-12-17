@@ -30,7 +30,7 @@ Four parts: `mapping/` holds the mapping methods for each theme and the integrat
 | `mapping/herbaceous/recalibrated_jong/gee_point_extraction/` | extraction of time series in GEE at the field points |
 | `mapping/herbaceous/recalibrated_jong/previous_versions_v3_v4/` | exports and statistics of earlier herbaceous maps (history) |
 | `mapping/herbaceous/recalibrated_jong/jong_bage_landsat_superseded/` | first version of the original Jong map, with Landsat (history; replaced by the maps in `v5/`) |
-| `mapping/herbaceous/original_jong/` | the author's code, by Eliana Fonseca (UFRGS), unchanged copy; origin in `ORIGIN.md`. It is not the map called "original Jong", which is produced in `recalibrated_jong/v5/` |
+| `mapping/herbaceous/original_jong/` | the author's code, by Fonseca (UFRGS), unchanged copy; origin in `ORIGIN.md`. It is not the map called "original Jong", which is produced in `recalibrated_jong/v5/` |
 | `mapping/herbaceous/pantanal_bap/` | BAP, herbaceous stratum (Pantanal team) |
 | `mapping/agriculture/` | agriculture (current Embrapa delivery): aboveground biomass only, carbon fraction 0.47 (sugarcane, forest plantation, temporary and perennial crops); `v2/`, `v1_float32_copy/` and `figures/`, see the folder README |
 | `mapping/pasture/` | pasture (15) and mosaic of uses (21), current code: LAPIG v5 in class 15 and the uGPP of Global Pasture Watch, converted, in class 21. In the current release it applies outside the Pantanal biome |

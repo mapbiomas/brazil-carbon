@@ -3,6 +3,7 @@ Cada ponto recebe a etapa em que caiu. Pontos novos = segunda busca (ids a parti
 CER-272, MA-021, PAM-063, PAN-084).
 Saídas: 03_saidas/26_funil_pontos.csv (um ponto por linha), 26_funil_resumo.csv
 """
+import re
 import os, json, importlib.util, numpy as np, pandas as pd
 import selecao_fontes as SF
 D = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(D); S = os.path.join(R, '03_saidas'); DR = os.path.join(R, '01_dados', 'restrito')
@@ -42,7 +43,7 @@ P = P.merge(av, on='id', how='left')
 txt = (P.metodo.fillna('') + ' ' + P.obs.fillna('') + ' ' + P.sitio.fillna('')).str.lower()
 PQ = SF.codigos('coordenada_sede')
 P['m_criterio'] = P.aval.eq('invalido')
-P['m_carga'] = P.fonte.str.contains('|'.join(SF.codigos('carga_combustivel')), na=False)
+P['m_carga'] = (lambda c: P.fonte.str.contains('|'.join(map(re.escape, c)), na=False) if c else P.fonte.isna() & False)(SF.codigos('carga_combustivel'))
 P['m_sede'] = P.fonte.isin(PQ) | txt.str.contains('coordenada aproximada do parque')
 P['m_trat'] = txt.str.contains('adub|fertiliz|roçad|ceifa|nitrog')
 P['m_classe'] = ~pd.to_numeric(P.classe, errors='coerce').isin([11, 12, 4])
