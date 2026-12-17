@@ -151,7 +151,7 @@ if a.figuras:
     # mapas (miniaturas) de 2024 para o painel
     m = mosaico()
     for v in VERS:
-        url = m.select(f'{v}_b2024').getThumbURL({'region': REGIAO, 'dimensions': 1400, 'min': 0, 'max': 6, 'format': 'png',
+        url = m.select(f'{v}_2024').getThumbURL({'region': REGIAO, 'dimensions': 1400, 'min': 0, 'max': 6, 'format': 'png',
                                                   'palette': ['f7f4e8', 'd9e7a8', '9cc96b', '4f9a45', '1d5e33', '0b3320']})
         urllib.request.urlretrieve(url, os.path.join(FIG, f'mapa_{v}_2024.png'))
     print('figuras em', FIG)

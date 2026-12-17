@@ -195,7 +195,7 @@ if a.checar:
     pt = g.centroid(1)
     for t in testes:
         img = anual_tres(g) if t == 'tres_testes' else anual(g, t)
-        sel = [b for b in img.bandNames().getInfo() if b.endswith('b2020')]
+        sel = [b for b in img.bandNames().getInfo() if b.endswith('_2020')]
         print(t, len(img.bandNames().getInfo()), 'bandas', {b: img.bandTypes().getInfo()[b]['precision'] for b in sel})
         st = img.select(sel).reduceRegion(ee.Reducer.percentile([5, 50, 95]), g, 300, bestEffort=True, tileScale=4).getInfo()
         print('  ', {k: round(v, 2) for k, v in st.items() if v is not None})
