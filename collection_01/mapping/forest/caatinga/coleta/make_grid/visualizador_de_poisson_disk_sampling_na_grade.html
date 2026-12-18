@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Divisão de Grade 70/30 - Poisson Disk Sampling & Relaxamento</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .cell-transition {
+      transition: background-color 0.25s ease, transform 0.15s ease;
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen p-4 md:p-8 flex flex-col items-center">
+  <main class="w-full max-w-5xl bg-slate-800 rounded-2xl shadow-2xl p-6 border border-slate-700">
+    <header class="mb-6 text-center">
+      <h1 class="text-2xl md:text-3xl font-bold text-sky-400">Divisão de Grade: Treino (70%) vs Teste (30%)</h1>
+      <p class="text-slate-400 text-sm mt-1">Comparação visual entre Amostragem Aleatória e Poisson Disk com Relaxamento de Distância</p>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Painel de Controles -->
+      <section class="bg-slate-900/70 p-5 rounded-xl border border-slate-700/60 flex flex-col justify-between space-y-5">
+        <div class="space-y-4">
+          <h2 class="text-lg font-semibold text-slate-200 border-b border-slate-700 pb-2">Configurações</h2>
+          
+          <div>
+            <div class="flex justify-between text-sm font-medium mb-1">
+              <label for="gridSize">Tamanho da Grade:</label>
+              <span id="gridSizeLabel" class="text-sky-400">12 x 12 (144)</span>
+            </div>
+            <input id="gridSize" type="range" min="6" max="24" value="12" class="w-full accent-sky-500 cursor-pointer">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-sm font-medium mb-1">
+              <label for="testRatio">Porcentagem de Teste:</label>
+              <span id="testRatioLabel" class="text-emerald-400">30%</span>
+            </div>
+            <input id="testRatio" type="range" min="10" max="50" step="5" value="30" class="w-full accent-emerald-500 cursor-pointer">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">Método de Distribuição:</label>
+            <div class="space-y-2">
+              <label class="flex items-center space-x-2 text-sm cursor-pointer">
+                <input type="radio" name="algorithm" value="poisson" checked class="accent-sky-500">
+                <span>Poisson Disk + Relaxamento (Espalhado)</span>
+              </label>
+              <label class="flex items-center space-x-2 text-sm cursor-pointer">
+                <input type="radio" name="algorithm" value="random" class="accent-sky-500">
+                <span>Aleatório Simples (Sem restrição de raio)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-3 border-t border-slate-700">
+          <button id="btnRegenerate" class="w-full py-2.5 px-4 bg-sky-600 hover:bg-sky-500 active:bg-sky-700 text-white font-semibold rounded-lg shadow-md transition">
+            Gerar Novamente
+          </button>
+        </div>
+
+        <!-- Estatísticas -->
+        <div class="bg-slate-800 p-3 rounded-lg border border-slate-700 text-xs space-y-1.5 text-slate-300">
+          <div class="flex justify-between">
+            <span>Total de Células:</span>
+            <span id="statTotal" class="font-bold text-white">144</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 inline-block rounded bg-emerald-500"></span> Teste:</span>
+            <span id="statTest" class="font-bold text-emerald-400">43 (30%)</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 inline-block rounded bg-slate-600"></span> Treino:</span>
+            <span id="statTrain" class="font-bold text-slate-300">101 (70%)</span>
+          </div>
+          <div class="flex justify-between border-t border-slate-700 pt-1.5">
+            <span>Distância Mínima entre Testes:</span>
+            <span id="statMinDist" class="font-bold text-sky-400">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Distância Média entre Testes:</span>
+            <span id="statAvgDist" class="font-bold text-sky-400">-</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Painel de Visualização da Grade -->
+      <section class="lg:col-span-2 flex flex-col items-center justify-center bg-slate-950/60 p-4 rounded-xl border border-slate-700/60 min-h-[420px]">
+        <div id="gridContainer" class="grid gap-1 max-w-[480px] w-full aspect-square p-2 bg-slate-900 rounded-lg shadow-inner">
+          <!-- Células geradas via JavaScript -->
+        </div>
+        <div class="flex items-center gap-6 mt-4 text-xs font-medium text-slate-400">
+          <span class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded bg-emerald-500 shadow"></span> Teste (Espalhado)
+          </span>
+          <span class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded bg-slate-600 shadow"></span> Treino (Base)
+          </span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const gridSizeInput = document.getElementById('gridSize');
+    const gridSizeLabel = document.getElementById('gridSizeLabel');
+    const testRatioInput = document.getElementById('testRatio');
+    const testRatioLabel = document.getElementById('testRatioLabel');
+    const btnRegenerate = document.getElementById('btnRegenerate');
+    const gridContainer = document.getElementById('gridContainer');
+
+    const statTotal = document.getElementById('statTotal');
+    const statTest = document.getElementById('statTest');
+    const statTrain = document.getElementById('statTrain');
+    const statMinDist = document.getElementById('statMinDist');
+    const statAvgDist = document.getElementById('statAvgDist');
+
+    function euclideanDist(p1, p2) {
+      return Math.hypot(p1.r - p2.r, p1.c - p2.c);
+    }
+
+    function generatePoissonDiskSplit(size, targetTestCount) {
+      const allCoords = [];
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          allCoords.push({ r, c, id: r * size + c });
+        }
+      }
+
+      // Estimação do raio inicial baseado na área total sobre número de pontos
+      let radius = Math.sqrt((size * size) / (targetTestCount * Math.PI)) * 1.6;
+      let available = [...allCoords].sort(() => Math.random() - 0.5);
+      const testCoords = [];
+
+      // Fase 1: Redução progressiva de raio (Poisson Disk Sampling relaxado)
+      while (radius >= 1.0 && testCoords.length < targetTestCount) {
+        for (let i = 0; i < available.length; i++) {
+          if (testCoords.length >= targetTestCount) break;
+          const candidate = available[i];
+
+          const isFarEnough = testCoords.every(p => euclideanDist(p, candidate) >= radius);
+          if (isFarEnough) {
+            testCoords.push(candidate);
+          }
+        }
+        radius *= 0.82;
+        const testIds = new Set(testCoords.map(p => p.id));
+        available = available.filter(p => !testIds.has(p.id));
+      }
+
+      // Fase 2: Relaxamento final por distância máxima se ainda faltarem pontos
+      while (testCoords.length < targetTestCount && available.length > 0) {
+        let bestIdx = 0;
+        let maxMinDist = -1;
+
+        for (let i = 0; i < available.length; i++) {
+          const candidate = available[i];
+          let minDist = Infinity;
+          for (let j = 0; j < testCoords.length; j++) {
+            const d = euclideanDist(candidate, testCoords[j]);
+            if (d < minDist) minDist = d;
+          }
+
+          if (minDist > maxMinDist) {
+            maxMinDist = minDist;
+            bestIdx = i;
+          }
+        }
+
+        testCoords.push(available.splice(bestIdx, 1)[0]);
+      }
+
+      const testIdSet = new Set(testCoords.map(p => p.id));
+      return { allCoords, testCoords, testIdSet };
+    }
+
+    function generateRandomSplit(size, targetTestCount) {
+      const allCoords = [];
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          allCoords.push({ r, c, id: r * size + c });
+        }
+      }
+
+      const shuffled = [...allCoords].sort(() => Math.random() - 0.5);
+      const testCoords = shuffled.slice(0, targetTestCount);
+      const testIdSet = new Set(testCoords.map(p => p.id));
+
+      return { allCoords, testCoords, testIdSet };
+    }
+
+    function calculateDistances(testCoords) {
+      if (testCoords.length < 2) return { min: 0, avg: 0 };
+
+      let min = Infinity;
+      let totalMinDistances = 0;
+
+      for (let i = 0; i < testCoords.length; i++) {
+        let nearest = Infinity;
+        for (let j = 0; j < testCoords.length; j++) {
+          if (i === j) continue;
+          const d = euclideanDist(testCoords[i], testCoords[j]);
+          if (d < nearest) nearest = d;
+        }
+        if (nearest < min) min = nearest;
+        totalMinDistances += nearest;
+      }
+
+      const avg = totalMinDistances / testCoords.length;
+      return { min, avg };
+    }
+
+    function updateView() {
+      const size = parseInt(gridSizeInput.value, 10);
+      const ratio = parseInt(testRatioInput.value, 10) / 100;
+      const totalCells = size * size;
+      const targetTest = Math.round(totalCells * ratio);
+      const targetTrain = totalCells - targetTest;
+
+      gridSizeLabel.textContent = `${size} x ${size} (${totalCells})`;
+      testRatioLabel.textContent = `${Math.round(ratio * 100)}%`;
+
+      const algorithm = document.querySelector('input[name="algorithm"]:checked').value;
+      const { allCoords, testCoords, testIdSet } = algorithm === 'poisson'
+        ? generatePoissonDiskSplit(size, targetTest)
+        : generateRandomSplit(size, targetTest);
+
+      // Métricas
+      const { min, avg } = calculateDistances(testCoords);
+      statTotal.textContent = totalCells;
+      statTest.textContent = `${targetTest} (${Math.round((targetTest / totalCells) * 100)}%)`;
+      statTrain.textContent = `${targetTrain} (${Math.round((targetTrain / totalCells) * 100)}%)`;
+      statMinDist.textContent = `${min.toFixed(2)} unidades`;
+      statAvgDist.textContent = `${avg.toFixed(2)} unidades`;
+
+      // Renderização do Grid
+      gridContainer.innerHTML = '';
+      gridContainer.style.gridTemplateColumns = `repeat(${size}, minmax(0, 1fr))`;
+      gridContainer.style.gridTemplateRows = `repeat(${size}, minmax(0, 1fr))`;
+
+      allCoords.forEach(cell => {
+        const div = document.createElement('div');
+        const isTest = testIdSet.has(cell.id);
+        div.className = `w-full h-full rounded-sm cell-transition ${
+          isTest 
+            ? 'bg-emerald-500 shadow-sm shadow-emerald-500/50' 
+            : 'bg-slate-700 hover:bg-slate-600'
+        }`;
+        div.title = `(${cell.r}, ${cell.c}) - ${isTest ? 'Teste' : 'Treino'}`;
+        gridContainer.appendChild(div);
+      });
+    }
+
+    gridSizeInput.addEventListener('input', updateView);
+    testRatioInput.addEventListener('input', updateView);
+    btnRegenerate.addEventListener('click', updateView);
+    document.querySelectorAll('input[name="algorithm"]').forEach(radio => {
+      radio.addEventListener('change', updateView);
+    });
+
+    // Primeira execução
+    updateView();
+  </script>
+</body>
+</html>
